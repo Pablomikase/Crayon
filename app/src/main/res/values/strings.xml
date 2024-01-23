@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Crayon</string>
+    <string name="go_back_button_description">Volver</string>
+    <string name="bottom_navigation_dashboard_button_description">dashboard</string>
+    <string name="bottom_navigation_dalery_button_description">galery</string>
+    <string name="bottom_navigation_create_new_button_description">Create new</string>
+    <string name="bottom_navigation_options_button_description">Options</string>
+    <string name="fab_button_description">Create new</string>
+    <string name="brush_label">Draw with brush</string>
+    <string name="close_story_editor_description">Close Editor</string>
+    <string name="done_button_description">Done</string>
+    <string name="undo_description_button">Undo</string>
+    <string name="show_hide_color_palette">Show and hide palette color</string>
+    <string name="select_thickness_description_button">Select thickness</string>
+</resources>
