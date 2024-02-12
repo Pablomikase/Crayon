@@ -20,7 +20,8 @@ class CanvasActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ){
-                    DrawingDesk(contentResolver)
+
+                    DrawingDesk(applicationContext.filesDir)
                 }
             }
 

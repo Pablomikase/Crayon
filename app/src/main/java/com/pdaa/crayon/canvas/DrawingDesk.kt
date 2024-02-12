@@ -1,14 +1,7 @@
 package com.pdaa.crayon.canvas
 
 
-import android.app.Activity
-import android.content.ContentResolver
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.view.PixelCopy
 import android.view.View
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableState
@@ -38,7 +31,6 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pdaa.crayon.canvas.colorPalete.ColorPaletteFloatingActBut
@@ -52,11 +44,12 @@ import com.pdaa.crayon.canvas.paintCreator.PaintCreator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DrawingDesk(contentResolver: ContentResolver) {
+fun DrawingDesk(localStorageFile: File) {
 
     val viewModel: EditorViewModel = viewModel()
     val bottomSheetState = rememberModalBottomSheetState()
@@ -121,7 +114,7 @@ fun DrawingDesk(contentResolver: ContentResolver) {
                         viewModel.bottomBarState.update { false }
                         viewModel.viewModelScope.launch {
                             delay(500)
-                            viewModel.savePaint(view.screenshot(composableBounds!!), contentResolver)
+                            viewModel.savePaint(view.screenshot(composableBounds!!), localStorageFile)
                         }
                     }
                 )

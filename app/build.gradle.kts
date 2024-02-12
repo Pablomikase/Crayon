@@ -64,16 +64,19 @@ dependencies {
     implementation("com.airbnb.android:lottie-compose:6.3.0")
 
     //navigation
-    implementation ("androidx.navigation:navigation-compose:2.7.6")
+    implementation("androidx.navigation:navigation-compose:2.7.6")
 
     //material design extended
-    implementation ("androidx.compose.material:material-icons-extended:1.5.4")
+    implementation("androidx.compose.material:material-icons-extended:1.5.4")
 
     //viewModel
-    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+
+    //koin
+    implementation("io.insert-koin:koin-androidx-compose:3.2.0")
 
 
     testImplementation("junit:junit:4.13.2")

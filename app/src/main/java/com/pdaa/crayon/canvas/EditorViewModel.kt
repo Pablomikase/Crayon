@@ -21,11 +21,14 @@ import androidx.lifecycle.ViewModel
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorObject
 import com.pdaa.crayon.canvas.data.EditorState
+import com.pdaa.crayon.utils.Constants
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
+import java.util.UUID
 
 class EditorViewModel : ViewModel() {
 
@@ -158,15 +161,27 @@ class EditorViewModel : ViewModel() {
         }
     }
 
-    fun savePaint(imageResult: ImageResult, contentResolver: ContentResolver) {
+    fun savePaint(imageResult: ScreenshotImageResult, localStorageFile: File) {
 
-        when(imageResult){
-            is ImageResult.Success ->{
+        when (imageResult) {
+            is ScreenshotImageResult.Success -> {
                 val imageToSave = imageResult.data
-                saveBitmapImage(imageToSave, contentResolver)
+                when (val savingImageResult = saveBitmapImage(imageToSave, localStorageFile)) {
+                    is SavingImageResult.Error -> {
+                        //todo - gestionar cuando no puede guardar
+                    }
+
+                    is SavingImageResult.Success -> {
+                        Log.i(
+                            TAG,
+                            "Imagen guardada en directorio -> ${savingImageResult.relativePath}"
+                        )
+                    }
+                }
             }
-            is ImageResult.Error -> {
-                //todo, gestionar cuando hay un error al tomar captura de la pantalla
+
+            is ScreenshotImageResult.Error -> {
+                //todo - gestionar cuando hay un error al tomar captura de la pantalla
             }
         }
     }
@@ -174,70 +189,49 @@ class EditorViewModel : ViewModel() {
 
 private const val TAG = "EditorViewModel"
 
-sealed class ImageResult {
-    data class Error(val exception: Exception) : ImageResult()
-    data class Success(val data: Bitmap) : ImageResult()
+sealed class ScreenshotImageResult {
+    data class Error(val exception: Exception) : ScreenshotImageResult()
+    data class Success(val data: Bitmap) : ScreenshotImageResult()
 }
 
-private fun saveBitmapImage(bitmap: Bitmap, contentResolver: ContentResolver) {
-    val timestamp = System.currentTimeMillis()
+sealed class SavingImageResult {
+    data class Success(val relativePath: String) : SavingImageResult()
+    data class Error(val error: Exception) : SavingImageResult()
+}
 
-    //Tell the media scanner about the new file so that it is immediately available to the user.
-    val values = ContentValues()
-    values.put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-    values.put(MediaStore.Images.Media.DATE_ADDED, timestamp)
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        values.put(MediaStore.Images.Media.DATE_TAKEN, timestamp)
-        values.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/" + "Pablo Avila")
-        values.put(MediaStore.Images.Media.IS_PENDING, true)
-        val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-        if (uri != null) {
-            try {
-                val outputStream = contentResolver.openOutputStream(uri)
-                if (outputStream != null) {
-                    try {
-                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
-                        outputStream.close()
-                    } catch (e: Exception) {
-                        Log.e(TAG, "saveBitmapImage: ", e)
-                    }
-                }
-                values.put(MediaStore.Images.Media.IS_PENDING, false)
-                contentResolver.update(uri, values, null, null)
 
-                Log.i(TAG, "Saved...")
-            } catch (e: Exception) {
-                Log.e(TAG, "saveBitmapImage: ", e)
-            }
-        }
-    } else {
-        val imageFileFolder = File(Environment.getExternalStorageDirectory().toString() + '/' + "PabloAvila")
-        if (!imageFileFolder.exists()) {
-            imageFileFolder.mkdirs()
-        }
-        val mImageName = "$timestamp.png"
-        val imageFile = File(imageFileFolder, mImageName)
-        try {
-            val outputStream: OutputStream = FileOutputStream(imageFile)
-            try {
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
-                outputStream.close()
-            } catch (e: Exception) {
-                Log.e(TAG, "saveBitmapImage: ", e)
-            }
-            values.put(MediaStore.Images.Media.DATA, imageFile.absolutePath)
-            contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+/**
+ * @param bitmap la imagen que se va a guardar
+ * @param contentResolver parámetro necesario para resolver los path
+ * @return el path relativo donde se ha guardado dicha imagen
+ */
+private fun saveBitmapImage(bitmap: Bitmap, localStorageFile: File): SavingImageResult {
 
-            Log.i(TAG, "Saved....")
-        } catch (e: Exception) {
-            Log.e(TAG, "saveBitmapImage: ", e)
-        }
+    return try {
+        //Setting up variables
+        val bos = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos)
+        val bitmapData = bos.toByteArray()
+
+        //Setting up path
+        val imagePath = "imagenPrueba2.png"
+
+
+        val myFile = File(localStorageFile, imagePath)
+        val fos = FileOutputStream(myFile)
+        fos.write(bitmapData)
+        fos.flush()
+        fos.close()
+
+        SavingImageResult.Success(imagePath)
+    } catch (e: Exception) {
+        SavingImageResult.Error(e)
     }
 }
 
 fun View.screenshot(
     bounds: Rect
-): ImageResult {
+): ScreenshotImageResult {
 
     try {
 
@@ -271,8 +265,8 @@ fun View.screenshot(
             this.draw(canvas)
             canvas.setBitmap(null)
         }
-        return ImageResult.Success(bitmap)
+        return ScreenshotImageResult.Success(bitmap)
     } catch (e: Exception) {
-        return ImageResult.Error(e)
+        return ScreenshotImageResult.Error(e)
     }
 }
