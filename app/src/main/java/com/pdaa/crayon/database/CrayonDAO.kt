@@ -1,0 +1,20 @@
+package com.pdaa.crayon.database
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.pdaa.crayon.database.models.PaintingDB
+
+@Dao
+interface CrayonDAO {
+
+    @Query("SELECT * FROM painting")
+    fun getPaintings(): List<PaintingDB>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun savePainting(painting: PaintingDB)
+
+
+
+}

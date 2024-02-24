@@ -44,6 +44,7 @@ import com.pdaa.crayon.canvas.paintCreator.PaintCreator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.getViewModel
 import java.io.File
 
 
@@ -51,7 +52,7 @@ import java.io.File
 @Composable
 fun DrawingDesk(localStorageFile: File) {
 
-    val viewModel: EditorViewModel = viewModel()
+    val viewModel: EditorViewModel = getViewModel()
     val bottomSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }
@@ -114,7 +115,7 @@ fun DrawingDesk(localStorageFile: File) {
                         viewModel.bottomBarState.update { false }
                         viewModel.viewModelScope.launch {
                             delay(500)
-                            viewModel.savePaint(view.screenshot(composableBounds!!), localStorageFile)
+                            viewModel.savePaint(view.screenshot(composableBounds!!))
                         }
                     }
                 )

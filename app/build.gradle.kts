@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("kotlin-kapt")
 }
 
 android {
@@ -77,6 +78,14 @@ dependencies {
 
     //koin
     implementation("io.insert-koin:koin-androidx-compose:3.2.0")
+
+    //Room
+    implementation ("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    annotationProcessor ("androidx.room:room-compiler:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
+
+
 
 
     testImplementation("junit:junit:4.13.2")

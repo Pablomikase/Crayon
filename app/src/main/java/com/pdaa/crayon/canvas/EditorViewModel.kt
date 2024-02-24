@@ -1,15 +1,12 @@
 package com.pdaa.crayon.canvas
 
 import android.app.Activity
-import android.content.ContentResolver
-import android.content.ContentValues
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Build
-import android.os.Environment
 import android.os.Handler
 import android.os.Looper
-import android.provider.MediaStore
 import android.util.Log
 import android.view.MotionEvent
 import android.view.PixelCopy
@@ -18,19 +15,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorObject
 import com.pdaa.crayon.canvas.data.EditorState
-import com.pdaa.crayon.utils.Constants
+import com.pdaa.crayon.database.CrayonDataSource
+import com.pdaa.crayon.ui.models.PaintingUI
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
-import java.io.OutputStream
-import java.util.UUID
 
-class EditorViewModel : ViewModel() {
+class EditorViewModel(
+    private val applicationContext: Context,
+    private val crayonDataSource: CrayonDataSource
+) : ViewModel() {
 
     val uiState = MutableStateFlow(EditorState())
     val bottomBarState = MutableStateFlow(true)
@@ -161,12 +162,12 @@ class EditorViewModel : ViewModel() {
         }
     }
 
-    fun savePaint(imageResult: ScreenshotImageResult, localStorageFile: File) {
+    fun savePaint(imageResult: ScreenshotImageResult) {
 
         when (imageResult) {
             is ScreenshotImageResult.Success -> {
                 val imageToSave = imageResult.data
-                when (val savingImageResult = saveBitmapImage(imageToSave, localStorageFile)) {
+                when (val savingImageResult = saveBitmapImage(imageToSave)) {
                     is SavingImageResult.Error -> {
                         //todo - gestionar cuando no puede guardar
                     }
@@ -174,8 +175,13 @@ class EditorViewModel : ViewModel() {
                     is SavingImageResult.Success -> {
                         Log.i(
                             TAG,
-                            "Imagen guardada en directorio -> ${savingImageResult.relativePath}"
-                        )
+                            "Imagen guardada en directorio -> ${savingImageResult.relativePath}")
+                        viewModelScope.launch {
+                            crayonDataSource.savePainting(
+                                PaintingUI("ImagenPrueba", 23,23)
+                            )
+                        }
+
                     }
                 }
             }
@@ -185,6 +191,31 @@ class EditorViewModel : ViewModel() {
             }
         }
     }
+
+    private fun saveBitmapImage(bitmap: Bitmap): SavingImageResult {
+
+        return try {
+            //Setting up variables
+            val bos = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos)
+            val bitmapData = bos.toByteArray()
+
+            //Setting up path
+            val imagePath = "imagenPrueba2.png"
+
+
+            val myFile = File(applicationContext.filesDir, imagePath)
+            val fos = FileOutputStream(myFile)
+            fos.write(bitmapData)
+            fos.flush()
+            fos.close()
+
+            SavingImageResult.Success(imagePath)
+        } catch (e: Exception) {
+            SavingImageResult.Error(e)
+        }
+    }
+
 }
 
 private const val TAG = "EditorViewModel"
@@ -205,29 +236,7 @@ sealed class SavingImageResult {
  * @param contentResolver parámetro necesario para resolver los path
  * @return el path relativo donde se ha guardado dicha imagen
  */
-private fun saveBitmapImage(bitmap: Bitmap, localStorageFile: File): SavingImageResult {
 
-    return try {
-        //Setting up variables
-        val bos = ByteArrayOutputStream()
-        bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos)
-        val bitmapData = bos.toByteArray()
-
-        //Setting up path
-        val imagePath = "imagenPrueba2.png"
-
-
-        val myFile = File(localStorageFile, imagePath)
-        val fos = FileOutputStream(myFile)
-        fos.write(bitmapData)
-        fos.flush()
-        fos.close()
-
-        SavingImageResult.Success(imagePath)
-    } catch (e: Exception) {
-        SavingImageResult.Error(e)
-    }
-}
 
 fun View.screenshot(
     bounds: Rect
