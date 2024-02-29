@@ -4,8 +4,9 @@ import com.pdaa.crayon.database.models.PaintingDB
 
 data class PaintingUI(
     var name: String,
-    val width: Long,
-    val height:Long
+    val width: Int,
+    val height:Int,
+    val isLandscape: Boolean
 )
 
 
@@ -13,6 +14,7 @@ fun PaintingUI.asDBModel(): PaintingDB{
     return PaintingDB(
         name = this.name,
         width = this.width,
-        height = this.height
+        height = this.height,
+        isLandscape = this.isLandscape
     )
 }

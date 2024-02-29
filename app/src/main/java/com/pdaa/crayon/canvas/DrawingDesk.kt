@@ -116,6 +116,7 @@ fun DrawingDesk(localStorageFile: File) {
                         viewModel.viewModelScope.launch {
                             delay(500)
                             viewModel.savePaint(view.screenshot(composableBounds!!))
+                            viewModel.bottomBarState.update { true }
                         }
                     }
                 )

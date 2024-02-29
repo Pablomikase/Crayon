@@ -85,6 +85,9 @@ dependencies {
     annotationProcessor ("androidx.room:room-compiler:2.6.1")
     kapt("androidx.room:room-compiler:2.6.1")
 
+    //DataStore
+    implementation ("androidx.datastore:datastore-preferences:1.0.0")
+
 
 
 
