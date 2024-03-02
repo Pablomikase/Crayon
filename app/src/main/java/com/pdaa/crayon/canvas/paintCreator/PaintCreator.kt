@@ -12,8 +12,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.pdaa.crayon.R
+import com.pdaa.crayon.canvas.EditorViewModel
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorState
+import org.koin.androidx.compose.getViewModel
 
 
 @Composable
@@ -22,6 +24,7 @@ fun PaintCreator(
     state: EditorState,
     handleEvent: (event: EditorEvent) -> Unit
 ) {
+    val editorViewModel: EditorViewModel = getViewModel()
 
     BoxWithConstraints(
         modifier = modifier
@@ -30,18 +33,10 @@ fun PaintCreator(
     ) {
         Image(
             modifier = Modifier.fillMaxSize(),
-            painter = painterResource(id = R.drawable.ic_launcher_foreground),
+            painter = painterResource(id = editorViewModel.drawing.sourceId),
             contentDescription = null,
             contentScale = ContentScale.Crop
         )
-        /*ActionsBar(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.TopCenter),
-            selectedTool = state.selectedTool,
-            drawingObjects = state.drawingObjects,
-            handleEvent = handleEvent
-        )*/
 
         DrawingArea(
             modifier = modifier,
@@ -50,10 +45,7 @@ fun PaintCreator(
             currentPath = state.currentDrawingPath,
             handleEvent = handleEvent
         )
-
-
     }
-
 }
 
 @Preview

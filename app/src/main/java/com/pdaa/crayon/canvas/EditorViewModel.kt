@@ -11,34 +11,24 @@ import android.util.Log
 import android.view.MotionEvent
 import android.view.PixelCopy
 import android.view.View
-import androidx.annotation.RequiresApi
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
-import androidx.core.content.contentValuesOf
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pdaa.crayon.R
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorObject
 import com.pdaa.crayon.canvas.data.EditorState
 import com.pdaa.crayon.database.CrayonDataSource
+import com.pdaa.crayon.ui.models.Drawing
 import com.pdaa.crayon.ui.models.PaintingUI
-import com.pdaa.crayon.utils.Constants
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.FileOutputStream
-import java.nio.file.Files
 import java.util.UUID
-
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 class EditorViewModel(
     private val applicationContext: Context,
@@ -47,13 +37,8 @@ class EditorViewModel(
 
     val uiState = MutableStateFlow(EditorState())
     val bottomBarState = MutableStateFlow(true)
-    lateinit var currentPaintingSketch: String
-
-
-    init {
-        currentPaintingSketch = "testImageName"
-
-    }
+    val canvasActivitySnackBarState = MutableStateFlow(SnackbarHostState())
+    lateinit var drawing: Drawing
 
     fun handleEvent(contentEvent: EditorEvent) {
         when (contentEvent) {
@@ -189,6 +174,10 @@ class EditorViewModel(
                 val imageToSave = imageResult.data
                 when (val savingImageResult = saveBitmapImage(imageToSave)) {
                     is SavingImageResult.Error -> {
+                        viewModelScope.launch {
+                            canvasActivitySnackBarState.value.showSnackbar(applicationContext.getString(
+                                R.string.feedback_error_when_saving_paint))
+                        }
 
                     }
 
@@ -199,9 +188,12 @@ class EditorViewModel(
                                     name = savingImageResult.relativePath,
                                     width = savingImageResult.width,
                                     height = savingImageResult.height,
-                                    isLandscape = savingImageResult.width >= savingImageResult.height
+                                    isLandscape = savingImageResult.width >= savingImageResult.height,
+                                    drawingName = drawing.name
                                 )
                             )
+                            canvasActivitySnackBarState.value.showSnackbar(applicationContext.getString(
+                                R.string.feedback_successful_saved_paint))
                         }
 
                     }
@@ -209,7 +201,10 @@ class EditorViewModel(
             }
 
             is ScreenshotImageResult.Error -> {
-                //todo - gestionar cuando hay un error al tomar captura de la pantalla
+                viewModelScope.launch {
+                    canvasActivitySnackBarState.value.showSnackbar(applicationContext.getString(
+                        R.string.feedback_error_when_saving_paint))
+                }
             }
         }
     }

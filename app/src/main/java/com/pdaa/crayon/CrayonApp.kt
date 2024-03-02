@@ -2,6 +2,7 @@ package com.pdaa.crayon
 
 import android.app.Application
 import com.pdaa.crayon.canvas.EditorViewModel
+import com.pdaa.crayon.dashboard.DashboardViewModel
 import com.pdaa.crayon.database.CrayonDataSource
 import com.pdaa.crayon.database.CrayonLocalRepository
 import com.pdaa.crayon.database.getDataBase
@@ -19,6 +20,12 @@ class CrayonApp : Application() {
             single { CrayonLocalRepository(get()) as CrayonDataSource }
             viewModel {
                 EditorViewModel(
+                    applicationContext,
+                    get() as CrayonDataSource
+                )
+            }
+            viewModel {
+                DashboardViewModel(
                     applicationContext,
                     get() as CrayonDataSource
                 )

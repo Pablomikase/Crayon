@@ -1,9 +1,10 @@
 package com.pdaa.crayon.database
 
 import com.pdaa.crayon.ui.models.PaintingUI
+import kotlinx.coroutines.flow.Flow
 
 interface CrayonDataSource {
 
-    suspend fun getAllPaintings(): List<PaintingUI>
+    suspend fun getAllPaintings(): Flow<List<PaintingUI>>
     suspend fun savePainting(painting:PaintingUI)
 }

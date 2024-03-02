@@ -12,6 +12,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.pdaa.crayon.canvas.CanvasActivity
 import com.pdaa.crayon.dashboard.Dashboard
+import com.pdaa.crayon.ui.models.DrawingsLibrary
+import com.pdaa.crayon.utils.Constants
 
 
 class MainActivity : ComponentActivity() {
@@ -28,18 +30,15 @@ class MainActivity : ComponentActivity() {
                 composable("dashboard") {
                     Dashboard(
                         onNavigateToDrawingDesk = {
-                            startActivity(Intent(this@MainActivity, CanvasActivity::class.java))
+                            startActivity(Intent(this@MainActivity, CanvasActivity::class.java).apply {
+                                putExtra(Constants.EXTRA_SELECTED_DRAWING, DrawingsLibrary.cataloge.first())
+                            })
                             //    navController.navigate("drawingDesk")
                         })
                 }
-                composable("drawingDesk") {
-
-                }
+                composable("drawingDesk") {}
             }
         }
-
-        //Request permission
     }
 
-    
 }

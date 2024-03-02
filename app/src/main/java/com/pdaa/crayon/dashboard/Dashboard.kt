@@ -2,6 +2,7 @@ package com.pdaa.crayon.dashboard
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -16,12 +17,16 @@ import com.pdaa.crayon.R
 import com.pdaa.crayon.dashboard.bottomBarNavigation.DashboardBottomNavigation
 import com.pdaa.crayon.dashboard.fab.FloatingActBut
 import com.pdaa.crayon.ui.theme.CrayonTheme
+import org.koin.androidx.compose.getViewModel
 
 @Composable
 fun Dashboard(
     modifier: Modifier = Modifier,
     onNavigateToDrawingDesk: () -> Unit
 ) {
+
+    val paintingsList = getViewModel<DashboardViewModel>().paintingList.value
+
     CrayonTheme {
         Scaffold(
             bottomBar = { DashboardBottomNavigation() },
@@ -41,6 +46,16 @@ fun Dashboard(
                         contentDescription = stringResource(id = R.string.go_back_button_description)
                     )
                     Text(text = "Dibujo predefinido aquí")
+
+                    if (paintingsList.data.isNotEmpty()){
+                        LazyColumn{
+                            items(count = paintingsList.data.size){
+                                Text(text = paintingsList.data[it].name)
+                            }
+                        }
+                    }
+
+
                 }
             }
         }

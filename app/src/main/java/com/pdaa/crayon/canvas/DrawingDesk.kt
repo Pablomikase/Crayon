@@ -50,7 +50,7 @@ import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DrawingDesk(localStorageFile: File) {
+fun DrawingDesk() {
 
     val viewModel: EditorViewModel = getViewModel()
     val bottomSheetState = rememberModalBottomSheetState()

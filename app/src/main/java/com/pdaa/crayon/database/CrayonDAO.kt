@@ -5,12 +5,13 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.pdaa.crayon.database.models.PaintingDB
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CrayonDAO {
 
     @Query("SELECT * FROM painting")
-    fun getPaintings(): List<PaintingDB>
+    fun getPaintings(): Flow<List<PaintingDB>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun savePainting(painting: PaintingDB)
