@@ -1,6 +1,7 @@
 package com.pdaa.crayon.canvas.paintCreator.ColorPicker
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.rounded.CallMissed
 import androidx.compose.material.icons.rounded.KeyboardDoubleArrowUp
@@ -36,7 +37,7 @@ fun SelectThicknessButton(
         modifier = modifier,
         onClick = { onClick() }) {
         Icon(
-            imageVector = Icons.Rounded.KeyboardDoubleArrowUp,
+            imageVector = Icons.Default.Brush,
             contentDescription = stringResource(id = R.string.select_thickness_description_button)
         )
     }

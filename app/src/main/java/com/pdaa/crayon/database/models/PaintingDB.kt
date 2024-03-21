@@ -11,7 +11,8 @@ data class PaintingDB(
     val width: Int,
     val height: Int,
     val isLandscape: Boolean,
-    val drawingName :String
+    val drawingName :String,
+    val path: String
 )
 
 fun PaintingDB.asUIModel(): PaintingUI {
@@ -20,6 +21,7 @@ fun PaintingDB.asUIModel(): PaintingUI {
         width = this.width,
         height = this.height,
         isLandscape = this.isLandscape,
-        drawingName = this.drawingName
+        drawingName = this.drawingName,
+        path = this.path
     )
 }

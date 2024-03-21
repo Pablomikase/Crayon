@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.Colorize
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -31,7 +32,7 @@ fun ColorPaletteFloatingActBut(
         onClick = { onClick() },
         modifier = modifier
     ) {
-        Icon(imageVector = Icons.Default.Animation, contentDescription = stringResource(id = R.string.show_hide_color_palette))
+        Icon(imageVector = Icons.Default.Colorize, contentDescription = stringResource(id = R.string.show_hide_color_palette))
     }
 
 }

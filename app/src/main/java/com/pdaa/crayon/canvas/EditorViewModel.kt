@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.UUID
 
 class EditorViewModel(
@@ -189,7 +190,8 @@ class EditorViewModel(
                                     width = savingImageResult.width,
                                     height = savingImageResult.height,
                                     isLandscape = savingImageResult.width >= savingImageResult.height,
-                                    drawingName = drawing.name
+                                    drawingName = drawing.name,
+                                    "${applicationContext.filesDir}${File.separator}${savingImageResult.relativePath}"
                                 )
                             )
                             canvasActivitySnackBarState.value.showSnackbar(applicationContext.getString(

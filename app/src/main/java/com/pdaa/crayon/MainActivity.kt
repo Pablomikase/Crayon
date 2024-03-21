@@ -4,8 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.core.content.ContextCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -28,13 +29,17 @@ class MainActivity : ComponentActivity() {
                 startDestination = startDestination
             ) {
                 composable("dashboard") {
+
+                    val selectedDrawingIndex = rememberSaveable { mutableIntStateOf(0) }
+
                     Dashboard(
                         onNavigateToDrawingDesk = {
                             startActivity(Intent(this@MainActivity, CanvasActivity::class.java).apply {
-                                putExtra(Constants.EXTRA_SELECTED_DRAWING, DrawingsLibrary.cataloge.first())
+                                putExtra(Constants.EXTRA_SELECTED_DRAWING, DrawingsLibrary.cataloge[selectedDrawingIndex.intValue])
                             })
-                            //    navController.navigate("drawingDesk")
-                        })
+                        },
+                        selectedDrawingIndex = selectedDrawingIndex
+                        )
                 }
                 composable("drawingDesk") {}
             }
