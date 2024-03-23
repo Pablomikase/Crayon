@@ -32,7 +32,11 @@ fun ColorPaletteFloatingActBut(
         onClick = { onClick() },
         modifier = modifier
     ) {
-        Icon(imageVector = Icons.Default.Colorize, contentDescription = stringResource(id = R.string.show_hide_color_palette))
+        Icon(
+            imageVector = Icons.Default.Colorize,
+            contentDescription = stringResource(id = R.string.show_hide_color_palette),
+            tint = Color.Gray
+        )
     }
 
 }

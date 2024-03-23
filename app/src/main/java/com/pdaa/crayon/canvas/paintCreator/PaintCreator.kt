@@ -28,22 +28,21 @@ fun PaintCreator(
 
     BoxWithConstraints(
         modifier = modifier
-            .background(Color.Gray)
+            .background(Color.White)
             .fillMaxSize()
     ) {
-        Image(
-            modifier = Modifier.fillMaxSize(),
-            painter = painterResource(id = editorViewModel.drawing.sourceId),
-            contentDescription = null,
-            contentScale = ContentScale.Crop
-        )
-
         DrawingArea(
             modifier = modifier,
             selectedTool = state.selectedTool,
             drawingObjects = state.drawingObjects,
             currentPath = state.currentDrawingPath,
             handleEvent = handleEvent
+        )
+        Image(
+            modifier = Modifier.fillMaxSize(),
+            painter = painterResource(id = editorViewModel.drawing.sourceId),
+            contentDescription = null,
+            contentScale = ContentScale.Crop
         )
     }
 }

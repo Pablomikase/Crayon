@@ -4,6 +4,7 @@ package com.pdaa.crayon.canvas
 import android.app.Activity
 import android.os.Build
 import android.view.View
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.scrollable
@@ -32,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -67,7 +69,9 @@ fun DrawingDesk() {
     var sliderPosition by remember { mutableFloatStateOf(10f) }
     val activity = (LocalContext.current as? Activity)
 
-    Scaffold { paddingValues ->
+    Scaffold(
+
+    ) { paddingValues ->
 
         Box {
 
@@ -76,6 +80,7 @@ fun DrawingDesk() {
 
             PaintCreator(
                 modifier = Modifier
+
                     .fillMaxSize()
                     .padding(paddingValues)
                     .onGloballyPositioned {
