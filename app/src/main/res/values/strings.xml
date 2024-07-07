@@ -15,4 +15,6 @@
     <string name="feedback_successful_saved_paint">Your drawing has been saved :)</string>
     <string name="feedback_error_when_saving_paint">Ha ocurrido un error, intentalo más tarde...</string>
     <string name="empty_box_state">Empty box</string>
+    <string name="image_stored_localy">Image stored localy</string>
+    <string name="image_stored_locally">Image stored locally</string>
 </resources>

@@ -84,3 +84,19 @@ val dark_CustomColor2 = Color(0xFFD8B9FF)
 val dark_onCustomColor2 = Color(0xFF401B6E)
 val dark_CustomColor2Container = Color(0xFF573486)
 val dark_onCustomColor2Container = Color(0xFFEDDCFF)
+
+
+//Basic palette colors
+val default_palette_rojo_pastel=Color(0xFFFFC0CB)
+val default_palette_amarillo_pastel=Color(0xFFFFF8DC)
+val default_palette_azul_pastel=Color(0xFFC6D9FF)
+val default_palette_naranja_pastel=Color(0xFFFFE0C7)
+val default_palette_verde_pastel=Color(0xFFC8F0C8)
+val default_palette_morado_pastel=Color(0xFFD8B2FF)
+val default_palette_verde_secundario=Color(0xFF008000)
+val default_palette_morado_secundario=Color(0xFF800080)
+val default_palette_naranja_secundario=Color(0xFFFFA500)
+//Mamíferos
+val default_palette_mamifero_marron = Color(0xFF966F56)
+val default_palette_mamifero_gris = Color(0xFF808080)
+val default_palette_mamifero_naranja = Color(0xFFFFA500)

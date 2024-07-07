@@ -17,8 +17,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.R
 import com.pdaa.crayon.utils.Constants
 import com.pdaa.crayon.utils.DefaultColors.colors
 
@@ -34,6 +36,7 @@ fun ColorPicker(
 
     ){
         LazyHorizontalStaggeredGrid(rows = StaggeredGridCells.Fixed(3)){
+
             items(colors){
                 SingleColor(modifier = Modifier, color = it, onColorSelected = onColorSelected)
             }
