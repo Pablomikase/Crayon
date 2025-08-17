@@ -16,7 +16,7 @@ buildscript {
     }
 
     dependencies {
-        classpath(libs.gradle)
+        classpath(libs.android.gradlePlugin)
         // Make sure that you have the Google services Gradle plugin dependency
         classpath (libs.google.services)
         // Add the dependency for the Crashlytics Gradle plugin

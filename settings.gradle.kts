@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -14,6 +15,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Crayon"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
 include(":dashboard:data")
 include(":dashboard:domain")
