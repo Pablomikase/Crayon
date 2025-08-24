@@ -6,8 +6,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,14 +21,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.R
 import com.pdaa.crayon.dashboard.fab.FloatingActBut
 import com.pdaa.crayon.dashboard.stateEntities.DrawingListState
-import com.pdaa.crayon.ui.models.Drawing
 import com.pdaa.crayon.ui.models.DrawingUI
 import com.pdaa.crayon.ui.models.DrawingsLibrary
 import com.pdaa.crayon.ui.models.asUiModel
@@ -45,7 +46,8 @@ fun DrawingsCatalog(
                 modifier = Modifier,
                 onClick = { onNavigateToDrawingDesk() }
             )
-        }
+        },
+        contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
     ) { paddingValues ->
         Surface(modifier = Modifier.padding(paddingValues)) {
             DrawingCells(
@@ -64,8 +66,10 @@ private fun DrawingsCatalogPreview() {
     DrawingsCatalog(
         modifier = Modifier,
         onNavigateToDrawingDesk = {},
-        drawingsList = DrawingListState(data =
-        DrawingsLibrary.cataloge.map { it.asUiModel() }), {}, 0)
+        drawingsList = DrawingListState(
+            data =
+                DrawingsLibrary.cataloge.map { it.asUiModel() }), {}, 0
+    )
 }
 
 
@@ -76,9 +80,15 @@ fun DrawingCells(
     onDrawingClicked: (DrawingUI) -> Unit,
     selectedDrawingIndex: Int
 ) {
+
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
-        contentPadding = PaddingValues(8.dp)
+        contentPadding = PaddingValues(
+            top = WindowInsets.systemBars.asPaddingValues().calculateTopPadding() + 8.dp,
+            bottom = 8.dp,
+            start = 8.dp,
+            end = 8.dp
+        ),
     ) {
         items(drawingList.size) {
             DrawingCell(
@@ -103,7 +113,7 @@ fun DrawingCell(
     modifier: Modifier,
     drawingUI: DrawingUI,
     onDrawingClicked: (DrawingUI) -> Unit,
-    isSelected:Boolean
+    isSelected: Boolean
 ) {
     val roundedCornersShape = RoundedCornerShape(10.dp)
     Box(
@@ -156,5 +166,5 @@ private fun DrawingCellPreviewSelected() {
         ),
         onDrawingClicked = {},
         true
-        )
+    )
 }
