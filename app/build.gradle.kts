@@ -17,8 +17,8 @@ android {
         applicationId = "com.pdaa.crayon"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.0"
+        versionCode = 8
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -44,8 +44,6 @@ android {
     }
     buildFeatures {
         compose = true
-        viewBinding = true
-        dataBinding = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.6.0"
@@ -68,7 +66,6 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    implementation(libs.androidx.ui.viewbinding)
 
 
     //lottie
@@ -82,9 +79,6 @@ dependencies {
 
     //viewModel
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.constraintlayout)
 
     //koin
     implementation(libs.koin.androidx.compose)
@@ -92,7 +86,6 @@ dependencies {
     //Room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    annotationProcessor(libs.androidx.room.compiler)
     kapt(libs.androidx.room.compiler)
 
     //DataStore

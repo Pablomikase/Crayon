@@ -17,4 +17,5 @@
     <string name="empty_box_state">Empty box</string>
     <string name="image_stored_localy">Image stored localy</string>
     <string name="image_stored_locally">Image stored locally</string>
+    <string name="save">Save</string>
 </resources>

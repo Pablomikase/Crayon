@@ -81,7 +81,7 @@ class EditorViewModel(
                     uiState.value.copy(
                         drawingObjects = uiState.value
                             .drawingObjects.toMutableList().apply {
-                                if (this.isNotEmpty()) removeLast()
+                                if (this.isNotEmpty()) this.removeAt(this.lastIndex)
                             }.toList()
                     )
                 }
@@ -267,7 +267,7 @@ fun View.screenshot(
 
     try {
 
-        val bitmap = Bitmap.createBitmap(
+        val screenshotBitmap = Bitmap.createBitmap(
             bounds.width.toInt(),
             bounds.height.toInt(),
             Bitmap.Config.ARGB_8888,
@@ -285,20 +285,20 @@ fun View.screenshot(
                     bounds.right.toInt(),
                     bounds.bottom.toInt()
                 ),
-                bitmap,
+                screenshotBitmap,
                 {},
                 Handler(Looper.getMainLooper())
             )
         } else {
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(screenshotBitmap)
                 .apply {
                     translate(-bounds.left, -bounds.top)
                 }
             this.draw(canvas)
             canvas.setBitmap(null)
         }
-        return ScreenshotImageResult.Success(bitmap)
-    } catch (e: Exception) {
-        return ScreenshotImageResult.Error(e)
+        return ScreenshotImageResult.Success(screenshotBitmap)
+    } catch (exception: Exception) {
+        return ScreenshotImageResult.Error(exception)
     }
 }

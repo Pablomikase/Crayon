@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="17" />
+    <bytecodeTargetLevel target="21">
+      <module name="Crayon.canvas.data" target="21" />
+      <module name="Crayon.canvas.presentation" target="21" />
+      <module name="Crayon.catalog.data" target="21" />
+      <module name="Crayon.catalog.presentation" target="21" />
+      <module name="Crayon.dashboard.data" target="21" />
+      <module name="Crayon.dashboard.presentation" target="21" />
+    </bytecodeTargetLevel>
   </component>
 </project>

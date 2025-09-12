@@ -3,6 +3,7 @@ package com.pdaa.crayon.canvas
 
 import android.os.Build
 import android.view.View
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.scrollable
@@ -33,17 +34,18 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.canvas.colorPalete.ColorPaletteFloatingActBut
 import com.pdaa.crayon.canvas.data.EditorEvent
-import com.pdaa.crayon.canvas.paintCreator.ColorPicker.DrawingConfigurationOption
-import com.pdaa.crayon.canvas.paintCreator.ColorPicker.SavePaintButton
-import com.pdaa.crayon.canvas.paintCreator.ColorPicker.SelectThicknessButton
-import com.pdaa.crayon.canvas.paintCreator.ColorPicker.ToolConfiguratorBottomSheet
-import com.pdaa.crayon.canvas.paintCreator.ColorPicker.UndoButton
-import com.pdaa.crayon.canvas.paintCreator.PaintCreator
+import com.pdaa.crayon.canvas.paintcreator.colorpicker.DrawingConfigurationOption
+import com.pdaa.crayon.canvas.paintcreator.colorpicker.SavePaintButton
+import com.pdaa.crayon.canvas.paintcreator.colorpicker.SelectThicknessButton
+import com.pdaa.crayon.canvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
+import com.pdaa.crayon.canvas.paintcreator.colorpicker.UndoButton
+import com.pdaa.crayon.canvas.paintcreator.PaintCreator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -75,6 +77,11 @@ fun DrawingDesk() {
                 .fillMaxSize()
                 .padding(WindowInsets.safeGestures.asPaddingValues())
                 .clip(RoundedCornerShape(16.dp))
+                .border(
+                    width = 4.dp,
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    shape = RoundedCornerShape(16.dp)
+                )
                 .onGloballyPositioned {
                     composableBounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         it.boundsInWindow()
@@ -157,5 +164,10 @@ fun DrawingDesk() {
 
 }
 
-private const val TAG = "DrawingDesk"
+@Preview
+@Composable
+fun DrawingDeskPreview() {
+    DrawingDesk()
+}
+
 

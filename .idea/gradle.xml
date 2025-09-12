@@ -25,21 +25,8 @@
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/build-logic" />
             <option value="$PROJECT_DIR$/build-logic/convention" />
-            <option value="$PROJECT_DIR$/canvas" />
-            <option value="$PROJECT_DIR$/canvas/data" />
-            <option value="$PROJECT_DIR$/canvas/domain" />
-            <option value="$PROJECT_DIR$/canvas/presentation" />
-            <option value="$PROJECT_DIR$/catalog" />
-            <option value="$PROJECT_DIR$/catalog/data" />
-            <option value="$PROJECT_DIR$/catalog/domain" />
-            <option value="$PROJECT_DIR$/catalog/presentation" />
-            <option value="$PROJECT_DIR$/dashboard" />
-            <option value="$PROJECT_DIR$/dashboard/data" />
-            <option value="$PROJECT_DIR$/dashboard/domain" />
-            <option value="$PROJECT_DIR$/dashboard/presentation" />
           </set>
         </option>
-        <option name="resolveExternalAnnotations" value="false" />
       </GradleProjectSettings>
     </option>
   </component>

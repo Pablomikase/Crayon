@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.dashboard.paintings.reel.PaintingsReel
 import com.pdaa.crayon.ui.models.PaintingUI
 
 @Composable
@@ -21,7 +20,7 @@ fun PaintingSection(
         Text(
             textAlign = TextAlign.Start,
             text = sectionTitle)
-        PaintingsReel(paintingList = paintingsList)
+        //PaintingsReel(paintingList = paintingsList)
     }
 }
 
