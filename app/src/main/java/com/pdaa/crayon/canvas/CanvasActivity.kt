@@ -29,7 +29,7 @@ import com.pdaa.crayon.ui.models.Drawing
 import com.pdaa.crayon.ui.theme.CrayonTheme
 import com.pdaa.crayon.utils.Constants
 import com.pdaa.crayon.utils.getSerializable
-import org.koin.androidx.compose.getViewModel
+import org.koin.androidx.compose.koinViewModel
 
 class CanvasActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +39,7 @@ class CanvasActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CrayonTheme {
-                val editorViewModel: EditorViewModel = getViewModel<EditorViewModel>().apply {
+                val editorViewModel: EditorViewModel = koinViewModel<EditorViewModel>().apply {
                     drawing = intent.getSerializable(
                         Constants.EXTRA_SELECTED_DRAWING,
                         Drawing::class.java

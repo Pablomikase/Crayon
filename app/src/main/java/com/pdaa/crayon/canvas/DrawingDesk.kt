@@ -49,14 +49,14 @@ import com.pdaa.crayon.canvas.paintcreator.PaintCreator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.getViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DrawingDesk() {
 
-    val viewModel: EditorViewModel = getViewModel()
+    val viewModel: EditorViewModel = koinViewModel()
     val bottomSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }

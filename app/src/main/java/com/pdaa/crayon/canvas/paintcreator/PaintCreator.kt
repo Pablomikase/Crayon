@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.pdaa.crayon.canvas.EditorViewModel
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorState
-import org.koin.androidx.compose.getViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
@@ -23,7 +23,7 @@ fun PaintCreator(
     state: EditorState,
     handleEvent: (event: EditorEvent) -> Unit
 ) {
-    val editorViewModel: EditorViewModel = getViewModel()
+    val editorViewModel: EditorViewModel = koinViewModel()
 
     BoxWithConstraints(
         modifier = modifier

@@ -17,7 +17,7 @@ import com.pdaa.crayon.dashboard.bottomBarNavigation.DashboardBottomNavigation
 import com.pdaa.crayon.dashboard.drawings.DrawingsCatalog
 import com.pdaa.crayon.dashboard.paintings.PaintingsScreen
 import com.pdaa.crayon.ui.theme.CrayonTheme
-import org.koin.androidx.compose.getViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun Dashboard(
@@ -26,7 +26,7 @@ fun Dashboard(
     selectedDrawingIndex: MutableIntState
 ) {
 
-    val dashboardViewModel = getViewModel<DashboardViewModel>()
+    val dashboardViewModel = koinViewModel<DashboardViewModel>()
     val paintingsListState = dashboardViewModel.paintingList.value
     val drawingsListState = dashboardViewModel.drawingList.collectAsState().value
 
