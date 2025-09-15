@@ -56,6 +56,12 @@ android {
 
 dependencies {
 
+    implementation(project(":feature:dashboard"))
+    implementation(project(":feature:common"))
+    implementation(project(":domain:painting"))
+    implementation(project(":domain:drawing"))
+
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

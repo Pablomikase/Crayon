@@ -21,9 +21,10 @@ import com.pdaa.crayon.R
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorObject
 import com.pdaa.crayon.canvas.data.EditorState
-import com.pdaa.crayon.database.CrayonDataSource
-import com.pdaa.crayon.ui.models.Drawing
-import com.pdaa.crayon.ui.models.PaintingUI
+import com.pdaa.crayon.database.repository.PaintingLocalRepository
+
+import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.entity.PaintingUI
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -33,7 +34,7 @@ import java.util.UUID
 
 class EditorViewModel(
     private val applicationContext: Context,
-    private val crayonDataSource: CrayonDataSource
+    private val crayonDataSource: PaintingLocalRepository
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(EditorState())

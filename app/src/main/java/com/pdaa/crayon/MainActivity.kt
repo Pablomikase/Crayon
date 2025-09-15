@@ -13,9 +13,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.pdaa.crayon.canvas.CanvasActivity
-import com.pdaa.crayon.dashboard.Dashboard
-import com.pdaa.crayon.ui.models.DrawingsLibrary
+import com.pdaa.crayon.ui.Dashboard
+import com.pdaa.crayon.ui.cataloge
 import com.pdaa.crayon.utils.Constants
+import org.koin.androidx.compose.koinViewModel
 
 
 class MainActivity : ComponentActivity() {
@@ -37,10 +38,11 @@ class MainActivity : ComponentActivity() {
                     Dashboard(
                         onNavigateToDrawingDesk = {
                             startActivity(Intent(this@MainActivity, CanvasActivity::class.java).apply {
-                                putExtra(Constants.EXTRA_SELECTED_DRAWING, DrawingsLibrary.cataloge[selectedDrawingIndex.intValue])
+                                putExtra(Constants.EXTRA_SELECTED_DRAWING, cataloge[selectedDrawingIndex.intValue])
                             })
                         },
-                        selectedDrawingIndex = selectedDrawingIndex
+                        selectedDrawingIndex = selectedDrawingIndex,
+                        dashboardViewModel = koinViewModel()
                         )
                 }
                 composable("drawingDesk") {}

@@ -2,10 +2,13 @@ package com.pdaa.crayon
 
 import android.app.Application
 import com.pdaa.crayon.canvas.EditorViewModel
-import com.pdaa.crayon.dashboard.DashboardViewModel
-import com.pdaa.crayon.database.CrayonDataSource
-import com.pdaa.crayon.database.CrayonLocalRepository
+import com.pdaa.crayon.data.DrawingDataSource
+import com.pdaa.crayon.data.PaintingDataSource
+
+import com.pdaa.crayon.database.repository.PaintingLocalRepository
 import com.pdaa.crayon.database.getDataBase
+import com.pdaa.crayon.database.repository.DrawingLocalRepositoryImpl
+import com.pdaa.crayon.ui.DashboardViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
@@ -17,17 +20,24 @@ class CrayonApp : Application() {
 
         val appModule = module {
             single { getDataBase(this@CrayonApp).crayonDAO() }
-            single { CrayonLocalRepository(get()) as CrayonDataSource }
+            single { PaintingLocalRepository(get()) as DrawingDataSource }
+
+            single { DrawingLocalRepositoryImpl(get()) as PaintingDataSource }
+
             viewModel {
                 EditorViewModel(
                     applicationContext,
-                    get() as CrayonDataSource
+                    get() as PaintingLocalRepository
                 )
             }
+
+
+
             viewModel {
                 DashboardViewModel(
                     applicationContext,
-                    get() as CrayonDataSource
+                    get() as PaintingDataSource,
+                    get() as DrawingDataSource
                 )
             }
         }

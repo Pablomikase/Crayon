@@ -1,7 +1,8 @@
 package com.pdaa.crayon.utils
 
 import androidx.compose.ui.graphics.Color
-import com.pdaa.crayon.ui.theme.*
+import com.pdaa.crayon.common.theme.*
+
 
 object DefaultColors {
     val colors = listOf<Color>(

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bottom_navigation_dashboard_button_description">dashboard</string>
+    <string name="bottom_navigation_dalery_button_description">galery</string>
+    <string name="fab_button_description">Draw</string>
+    <string name="empty_box_state">Empty Box</string>
+</resources>

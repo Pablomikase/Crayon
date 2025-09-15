@@ -25,8 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.R
-import com.pdaa.crayon.ui.models.Drawing
-import com.pdaa.crayon.ui.theme.CrayonTheme
+import com.pdaa.crayon.common.theme.CrayonTheme
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.utils.Constants
 import com.pdaa.crayon.utils.getSerializable
 import org.koin.androidx.compose.koinViewModel

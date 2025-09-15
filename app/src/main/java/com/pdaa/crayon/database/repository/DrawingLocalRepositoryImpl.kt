@@ -1,0 +1,17 @@
+package com.pdaa.crayon.database.repository
+
+import com.pdaa.crayon.data.DrawingDataSource
+import com.pdaa.crayon.database.CrayonDAO
+import com.pdaa.crayon.entity.DrawingUI
+import com.pdaa.crayon.entity.asUiModel
+import com.pdaa.crayon.ui.cataloge
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+
+class DrawingLocalRepositoryImpl(
+    private val crayonDAO: CrayonDAO
+): DrawingDataSource {
+    override suspend fun getAllDrawings(): Flow<List<DrawingUI>> = flow {
+        emit(cataloge.map { it.asUiModel() }.apply { first().isSelected = true })
+    }
+}

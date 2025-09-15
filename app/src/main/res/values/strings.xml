@@ -5,7 +5,6 @@
     <string name="bottom_navigation_dalery_button_description">galery</string>
     <string name="bottom_navigation_create_new_button_description">Create new</string>
     <string name="bottom_navigation_options_button_description">Options</string>
-    <string name="fab_button_description">Draw</string>
     <string name="brush_label">Draw with brush</string>
     <string name="close_story_editor_description">Close Editor</string>
     <string name="done_button_description">Done</string>
@@ -14,7 +13,6 @@
     <string name="select_thickness_description_button">Select thickness</string>
     <string name="feedback_successful_saved_paint">Your drawing has been saved :)</string>
     <string name="feedback_error_when_saving_paint">Ha ocurrido un error, intentalo más tarde...</string>
-    <string name="empty_box_state">Empty box</string>
     <string name="image_stored_localy">Image stored localy</string>
     <string name="image_stored_locally">Image stored locally</string>
     <string name="save">Save</string>
