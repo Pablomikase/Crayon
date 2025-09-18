@@ -2,7 +2,7 @@ package com.pdaa.crayon
 
 import android.app.Application
 import com.pdaa.crayon.canvas.EditorViewModel
-import com.pdaa.crayon.data.DrawingDataSource
+import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 
 import com.pdaa.crayon.database.repository.PaintingLocalRepository
@@ -20,7 +20,7 @@ class CrayonApp : Application() {
 
         val appModule = module {
             single { getDataBase(this@CrayonApp).crayonDAO() }
-            single { PaintingLocalRepository(get()) as DrawingDataSource }
+            single { PaintingLocalRepository(get()) as DrawingLocalDataSource }
 
             single { DrawingLocalRepositoryImpl(get()) as PaintingDataSource }
 
@@ -37,7 +37,7 @@ class CrayonApp : Application() {
                 DashboardViewModel(
                     applicationContext,
                     get() as PaintingDataSource,
-                    get() as DrawingDataSource
+                    get() as DrawingLocalDataSource
                 )
             }
         }

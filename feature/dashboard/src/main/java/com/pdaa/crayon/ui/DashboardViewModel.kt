@@ -6,7 +6,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pdaa.crayon.data.DrawingDataSource
+import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 class DashboardViewModel(
     private val applicationContext: Context,
     private val paintingDataSource: PaintingDataSource,
-    private val drawingDataSource: DrawingDataSource
+    private val drawingDataSource: DrawingLocalDataSource
 ) : ViewModel() {
 
     companion object {

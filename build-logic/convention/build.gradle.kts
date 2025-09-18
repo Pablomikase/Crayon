@@ -38,5 +38,10 @@ gradlePlugin{
             implementationClass="AndroidFeatureConventionPlugin"
         }
 
+        register("jvmRetrofit") {
+            id = "pdaa.jvm.retrofit"
+            implementationClass = "JvmRetrofitConventionPlugin"
+        }
+
     }
 }
