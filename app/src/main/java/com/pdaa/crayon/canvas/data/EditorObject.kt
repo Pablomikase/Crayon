@@ -15,6 +15,6 @@ sealed class EditorObject {
 }
 
 data class BrushConfiguration(
-    var color: Color = Color.Black,
+    val color: Color = Color.Black,
     val thickness: Float = 20F
 )

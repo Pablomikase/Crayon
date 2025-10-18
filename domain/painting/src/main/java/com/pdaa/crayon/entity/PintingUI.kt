@@ -1,7 +1,7 @@
 package com.pdaa.crayon.entity
 
 data class PaintingUI(
-    var name: String,
+    val name: String,
     val width: Int,
     val height: Int,
     val isLandscape: Boolean,

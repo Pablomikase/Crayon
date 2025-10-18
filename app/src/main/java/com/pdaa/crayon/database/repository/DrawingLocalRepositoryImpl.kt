@@ -12,6 +12,9 @@ class DrawingLocalRepositoryImpl(
     private val crayonDAO: CrayonDAO
 ): DrawingLocalDataSource {
     override suspend fun getAllDrawings(): Flow<List<DrawingUI>> = flow {
-        emit(cataloge.map { it.asUiModel() }.apply { first().isSelected = true })
+        val drawings = cataloge.mapIndexed { index, drawing ->
+            drawing.asUiModel().copy(isSelected = index == 0)
+        }
+        emit(drawings)
     }
 }

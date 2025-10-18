@@ -4,7 +4,7 @@ import com.pdaa.crayon.entity.DrawingUI
 
 
 data class DrawingListState(
-    var data: List<DrawingUI> = listOf(),
-    var error: String = "",
-    var isLoading :Boolean = false
+    val data: List<DrawingUI> = listOf(),
+    val error: String = "",
+    val isLoading: Boolean = false
 )
