@@ -20,7 +20,6 @@ fun getDataBase(context: Context): CrayonDataBase{
             INSTANCE = Room.databaseBuilder(context.applicationContext,
                 CrayonDataBase::class.java,
                 "crayon.db")
-                .allowMainThreadQueries()
                 .build()
         }
     }

@@ -3,30 +3,36 @@ package com.pdaa.crayon.canvas
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.MotionEvent
-import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.compose.ui.graphics.Color
-import com.pdaa.crayon.canvas.data.BrushConfiguration
 import com.pdaa.crayon.canvas.data.EditorEvent
 import com.pdaa.crayon.canvas.data.EditorObject
 import com.pdaa.crayon.canvas.data.EditorTool
 import com.pdaa.crayon.database.repository.PaintingLocalRepository
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
-import io.mockk.*
+import io.mockk.Runs
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.every
+import io.mockk.just
+import io.mockk.mockk
+import io.mockk.unmockkAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.*
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
-import org.junit.Assert.*
 
 @ExperimentalCoroutinesApi
 class EditorViewModelTest {
-
-    @get:Rule
-    val instantTaskExecutorRule = InstantTaskExecutorRule()
 
     private val testDispatcher = UnconfinedTestDispatcher()
 

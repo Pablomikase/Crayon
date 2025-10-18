@@ -14,7 +14,7 @@ interface CrayonDAO {
     fun getPaintings(): Flow<List<PaintingDB>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun savePainting(painting: PaintingDB)
+    suspend fun savePainting(painting: PaintingDB)
 
 
 
