@@ -20,13 +20,13 @@ class CrayonApp : Application() {
 
         val appModule = module {
             single { getDataBase(this@CrayonApp).crayonDAO() }
-            single { PaintingLocalRepository(get()) as DrawingLocalDataSource }
+            single { PaintingLocalRepository(get()) as PaintingDataSource }
 
-            single { DrawingLocalRepositoryImpl(get()) as PaintingDataSource }
+            single { DrawingLocalRepositoryImpl(get()) as DrawingLocalDataSource }
 
             viewModel {
                 EditorViewModel(
-                    applicationContext,
+                    androidContext(),
                     get() as PaintingLocalRepository
                 )
             }
@@ -35,7 +35,7 @@ class CrayonApp : Application() {
 
             viewModel {
                 DashboardViewModel(
-                    applicationContext,
+                    androidContext(),
                     get() as PaintingDataSource,
                     get() as DrawingLocalDataSource
                 )
