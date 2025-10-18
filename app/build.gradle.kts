@@ -154,6 +154,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 dependencies {
 
     implementation(project(":feature:dashboard"))
+    implementation(project(":feature:paintingcanvas"))
     implementation(project(":feature:common"))
     implementation(project(":domain:painting"))
     implementation(project(":domain:drawing"))

@@ -1,7 +1,7 @@
 package com.pdaa.crayon
 
 import android.app.Application
-import com.pdaa.crayon.canvas.EditorViewModel
+import com.pdaa.crayon.paintingcanvas.EditorViewModel
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.database.repository.PaintingLocalRepository
@@ -26,7 +26,7 @@ class CrayonApp : Application() {
             viewModel {
                 EditorViewModel(
                     androidContext(),
-                    get() as PaintingLocalRepository
+                    get()
                 )
             }
 

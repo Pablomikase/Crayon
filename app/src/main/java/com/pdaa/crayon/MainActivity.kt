@@ -1,6 +1,5 @@
 package com.pdaa.crayon
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -9,13 +8,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.pdaa.crayon.canvas.CanvasActivity
+import androidx.navigation.navArgument
+import com.pdaa.crayon.paintingcanvas.CanvasScreen
 import com.pdaa.crayon.ui.Dashboard
 import com.pdaa.crayon.ui.cataloge
-import com.pdaa.crayon.utils.Constants
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -32,20 +32,36 @@ class MainActivity : ComponentActivity() {
                 startDestination = startDestination
             ) {
                 composable("dashboard") {
-
                     val selectedDrawingIndex = rememberSaveable { mutableIntStateOf(0) }
 
                     Dashboard(
                         onNavigateToDrawingDesk = {
-                            startActivity(Intent(this@MainActivity, CanvasActivity::class.java).apply {
-                                putExtra(Constants.EXTRA_SELECTED_DRAWING, cataloge[selectedDrawingIndex.intValue])
-                            })
+                            navController.navigate("canvas/${selectedDrawingIndex.intValue}")
                         },
                         selectedDrawingIndex = selectedDrawingIndex,
                         dashboardViewModel = koinViewModel()
-                        )
+                    )
                 }
-                composable("drawingDesk") {}
+
+                composable(
+                    route = "canvas/{drawingIndex}",
+                    arguments = listOf(
+                        navArgument("drawingIndex") {
+                            type = NavType.IntType
+                            defaultValue = 0
+                        }
+                    )
+                ) { backStackEntry ->
+                    val drawingIndex = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
+                    val drawing = cataloge.getOrNull(drawingIndex) ?: cataloge.first()
+
+                    CanvasScreen(
+                        drawing = drawing,
+                        onNavigateBack = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
             }
         }
     }

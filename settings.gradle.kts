@@ -24,6 +24,7 @@ rootProject.name = "Crayon"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
 include(":feature:dashboard")
+include(":feature:paintingcanvas")
 include(":domain:painting")
 include(":domain:drawing")
 include(":feature:common")

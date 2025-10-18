@@ -1,12 +1,10 @@
 package com.pdaa.crayon.entity
 
-import java.io.Serializable
-
 
 data class Drawing(
     val name: String,
-    val sourceId:Int,
-):Serializable
+    val sourceId: Int
+)
 
 
 fun Drawing.asUiModel(): DrawingUI {
