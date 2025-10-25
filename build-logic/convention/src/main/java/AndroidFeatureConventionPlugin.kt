@@ -16,6 +16,14 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                     "implementation",
                     libs.findLibrary("androidx.lifecycle.viewmodel.compose").get()
                 )
+                add(
+                    "implementation",
+                    libs.findLibrary("koin.androidx.compose").get()
+                )
+                add(
+                    "implementation",
+                    libs.findLibrary("androidx.navigation.compose").get()
+                )
             }
         }
     }

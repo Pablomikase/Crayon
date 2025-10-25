@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.pdaa.crayon.R
+import com.pdaa.crayon.paintingcanvas.R
 
 sealed class EditorTool(
     @StringRes val description: Int,

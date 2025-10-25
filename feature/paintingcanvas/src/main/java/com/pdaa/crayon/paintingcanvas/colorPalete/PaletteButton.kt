@@ -6,8 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Animation
-import androidx.compose.material.icons.filled.Colorize
+import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -20,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.R
+import com.pdaa.crayon.paintingcanvas.R
 
 @Composable
 fun ColorPaletteFloatingActBut(
@@ -33,7 +32,7 @@ fun ColorPaletteFloatingActBut(
         modifier = modifier
     ) {
         Icon(
-            imageVector = Icons.Default.Colorize,
+            imageVector = Icons.Default.ColorLens,
             contentDescription = stringResource(id = R.string.show_hide_color_palette),
             tint = Color.Gray
         )

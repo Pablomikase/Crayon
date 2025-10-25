@@ -6,7 +6,12 @@
       "Bash(./gradlew build --no-daemon -Dorg.gradle.jvmargs=\"-Xmx1024m\")",
       "Bash(java -version)",
       "Bash(find \"D:\\PersonalProjects\\Crayon\\feature\\paintingcanvas\\src\\main\\java\\com\\pdaa\\crayon\\paintingcanvas\" -type f -name \"*.kt\" -exec sed -i 's/package com\\.pdaa\\.crayon\\.canvas/package com.pdaa.crayon.paintingcanvas/g' {} +)",
-      "Bash(find \"D:\\PersonalProjects\\Crayon\\feature\\paintingcanvas\\src\\main\\java\\com\\pdaa\\crayon\\paintingcanvas\" -type f -name \"*.kt\" -exec sed -i 's/import com\\.pdaa\\.crayon\\.canvas\\./import com.pdaa.crayon.paintingcanvas./g' {} +)"
+      "Bash(find \"D:\\PersonalProjects\\Crayon\\feature\\paintingcanvas\\src\\main\\java\\com\\pdaa\\crayon\\paintingcanvas\" -type f -name \"*.kt\" -exec sed -i 's/import com\\.pdaa\\.crayon\\.canvas\\./import com.pdaa.crayon.paintingcanvas./g' {} +)",
+      "Bash(find:*)",
+      "Bash(where:*)",
+      "Bash(./gradlew build:*)",
+      "Bash(./gradlew assembleDebug:*)",
+      "Bash(./gradlew clean:*)"
     ],
     "deny": [],
     "ask": []
