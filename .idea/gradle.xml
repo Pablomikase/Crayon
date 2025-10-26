@@ -31,6 +31,7 @@
             <option value="$PROJECT_DIR$/feature" />
             <option value="$PROJECT_DIR$/feature/common" />
             <option value="$PROJECT_DIR$/feature/dashboard" />
+            <option value="$PROJECT_DIR$/feature/paintingcanvas" />
           </set>
         </option>
       </GradleProjectSettings>
