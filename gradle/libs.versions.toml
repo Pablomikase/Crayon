@@ -1,4 +1,16 @@
 [versions]
+# SDK Versions
+projectCompileSdk = "36"
+projectMinSdk = "24"
+projectTargetSdk = "36"
+jvmTarget = "11"
+
+# App versioning
+projectApplicationId = "com.pdaa.crayon"
+projectVersionCode = "8"
+projectVersionName = "1.1"
+
+# Dependencies
 firebaseBom = "34.3.0"
 kotlin = "2.2.20"
 activityCompose = "1.11.0"
@@ -16,7 +28,7 @@ lifecycleRuntimeKtx = "2.9.4"
 lottieCompose = "6.6.7"
 materialIconsExtended = "1.7.8"
 navigationCompose = "2.9.4"
-ksp = "2.2.10-2.0.2"
+ksp = "2.2.20-2.0.3"
 room = "2.8.0"
 jetbrainsKotlinJvm = "2.2.20"
 appcompat = "1.7.1"
@@ -28,6 +40,25 @@ coil = "2.7.0"
 okhttp = "5.1.0"
 retrofit = "3.0.0"
 kotlinxSerialization = "1.9.0"
+jacoco = "0.8.13"
+
+# Testing
+mockito = "5.7.0"
+mockitoKotlin = "5.2.1"
+coroutinesTest = "1.7.3"
+archCoreTesting = "2.2.0"
+mockk = "1.13.8"
+turbine = "1.0.0"
+androidxTestJunit = "1.1.5"
+androidxTestRunner = "1.5.2"
+androidxTestRules = "1.5.0"
+navigationTesting = "2.7.5"
+espressoIntents = "3.5.1"
+testOrchestrator = "1.4.2"
+
+# Build plugins
+googleServices = "4.4.2"
+firebaseCrashlytics = "3.0.3"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -71,10 +102,27 @@ android-tools-common = { group = "com.android.tools", name = "common", version.r
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
 room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room" }
+google-services-gradlePlugin = { group = "com.google.gms", name = "google-services", version.ref = "googleServices" }
+firebase-crashlytics-gradlePlugin = { group = "com.google.firebase", name = "firebase-crashlytics-gradle", version.ref = "firebaseCrashlytics" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+
+# Testing libraries
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+mockito-kotlin = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockitoKotlin" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+androidx-arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCoreTesting" }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+mockk-android = { group = "io.mockk", name = "mockk-android", version.ref = "mockk" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+androidx-test-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestJunit" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "androidxTestRules" }
+androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigationTesting" }
+androidx-espresso-intents = { group = "androidx.test.espresso", name = "espresso-intents", version.ref = "espressoIntents" }
+androidx-test-orchestrator = { group = "androidx.test", name = "orchestrator", version.ref = "testOrchestrator" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -84,6 +132,8 @@ kotlinxSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlytics" }
 
 
 [bundles]

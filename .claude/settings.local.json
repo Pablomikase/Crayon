@@ -11,7 +11,10 @@
       "Bash(where:*)",
       "Bash(./gradlew build:*)",
       "Bash(./gradlew assembleDebug:*)",
-      "Bash(./gradlew clean:*)"
+      "Bash(./gradlew clean:*)",
+      "Bash(..gradlew.bat build)",
+      "Bash(../gradlew.bat build)",
+      "Bash(./gradlew.bat:*)"
     ],
     "deny": [],
     "ask": []

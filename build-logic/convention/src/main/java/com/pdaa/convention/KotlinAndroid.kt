@@ -11,8 +11,8 @@ internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension<*, *, *, *, *, *>
 ) {
     commonExtension.apply {
-        compileSdk = 36/*libs.findVersion("projectCompileSdkVersion").get().toString().toInt()*/
-        defaultConfig.minSdk = 24/*libs.findVersion("projectMinSdkVersion").get().toString().toInt()*/
+        compileSdk = libs.findVersion("projectCompileSdk").get().toString().toInt()
+        defaultConfig.minSdk = libs.findVersion("projectMinSdk").get().toString().toInt()
 
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_11
@@ -26,8 +26,6 @@ internal fun Project.configureKotlinAndroid(
         add("implementation", libs.findLibrary("androidx.core.ktx").get())
         add("implementation", libs.findLibrary("androidx.lifecycle.runtime.ktx").get())
     }
-
-
 }
 
 private fun Project.configureKotlin() {
