@@ -14,6 +14,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.pdaa.crayon.entity.asDrawing
 import com.pdaa.crayon.paintingcanvas.CanvasScreen
 import com.pdaa.crayon.ui.Dashboard
 import com.pdaa.crayon.ui.DashboardViewModel
