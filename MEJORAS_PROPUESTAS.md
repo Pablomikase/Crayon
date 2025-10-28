@@ -14,6 +14,12 @@
   - Eliminado MutableState para prevenir memory leaks
   - Mejorada la inmutabilidad y predictibilidad del canvas
 
+- ✅ **#2 - Implementar Persistencia Real en DrawingLocalRepositoryImpl** (Commit f9670e7)
+  - Creada entidad DrawingDB para Room
+  - DrawingLocalRepositoryImpl ahora usa el DAO correctamente
+  - Base de datos actualizada a versión 2
+  - Auto-población del catálogo inicial si la BD está vacía
+
 ---
 
 ## Resumen Ejecutivo
