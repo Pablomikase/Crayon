@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -15,7 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.pdaa.crayon.paintingcanvas.CanvasScreen
 import com.pdaa.crayon.ui.Dashboard
-import com.pdaa.crayon.ui.cataloge
+import com.pdaa.crayon.ui.DashboardViewModel
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -25,7 +26,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val navController: NavHostController = rememberNavController()
+            val dashboardViewModel: DashboardViewModel = koinViewModel()
             val startDestination = "dashboard"
+
             NavHost(
                 modifier = Modifier,
                 navController = navController,
@@ -39,7 +42,7 @@ class MainActivity : ComponentActivity() {
                             navController.navigate("canvas/${selectedDrawingIndex.intValue}")
                         },
                         selectedDrawingIndex = selectedDrawingIndex,
-                        dashboardViewModel = koinViewModel()
+                        dashboardViewModel = dashboardViewModel
                     )
                 }
 
@@ -53,14 +56,18 @@ class MainActivity : ComponentActivity() {
                     )
                 ) { backStackEntry ->
                     val drawingIndex = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
-                    val drawing = cataloge.getOrNull(drawingIndex) ?: cataloge.first()
+                    val drawingsListState = dashboardViewModel.drawingList.collectAsState().value
+                    val drawings = drawingsListState.data
+                    val drawing = drawings.getOrNull(drawingIndex) ?: drawings.firstOrNull()
 
-                    CanvasScreen(
-                        drawing = drawing,
-                        onNavigateBack = {
-                            navController.popBackStack()
-                        }
-                    )
+                    drawing?.let {
+                        CanvasScreen(
+                            drawing = it.asDrawing(),
+                            onNavigateBack = {
+                                navController.popBackStack()
+                            }
+                        )
+                    }
                 }
             }
         }

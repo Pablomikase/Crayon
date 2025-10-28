@@ -1,0 +1,34 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.pdaa.crayon.paintingcanvas-mergeReleaseResources-44:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/Users/pabloa/.gradle/caches/8.13/transforms/0df9a70b86f994d85de3c867e115f038/transformed/appcompat-1.7.1/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "com.pdaa.crayon.paintingcanvas-release-46:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/Users/pabloa/.gradle/caches/8.13/transforms/0df9a70b86f994d85de3c867e115f038/transformed/appcompat-1.7.1/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

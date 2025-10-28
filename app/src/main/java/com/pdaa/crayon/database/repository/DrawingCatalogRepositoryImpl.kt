@@ -1,8 +1,8 @@
 package com.pdaa.crayon.database.repository
 
-import com.pdaa.crayon.R
 import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.ui.dashboard.R
 
 class DrawingCatalogRepositoryImpl : DrawingCatalogRepository {
     override fun getAllDrawings(): List<Drawing> {
