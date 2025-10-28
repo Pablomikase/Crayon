@@ -51,7 +51,7 @@ The project uses **Gradle with Kotlin DSL** and **custom convention plugins** fo
 - **minSdk**: 24
 - **targetSdk**: 36
 - **compileSdk**: 36
-- **JVM Target**: 11
+- **JVM Target**: 21
 
 ---
 

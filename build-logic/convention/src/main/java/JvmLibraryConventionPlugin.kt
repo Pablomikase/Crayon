@@ -27,8 +27,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
 
             // Configure Java compatibility
             extensions.configure<JavaPluginExtension> {
-                sourceCompatibility = JavaVersion.VERSION_11
-                targetCompatibility = JavaVersion.VERSION_11
+                sourceCompatibility = JavaVersion.VERSION_21
+                targetCompatibility = JavaVersion.VERSION_21
             }
 
             // Configure Kotlin compiler options
@@ -44,7 +44,7 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
     private fun Project.configureKotlinJvm() {
         tasks.withType<KotlinCompile>().configureEach {
             compilerOptions {
-                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
             }
         }
     }
