@@ -25,16 +25,15 @@ import com.pdaa.crayon.paintingcanvas.R
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.entity.Drawing
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CanvasScreen(
     drawing: Drawing,
     onNavigateBack: () -> Unit,
-    editorViewModel: EditorViewModel = koinViewModel()
+    editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }
 ) {
-    // Set the drawing in the ViewModel
-    editorViewModel.drawing = drawing
 
     CrayonTheme {
         Scaffold(

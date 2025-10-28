@@ -23,10 +23,11 @@ class CrayonApp : Application() {
 
             single { DrawingLocalRepositoryImpl(get()) as DrawingLocalDataSource }
 
-            viewModel {
+            viewModel { params ->
                 EditorViewModel(
                     androidContext(),
-                    get()
+                    get(),
+                    params.get()
                 )
             }
 

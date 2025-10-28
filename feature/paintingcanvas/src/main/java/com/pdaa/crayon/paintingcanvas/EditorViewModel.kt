@@ -32,13 +32,13 @@ import java.util.UUID
 
 class EditorViewModel(
     private val applicationContext: Context,
-    private val crayonDataSource: PaintingDataSource
+    private val crayonDataSource: PaintingDataSource,
+    val drawing: Drawing
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(EditorState())
     val bottomBarState = MutableStateFlow(true)
     val canvasActivitySnackBarState = MutableStateFlow(SnackbarHostState())
-    lateinit var drawing: Drawing
 
     fun handleEvent(contentEvent: EditorEvent) {
         when (contentEvent) {

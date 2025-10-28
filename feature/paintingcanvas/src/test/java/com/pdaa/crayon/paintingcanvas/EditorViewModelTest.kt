@@ -40,6 +40,7 @@ class EditorViewModelTest {
     private lateinit var mockContext: Context
     private lateinit var mockRepository: PaintingDataSource
     private lateinit var mockMotionEvent: MotionEvent
+    private val testDrawing = Drawing(name = "Test Drawing", sourceId = 1)
 
     @Before
     fun setup() {
@@ -49,8 +50,7 @@ class EditorViewModelTest {
         mockRepository = mockk(relaxed = true)
         mockMotionEvent = mockk(relaxed = true)
 
-        viewModel = EditorViewModel(mockContext, mockRepository)
-        viewModel.drawing = Drawing(name = "Test Drawing", sourceId = 1)
+        viewModel = EditorViewModel(mockContext, mockRepository, testDrawing)
     }
 
     @After
@@ -244,7 +244,7 @@ class EditorViewModelTest {
     @Test
     fun `uiState initial values are correct`() {
         // Given - Fresh viewModel
-        val freshViewModel = EditorViewModel(mockContext, mockRepository)
+        val freshViewModel = EditorViewModel(mockContext, mockRepository, testDrawing)
 
         // Then
         with(freshViewModel.uiState.value) {
