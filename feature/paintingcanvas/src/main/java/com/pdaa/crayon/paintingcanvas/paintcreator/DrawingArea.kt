@@ -9,11 +9,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInteropFilter
-import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
-import kotlin.random.Random
 
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -53,13 +51,4 @@ fun DrawingArea(
             }
 
     }
-}
-
-private val testingPaths = List<EditorObject>(4) {
-    EditorObject.BrushPath(
-        path = Path().apply {
-            lineTo(100f * Random.nextInt(4), 100f * Random.nextInt(4))
-        },
-        brushConfiguration = BrushConfiguration()
-    )
 }

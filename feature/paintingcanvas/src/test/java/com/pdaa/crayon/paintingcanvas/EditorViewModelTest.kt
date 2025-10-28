@@ -86,94 +86,6 @@ class EditorViewModelTest {
         assertNull(viewModel.uiState.value.selectedTool)
     }
 
-    //@Test
-    fun `handleEvent Undo removes last drawing object`() {
-        // Given
-        val mockPath1 = mockk<EditorObject.BrushPath>()
-        val mockPath2 = mockk<EditorObject.BrushPath>()
-        val initialObjects = listOf(mockPath1, mockPath2)
-
-        // Simulate having drawing objects
-        viewModel.uiState.value = viewModel.uiState.value.copy(
-            drawingObjects = initialObjects
-        )
-
-        // When
-        viewModel.handleEvent(EditorEvent.Undo)
-
-        // Then
-        assertEquals(1, viewModel.uiState.value.drawingObjects.size)
-        assertEquals(mockPath1, viewModel.uiState.value.drawingObjects[0])
-    }
-
-    //@Test
-    fun `handleEvent Undo on empty list does nothing`() {
-        // Given
-        viewModel.uiState.value = viewModel.uiState.value.copy(
-            drawingObjects = emptyList()
-        )
-
-        // When
-        viewModel.handleEvent(EditorEvent.Undo)
-
-        // Then
-        assertTrue(viewModel.uiState.value.drawingObjects.isEmpty())
-    }
-
-   // @Test
-    fun `handleEvent BrushEvent ACTION_DOWN creates new path`() {
-        // Given
-        every { mockMotionEvent.action } returns MotionEvent.ACTION_DOWN
-        every { mockMotionEvent.x } returns 100f
-        every { mockMotionEvent.y } returns 200f
-        val event = EditorEvent.BrushEvent(mockMotionEvent)
-
-        // When
-        viewModel.handleEvent(event)
-
-        // Then
-        assertNotNull(viewModel.uiState.value.currentDrawingPath)
-        assertTrue(viewModel.uiState.value.currentDrawingPath is EditorObject.BrushPath)
-    }
-
-    //@Test
-    fun `handleEvent BrushEvent ACTION_MOVE updates current path`() {
-        // Given - First create a path with ACTION_DOWN
-        every { mockMotionEvent.action } returns MotionEvent.ACTION_DOWN
-        every { mockMotionEvent.x } returns 100f
-        every { mockMotionEvent.y } returns 200f
-        viewModel.handleEvent(EditorEvent.BrushEvent(mockMotionEvent))
-
-        // When - Then move the brush
-        every { mockMotionEvent.action } returns MotionEvent.ACTION_MOVE
-        every { mockMotionEvent.x } returns 150f
-        every { mockMotionEvent.y } returns 250f
-        viewModel.handleEvent(EditorEvent.BrushEvent(mockMotionEvent))
-
-        // Then
-        assertNotNull(viewModel.uiState.value.currentDrawingPath)
-        assertTrue(viewModel.uiState.value.currentDrawingPath is EditorObject.BrushPath)
-    }
-
-    //@Test
-    fun `handleEvent BrushEvent ACTION_UP adds path to drawing objects`() {
-        // Given - Create a current drawing path first
-        every { mockMotionEvent.action } returns MotionEvent.ACTION_DOWN
-        every { mockMotionEvent.x } returns 100f
-        every { mockMotionEvent.y } returns 200f
-        viewModel.handleEvent(EditorEvent.BrushEvent(mockMotionEvent))
-
-        val initialObjectsCount = viewModel.uiState.value.drawingObjects.size
-
-        // When - Finish the drawing with ACTION_UP
-        every { mockMotionEvent.action } returns MotionEvent.ACTION_UP
-        viewModel.handleEvent(EditorEvent.BrushEvent(mockMotionEvent))
-
-        // Then
-        assertEquals(initialObjectsCount + 1, viewModel.uiState.value.drawingObjects.size)
-        assertNull(viewModel.uiState.value.currentDrawingPath)
-    }
-
     @Test
     fun `handleEvent UpdateToolColor updates brush configuration color`() {
         // Given
@@ -198,29 +110,6 @@ class EditorViewModelTest {
 
         // Then
         assertEquals(newThickness, viewModel.uiState.value.brushConfiguration.thickness)
-    }
-
-    //@Test
-    fun `savePaint with Success result saves painting to repository`() = runTest {
-        // Given
-        val mockBitmap = mockk<Bitmap> {
-            every { width } returns 100
-            every { height } returns 200
-        }
-        val successResult = ScreenshotImageResult.Success(mockBitmap)
-
-        every { mockContext.filesDir } returns mockk {
-            every { toString() } returns "/test/files"
-        }
-        every { mockContext.openFileOutput(any(), any()) } returns mockk(relaxed = true)
-
-        coEvery { mockRepository.savePainting(any()) } just Runs
-
-        // When
-        viewModel.savePaint(successResult)
-
-        // Then
-        coVerify { mockRepository.savePainting(any<PaintingUI>()) }
     }
 
     @Test

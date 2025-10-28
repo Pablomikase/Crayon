@@ -55,27 +55,10 @@ class EditorViewModel(
             }
 
             is EditorEvent.AddText -> {
-                /*val text = EditorObject.Text(
-                    textId = UUID.randomUUID().toString(),
-                    offset = Offset(
-                        (contentEvent.x +
-                                (contentEvent.width / 2)),
-                        (contentEvent.y +
-                                (contentEvent.height / 2))
-                    ),
-                    text = contentEvent.text,
-                    color = contentEvent.color ?:
-                    Color.Unspecified
-                )*/
+                // TODO: Implement AddText feature
             }
 
             is EditorEvent.Undo -> {
-                /*uiState.value = uiState.value.copy(
-                    drawingObjects = uiState.value
-                        .drawingObjects.toMutableList().apply {
-                            if (this.isNotEmpty()) removeLast()
-                        }.toList()
-                )*/
                 uiState.update {
                     uiState.value.copy(
                         drawingObjects = uiState.value
@@ -84,14 +67,6 @@ class EditorViewModel(
                             }.toList()
                     )
                 }
-                /*if (!uiState.value.drawingObjects.empty()){
-                    uiState.value.copy(
-                        drawingObjects = uiState.value.run {
-                        val modifiedState = this.drawingObjects.apply { pop() }
-                        modifiedState
-                    })
-                }*/
-
 
                 Log.i(TAG, "Undo button pressed, drawing elements: ${uiState.value.drawingObjects}")
             }
@@ -136,8 +111,6 @@ class EditorViewModel(
 
                     MotionEvent.ACTION_UP -> {
                         uiState.value.currentDrawingPath?.let { path ->
-                            /*uiState.value.drawingObjects.push(path)
-                            Log.i(TAG, "Up gesture executed, drawing objects: ${uiState.value.drawingObjects}")*/
                             uiState.value = uiState.value.copy(
                                 drawingObjects = uiState.value.drawingObjects.toMutableList()
                                     .apply {
