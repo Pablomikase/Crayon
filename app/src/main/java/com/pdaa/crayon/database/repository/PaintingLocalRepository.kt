@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.map
 class PaintingLocalRepository(
     private val crayonDAO: CrayonDAO
 ): PaintingDataSource {
-    override suspend fun getAllPaintings(): Flow<List<PaintingUI>> {
+    override fun getAllPaintings(): Flow<List<PaintingUI>> {
         return crayonDAO.getPaintings().map { myList -> myList.map { it.asUIModel()} }
     }
 

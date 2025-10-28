@@ -5,5 +5,5 @@ import kotlinx.coroutines.flow.Flow
 
 interface DrawingLocalDataSource {
 
-    suspend fun getAllDrawings(): Flow<List<DrawingUI>>
+    fun getAllDrawings(): Flow<List<DrawingUI>>
 }

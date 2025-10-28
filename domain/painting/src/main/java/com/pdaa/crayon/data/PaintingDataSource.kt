@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface PaintingDataSource {
 
-    suspend fun getAllPaintings(): Flow<List<PaintingUI>>
+    fun getAllPaintings(): Flow<List<PaintingUI>>
     suspend fun savePainting(painting:PaintingUI)
 
 
