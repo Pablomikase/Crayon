@@ -4,9 +4,10 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.pdaa.crayon.database.models.DrawingDB
 import com.pdaa.crayon.database.models.PaintingDB
 
-@Database(version = 1, entities = [PaintingDB::class], exportSchema = false)
+@Database(version = 2, entities = [PaintingDB::class, DrawingDB::class], exportSchema = false)
 abstract class CrayonDataBase : RoomDatabase(){
 
     abstract fun crayonDAO(): CrayonDAO
@@ -20,6 +21,7 @@ fun getDataBase(context: Context): CrayonDataBase{
             INSTANCE = Room.databaseBuilder(context.applicationContext,
                 CrayonDataBase::class.java,
                 "crayon.db")
+                .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
         }
     }
