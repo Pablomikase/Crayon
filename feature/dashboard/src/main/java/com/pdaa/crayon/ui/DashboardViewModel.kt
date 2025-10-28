@@ -3,6 +3,7 @@ package com.pdaa.crayon.ui
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
@@ -20,8 +21,11 @@ import kotlinx.coroutines.launch
 class DashboardViewModel(
     private val applicationContext: Context,
     private val paintingDataSource: PaintingDataSource,
-    private val drawingDataSource: DrawingLocalDataSource
+    private val drawingDataSource: DrawingLocalDataSource,
+    private val catalogRepository: DrawingCatalogRepository
 ) : ViewModel() {
+
+    private val catalog = catalogRepository.getAllDrawings()
 
     companion object {
         val SCREENS = listOf(
@@ -66,7 +70,7 @@ class DashboardViewModel(
                         PaintingsListState(error = it.localizedMessage ?: "un defined error")
                 }.collect { paintingsInDB ->
                     val filteredList = mutableListOf(listOf<PaintingUI>())
-                    cataloge.forEach { drawing ->
+                    catalog.forEach { drawing ->
                         filteredList.add(paintingsInDB.filter { it.drawingName == drawing.name })
                     }
                     _paintingList.value = PaintingsListState(data = filteredList)
@@ -101,29 +105,3 @@ data class BottomNavigationBarItem(
 enum class DestinationNames {
     DRAWINGS, PAINTINGS, SETTINGS
 }
-
-val cataloge = listOf<Drawing>(
-        //Animales
-        Drawing(name = "Ardilla", sourceId = R.drawable.drawing_animals_ardilla),
-        Drawing(name = "Buho", sourceId = R.drawable.drawing_animals_buho),
-        Drawing(name = "Elefante", sourceId = R.drawable.drawing_animals_elefante),
-        Drawing(name = "Jirafa", sourceId = R.drawable.drawing_animals_jirafa),
-        Drawing(name = "Leon", sourceId = R.drawable.drawing_animals_leon),
-        Drawing(name = "Mono", sourceId = R.drawable.drawing_animals_monoraro),
-        Drawing(name = "Oso", sourceId = R.drawable.drawing_animals_oso),
-        Drawing(name = "Oso Feliz", sourceId = R.drawable.drawing_animals_oso2),
-        Drawing(name = "Perro", sourceId = R.drawable.drawing_animals_perro),
-        Drawing(name = "Zorro", sourceId = R.drawable.drawing_animals_zorro),
-        Drawing(name = "Pollito", sourceId = R.drawable.drawing_animals_pollito),
-        Drawing(name = "koala", sourceId = R.drawable.drawing_animals_coala),
-        Drawing(name = "Elefantito", sourceId = R.drawable.drawing_animals_elefante),
-        Drawing(name = "Gato", sourceId = R.drawable.drawing_animals_gato),
-        Drawing(name = "Gatito", sourceId = R.drawable.drawing_animals_gato2),
-        Drawing(name = "Leon Mirando", sourceId = R.drawable.drawing_animals_leon2),
-        Drawing(name = "Perrito", sourceId = R.drawable.drawing_animals_perro2),
-        Drawing(name = "Perro peludo", sourceId = R.drawable.drawing_animals_perropeludo),
-        Drawing(name = "Pollito y su hijo", sourceId = R.drawable.drawing_animals_pollito2),
-        Drawing(name = "Venado", sourceId = R.drawable.drawing_animals_venado),
-        Drawing(name = "Venado feliz", sourceId = R.drawable.drawing_animals_venado2),
-        Drawing(name = "Zorro feliz", sourceId = R.drawable.drawing_animals_zorro),
-    )
