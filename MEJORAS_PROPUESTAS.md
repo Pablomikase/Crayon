@@ -20,6 +20,12 @@
   - Base de datos actualizada a versión 2
   - Auto-población del catálogo inicial si la BD está vacía
 
+- ✅ **#3 - Eliminar Asignación Directa a ViewModel desde UI** (Commit 04a5cfd)
+  - EditorViewModel recibe Drawing por constructor (no lateinit var)
+  - CanvasScreen usa `koinViewModel { parametersOf(drawing) }`
+  - Módulo Koin actualizado para manejar parámetros dinámicos
+  - Tests actualizados correctamente
+
 ---
 
 ## Resumen Ejecutivo
