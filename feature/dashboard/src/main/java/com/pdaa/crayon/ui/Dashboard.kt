@@ -27,8 +27,8 @@ fun Dashboard(
 ) {
 
 
-    val paintingsListState = dashboardViewModel.paintingList.value
-    val drawingsListState = dashboardViewModel.drawingList.collectAsState().value
+    val paintingsListState by dashboardViewModel.paintingList.collectAsState()
+    val drawingsListState by dashboardViewModel.drawingList.collectAsState()
 
     var selectedScreen by remember { mutableStateOf(DashboardViewModel.SCREENS.first()) }
 

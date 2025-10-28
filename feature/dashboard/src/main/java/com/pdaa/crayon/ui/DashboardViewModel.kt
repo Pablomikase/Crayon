@@ -1,9 +1,6 @@
 package com.pdaa.crayon.ui
 
 import android.content.Context
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.DrawingLocalDataSource
@@ -15,6 +12,7 @@ import com.pdaa.crayon.ui.stateEntities.DrawingListState
 import com.pdaa.crayon.ui.stateEntities.PaintingsListState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
@@ -46,13 +44,11 @@ class DashboardViewModel(
     }
 
 
-    private val _paintingList: MutableState<PaintingsListState> =
-        mutableStateOf(PaintingsListState())
-    val paintingList: State<PaintingsListState> = _paintingList
+    private val _paintingList = MutableStateFlow(PaintingsListState())
+    val paintingList: StateFlow<PaintingsListState> = _paintingList.asStateFlow()
 
-    private val _drawingList: MutableStateFlow<DrawingListState> =
-        MutableStateFlow(DrawingListState())
-    val drawingList: StateFlow<DrawingListState> = _drawingList
+    private val _drawingList = MutableStateFlow(DrawingListState())
+    val drawingList: StateFlow<DrawingListState> = _drawingList.asStateFlow()
 
 
     init {
