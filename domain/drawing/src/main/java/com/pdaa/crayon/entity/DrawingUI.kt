@@ -5,3 +5,10 @@ data class DrawingUI(
     val sourceId: Int,
     val isSelected: Boolean
 )
+
+fun DrawingUI.asDrawing(): Drawing {
+    return Drawing(
+        name = this.name,
+        sourceId = this.sourceId
+    )
+}
