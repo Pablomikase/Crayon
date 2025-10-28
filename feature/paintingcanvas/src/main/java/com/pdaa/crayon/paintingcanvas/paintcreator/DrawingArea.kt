@@ -2,7 +2,6 @@ package com.pdaa.crayon.paintingcanvas.paintcreator
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
@@ -41,7 +40,7 @@ fun DrawingArea(
             .filterIsInstance<EditorObject.BrushPath>()
             .forEach { drawingObject ->
                 drawPath(
-                    path = drawingObject.path.value,
+                    path = drawingObject.path,
                     color = drawingObject
                         .brushConfiguration.color,
                     style = Stroke(
@@ -58,9 +57,9 @@ fun DrawingArea(
 
 private val testingPaths = List<EditorObject>(4) {
     EditorObject.BrushPath(
-        path = mutableStateOf(Path().apply {
+        path = Path().apply {
             lineTo(100f * Random.nextInt(4), 100f * Random.nextInt(4))
-        }),
+        },
         brushConfiguration = BrushConfiguration()
     )
 }

@@ -12,7 +12,6 @@ import android.view.MotionEvent
 import android.view.PixelCopy
 import android.view.View
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.lifecycle.ViewModel
@@ -113,7 +112,7 @@ class EditorViewModel(
                         uiState.value = uiState.value.copy(
                             currentDrawingPath =
                             EditorObject.BrushPath(
-                                mutableStateOf(path),
+                                path,
                                 uiState.value
                                     .brushConfiguration
                             )
@@ -122,13 +121,14 @@ class EditorViewModel(
 
                     MotionEvent.ACTION_MOVE -> {
                         val brushPath = (uiState.value.currentDrawingPath as EditorObject.BrushPath)
-                        val updatedPath = brushPath.path.value.apply {
+                        val updatedPath = Path().apply {
+                            addPath(brushPath.path)
                             lineTo(contentEvent.event.x, contentEvent.event.y)
                         }
                         val config = brushPath.brushConfiguration
                         uiState.value = uiState.value.copy(
                             currentDrawingPath = EditorObject.BrushPath(
-                                mutableStateOf(updatedPath),
+                                updatedPath,
                                 config
                             )
                         )
