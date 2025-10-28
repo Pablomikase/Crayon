@@ -24,13 +24,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.asUiModel
-import com.pdaa.crayon.ui.cataloge
 import com.pdaa.crayon.ui.dashboard.R
 
 import com.pdaa.crayon.ui.fab.FloatingActBut
 import com.pdaa.crayon.ui.stateEntities.DrawingListState
+
+// Sample catalog for preview purposes only
+private val previewCatalog = listOf(
+    Drawing(name = "Ardilla", sourceId = R.drawable.drawing_animals_ardilla),
+    Drawing(name = "Buho", sourceId = R.drawable.drawing_animals_buho),
+    Drawing(name = "Elefante", sourceId = R.drawable.drawing_animals_elefante),
+    Drawing(name = "Jirafa", sourceId = R.drawable.drawing_animals_jirafa),
+    Drawing(name = "Leon", sourceId = R.drawable.drawing_animals_leon),
+)
 
 
 @Composable
@@ -68,8 +77,10 @@ private fun DrawingsCatalogPreview() {
         modifier = Modifier,
         onNavigateToDrawingDesk = {},
         drawingsList = DrawingListState(
-            data =
-                cataloge.map { it.asUiModel() }), {}, 0
+            data = previewCatalog.map { it.asUiModel() }
+        ),
+        onDrawingClicked = {},
+        selectedDrawingIndex = 0
     )
 }
 
@@ -105,7 +116,7 @@ fun DrawingCells(
 @Preview
 @Composable
 private fun DrawingCellsPreview() {
-    DrawingCells(Modifier, cataloge.map { it.asUiModel() }, {}, 0)
+    DrawingCells(Modifier, previewCatalog.map { it.asUiModel() }, {}, 0)
 }
 
 

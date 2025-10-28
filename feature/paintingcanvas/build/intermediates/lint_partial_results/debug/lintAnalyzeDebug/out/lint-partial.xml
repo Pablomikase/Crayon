@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<incidents format="6" by="lint 8.13.0" type="partial_results">
-    <map id="UnusedResources">
-        <entry
-            name="model"
-            string="string[go_back_button_description(U),brush_label(U),close_story_editor_description(U),done_button_description(U),undo_description_button(U),show_hide_color_palette(U),select_thickness_description_button(U),feedback_successful_saved_paint(U),feedback_error_when_saving_paint(U),save(U)];;;;"/>
-    </map>
-
-</incidents>
