@@ -124,11 +124,13 @@ fun DrawingDesk() {
             SavePaintButton(
                 modifier = Modifier,
                 onClick = {
-                    viewModel.bottomBarState.update { false }
-                    viewModel.viewModelScope.launch {
-                        delay(500)
-                        viewModel.savePaint(view.screenshot(composableBounds!!))
-                        viewModel.bottomBarState.update { true }
+                    composableBounds?.let { bounds ->
+                        viewModel.bottomBarState.update { false }
+                        viewModel.viewModelScope.launch {
+                            delay(500)
+                            viewModel.savePaint(view.screenshot(bounds))
+                            viewModel.bottomBarState.update { true }
+                        }
                     }
                 }
             )
