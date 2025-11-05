@@ -2,7 +2,6 @@ package com.pdaa.crayon.paintingcanvas
 
 
 import android.os.Build
-import android.view.View
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableState
@@ -35,9 +34,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.paintingcanvas.colorPalete.ColorPaletteFloatingActBut
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurationOption
@@ -46,9 +43,7 @@ import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SelectThicknessBu
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.UndoButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -69,7 +64,6 @@ fun DrawingDesk() {
             .fillMaxSize()
     ) {
 
-        val view: View = LocalView.current
         var composableBounds by remember { mutableStateOf<Rect?>(null) }
 
         PaintCreator(
@@ -125,12 +119,10 @@ fun DrawingDesk() {
                 modifier = Modifier,
                 onClick = {
                     composableBounds?.let { bounds ->
-                        viewModel.bottomBarState.update { false }
-                        viewModel.viewModelScope.launch {
-                            delay(500)
-                            viewModel.savePaint(view.screenshot(bounds))
-                            viewModel.bottomBarState.update { true }
-                        }
+                        viewModel.savePaint(
+                            canvasWidth = bounds.width.toInt(),
+                            canvasHeight = bounds.height.toInt()
+                        )
                     }
                 }
             )
