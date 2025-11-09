@@ -11,11 +11,23 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CrayonDAO {
 
-    @Query("SELECT * FROM painting")
+    @Query("SELECT * FROM painting WHERE isDeleted = 0 ORDER BY createdAt DESC")
     fun getPaintings(): Flow<List<PaintingDB>>
+
+    @Query("SELECT * FROM painting WHERE id = :paintingId LIMIT 1")
+    suspend fun getPaintingById(paintingId: String): PaintingDB?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun savePainting(painting: PaintingDB)
+
+    @Query("UPDATE painting SET isDeleted = 1, deletedAt = :timestamp WHERE id = :paintingId")
+    suspend fun softDeletePainting(paintingId: String, timestamp: Long)
+
+    @Query("DELETE FROM painting WHERE id = :paintingId")
+    suspend fun hardDeletePainting(paintingId: String)
+
+    @Query("DELETE FROM painting WHERE isDeleted = 1 AND deletedAt < :cutoffTime")
+    suspend fun cleanupDeletedPaintings(cutoffTime: Long): Int
 
     @Query("SELECT * FROM drawing ORDER BY id ASC")
     fun getDrawings(): Flow<List<DrawingDB>>

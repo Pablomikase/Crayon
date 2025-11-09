@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.pdaa.crayon.database.migrations.DatabaseMigrations
 import com.pdaa.crayon.database.models.DrawingDB
 import com.pdaa.crayon.database.models.PaintingDB
 
-@Database(version = 2, entities = [PaintingDB::class, DrawingDB::class], exportSchema = false)
+@Database(version = 3, entities = [PaintingDB::class, DrawingDB::class], exportSchema = false)
 abstract class CrayonDataBase : RoomDatabase(){
 
     abstract fun crayonDAO(): CrayonDAO
@@ -18,10 +19,17 @@ private lateinit var INSTANCE: CrayonDataBase
 fun getDataBase(context: Context): CrayonDataBase{
     synchronized(CrayonDataBase::class.java) {
         if (!::INSTANCE.isInitialized) {
-            INSTANCE = Room.databaseBuilder(context.applicationContext,
+            INSTANCE = Room.databaseBuilder(
+                context.applicationContext,
                 CrayonDataBase::class.java,
-                "crayon.db")
-                .fallbackToDestructiveMigration(dropAllTables = true)
+                "crayon.db"
+            )
+                .addMigrations(
+                    DatabaseMigrations.MIGRATION_1_2,
+                    DatabaseMigrations.MIGRATION_2_3
+                )
+                // ✅ REMOVED: .fallbackToDestructiveMigration(dropAllTables = true)
+                // User data is now preserved across updates!
                 .build()
         }
     }

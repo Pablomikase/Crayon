@@ -212,14 +212,22 @@ class EditorViewModel(
                             result.relativePath
                         ).absolutePath
 
+                        val paintingId = result.relativePath.substringBeforeLast(".png")
+                        val timestamp = System.currentTimeMillis()
+
                         crayonDataSource.savePainting(
                             PaintingUI(
+                                id = paintingId,
                                 name = result.relativePath,
+                                displayName = drawing.name,
+                                thumbnailPath = "", // TODO: Generate thumbnail in Phase 3
                                 width = result.width,
                                 height = result.height,
                                 isLandscape = result.width >= result.height,
                                 drawingName = drawing.name,
-                                paintingPath
+                                path = paintingPath,
+                                version = 1,
+                                createdAt = timestamp
                             )
                         )
                         canvasActivitySnackBarState.value.showSnackbar(
