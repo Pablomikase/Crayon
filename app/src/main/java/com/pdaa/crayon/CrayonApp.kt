@@ -10,6 +10,7 @@ import com.pdaa.crayon.database.repository.PaintingLocalRepository
 import com.pdaa.crayon.database.getDataBase
 import com.pdaa.crayon.database.repository.DrawingLocalRepositoryImpl
 import com.pdaa.crayon.ui.DashboardViewModel
+import com.pdaa.crayon.paintings.PaintingsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
@@ -37,8 +38,14 @@ class CrayonApp : Application() {
             viewModel {
                 DashboardViewModel(
                     androidContext(),
-                    get() as PaintingDataSource,
                     get() as DrawingLocalDataSource,
+                    get() as DrawingCatalogRepository
+                )
+            }
+
+            viewModel {
+                PaintingsViewModel(
+                    get() as PaintingDataSource,
                     get() as DrawingCatalogRepository
                 )
             }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paintings_empty_state_title">No paintings yet</string>
+    <string name="paintings_empty_state_description">Start creating your artwork to see it here</string>
+    <string name="painting_card_content_description">Painting</string>
+</resources>

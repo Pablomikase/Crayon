@@ -3,8 +3,8 @@ package com.pdaa.crayon.paintingcanvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.paintingcanvas.R
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.entity.Drawing
 import org.koin.androidx.compose.koinViewModel
@@ -38,7 +37,7 @@ fun CanvasScreen(
     CrayonTheme {
         Scaffold(
             snackbarHost = { SnackbarHost(editorViewModel.canvasActivitySnackBarState.collectAsState().value) },
-            contentWindowInsets = WindowInsets.navigationBars,
+            contentWindowInsets = WindowInsets.systemBars,
             topBar = {
                 TopAppBar(
                     title = { },
@@ -66,11 +65,10 @@ fun CanvasScreen(
         ) { paddingValues ->
             Surface(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
+                    .fillMaxSize(),
                 color = MaterialTheme.colorScheme.background
             ) {
-                DrawingDesk()
+                DrawingDesk(Modifier.padding(paddingValues))
             }
         }
     }

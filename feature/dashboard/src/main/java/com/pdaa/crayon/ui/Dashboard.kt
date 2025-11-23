@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.ui.bottomBarNavigation.DashboardBottomNavigation
 import com.pdaa.crayon.ui.drawings.DrawingsCatalog
-import com.pdaa.crayon.ui.paintings.PaintingsScreen
+import com.pdaa.crayon.paintings.PaintingsScreen
 
 @Composable
 fun Dashboard(
@@ -27,7 +27,6 @@ fun Dashboard(
 ) {
 
 
-    val paintingsListState by dashboardViewModel.paintingList.collectAsState()
     val drawingsListState by dashboardViewModel.drawingList.collectAsState()
 
     var selectedScreen by remember { mutableStateOf(DashboardViewModel.SCREENS.first()) }
@@ -64,7 +63,7 @@ fun Dashboard(
                     }
 
                     DestinationNames.PAINTINGS -> {
-                        PaintingsScreen(modifier = Modifier, filteredList = paintingsListState.data)
+                        PaintingsScreen(modifier = Modifier)
                     }
 
                     DestinationNames.SETTINGS -> {

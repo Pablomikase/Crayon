@@ -5,12 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingLocalDataSource
-import com.pdaa.crayon.data.PaintingDataSource
-import com.pdaa.crayon.entity.Drawing
-import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.ui.dashboard.R
 import com.pdaa.crayon.ui.stateEntities.DrawingListState
-import com.pdaa.crayon.ui.stateEntities.PaintingsListState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,12 +16,9 @@ import kotlinx.coroutines.launch
 
 class DashboardViewModel(
     private val applicationContext: Context,
-    private val paintingDataSource: PaintingDataSource,
     private val drawingDataSource: DrawingLocalDataSource,
     private val catalogRepository: DrawingCatalogRepository
 ) : ViewModel() {
-
-    private val catalog = catalogRepository.getAllDrawings()
 
     companion object {
         val SCREENS = listOf(
@@ -48,34 +41,12 @@ class DashboardViewModel(
     }
 
 
-    private val _paintingList = MutableStateFlow(PaintingsListState())
-    val paintingList: StateFlow<PaintingsListState> = _paintingList.asStateFlow()
-
     private val _drawingList = MutableStateFlow(DrawingListState())
     val drawingList: StateFlow<DrawingListState> = _drawingList.asStateFlow()
 
 
     init {
-        requestPaintingsList()
         requestDrawingsList()
-    }
-
-    private fun requestPaintingsList() {
-        viewModelScope.launch {
-            paintingDataSource.getAllPaintings()
-                .onStart {
-                    _paintingList.value = PaintingsListState(isLoading = true)
-                }.catch {
-                    _paintingList.value =
-                        PaintingsListState(error = it.localizedMessage ?: "un defined error")
-                }.collect { paintingsInDB ->
-                    val filteredList = mutableListOf(listOf<PaintingUI>())
-                    catalog.forEach { drawing ->
-                        filteredList.add(paintingsInDB.filter { it.drawingName == drawing.name })
-                    }
-                    _paintingList.value = PaintingsListState(data = filteredList)
-                }
-        }
     }
 
     private fun requestDrawingsList() {

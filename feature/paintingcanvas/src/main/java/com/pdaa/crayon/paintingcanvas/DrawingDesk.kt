@@ -37,19 +37,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.paintingcanvas.colorPalete.ColorPaletteFloatingActBut
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
+import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurationOption
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SavePaintButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SelectThicknessButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.UndoButton
-import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
-import kotlinx.coroutines.flow.update
 import org.koin.androidx.compose.koinViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DrawingDesk() {
+fun DrawingDesk(
+    modifier: Modifier = Modifier
+) {
 
     val viewModel: EditorViewModel = koinViewModel()
     val bottomSheetState = rememberModalBottomSheetState()
@@ -60,7 +61,7 @@ fun DrawingDesk() {
 
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
     ) {
 

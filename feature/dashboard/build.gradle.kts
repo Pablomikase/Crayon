@@ -11,5 +11,6 @@ dependencies {
 
     implementation(project(":domain:painting"))
     implementation(project(":domain:drawing"))
+    implementation(project(":feature:paintings"))
 
 }
