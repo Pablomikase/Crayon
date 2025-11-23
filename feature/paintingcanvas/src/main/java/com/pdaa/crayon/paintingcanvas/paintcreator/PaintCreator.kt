@@ -35,6 +35,7 @@ fun PaintCreator(
             selectedTool = state.selectedTool,
             drawingObjects = state.drawingObjects,
             currentPath = state.currentDrawingPath,
+            pathVersion = state.pathVersion,
             handleEvent = handleEvent
         )
         Image(

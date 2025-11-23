@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -21,6 +20,7 @@ fun DrawingArea(
     selectedTool: EditorTool?,
     drawingObjects: List<EditorObject>,
     currentPath: EditorObject?,
+    pathVersion: Long,
     handleEvent: (event: EditorEvent) -> Unit
 ) {
     Canvas(
@@ -34,6 +34,10 @@ fun DrawingArea(
                 true
             }
     ) {
+        // Force read of pathVersion to trigger recomposition
+        @Suppress("UNUSED_EXPRESSION")
+        pathVersion
+
         (drawingObjects + currentPath)
             .filterIsInstance<EditorObject.BrushPath>()
             .forEach { drawingObject ->

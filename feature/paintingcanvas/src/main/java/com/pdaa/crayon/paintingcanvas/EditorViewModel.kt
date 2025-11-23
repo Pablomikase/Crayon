@@ -6,21 +6,20 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.Log
 import android.view.MotionEvent
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.ui.graphics.Path
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pdaa.crayon.paintingcanvas.R
-import com.pdaa.crayon.paintingcanvas.data.EditorEvent
-import com.pdaa.crayon.paintingcanvas.data.EditorObject
-import com.pdaa.crayon.paintingcanvas.data.EditorState
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.paintingcanvas.data.EditorEvent
+import com.pdaa.crayon.paintingcanvas.data.EditorObject
+import com.pdaa.crayon.paintingcanvas.data.EditorState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -96,18 +95,18 @@ class EditorViewModel(
                     }
 
                     MotionEvent.ACTION_MOVE -> {
-                        val brushPath = (uiState.value.currentDrawingPath as EditorObject.BrushPath)
-                        val updatedPath = Path().apply {
-                            addPath(brushPath.path)
-                            lineTo(contentEvent.event.x, contentEvent.event.y)
+                        val brushPath = uiState.value.currentDrawingPath
+                        brushPath?.let {
+                            // Mutate the path directly
+                            it.path.lineTo(contentEvent.event.x, contentEvent.event.y)
+                            // Force emission by incrementing pathVersion
+                            uiState.update { currentState ->
+                                currentState.copy(
+                                    currentDrawingPath = it,
+                                    pathVersion = currentState.pathVersion + 1
+                                )
+                            }
                         }
-                        val config = brushPath.brushConfiguration
-                        uiState.value = uiState.value.copy(
-                            currentDrawingPath = EditorObject.BrushPath(
-                                updatedPath,
-                                config
-                            )
-                        )
                     }
 
                     MotionEvent.ACTION_UP -> {
