@@ -22,7 +22,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.entity.PaintingUI
 import java.io.File
 
@@ -49,12 +48,7 @@ fun PaintingCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(
-                        AspectRatioConstants.calculateAspectRatio(
-                            painting.width,
-                            painting.height
-                        )
-                    )
+                    .aspectRatio(0.8f) // 4:5 aspect ratio
                     .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             ) {
@@ -62,7 +56,7 @@ fun PaintingCard(
                     model = File(painting.path),
                     contentDescription = stringResource(R.string.painting_card_content_description),
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit,
+                    contentScale = ContentScale.Crop,
                     alignment = Alignment.Center
                 )
             }

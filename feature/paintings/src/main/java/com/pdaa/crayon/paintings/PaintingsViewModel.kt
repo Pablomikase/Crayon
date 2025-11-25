@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.PaintingDataSource
-import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.paintings.data.PaintingCategory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,15 +35,37 @@ class PaintingsViewModel(
                     _paintingList.value =
                         PaintingsListState(error = it.localizedMessage ?: "undefined error")
                 }.collect { paintingsInDB ->
-                    val filteredList = mutableListOf<List<PaintingUI>>()
-                    catalog.forEach { drawing ->
+                    val categories = mutableListOf<PaintingCategory>()
+                    catalog.forEachIndexed { index, drawing ->
                         val drawingPaintings = paintingsInDB.filter { it.drawingName == drawing.name }
                         if (drawingPaintings.isNotEmpty()) {
-                            filteredList.add(drawingPaintings)
+                            categories.add(
+                                PaintingCategory(
+                                    name = drawing.name,
+                                    paintings = drawingPaintings,
+                                    isExpanded = index == 0 // First category expanded by default
+                                )
+                            )
                         }
                     }
-                    _paintingList.value = PaintingsListState(data = filteredList)
+                    _paintingList.value = PaintingsListState(data = categories)
                 }
         }
+    }
+
+    /**
+     * Toggles the expanded state of a category
+     * @param categoryName The name of the category to toggle
+     */
+    fun toggleCategory(categoryName: String) {
+        val currentState = _paintingList.value
+        val updatedCategories = currentState.data.map { category ->
+            if (category.name == categoryName) {
+                category.copy(isExpanded = !category.isExpanded)
+            } else {
+                category
+            }
+        }
+        _paintingList.value = currentState.copy(data = updatedCategories)
     }
 }

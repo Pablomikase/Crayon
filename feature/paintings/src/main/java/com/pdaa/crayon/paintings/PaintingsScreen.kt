@@ -1,25 +1,28 @@
 package com.pdaa.crayon.paintings
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.koin.androidx.compose.koinViewModel
+import kotlin.math.ceil
 
 @Composable
 fun PaintingsScreen(
@@ -43,41 +46,56 @@ fun PaintingsScreen(
                 )
             }
 
-            state.data.all { it.isEmpty() } -> {
+            state.data.isEmpty() -> {
                 PaintingsEmptyState(
                     modifier = Modifier.fillMaxSize()
                 )
             }
 
             else -> {
-                LazyVerticalGrid(
-                    columns = GridCells.Adaptive(minSize = 160.dp),
+                LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    state.data.forEach { paintingsList ->
-                        if (paintingsList.isNotEmpty()) {
-                            // Section header - spans full width
-                            item(span = { GridItemSpan(maxLineSpan) }) {
-                                Text(
-                                    text = paintingsList.first().drawingName,
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = 8.dp, bottom = 4.dp)
-                                )
-                            }
+                    items(
+                        items = state.data,
+                        key = { category -> category.name }
+                    ) { category ->
+                        // Category header
+                        CategoryHeader(
+                            categoryName = category.name,
+                            paintingCount = category.paintings.size,
+                            isExpanded = category.isExpanded,
+                            onToggle = { viewModel.toggleCategory(category.name) }
+                        )
 
-                            // Painting cards
-                            items(paintingsList.size) { index ->
-                                PaintingCard(
-                                    painting = paintingsList[index],
-                                    onClick = { onPaintingClick(paintingsList[index].id) }
-                                )
+                        // Expandable grid of paintings
+                        AnimatedVisibility(
+                            visible = category.isExpanded,
+                            enter = expandVertically(),
+                            exit = shrinkVertically()
+                        ) {
+                            val gridHeight = calculateGridHeight(
+                                itemCount = category.paintings.size,
+                                columns = 2
+                            )
+
+                            LazyVerticalStaggeredGrid(
+                                columns = StaggeredGridCells.Fixed(2),
+                                modifier = Modifier.height(gridHeight),
+                                contentPadding = PaddingValues(top = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalItemSpacing = 8.dp,
+                                userScrollEnabled = false // Parent LazyColumn handles scrolling
+                            ) {
+                                items(category.paintings.size) { index ->
+                                    val painting = category.paintings[index]
+                                    PaintingCard(
+                                        painting = painting,
+                                        onClick = { onPaintingClick(painting.id) }
+                                    )
+                                }
                             }
                         }
                     }
@@ -85,4 +103,20 @@ fun PaintingsScreen(
             }
         }
     }
+}
+
+/**
+ * Calculates the height needed for the staggered grid based on item count and columns
+ * Uses 4:5 aspect ratio (0.8f) for items plus text label height
+ */
+private fun calculateGridHeight(itemCount: Int, columns: Int): Dp {
+    val rows = ceil(itemCount.toFloat() / columns).toInt()
+    val itemWidth = 160.dp // Approximate card width
+    val itemHeight = itemWidth / 0.8f // 4:5 aspect ratio
+    val textHeight = 40.dp // Approximate text label height
+    val cardHeight = itemHeight + textHeight
+    val verticalSpacing = 8.dp
+    val topPadding = 8.dp
+
+    return (cardHeight * rows) + (verticalSpacing * (rows - 1)) + topPadding
 }

@@ -3,4 +3,7 @@
     <string name="paintings_empty_state_title">No paintings yet</string>
     <string name="paintings_empty_state_description">Start creating your artwork to see it here</string>
     <string name="painting_card_content_description">Painting</string>
+    <string name="category_painting_count">%d paintings</string>
+    <string name="expand_category">Expand category</string>
+    <string name="collapse_category">Collapse category</string>
 </resources>
