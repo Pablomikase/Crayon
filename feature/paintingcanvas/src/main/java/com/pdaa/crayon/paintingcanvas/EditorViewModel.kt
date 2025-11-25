@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
@@ -142,14 +143,20 @@ class EditorViewModel(
     }
 
     private suspend fun renderCanvasToBitmap(
-        width: Int,
-        height: Int,
+        uiCanvasWidth: Int,
+        uiCanvasHeight: Int,
+        outputWidth: Int,
+        outputHeight: Int,
         drawableId: Int,
         editorObjects: List<EditorObject>
     ): Bitmap = withContext(Dispatchers.Default) {
-        // Create bitmap with canvas dimensions
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        // Create bitmap with standard output dimensions
+        val bitmap = Bitmap.createBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
+
+        // Calculate scale factors to convert UI canvas coordinates to output bitmap coordinates
+        val scaleX = outputWidth.toFloat() / uiCanvasWidth.toFloat()
+        val scaleY = outputHeight.toFloat() / uiCanvasHeight.toFloat()
 
         // 1. Draw all paths first (user painting goes behind)
         editorObjects.forEach { obj ->
@@ -157,23 +164,27 @@ class EditorViewModel(
                 is EditorObject.BrushPath -> {
                     val paint = Paint().apply {
                         color = obj.brushConfiguration.color.toArgb()
-                        strokeWidth = obj.brushConfiguration.thickness
+                        // Scale stroke width proportionally
+                        strokeWidth = obj.brushConfiguration.thickness * scaleX
                         style = Paint.Style.STROKE
                         strokeCap = Paint.Cap.ROUND
                         strokeJoin = Paint.Join.ROUND
                         isAntiAlias = true
                     }
 
-                    // Convert Compose Path to Android Path
+                    // Scale and draw the path
+                    canvas.save()
+                    canvas.scale(scaleX, scaleY)
                     val androidPath = obj.path.asAndroidPath()
                     canvas.drawPath(androidPath, paint)
+                    canvas.restore()
                 }
             }
         }
 
         // 2. Draw background on top (drawing template goes on top)
         val backgroundDrawable = ContextCompat.getDrawable(applicationContext, drawableId)
-        val backgroundBitmap = backgroundDrawable?.toBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val backgroundBitmap = backgroundDrawable?.toBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
 
         if (backgroundBitmap != null) {
             canvas.drawBitmap(backgroundBitmap, 0f, 0f, null)
@@ -190,10 +201,13 @@ class EditorViewModel(
             isSaving.value = true
 
             try {
-                // Render bitmap programmatically from canvas data
+                // Render bitmap with standard 4:5 aspect ratio dimensions (1200×1500)
+                // UI canvas dimensions are used to calculate scale factor for paths
                 val bitmap = renderCanvasToBitmap(
-                    width = canvasWidth,
-                    height = canvasHeight,
+                    uiCanvasWidth = canvasWidth,
+                    uiCanvasHeight = canvasHeight,
+                    outputWidth = AspectRatioConstants.CANVAS_WIDTH_STANDARD,
+                    outputHeight = AspectRatioConstants.CANVAS_HEIGHT_STANDARD,
                     drawableId = drawing.sourceId,
                     editorObjects = uiState.value.drawingObjects
                 )

@@ -42,7 +42,7 @@ fun PaintCreator(
             modifier = Modifier.fillMaxSize(),
             painter = painterResource(id = editorViewModel.drawing.sourceId),
             contentDescription = editorViewModel.drawing.name,
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Fit
         )
     }
 }

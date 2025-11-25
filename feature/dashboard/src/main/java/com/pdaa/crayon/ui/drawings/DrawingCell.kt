@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.asUiModel
@@ -137,7 +138,7 @@ fun DrawingCell(
             )
             .clip(shape = roundedCornersShape)
             .background(MaterialTheme.colorScheme.onPrimary)
-            .aspectRatio(1f)
+            .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
             .clickable { onDrawingClicked(drawingUI) }
 
     ) {
