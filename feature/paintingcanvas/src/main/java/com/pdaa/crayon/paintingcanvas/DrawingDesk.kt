@@ -2,7 +2,9 @@ package com.pdaa.crayon.paintingcanvas
 
 
 import android.os.Build
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.scrollable
@@ -16,8 +18,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeGestures
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -31,11 +37,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.rememberLottieComposition
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.paintingcanvas.colorPalete.ColorPaletteFloatingActBut
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
@@ -130,11 +142,22 @@ fun DrawingDesk(
                             canvasHeight = bounds.height.toInt()
                         )
                     }
-                }
+                },
+                isSaving = viewModel.isSaving.collectAsState().value,
+                showSuccessAnimation = viewModel.showSuccessAnimation.collectAsState().value
             )
 
         }
 
+        // Success animation overlay
+        if (viewModel.showSuccessAnimation.collectAsState().value) {
+            SuccessAnimationOverlay()
+        }
+
+        // Error overlay
+        viewModel.saveError.collectAsState().value?.let { errorMessage ->
+            ErrorOverlay(message = errorMessage)
+        }
     }
 
 
@@ -170,6 +193,54 @@ fun DrawingDesk(
     }
 
 
+}
+
+@Composable
+private fun SuccessAnimationOverlay() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.3f))
+            .clickable(enabled = false) { }, // Block interaction
+        contentAlignment = Alignment.Center
+    ) {
+        LottieAnimation(
+            composition = rememberLottieComposition(
+                LottieCompositionSpec.RawRes(R.raw.save_success)
+            ).value,
+            iterations = 1,
+            modifier = Modifier.size(300.dp)
+        )
+    }
+}
+
+@Composable
+private fun ErrorOverlay(message: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 80.dp),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.errorContainer,
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = message,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onErrorContainer
+                )
+            }
+        }
+    }
 }
 
 @Preview

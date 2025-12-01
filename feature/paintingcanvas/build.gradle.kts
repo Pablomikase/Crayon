@@ -10,6 +10,9 @@ dependencies {
     implementation(project(":domain:painting"))
     implementation(project(":domain:drawing"))
 
+    // Lottie for animations
+    implementation(libs.lottie.compose)
+
     // Testing dependencies
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

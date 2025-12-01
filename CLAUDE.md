@@ -14,6 +14,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Unidirectional Data Flow** with MVVM pattern
 - **Dependency Inversion** - Modules depend on abstractions, not implementations
 
+### Target Audience
+
+**Crayon is designed for children** who may not yet be able to read. The app prioritizes:
+- **Visual feedback** over text-based messages
+- **Intuitive interactions** that don't require reading instructions
+- **Playful animations** that provide clear cause-and-effect feedback
+- **Emoji-first communication** for universal understanding
+
+All UX decisions should consider this audience and avoid relying on text comprehension.
+
 ## Build System
 
 The project uses **Gradle with Kotlin DSL** and **custom convention plugins** for standardized configuration across modules.
@@ -445,6 +455,17 @@ Configured to include:
 - Instrumented test coverage
 - Coverage from all modules
 
+### Animation Testing
+
+**Manual Testing Checklist:**
+- [ ] Lottie animation displays correctly on save success
+- [ ] Lottie auto-dismisses after 2.5 seconds
+- [ ] Save button shows all animation states (scale, rotation, color, icon change)
+- [ ] Error overlay displays with emoji and auto-dismisses after 3 seconds
+- [ ] Cannot tap save button multiple times during save (button disabled)
+- [ ] Animations perform smoothly on API 24 (minSdk) devices
+- [ ] No memory leaks from Lottie animations
+
 ---
 
 ## Key Technologies
@@ -462,6 +483,58 @@ Configured to include:
 | **Animations** | Lottie |
 | **Build** | Gradle Kotlin DSL, Convention Plugins |
 | **State Persistence** | rememberSaveable (with serializable types only) |
+
+---
+
+## Visual Feedback Patterns for Kids
+
+### Success Feedback Pattern
+
+When an action succeeds (e.g., saving a drawing), use:
+
+1. **Lottie Animation Overlay**
+   - Full-screen semi-transparent overlay (30% black background)
+   - Centered celebration animation (300dp)
+   - Auto-dismisses after 2.5 seconds
+   - Blocks interaction during animation
+
+2. **Button Animation**
+   - Scale spring animation (MediumBouncy)
+   - Color transition: Gray → Action color → Success green
+   - Icon change on success (e.g., Save → Check)
+   - 360° rotation on success
+
+**Example:** SavePaintButton in `feature/paintingcanvas`
+
+### Error Feedback Pattern
+
+When an error occurs:
+
+1. **Emoji-First Message**
+   - Large emoji (32sp or 24sp): 😢, 😕, or context-appropriate
+   - Minimal text: "Oops!" or similar single word
+   - Bright error container color
+   - Top-center position (doesn't cover action buttons)
+   - Auto-dismisses after 3 seconds
+
+**Example:** Save error in DrawingDesk
+
+### Button State Patterns
+
+Interactive buttons should show clear visual states:
+- **Default:** Gray, standard size
+- **Active/Pressed:** Slightly smaller (0.9x scale)
+- **Processing:** Orange/amber color, pulsing or rotating
+- **Success:** Green, larger (1.3x scale), checkmark icon
+- **Disabled:** Reduced opacity, no interaction
+
+### Animation Guidelines
+
+- **Duration:** 2-3 seconds max for overlays, 300-600ms for button states
+- **Easing:** Spring animations for playful feel (MediumBouncy damping)
+- **Iteration:** Lottie animations play once, no loops
+- **Auto-dismiss:** All feedback auto-dismisses, no manual close buttons
+- **Interaction blocking:** Full-screen overlays prevent accidental taps
 
 ---
 

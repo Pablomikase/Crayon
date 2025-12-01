@@ -38,7 +38,10 @@
       "Bash(git log:*)",
       "Bash(git ls-tree:*)",
       "Bash(mkdir:*)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(cat:*)",
+      "WebFetch(domain:lottiefiles.com)",
+      "Bash(curl:*)"
     ],
     "deny": [],
     "ask": []

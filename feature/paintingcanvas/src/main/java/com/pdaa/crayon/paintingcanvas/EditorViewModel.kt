@@ -6,7 +6,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.Log
 import android.view.MotionEvent
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
@@ -23,6 +22,7 @@ import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorState
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -40,8 +40,11 @@ class EditorViewModel(
 
     val uiState = MutableStateFlow(EditorState())
     val bottomBarState = MutableStateFlow(true)
-    val canvasActivitySnackBarState = MutableStateFlow(SnackbarHostState())
     val isSaving = MutableStateFlow(false)
+
+    // Animation trigger states
+    val showSuccessAnimation = MutableStateFlow(false)
+    val saveError = MutableStateFlow<String?>(null)
 
     fun handleEvent(contentEvent: EditorEvent) {
         when (contentEvent) {
@@ -273,15 +276,19 @@ class EditorViewModel(
                                 aspectRatio = aspectRatio
                             )
                         )
-                        canvasActivitySnackBarState.value.showSnackbar(
-                            applicationContext.getString(R.string.feedback_successful_saved_paint)
-                        )
+                        showSuccessAnimation.value = true
+                        viewModelScope.launch {
+                            delay(2500) // Animation duration
+                            showSuccessAnimation.value = false
+                        }
                     }
 
                     is SavingImageResult.Error -> {
-                        canvasActivitySnackBarState.value.showSnackbar(
-                            applicationContext.getString(R.string.feedback_error_when_saving_paint)
-                        )
+                        saveError.value = "😢 Oops!"
+                        viewModelScope.launch {
+                            delay(3000)
+                            saveError.value = null
+                        }
                     }
                 }
 
@@ -290,9 +297,11 @@ class EditorViewModel(
 
             } catch (e: Exception) {
                 Log.e(TAG, "Error saving paint", e)
-                canvasActivitySnackBarState.value.showSnackbar(
-                    applicationContext.getString(R.string.feedback_error_when_saving_paint)
-                )
+                saveError.value = "😢 Oops!"
+                viewModelScope.launch {
+                    delay(3000)
+                    saveError.value = null
+                }
             } finally {
                 isSaving.value = false
             }
