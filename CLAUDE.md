@@ -70,10 +70,14 @@ Crayon/
 │   └── CrayonApp.kt                  # Application class with DI setup
 │
 ├── feature/                          # Feature modules (UI + Presentation logic)
-│   ├── dashboard/                    # Dashboard feature
+│   ├── dashboard/                    # Dashboard feature with bottom navigation
 │   │   ├── ui/
-│   │   │   ├── Dashboard.kt
-│   │   │   ├── DashboardViewModel.kt
+│   │   │   ├── Dashboard.kt          # Main dashboard with Scaffold
+│   │   │   ├── DashboardViewModel.kt # Dashboard state management
+│   │   │   ├── bottomBarNavigation/  # Bottom navigation components
+│   │   │   │   └── DashboardBottomNavigation.kt
+│   │   │   ├── drawings/             # Drawings catalog view
+│   │   │   │   └── DrawingsCatalog.kt
 │   │   │   └── stateEntities/        # UI state models
 │   │   └── build.gradle.kts          # Uses: pdaa.android.feature
 │   │
@@ -89,9 +93,23 @@ Crayon/
 │   │   ├── paintcreator/             # Drawing components
 │   │   └── build.gradle.kts          # Uses: pdaa.android.feature
 │   │
+│   ├── paintings/                    # Paintings gallery feature
+│   │   ├── PaintingsScreen.kt        # Main paintings list screen
+│   │   ├── PaintingsViewModel.kt     # Paintings state management
+│   │   ├── PaintingCard.kt           # Individual painting card component
+│   │   ├── CategoryHeader.kt         # Expandable category headers
+│   │   └── build.gradle.kts          # Uses: pdaa.android.feature
+│   │
+│   ├── paintingdetail/               # Painting detail view feature
+│   │   ├── PaintingDetailScreen.kt   # Full-screen painting view
+│   │   ├── PaintingDetailViewModel.kt # Detail state management
+│   │   └── build.gradle.kts          # Uses: pdaa.android.feature
+│   │
 │   └── common/                       # Shared UI components
 │       ├── theme/
-│       └── components/
+│       ├── components/
+│       └── utils/                    # Shared utilities
+│           └── AspectRatioConstants.kt
 │
 ├── domain/                           # Domain layer (business logic)
 │   ├── painting/                     # Painting domain
@@ -186,15 +204,18 @@ class PaintingLocalRepository(
 **Purpose**: UI and presentation logic for specific features
 
 **Modules**:
-- `:feature:dashboard` - Main gallery interface
-- `:feature:paintingcanvas` - Drawing canvas
-- `:feature:common` - Shared UI components
+- `:feature:dashboard` - Main dashboard with bottom navigation, displays drawings and paintings
+- `:feature:paintingcanvas` - Drawing canvas for creating and editing artwork
+- `:feature:paintings` - Gallery view of completed paintings organized by categories
+- `:feature:paintingdetail` - Full-screen detail view of individual paintings
+- `:feature:common` - Shared UI components, theme, and utilities
 
 **Key Characteristics**:
 - Uses convention plugin: `pdaa.android.feature`
 - Contains Composables and ViewModels
 - Depends on domain modules for contracts
 - Uses Koin for ViewModel injection
+- Each feature is independently navigable
 
 **Example Structure**:
 ```kotlin
@@ -203,7 +224,15 @@ class PaintingLocalRepository(
 fun CanvasScreen(
     drawing: Drawing,
     onNavigateBack: () -> Unit,
-    editorViewModel: EditorViewModel = koinViewModel()
+    editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }
+) { /* ... */ }
+
+// feature/paintingdetail/PaintingDetailScreen.kt
+@Composable
+fun PaintingDetailScreen(
+    paintingId: String,
+    onNavigateBack: () -> Unit,
+    viewModel: PaintingDetailViewModel = koinViewModel { parametersOf(paintingId) }
 ) { /* ... */ }
 ```
 
@@ -312,32 +341,68 @@ class CrayonApp : Application() {
 
 ```kotlin
 NavHost(navController, startDestination = "dashboard") {
+    // Main dashboard with bottom navigation
     composable("dashboard") {
+        val selectedDrawingIndex = rememberSaveable { mutableIntStateOf(0) }
+
         Dashboard(
-            onNavigateToDrawingDesk = { index ->
-                navController.navigate("canvas/$index")
-            }
+            onNavigateToDrawingDesk = {
+                navController.navigate("canvas/${selectedDrawingIndex.intValue}")
+            },
+            onNavigateToPaintingDetail = { paintingId ->
+                navController.navigate("painting/$paintingId")
+            },
+            selectedDrawingIndex = selectedDrawingIndex,
+            dashboardViewModel = dashboardViewModel
         )
     }
 
+    // Drawing canvas screen
     composable(
         route = "canvas/{drawingIndex}",
-        arguments = listOf(navArgument("drawingIndex") { type = NavType.IntType })
+        arguments = listOf(navArgument("drawingIndex") {
+            type = NavType.IntType
+            defaultValue = 0
+        })
     ) { backStackEntry ->
-        val index = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
-        val drawing = cataloge[index]
+        val drawingIndex = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
+        val drawings = dashboardViewModel.drawingList.collectAsState().value.data
+        val drawing = drawings.getOrNull(drawingIndex)
 
-        CanvasScreen(
-            drawing = drawing,
+        drawing?.let {
+            CanvasScreen(
+                drawing = it.asDrawing(),
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+    }
+
+    // Painting detail screen
+    composable(
+        route = "painting/{paintingId}",
+        arguments = listOf(navArgument("paintingId") {
+            type = NavType.StringType
+        })
+    ) { backStackEntry ->
+        val paintingId = backStackEntry.arguments?.getString("paintingId") ?: ""
+
+        PaintingDetailScreen(
+            paintingId = paintingId,
             onNavigateBack = { navController.popBackStack() }
         )
     }
 }
 ```
 
-**Destinations**:
-- `dashboard` - Main screen (gallery)
-- `canvas/{drawingIndex}` - Drawing canvas with argument
+**Navigation Graph**:
+- `dashboard` - Main screen with bottom navigation (Drawings/Paintings tabs)
+- `canvas/{drawingIndex}` - Drawing canvas for creating artwork (Int parameter)
+- `painting/{paintingId}` - Full-screen view of a completed painting (String parameter)
+
+**Navigation Pattern**:
+- Dashboard → Canvas (to create/edit drawings)
+- Dashboard → Painting Detail (to view completed paintings)
+- Both Canvas and Painting Detail can navigate back to Dashboard
 
 ---
 
@@ -392,10 +457,11 @@ Configured to include:
 | **DI** | Koin |
 | **Database** | Room (with Flow, suspend) |
 | **Async** | Kotlin Coroutines, Flow |
-| **Image Loading** | Glide |
+| **Image Loading** | Coil (AsyncImage for paintings), Glide |
 | **Analytics** | Firebase Analytics, Crashlytics |
 | **Animations** | Lottie |
 | **Build** | Gradle Kotlin DSL, Convention Plugins |
+| **State Persistence** | rememberSaveable (with serializable types only) |
 
 ---
 
@@ -483,6 +549,34 @@ uiState.value = uiState.value.copy(
 )
 ```
 
+### UI State Patterns
+
+The app uses sealed classes and data classes for representing different UI states:
+
+**Loading/Error/Success Pattern**:
+```kotlin
+// Paintings detail screen state
+sealed class PaintingDetailState {
+    data object Loading : PaintingDetailState()
+    data class Success(val painting: PaintingUI) : PaintingDetailState()
+    data class Error(val message: String) : PaintingDetailState()
+}
+```
+
+**Data/Loading/Error Pattern**:
+```kotlin
+// Drawings list state
+data class DrawingListState(
+    val data: List<DrawingUI> = listOf(),
+    val error: String = "",
+    val isLoading: Boolean = false
+)
+```
+
+**When to use each**:
+- Use **sealed classes** when states are mutually exclusive (Loading OR Success OR Error)
+- Use **data classes with flags** when you need combinations (data + loading, data + error)
+
 ---
 
 ## Important Notes
@@ -500,6 +594,31 @@ uiState.value = uiState.value.copy(
 - Keep business logic in ViewModels, not in Composables
 - Depend on interfaces (e.g., `PaintingDataSource`), not implementations
 
+### Dashboard and Bottom Navigation
+
+The Dashboard uses a bottom navigation bar to switch between different views:
+
+**Components**:
+- `Dashboard.kt` - Main container with Scaffold and bottom navigation
+- `DashboardBottomNavigation.kt` - Bottom navigation bar component
+- `BottomNavigationBarItem` - Data class for navigation items
+- `DestinationNames` - Enum defining destinations (DRAWINGS, PAINTINGS, SETTINGS)
+
+**State Management**:
+```kotlin
+// ✅ CORRECT - Save only serializable enum
+var selectedScreenName by rememberSaveable { mutableStateOf(DestinationNames.DRAWINGS) }
+val selectedScreen = DashboardViewModel.SCREENS.first { it.name == selectedScreenName }
+
+// ❌ WRONG - Cannot save complex object with rememberSaveable
+var selectedScreen by rememberSaveable { mutableStateOf(DashboardViewModel.SCREENS.first()) }
+```
+
+**Navigation Items**:
+- DRAWINGS - Shows the drawing templates catalog
+- PAINTINGS - Shows the completed paintings gallery
+- SETTINGS - (Future) App settings
+
 ### Canvas System
 
 The canvas uses:
@@ -509,6 +628,64 @@ The canvas uses:
 - `EditorTool` - Tool configurations (brush, eraser, etc.)
 
 All canvas state updates use the `copy()` pattern for immutability.
+
+### Paintings Gallery System
+
+The paintings gallery displays completed artwork:
+- `PaintingsScreen.kt` - Main screen with paintings organized by categories
+- `PaintingCard.kt` - Individual painting card with image and metadata
+- `CategoryHeader.kt` - Expandable/collapsible category headers
+- `PaintingsViewModel` - Manages paintings state from database
+- `AspectRatioConstants` - Defines consistent painting dimensions
+
+**Features**:
+- Categorized view of paintings (by drawing type)
+- Expandable categories with smooth animations
+- Tap to view full-screen detail
+- Images loaded with Coil AsyncImage
+
+---
+
+## Code Quality Guidelines
+
+### Dependency and Import Management
+
+**IMPORTANT**: Always verify and clean up unused dependencies and imports in every file.
+
+**Before committing code**:
+1. ✅ Remove all unused imports from Kotlin files
+2. ✅ Verify that all imported classes are actually used in the file
+3. ✅ Check that module dependencies in `build.gradle.kts` are necessary
+4. ✅ Use IDE's "Optimize Imports" feature regularly
+5. ✅ Remove commented-out imports
+
+**Examples**:
+```kotlin
+// ❌ BAD - Unused imports
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.flow.Flow
+
+@Composable
+fun MyScreen() {
+    Text("Hello") // Only Text is used
+}
+
+// ✅ GOOD - Only necessary imports
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun MyScreen() {
+    Text("Hello")
+}
+```
+
+**Module Dependencies**:
+- Only add dependencies that are actively used in the module
+- If removing code, check if any dependencies can be removed
+- Prefer `implementation` over `api` unless exposing transitive dependencies
 
 ---
 
@@ -520,6 +697,8 @@ All canvas state updates use the `copy()` pattern for immutability.
 4. ❌ Don't access Room database on main thread
 5. ❌ Don't create circular module dependencies
 6. ❌ Don't mix Spanish and English in code/comments
+7. ❌ Don't leave unused imports in files - clean them up
+8. ❌ Don't use `rememberSaveable` with non-serializable objects - use primitive types or enums
 
 ---
 
@@ -532,4 +711,4 @@ All canvas state updates use the `copy()` pattern for immutability.
 
 ---
 
-**Last Updated**: After migration to Single Activity Architecture and paintingcanvas module creation
+**Last Updated**: December 2025 - Added paintings gallery, painting detail views, bottom navigation in dashboard, and dependency management guidelines
