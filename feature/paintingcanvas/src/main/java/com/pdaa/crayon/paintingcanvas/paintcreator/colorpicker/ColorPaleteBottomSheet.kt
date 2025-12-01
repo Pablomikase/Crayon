@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.utils.ColorPaletteCategory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -26,7 +27,11 @@ fun ToolConfiguratorBottomSheet(
     onHideBottomSheet: () -> Unit,
     onColorSelected: (color: Color) -> Unit,
     onThicknessSelected: (thicknessSelected: Float) -> Unit,
-    thicknessSliderPosition: Float
+    thicknessSliderPosition: Float,
+    // New parameters for color palette system
+    colorPalettes: List<ColorPaletteCategory>,
+    currentColor: Color,
+    onToggleColorCategory: (Int) -> Unit
 ) {
     ModalBottomSheet(
         onDismissRequest = { onDismissRequest() },
@@ -37,6 +42,8 @@ fun ToolConfiguratorBottomSheet(
             when (drawingConfigurationOption) {
                 DrawingConfigurationOption.COLOR -> ColorPicker(
                     modifier = Modifier.padding(bottom = 50.dp),
+                    colorPalettes = colorPalettes,
+                    currentColor = currentColor,
                     onColorSelected = {
                         onColorSelected(it)
                         closeBottomSheet(
@@ -44,7 +51,8 @@ fun ToolConfiguratorBottomSheet(
                             sheetState = sheetState,
                             onHideBottomSheet = onHideBottomSheet
                         )
-                    }
+                    },
+                    onToggleCategory = onToggleColorCategory
                 )
 
                 DrawingConfigurationOption.THICKNESS -> ColorThicknessSlider(

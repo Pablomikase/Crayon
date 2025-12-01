@@ -1,0 +1,8 @@
+<resources>
+    <!-- Color Category Names -->
+    <string name="color_category_basic">Básicos</string>
+    <string name="color_category_pastels">Pasteles</string>
+    <string name="color_category_earth">Tierra</string>
+    <string name="color_category_bright">Vibrantes</string>
+    <string name="color_category_grayscale">Grises</string>
+</resources>

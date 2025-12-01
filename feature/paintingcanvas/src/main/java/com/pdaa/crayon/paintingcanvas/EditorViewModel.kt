@@ -141,6 +141,22 @@ class EditorViewModel(
                     )
                 )
             }
+
+            is EditorEvent.ToggleColorCategory -> {
+                val updatedPalettes = uiState.value.colorPalettes.mapIndexed { index, palette ->
+                    if (index == contentEvent.categoryIndex) {
+                        // Toggle this category
+                        palette.copy(isExpanded = !palette.isExpanded)
+                    } else {
+                        // Accordion behavior: collapse other categories
+                        palette.copy(isExpanded = false)
+                    }
+                }
+
+                uiState.value = uiState.value.copy(
+                    colorPalettes = updatedPalettes
+                )
+            }
         }
     }
 

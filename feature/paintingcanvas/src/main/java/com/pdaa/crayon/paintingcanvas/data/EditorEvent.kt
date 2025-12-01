@@ -30,4 +30,12 @@ sealed class EditorEvent {
     class UpdateToolThickness(
         val thickness: Float
     ): EditorEvent()
+
+    /**
+     * Toggle expansion state of a color category
+     * @param categoryIndex Index of the category in the colorPalettes list
+     */
+    class ToggleColorCategory(
+        val categoryIndex: Int
+    ) : EditorEvent()
 }

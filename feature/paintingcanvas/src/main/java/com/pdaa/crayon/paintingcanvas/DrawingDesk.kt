@@ -140,6 +140,8 @@ fun DrawingDesk(
 
 
     if (showBottomSheet) {
+        val uiState = viewModel.uiState.collectAsState().value
+
         ToolConfiguratorBottomSheet(
             drawingConfigurationOption = toolConfigurationParameter,
             onDismissRequest = { showBottomSheet = false },
@@ -157,7 +159,13 @@ fun DrawingDesk(
                 )
                 sliderPosition = it
             },
-            thicknessSliderPosition = sliderPosition
+            thicknessSliderPosition = sliderPosition,
+            // New parameters for color palette system
+            colorPalettes = uiState.colorPalettes,
+            currentColor = uiState.brushConfiguration.color,
+            onToggleColorCategory = { categoryIndex ->
+                viewModel.handleEvent(EditorEvent.ToggleColorCategory(categoryIndex))
+            }
         )
     }
 

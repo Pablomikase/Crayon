@@ -1,85 +1,145 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.common.utils.DefaultColors.colors
+import com.pdaa.crayon.common.utils.ColorPaletteCategory
 
 @Composable
 fun ColorPicker(
     modifier: Modifier = Modifier,
-    onColorSelected: (color: Color) -> Unit,
+    colorPalettes: List<ColorPaletteCategory>,
+    currentColor: Color,
+    onColorSelected: (Color) -> Unit,
+    onToggleCategory: (Int) -> Unit,
 ) {
+    LazyColumn(
+        modifier = modifier
+            .fillMaxWidth()
+            .fillMaxHeight(0.6f),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    ) {
+        items(
+            items = colorPalettes,
+            key = { it.category }
+        ) { palette ->
+            ColorCategoryItem(
+                category = palette,
+                currentColor = currentColor,
+                onColorSelected = onColorSelected,
+                onToggleCategory = { onToggleCategory(colorPalettes.indexOf(palette)) }
+            )
+        }
+    }
+}
 
-    Box(modifier = modifier
-        .fillMaxWidth()
-        .fillMaxHeight(0.5f)
+@Composable
+private fun ColorCategoryItem(
+    category: ColorPaletteCategory,
+    currentColor: Color,
+    onColorSelected: (Color) -> Unit,
+    onToggleCategory: () -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        // Category header
+        ColorCategoryHeader(
+            category = category.category,
+            colorCount = category.colors.size,
+            isExpanded = category.isExpanded,
+            onToggle = onToggleCategory
+        )
 
-    ){
-        LazyHorizontalStaggeredGrid(rows = StaggeredGridCells.Fixed(3)){
-
-            items(colors){
-                SingleColor(modifier = Modifier, color = it, onColorSelected = onColorSelected)
+        // Color grid (only shown when expanded)
+        if (category.isExpanded) {
+            LazyHorizontalStaggeredGrid(
+                rows = StaggeredGridCells.Fixed(4),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(340.dp),
+                horizontalItemSpacing = 6.dp,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                items(category.colors) { color ->
+                    SingleColor(
+                        modifier = Modifier,
+                        color = color,
+                        isSelected = color == currentColor,
+                        onColorSelected = onColorSelected
+                    )
+                }
             }
         }
     }
-
-
-    
 }
 
 @Composable
 fun SingleColor(
     modifier: Modifier,
-    color:Color,
-    onColorSelected: (color: Color) -> Unit
+    color: Color,
+    isSelected: Boolean,
+    onColorSelected: (Color) -> Unit
 ) {
-    val colorsShape = RoundedCornerShape(8.dp)
-    Box(modifier = modifier
-        .padding(8.dp)
-        .background(
-            color = color,
-            shape = colorsShape
-        )
-        .size(100.dp)
-        .border(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.onSurface,
-            shape = colorsShape
-        )
-        .clickable(
-            onClick = {
-                onColorSelected(color)
-                Log.i(TAG, "Color $color seleccionado")
-            }
-        )
-    )
+    val colorShape = RoundedCornerShape(8.dp)
+    Box(
+        modifier = modifier
+            .size(80.dp)
+            .clip(colorShape)
+            .background(color = color)
+            .border(
+                width = if (isSelected) 3.dp else 1.dp,
+                color = if (isSelected)
+                    MaterialTheme.colorScheme.primary
+                else
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                shape = colorShape
+            )
+            .clickable(onClick = { onColorSelected(color) }),
+        contentAlignment = Alignment.Center
+    ) {
+        // Show checkmark on selected color
+        if (isSelected) {
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = "Selected",
+                tint = if (color.luminance() > 0.5f) Color.Black else Color.White,
+                modifier = Modifier.size(32.dp)
+            )
+        }
+    }
 }
 
-
-@Preview
-@Composable
-fun ColorPickerPreview() {
-    ColorPicker(
-        modifier = Modifier,
-        onColorSelected = {}
-    )
+/**
+ * Extension function to calculate luminance for contrast
+ * Returns value between 0 (black) and 1 (white)
+ */
+private fun Color.luminance(): Float {
+    return (0.299f * red + 0.587f * green + 0.114f * blue)
 }
-
-private const val TAG = "Color Picker"
