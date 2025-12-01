@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -100,6 +101,11 @@ private fun ColorCategoryItem(
     }
 }
 
+/**
+ * Single color component with Material Expressive dynamic shapes
+ * - Not selected: CircleShape (neutral state)
+ * - Selected: RoundedCornerShape (prominent state)
+ */
 @Composable
 fun SingleColor(
     modifier: Modifier,
@@ -107,7 +113,13 @@ fun SingleColor(
     isSelected: Boolean,
     onColorSelected: (Color) -> Unit
 ) {
-    val colorShape = RoundedCornerShape(8.dp)
+    // Material Expressive: Dynamic shape based on selection state
+    val colorShape = if (isSelected) {
+        RoundedCornerShape(12.dp)  // Selected: Rounded square - more prominent
+    } else {
+        CircleShape  // Not selected: Circle - neutral and clean
+    }
+
     Box(
         modifier = modifier
             .size(80.dp)
@@ -128,7 +140,7 @@ fun SingleColor(
         if (isSelected) {
             Icon(
                 imageVector = Icons.Default.Check,
-                contentDescription = "Selected",
+                contentDescription = "Seleccionado",
                 tint = if (color.luminance() > 0.5f) Color.Black else Color.White,
                 modifier = Modifier.size(32.dp)
             )
