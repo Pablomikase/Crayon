@@ -43,7 +43,7 @@ class PaintingsViewModel(
                                 PaintingCategory(
                                     name = drawing.name,
                                     paintings = drawingPaintings,
-                                    isExpanded = index == 0 // First category expanded by default
+                                    isExpanded = index == 0  // Only first category expanded
                                 )
                             )
                         }
@@ -53,19 +53,15 @@ class PaintingsViewModel(
         }
     }
 
-    /**
-     * Toggles the expanded state of a category
-     * @param categoryName The name of the category to toggle
-     */
     fun toggleCategory(categoryName: String) {
-        val currentState = _paintingList.value
-        val updatedCategories = currentState.data.map { category ->
+        val currentCategories = _paintingList.value.data
+        val updatedCategories = currentCategories.map { category ->
             if (category.name == categoryName) {
                 category.copy(isExpanded = !category.isExpanded)
             } else {
                 category
             }
         }
-        _paintingList.value = currentState.copy(data = updatedCategories)
+        _paintingList.value = _paintingList.value.copy(data = updatedCategories)
     }
 }

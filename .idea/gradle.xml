@@ -32,6 +32,7 @@
             <option value="$PROJECT_DIR$/feature/common" />
             <option value="$PROJECT_DIR$/feature/dashboard" />
             <option value="$PROJECT_DIR$/feature/paintingcanvas" />
+            <option value="$PROJECT_DIR$/feature/paintingdetail" />
             <option value="$PROJECT_DIR$/feature/paintings" />
           </set>
         </option>

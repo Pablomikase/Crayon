@@ -8,7 +8,7 @@ import com.pdaa.crayon.database.migrations.DatabaseMigrations
 import com.pdaa.crayon.database.models.DrawingDB
 import com.pdaa.crayon.database.models.PaintingDB
 
-@Database(version = 3, entities = [PaintingDB::class, DrawingDB::class], exportSchema = false)
+@Database(version = 4, entities = [PaintingDB::class, DrawingDB::class], exportSchema = false)
 abstract class CrayonDataBase : RoomDatabase(){
 
     abstract fun crayonDAO(): CrayonDAO
@@ -26,7 +26,8 @@ fun getDataBase(context: Context): CrayonDataBase{
             )
                 .addMigrations(
                     DatabaseMigrations.MIGRATION_1_2,
-                    DatabaseMigrations.MIGRATION_2_3
+                    DatabaseMigrations.MIGRATION_2_3,
+                    DatabaseMigrations.MIGRATION_3_4
                 )
                 // ✅ REMOVED: .fallbackToDestructiveMigration(dropAllTables = true)
                 // User data is now preserved across updates!

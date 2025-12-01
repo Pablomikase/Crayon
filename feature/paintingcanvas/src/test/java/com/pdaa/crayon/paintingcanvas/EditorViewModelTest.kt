@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
+import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
@@ -40,6 +41,7 @@ class EditorViewModelTest {
     private lateinit var mockContext: Context
     private lateinit var mockRepository: PaintingDataSource
     private lateinit var mockMotionEvent: MotionEvent
+    private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
     private val testDrawing = Drawing(name = "Test Drawing", sourceId = 1)
 
     @Before
@@ -49,8 +51,17 @@ class EditorViewModelTest {
         mockContext = mockk(relaxed = true)
         mockRepository = mockk(relaxed = true)
         mockMotionEvent = mockk(relaxed = true)
+        mockCalculateAspectRatioUseCase = mockk(relaxed = true)
 
-        viewModel = EditorViewModel(mockContext, mockRepository, testDrawing)
+        // Mock the use case to return a default aspect ratio
+        every { mockCalculateAspectRatioUseCase.calculate(any(), any(), any()) } returns 0.8f
+
+        viewModel = EditorViewModel(
+            mockContext,
+            mockRepository,
+            testDrawing,
+            mockCalculateAspectRatioUseCase
+        )
     }
 
     @After
@@ -139,7 +150,12 @@ class EditorViewModelTest {
     @Test
     fun `uiState initial values are correct`() {
         // Given - Fresh viewModel
-        val freshViewModel = EditorViewModel(mockContext, mockRepository, testDrawing)
+        val freshViewModel = EditorViewModel(
+            mockContext,
+            mockRepository,
+            testDrawing,
+            mockCalculateAspectRatioUseCase
+        )
 
         // Then
         with(freshViewModel.uiState.value) {

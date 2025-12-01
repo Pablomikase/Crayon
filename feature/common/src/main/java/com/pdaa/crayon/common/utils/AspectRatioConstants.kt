@@ -17,6 +17,14 @@ object AspectRatioConstants {
      */
     const val PORTRAIT_4_5 = 4f / 5f  // = 0.8
 
+    // Additional predefined aspect ratios for dynamic staggered grid display
+    const val SQUARE_1_1 = 1.0f        // 1:1 Square (Instagram compatible)
+    const val PORTRAIT_3_4 = 0.75f     // 3:4 Portrait (classic photo)
+    const val LANDSCAPE_16_9 = 1.78f   // 16:9 Landscape (widescreen)
+    const val PORTRAIT_2_3 = 0.67f     // 2:3 Portrait (classic print)
+    const val LANDSCAPE_4_3 = 1.33f    // 4:3 Landscape (classic screen)
+    const val LANDSCAPE_3_2 = 1.5f     // 3:2 Landscape (DSLR photo)
+
     /**
      * Standard canvas width for rendering bitmaps.
      * Balances image quality with memory usage.

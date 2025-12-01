@@ -3,6 +3,7 @@ package com.pdaa.crayon.database.models
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.entity.PaintingUI
 
 @Entity(
@@ -27,6 +28,7 @@ data class PaintingDB(
     val parentId: String? = null,        // Parent painting ID (for versions)
     val width: Int,
     val height: Int,
+    val aspectRatio: Float? = null,      // Aspect ratio for staggered grid display
     val fileSize: Long = 0,              // For storage management
     val isLandscape: Boolean,
     val drawingName: String,
@@ -50,7 +52,8 @@ fun PaintingDB.asUIModel(): PaintingUI {
         drawingName = this.drawingName,
         path = this.fullImagePath,
         version = this.version,
-        createdAt = this.createdAt
+        createdAt = this.createdAt,
+        aspectRatio = this.aspectRatio ?: AspectRatioConstants.PORTRAIT_4_5
     )
 }
 
@@ -63,6 +66,7 @@ fun PaintingUI.asDBModel(): PaintingDB {
         fullImagePath = this.path,
         width = this.width,
         height = this.height,
+        aspectRatio = this.aspectRatio,
         isLandscape = this.isLandscape,
         drawingName = this.drawingName,
         createdAt = this.createdAt,

@@ -11,7 +11,8 @@ data class PaintingUI(
     val drawingName: String,
     val path: String,                  // Full image path
     val version: Int = 1,              // Version number
-    val createdAt: Long = System.currentTimeMillis()  // Timestamp
+    val createdAt: Long = System.currentTimeMillis(),  // Timestamp
+    val aspectRatio: Float = 0.8f      // Aspect ratio for display (default 4:5 portrait)
 )
 
 

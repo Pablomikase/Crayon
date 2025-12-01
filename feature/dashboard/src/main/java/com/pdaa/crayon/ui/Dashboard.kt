@@ -10,7 +10,7 @@ import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.pdaa.crayon.common.theme.CrayonTheme
@@ -22,6 +22,7 @@ import com.pdaa.crayon.paintings.PaintingsScreen
 fun Dashboard(
     modifier: Modifier = Modifier,
     onNavigateToDrawingDesk: () -> Unit,
+    onNavigateToPaintingDetail: (String) -> Unit = {},
     selectedDrawingIndex: MutableIntState,
     dashboardViewModel : DashboardViewModel
 ) {
@@ -29,7 +30,8 @@ fun Dashboard(
 
     val drawingsListState by dashboardViewModel.drawingList.collectAsState()
 
-    var selectedScreen by remember { mutableStateOf(DashboardViewModel.SCREENS.first()) }
+    var selectedScreenName by rememberSaveable { mutableStateOf(DestinationNames.DRAWINGS) }
+    val selectedScreen = DashboardViewModel.SCREENS.first { it.name == selectedScreenName }
 
     CrayonTheme {
         Scaffold(
@@ -38,7 +40,7 @@ fun Dashboard(
                     screens = DashboardViewModel.SCREENS,
                     selectedScreen = selectedScreen,
                     onSelectDestination = {
-                        selectedScreen = it
+                        selectedScreenName = it.name
                     }
 
                 )
@@ -63,7 +65,10 @@ fun Dashboard(
                     }
 
                     DestinationNames.PAINTINGS -> {
-                        PaintingsScreen(modifier = Modifier)
+                        PaintingsScreen(
+                            modifier = Modifier,
+                            onPaintingClick = onNavigateToPaintingDetail
+                        )
                     }
 
                     DestinationNames.SETTINGS -> {

@@ -100,4 +100,18 @@ object DatabaseMigrations {
             db.execSQL("ALTER TABLE painting_new RENAME TO painting")
         }
     }
+
+    /**
+     * Migration from version 3 to 4
+     * Adds aspectRatio field to painting table for dynamic staggered grid display
+     */
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Add aspectRatio column as nullable
+            db.execSQL("ALTER TABLE painting ADD COLUMN aspectRatio REAL")
+
+            // Set default 4:5 ratio (0.8) for existing paintings
+            db.execSQL("UPDATE painting SET aspectRatio = 0.8 WHERE aspectRatio IS NULL")
+        }
+    }
 }

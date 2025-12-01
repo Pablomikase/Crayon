@@ -69,8 +69,7 @@ class DashboardViewModel(
 data class BottomNavigationBarItem(
     val name: DestinationNames,
     val descriptionId: Int,
-    val iconId: Int,
-    var isSelected: Boolean = false
+    val iconId: Int
 )
 
 enum class DestinationNames {

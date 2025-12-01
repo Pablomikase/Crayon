@@ -37,7 +37,8 @@
       "Bash(./gradlew:*)",
       "Bash(git log:*)",
       "Bash(git ls-tree:*)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(tree:*)"
     ],
     "deny": [],
     "ask": []

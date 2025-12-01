@@ -21,6 +21,7 @@ import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorState
+import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -33,7 +34,8 @@ import java.util.UUID
 class EditorViewModel(
     private val applicationContext: Context,
     private val crayonDataSource: PaintingDataSource,
-    val drawing: Drawing
+    val drawing: Drawing,
+    private val calculateAspectRatioUseCase: CalculateAspectRatioUseCase
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(EditorState())
@@ -201,6 +203,17 @@ class EditorViewModel(
             isSaving.value = true
 
             try {
+                // Calculate aspect ratio from drawing strokes
+                val paths = uiState.value.drawingObjects
+                    .filterIsInstance<EditorObject.BrushPath>()
+                    .map { it.path }
+
+                val aspectRatio = calculateAspectRatioUseCase.calculate(
+                    paths = paths,
+                    canvasWidth = canvasWidth,
+                    canvasHeight = canvasHeight
+                )
+
                 // Render bitmap with standard 4:5 aspect ratio dimensions (1200×1500)
                 // UI canvas dimensions are used to calculate scale factor for paths
                 val bitmap = renderCanvasToBitmap(
@@ -240,7 +253,8 @@ class EditorViewModel(
                                 drawingName = drawing.name,
                                 path = paintingPath,
                                 version = 1,
-                                createdAt = timestamp
+                                createdAt = timestamp,
+                                aspectRatio = aspectRatio
                             )
                         )
                         canvasActivitySnackBarState.value.showSnackbar(

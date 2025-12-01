@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":feature:dashboard"))
     implementation(project(":feature:paintingcanvas"))
     implementation(project(":feature:paintings"))
+    implementation(project(":feature:paintingdetail"))
     implementation(project(":feature:common"))
 
     // Domain modules

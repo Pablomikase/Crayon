@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.pdaa.crayon.entity.asDrawing
 import com.pdaa.crayon.paintingcanvas.CanvasScreen
+import com.pdaa.crayon.paintingdetail.PaintingDetailScreen
 import com.pdaa.crayon.ui.Dashboard
 import com.pdaa.crayon.ui.DashboardViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -41,6 +42,9 @@ class MainActivity : ComponentActivity() {
                     Dashboard(
                         onNavigateToDrawingDesk = {
                             navController.navigate("canvas/${selectedDrawingIndex.intValue}")
+                        },
+                        onNavigateToPaintingDetail = { paintingId ->
+                            navController.navigate("painting/$paintingId")
                         },
                         selectedDrawingIndex = selectedDrawingIndex,
                         dashboardViewModel = dashboardViewModel
@@ -69,6 +73,24 @@ class MainActivity : ComponentActivity() {
                             }
                         )
                     }
+                }
+
+                composable(
+                    route = "painting/{paintingId}",
+                    arguments = listOf(
+                        navArgument("paintingId") {
+                            type = NavType.StringType
+                        }
+                    )
+                ) { backStackEntry ->
+                    val paintingId = backStackEntry.arguments?.getString("paintingId") ?: ""
+
+                    PaintingDetailScreen(
+                        paintingId = paintingId,
+                        onNavigateBack = {
+                            navController.popBackStack()
+                        }
+                    )
                 }
             }
         }

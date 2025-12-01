@@ -84,3 +84,45 @@ fun CategoryHeader(
         }
     }
 }
+
+/**
+ * Non-expandible header component for painting categories
+ * Used in staggered grid layout where categories are always visible
+ *
+ * @param categoryName Name of the category to display
+ * @param paintingCount Number of paintings in the category
+ */
+@Composable
+fun CategoryHeaderNonExpandible(
+    categoryName: String,
+    paintingCount: Int,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(12.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = categoryName,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = "($paintingCount)",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
