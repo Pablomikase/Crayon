@@ -1,30 +1,50 @@
 package com.pdaa.crayon.paintingdetail
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import java.io.File
@@ -60,6 +80,16 @@ fun PaintingDetailScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Navigate back"
+                        )
+                    }
+                },
+                actions = {
+                    // Delete button
+                    IconButton(onClick = { viewModel.showDeleteConfirmation() }) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Delete painting",
+                            tint = MaterialTheme.colorScheme.error
                         )
                     }
                 },
@@ -100,6 +130,189 @@ fun PaintingDetailScreen(
                         alignment = Alignment.Center
                     )
                 }
+            }
+        }
+
+        // Delete confirmation overlay
+        if (viewModel.showDeleteConfirmation.collectAsState().value) {
+            DeleteConfirmationOverlay(
+                onConfirm = {
+                    viewModel.deletePainting()
+                },
+                onCancel = {
+                    viewModel.hideDeleteConfirmation()
+                }
+            )
+        }
+
+        // Success feedback overlay
+        if (viewModel.deleteSuccess.collectAsState().value) {
+            DeleteSuccessOverlay(
+                onDismiss = onNavigateBack  // Navigate back after success
+            )
+        }
+
+        // Error feedback overlay
+        viewModel.deleteError.collectAsState().value?.let { errorMessage ->
+            DeleteErrorOverlay(message = errorMessage)
+        }
+    }
+}
+
+/**
+ * Delete confirmation overlay with trash can emoji and two action buttons
+ */
+@Composable
+private fun DeleteConfirmationOverlay(
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.5f))
+            .clickable { onCancel() }, // Tap outside to cancel
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 8.dp,
+            modifier = Modifier
+                .padding(32.dp)
+                .clickable(enabled = false) { } // Prevent clicks from propagating to background
+        ) {
+            Column(
+                modifier = Modifier.padding(32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                // Trash can emoji/icon
+                Text(
+                    text = "🗑️",
+                    fontSize = 80.sp
+                )
+
+                // Optional minimal text
+                Text(
+                    text = "¿Borrar?",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold
+                )
+
+                // Action buttons
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    // Cancel button (✗)
+                    Button(
+                        onClick = onCancel,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(64.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        ),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Text(
+                            text = "✗",
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    // Confirm button (✓)
+                    Button(
+                        onClick = onConfirm,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(64.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error
+                        ),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Text(
+                            text = "✓",
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Success overlay shown after painting is deleted
+ * Auto-navigates back after 1 second
+ */
+@Composable
+private fun DeleteSuccessOverlay(
+    onDismiss: () -> Unit
+) {
+    LaunchedEffect(Unit) {
+        delay(1000)  // Wait 1 second
+        onDismiss()  // Navigate back
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.3f))
+            .clickable(enabled = false) { },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "✓",
+            fontSize = 120.sp,
+            color = Color.Green,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .size(200.dp)
+                .background(
+                    Color.White.copy(alpha = 0.9f),
+                    shape = CircleShape
+                )
+                .wrapContentSize(Alignment.Center)
+        )
+    }
+}
+
+/**
+ * Error overlay shown if deletion fails
+ * Auto-dismisses after 3 seconds
+ */
+@Composable
+private fun DeleteErrorOverlay(
+    message: String
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 80.dp),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.errorContainer,
+            tonalElevation = 4.dp,
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = message,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onErrorContainer
+                )
             }
         }
     }

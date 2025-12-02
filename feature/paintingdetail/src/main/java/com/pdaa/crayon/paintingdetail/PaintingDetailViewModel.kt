@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.PaintingUI
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +27,17 @@ class PaintingDetailViewModel(
     )
     val paintingState: StateFlow<PaintingDetailState> = _paintingState.asStateFlow()
 
+    // Confirmation dialog state
+    private val _showDeleteConfirmation = MutableStateFlow(false)
+    val showDeleteConfirmation: StateFlow<Boolean> = _showDeleteConfirmation.asStateFlow()
+
+    // Delete result states (for feedback)
+    private val _deleteSuccess = MutableStateFlow(false)
+    val deleteSuccess: StateFlow<Boolean> = _deleteSuccess.asStateFlow()
+
+    private val _deleteError = MutableStateFlow<String?>(null)
+    val deleteError: StateFlow<String?> = _deleteError.asStateFlow()
+
     init {
         loadPainting()
     }
@@ -46,6 +58,45 @@ class PaintingDetailViewModel(
                 _paintingState.value = PaintingDetailState.Error(
                     e.localizedMessage ?: "Unknown error occurred"
                 )
+            }
+        }
+    }
+
+    /**
+     * Shows the delete confirmation dialog
+     */
+    fun showDeleteConfirmation() {
+        _showDeleteConfirmation.value = true
+    }
+
+    /**
+     * Hides the delete confirmation dialog
+     */
+    fun hideDeleteConfirmation() {
+        _showDeleteConfirmation.value = false
+    }
+
+    /**
+     * Deletes the painting after user confirmation
+     */
+    fun deletePainting() {
+        viewModelScope.launch {
+            try {
+                // Hide confirmation dialog first
+                _showDeleteConfirmation.value = false
+
+                // Perform deletion
+                paintingDataSource.deletePainting(paintingId)
+
+                // Show success feedback (overlay will handle navigation)
+                _deleteSuccess.value = true
+            } catch (e: Exception) {
+                // Show error feedback
+                _deleteError.value = "😢 Error al borrar"
+
+                // Auto-dismiss error after 3 seconds
+                delay(3000)
+                _deleteError.value = null
             }
         }
     }
