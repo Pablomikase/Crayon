@@ -17,6 +17,7 @@ import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorState
@@ -38,7 +39,14 @@ class EditorViewModel(
     private val calculateAspectRatioUseCase: CalculateAspectRatioUseCase
 ) : ViewModel() {
 
-    val uiState = MutableStateFlow(EditorState())
+    val uiState = MutableStateFlow(
+        EditorState(
+            brushConfiguration = BrushConfiguration(
+                color = getRandomBasicColor(),
+                thickness = 20f
+            )
+        )
+    )
     val bottomBarState = MutableStateFlow(true)
     val isSaving = MutableStateFlow(false)
 
@@ -65,12 +73,12 @@ class EditorViewModel(
             }
 
             is EditorEvent.Undo -> {
-                uiState.update {
-                    uiState.value.copy(
-                        drawingObjects = uiState.value
-                            .drawingObjects.toMutableList().apply {
-                                if (this.isNotEmpty()) this.removeAt(this.lastIndex)
-                            }.toList()
+                val objects = uiState.value.drawingObjects
+                if (objects.isNotEmpty()) {
+                    val removedObject = objects.last()
+                    uiState.value = uiState.value.copy(
+                        drawingObjects = objects.dropLast(1),
+                        redoStack = uiState.value.redoStack + removedObject
                     )
                 }
 
@@ -90,13 +98,21 @@ class EditorViewModel(
                                 contentEvent.event.y
                             )
                         }
+
+                        // Eraser = white color when in eraser mode
+                        val effectiveConfiguration = if (uiState.value.isEraserMode) {
+                            uiState.value.brushConfiguration.copy(color = androidx.compose.ui.graphics.Color.White)
+                        } else {
+                            uiState.value.brushConfiguration
+                        }
+
                         uiState.value = uiState.value.copy(
                             currentDrawingPath =
                             EditorObject.BrushPath(
                                 path,
-                                uiState.value
-                                    .brushConfiguration
-                            )
+                                effectiveConfiguration
+                            ),
+                            redoStack = listOf()  // Clear redo on new drawing
                         )
                     }
 
@@ -159,6 +175,21 @@ class EditorViewModel(
                 uiState.value = uiState.value.copy(
                     colorPalettes = updatedPalettes
                 )
+            }
+
+            is EditorEvent.Redo -> {
+                val redoStack = uiState.value.redoStack
+                if (redoStack.isNotEmpty()) {
+                    val objectToRestore = redoStack.last()
+                    uiState.value = uiState.value.copy(
+                        drawingObjects = uiState.value.drawingObjects + objectToRestore,
+                        redoStack = redoStack.dropLast(1)
+                    )
+                }
+            }
+
+            is EditorEvent.ToggleEraser -> {
+                uiState.value = uiState.value.copy(isEraserMode = contentEvent.isEnabled)
             }
         }
     }
@@ -338,6 +369,22 @@ class EditorViewModel(
             )
         } catch (e: Exception) {
             SavingImageResult.Error(e)
+        }
+    }
+
+    companion object {
+        private fun getRandomBasicColor(): androidx.compose.ui.graphics.Color {
+            val basicColors = listOf(
+                androidx.compose.ui.graphics.Color(0xFFE74C3C),  // Rojo vibrante
+                androidx.compose.ui.graphics.Color(0xFF3498DB),  // Azul cielo
+                androidx.compose.ui.graphics.Color(0xFF2ECC71),  // Verde esmeralda
+                androidx.compose.ui.graphics.Color(0xFFF39C12),  // Naranja cálido
+                androidx.compose.ui.graphics.Color(0xFF9B59B6),  // Morado amethyst
+                androidx.compose.ui.graphics.Color(0xFFE91E63),  // Rosa magenta
+                androidx.compose.ui.graphics.Color(0xFFFFEB3B),  // Amarillo brillante
+                androidx.compose.ui.graphics.Color(0xFF00BCD4),  // Cyan turquesa
+            )
+            return basicColors.random()
         }
     }
 

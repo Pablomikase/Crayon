@@ -7,10 +7,13 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Backspace
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LineWeight
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -48,7 +51,7 @@ fun SelectThicknessButton(
         modifier = modifier,
         onClick = { onClick() }) {
         Icon(
-            imageVector = Icons.Default.Edit,
+            imageVector = Icons.Default.LineWeight,
             contentDescription = stringResource(id = R.string.select_thickness_description_button),
             tint = Color.Gray
         )
@@ -112,6 +115,55 @@ fun SavePaintButton(
             else
                 Icons.Default.Save,
             contentDescription = null,
+            tint = iconColor
+        )
+    }
+}
+
+@Composable
+fun RedoButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    enabled: Boolean = true
+) {
+    IconButton(
+        modifier = modifier,
+        onClick = onClick,
+        enabled = enabled
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.Redo,
+            contentDescription = stringResource(R.string.redo_description_button),
+            tint = if (enabled) Color.Gray else Color.Gray.copy(alpha = 0.3f)
+        )
+    }
+}
+
+@Composable
+fun EraserButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    isActive: Boolean = false
+) {
+    val iconColor by animateColorAsState(
+        targetValue = if (isActive) MaterialTheme.colorScheme.primary else Color.Gray,
+        animationSpec = tween(300),
+        label = "eraser_color"
+    )
+
+    val scale by animateFloatAsState(
+        targetValue = if (isActive) 1.1f else 1.0f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        label = "eraser_scale"
+    )
+
+    IconButton(
+        modifier = modifier.scale(scale),
+        onClick = onClick
+    ) {
+        Icon(
+            imageVector = Icons.Default.Backspace,
+            contentDescription = stringResource(R.string.eraser_description_button),
             tint = iconColor
         )
     }

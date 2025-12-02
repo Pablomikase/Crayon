@@ -166,9 +166,4 @@ class EditorViewModelTest {
         }
     }
 
-    @Test
-    fun `canvasActivitySnackBarState is initialized`() {
-        // Then
-        assertNotNull(viewModel.canvasActivitySnackBarState.value)
-    }
 }

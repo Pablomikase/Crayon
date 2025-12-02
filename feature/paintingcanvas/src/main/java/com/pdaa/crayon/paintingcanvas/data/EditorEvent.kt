@@ -38,4 +38,10 @@ sealed class EditorEvent {
     class ToggleColorCategory(
         val categoryIndex: Int
     ) : EditorEvent()
+
+    object Redo : EditorEvent()
+
+    class ToggleEraser(
+        val isEnabled: Boolean
+    ) : EditorEvent()
 }

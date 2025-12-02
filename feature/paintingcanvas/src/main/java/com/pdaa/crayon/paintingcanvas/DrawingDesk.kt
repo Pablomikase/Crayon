@@ -19,8 +19,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,7 +54,10 @@ import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.paintingcanvas.colorPalete.ColorPaletteFloatingActBut
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
+import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ColorPickerFAB
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurationOption
+import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.EraserButton
+import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.RedoButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SavePaintButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SelectThicknessButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
@@ -71,7 +76,7 @@ fun DrawingDesk(
     val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }
     var toolConfigurationParameter by remember { mutableStateOf(DrawingConfigurationOption.COLOR) }
-    var sliderPosition by remember { mutableFloatStateOf(10f) }
+    var sliderPosition by remember { mutableFloatStateOf(20f) }
 
 
     Box(
@@ -105,48 +110,80 @@ fun DrawingDesk(
             handleEvent = viewModel::handleEvent
         )
 
-        val scrollState = ScrollableState { 0f }
+        val isToolbarVisible = viewModel.bottomBarState.collectAsState().value
+        val uiState = viewModel.uiState.collectAsState().value
 
-        if (viewModel.bottomBarState.collectAsState().value) Row(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .scrollable(
-                    state = scrollState,
-                    orientation = Orientation.Horizontal
-                ),
-            horizontalArrangement = Arrangement.SpaceAround
-        ) {
-            UndoButton(
-                onClick = { viewModel.handleEvent(EditorEvent.Undo) })
+        if (isToolbarVisible) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding())
+                    .padding(horizontal = 16.dp, vertical = 16.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Toolbar with tools
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(24.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shadowElevation = 3.dp
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            UndoButton(onClick = { viewModel.handleEvent(EditorEvent.Undo) })
 
-            SelectThicknessButton {
-                toolConfigurationParameter = DrawingConfigurationOption.THICKNESS
-                showBottomSheet = true
-            }
+                            RedoButton(
+                                onClick = { viewModel.handleEvent(EditorEvent.Redo) },
+                                enabled = uiState.redoStack.isNotEmpty()
+                            )
 
-            ColorPaletteFloatingActBut(
-                modifier = Modifier,
-                onClick = {
-                    toolConfigurationParameter = DrawingConfigurationOption.COLOR
-                    showBottomSheet = true
-                }
-            )
+                            EraserButton(
+                                onClick = { viewModel.handleEvent(EditorEvent.ToggleEraser(!uiState.isEraserMode)) },
+                                isActive = uiState.isEraserMode
+                            )
 
-            SavePaintButton(
-                modifier = Modifier,
-                onClick = {
-                    composableBounds?.let { bounds ->
-                        viewModel.savePaint(
-                            canvasWidth = bounds.width.toInt(),
-                            canvasHeight = bounds.height.toInt()
-                        )
+                            SelectThicknessButton {
+                                toolConfigurationParameter = DrawingConfigurationOption.THICKNESS
+                                showBottomSheet = true
+                            }
+
+                            SavePaintButton(
+                                modifier = Modifier,
+                                onClick = {
+                                    composableBounds?.let { bounds ->
+                                        viewModel.savePaint(
+                                            canvasWidth = bounds.width.toInt(),
+                                            canvasHeight = bounds.height.toInt()
+                                        )
+                                    }
+                                },
+                                isSaving = viewModel.isSaving.collectAsState().value,
+                                showSuccessAnimation = viewModel.showSuccessAnimation.collectAsState().value
+                            )
+                        }
                     }
-                },
-                isSaving = viewModel.isSaving.collectAsState().value,
-                showSuccessAnimation = viewModel.showSuccessAnimation.collectAsState().value
-            )
 
+                    // Color Picker FAB
+                    ColorPickerFAB(
+                        modifier = Modifier.padding(start = 8.dp),
+                        currentColor = uiState.brushConfiguration.color,
+                        onClick = {
+                            toolConfigurationParameter = DrawingConfigurationOption.COLOR
+                            showBottomSheet = true
+                        }
+                    )
+                }
+            }
         }
 
         // Success animation overlay

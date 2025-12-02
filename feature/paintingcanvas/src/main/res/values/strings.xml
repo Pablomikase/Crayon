@@ -9,4 +9,7 @@
     <string name="feedback_successful_saved_paint">Your drawing has been saved :)</string>
     <string name="feedback_error_when_saving_paint">😢 Oops!</string>
     <string name="save">Save</string>
+    <string name="redo_description_button">Rehacer</string>
+    <string name="eraser_label">Borrador</string>
+    <string name="eraser_description_button">Activar/desactivar borrador</string>
 </resources>

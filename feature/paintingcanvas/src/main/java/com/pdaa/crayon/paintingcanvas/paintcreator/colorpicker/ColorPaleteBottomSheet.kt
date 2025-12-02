@@ -67,7 +67,8 @@ fun ToolConfiguratorBottomSheet(
                 DrawingConfigurationOption.THICKNESS -> ColorThicknessSlider(
                     modifier = Modifier,
                     onThicknessSelected = { onThicknessSelected(it) },
-                    thicknessSliderPosition = thicknessSliderPosition
+                    thicknessSliderPosition = thicknessSliderPosition,
+                    bottomSpacing = navigationBarHeight
                 )
             }
         }
