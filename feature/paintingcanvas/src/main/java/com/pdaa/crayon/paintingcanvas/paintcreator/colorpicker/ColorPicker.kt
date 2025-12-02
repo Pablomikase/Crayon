@@ -1,5 +1,11 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,9 +13,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -37,56 +45,82 @@ fun ColorPicker(
     currentColor: Color,
     onColorSelected: (Color) -> Unit,
     onToggleCategory: (Int) -> Unit,
+    bottomSpacing: Int = 0
 ) {
     LazyColumn(
         modifier = modifier
             .fillMaxWidth()
             .fillMaxHeight(0.6f),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)
     ) {
         items(
             items = colorPalettes,
             key = { it.category }
         ) { palette ->
             ColorCategoryItem(
+                modifier = Modifier,
                 category = palette,
                 currentColor = currentColor,
                 onColorSelected = onColorSelected,
                 onToggleCategory = { onToggleCategory(colorPalettes.indexOf(palette)) }
             )
         }
+
+        // Spacer at the end for system bar spacing
+        if (bottomSpacing > 0) {
+            item {
+                Spacer(
+                    modifier = Modifier.height(bottomSpacing.dp)
+                )
+            }
+        }
     }
 }
 
 @Composable
 private fun ColorCategoryItem(
+    modifier: Modifier = Modifier,
     category: ColorPaletteCategory,
     currentColor: Color,
     onColorSelected: (Color) -> Unit,
     onToggleCategory: () -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         // Category header
         ColorCategoryHeader(
+            modifier = Modifier.padding(horizontal = 8.dp),
             category = category.category,
             colorCount = category.colors.size,
             isExpanded = category.isExpanded,
             onToggle = onToggleCategory
         )
 
-        // Color grid (only shown when expanded)
-        if (category.isExpanded) {
+        // Color grid with enter/exit animations
+        AnimatedVisibility(
+            visible = category.isExpanded,
+            enter = fadeIn(
+                animationSpec = tween(durationMillis = 300)
+            ) + expandVertically(
+                animationSpec = tween(durationMillis = 300)
+            ),
+            exit = fadeOut(
+                animationSpec = tween(durationMillis = 200)
+            ) + shrinkVertically(
+                animationSpec = tween(durationMillis = 200)
+            )
+        ) {
             LazyHorizontalStaggeredGrid(
                 rows = StaggeredGridCells.Fixed(4),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(340.dp),
                 horizontalItemSpacing = 6.dp,
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp)
             ) {
                 items(category.colors) { color ->
                     SingleColor(

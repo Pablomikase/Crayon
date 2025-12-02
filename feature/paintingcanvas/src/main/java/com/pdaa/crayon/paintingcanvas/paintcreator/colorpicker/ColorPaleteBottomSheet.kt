@@ -1,14 +1,15 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalDensity
 import com.pdaa.crayon.common.utils.ColorPaletteCategory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -33,15 +34,22 @@ fun ToolConfiguratorBottomSheet(
     currentColor: Color,
     onToggleColorCategory: (Int) -> Unit
 ) {
+    // Get system navigation bar height
+    val density = LocalDensity.current
+    val navigationBarHeight = with(density) {
+        WindowInsets.navigationBars.getBottom(this).toDp().value.toInt()
+    }
+
     ModalBottomSheet(
         onDismissRequest = { onDismissRequest() },
-        sheetState = sheetState
+        sheetState = sheetState,
+        contentWindowInsets = { WindowInsets(0, 0, 0, 0) }
     ) {
 
         Column {
             when (drawingConfigurationOption) {
                 DrawingConfigurationOption.COLOR -> ColorPicker(
-                    modifier = Modifier.padding(bottom = 50.dp),
+                    modifier = Modifier,
                     colorPalettes = colorPalettes,
                     currentColor = currentColor,
                     onColorSelected = {
@@ -52,13 +60,12 @@ fun ToolConfiguratorBottomSheet(
                             onHideBottomSheet = onHideBottomSheet
                         )
                     },
-                    onToggleCategory = onToggleColorCategory
+                    onToggleCategory = onToggleColorCategory,
+                    bottomSpacing = navigationBarHeight
                 )
 
                 DrawingConfigurationOption.THICKNESS -> ColorThicknessSlider(
-                    modifier = Modifier
-                        .padding(horizontal = 12.dp)
-                        .padding(bottom = 50.dp),
+                    modifier = Modifier,
                     onThicknessSelected = { onThicknessSelected(it) },
                     thicknessSliderPosition = thicknessSliderPosition
                 )
