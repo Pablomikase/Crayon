@@ -156,25 +156,7 @@ fun MagnifierView(
             drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
             drawContext.transform.translate(-viewportLeft, -viewportTop)
 
-            // Apply ContentScale.Fit transformation to SVG
-            drawContext.transform.translate(svgOffset.x, svgOffset.y)
-            drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
-
-            // Draw SVG at its intrinsic size
-            with(svgPainter) {
-                draw(
-                    size = androidx.compose.ui.geometry.Size(
-                        svgIntrinsicWidth,
-                        svgIntrinsicHeight
-                    )
-                )
-            }
-
-            // Reset SVG transformations before drawing user strokes
-            drawContext.transform.scale(1f / svgScale, 1f / svgScale, pivot = Offset.Zero)
-            drawContext.transform.translate(-svgOffset.x, -svgOffset.y)
-
-            // Render all drawing paths (in canvas coordinate space)
+            // Render all drawing paths first (bottom layer, in canvas coordinate space)
             (drawingObjects + currentPath)
                 .filterIsInstance<EditorObject.BrushPath>()
                 .forEach { drawingObject ->
@@ -188,6 +170,24 @@ fun MagnifierView(
                         )
                     )
                 }
+
+            // Apply ContentScale.Fit transformation for SVG (top layer)
+            drawContext.transform.translate(svgOffset.x, svgOffset.y)
+            drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
+
+            // Draw SVG at its intrinsic size
+            with(svgPainter) {
+                draw(
+                    size = androidx.compose.ui.geometry.Size(
+                        svgIntrinsicWidth,
+                        svgIntrinsicHeight
+                    )
+                )
+            }
+
+            // Reset SVG transformations before drawing brush indicator
+            drawContext.transform.scale(1f / svgScale, 1f / svgScale, pivot = Offset.Zero)
+            drawContext.transform.translate(-svgOffset.x, -svgOffset.y)
 
             // Draw brush thickness indicator (only when actively drawing)
             if (isActivelyDrawing) {
