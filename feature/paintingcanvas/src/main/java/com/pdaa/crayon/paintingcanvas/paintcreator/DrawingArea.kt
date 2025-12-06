@@ -21,11 +21,28 @@ fun DrawingArea(
     drawingObjects: List<EditorObject>,
     currentPath: EditorObject?,
     pathVersion: Long,
-    handleEvent: (event: EditorEvent) -> Unit
+    handleEvent: (event: EditorEvent) -> Unit,
+    onDrawingStart: (androidx.compose.ui.geometry.Offset) -> Unit = {},
+    onDrawingMove: (androidx.compose.ui.geometry.Offset) -> Unit = {},
+    onDrawingEnd: () -> Unit = {}
 ) {
     Canvas(
         modifier = modifier
             .pointerInteropFilter { event ->
+                // Update magnifier position based on touch events
+                when (event.action) {
+                    android.view.MotionEvent.ACTION_DOWN -> {
+                        onDrawingStart(androidx.compose.ui.geometry.Offset(event.x, event.y))
+                    }
+                    android.view.MotionEvent.ACTION_MOVE -> {
+                        onDrawingMove(androidx.compose.ui.geometry.Offset(event.x, event.y))
+                    }
+                    android.view.MotionEvent.ACTION_UP -> {
+                        onDrawingEnd()
+                    }
+                }
+
+                // Send event to ViewModel (existing logic - unchanged)
                 handleEvent(
                     EditorEvent.BrushEvent(
                         event

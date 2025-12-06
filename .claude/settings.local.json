@@ -41,7 +41,9 @@
       "Bash(tree:*)",
       "Bash(cat:*)",
       "WebFetch(domain:lottiefiles.com)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(adb devices:*)",
+      "Bash(adb:*)"
     ],
     "deny": [],
     "ask": []

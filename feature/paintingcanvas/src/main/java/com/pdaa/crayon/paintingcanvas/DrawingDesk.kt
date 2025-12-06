@@ -10,12 +10,14 @@ import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.size
@@ -78,15 +80,44 @@ fun DrawingDesk(
     var toolConfigurationParameter by remember { mutableStateOf(DrawingConfigurationOption.COLOR) }
     var sliderPosition by remember { mutableFloatStateOf(20f) }
 
+    // Magnifier state
+    var currentTouchPosition by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
+    var isDrawing by remember { mutableStateOf(false) }
 
-    Box(
+
+    androidx.compose.foundation.layout.Column(
         modifier = modifier
             .fillMaxSize()
     ) {
-
         var composableBounds by remember { mutableStateOf<Rect?>(null) }
+        val uiState = viewModel.uiState.collectAsState().value
 
-        PaintCreator(
+        // Magnifier - always visible above the canvas
+        composableBounds?.let { bounds ->
+            com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(140.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                touchPosition = currentTouchPosition,
+                canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
+                drawingObjects = uiState.drawingObjects,
+                currentPath = uiState.currentDrawingPath,
+                brushThickness = uiState.brushConfiguration.thickness,
+                brushColor = uiState.brushConfiguration.color,
+                pathVersion = uiState.pathVersion,
+                drawingSourceId = viewModel.drawing.sourceId,
+                drawingName = viewModel.drawing.name
+            )
+        }
+
+        // Canvas area
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            PaintCreator(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
@@ -107,20 +138,41 @@ fun DrawingDesk(
                     }
                 },
             state = viewModel.uiState.collectAsState().value,
-            handleEvent = viewModel::handleEvent
+            handleEvent = viewModel::handleEvent,
+            onDrawingStart = { position ->
+                currentTouchPosition = position
+                isDrawing = true
+            },
+            onDrawingMove = { position ->
+                currentTouchPosition = position
+            },
+            onDrawingEnd = {
+                isDrawing = false
+                currentTouchPosition = null
+            }
         )
 
-        val isToolbarVisible = viewModel.bottomBarState.collectAsState().value
-        val uiState = viewModel.uiState.collectAsState().value
+            val isToolbarVisible = viewModel.bottomBarState.collectAsState().value
 
-        if (isToolbarVisible) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding())
-                    .padding(horizontal = 16.dp, vertical = 16.dp)
-            ) {
+            // Success animation overlay
+            if (viewModel.showSuccessAnimation.collectAsState().value) {
+                SuccessAnimationOverlay()
+            }
+
+            // Error overlay
+            viewModel.saveError.collectAsState().value?.let { errorMessage ->
+                ErrorOverlay(message = errorMessage)
+            }
+
+            // Bottom toolbar
+            if (isToolbarVisible) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding())
+                        .padding(horizontal = 16.dp, vertical = 16.dp)
+                ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth(),
@@ -184,16 +236,7 @@ fun DrawingDesk(
                     )
                 }
             }
-        }
-
-        // Success animation overlay
-        if (viewModel.showSuccessAnimation.collectAsState().value) {
-            SuccessAnimationOverlay()
-        }
-
-        // Error overlay
-        viewModel.saveError.collectAsState().value?.let { errorMessage ->
-            ErrorOverlay(message = errorMessage)
+            }
         }
     }
 

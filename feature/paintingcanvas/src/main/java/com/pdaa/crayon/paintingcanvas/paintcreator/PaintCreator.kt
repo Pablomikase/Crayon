@@ -21,7 +21,10 @@ import org.koin.androidx.compose.koinViewModel
 fun PaintCreator(
     modifier: Modifier = Modifier,
     state: EditorState,
-    handleEvent: (event: EditorEvent) -> Unit
+    handleEvent: (event: EditorEvent) -> Unit,
+    onDrawingStart: (androidx.compose.ui.geometry.Offset) -> Unit = {},
+    onDrawingMove: (androidx.compose.ui.geometry.Offset) -> Unit = {},
+    onDrawingEnd: () -> Unit = {}
 ) {
     val editorViewModel: EditorViewModel = koinViewModel()
 
@@ -36,7 +39,10 @@ fun PaintCreator(
             drawingObjects = state.drawingObjects,
             currentPath = state.currentDrawingPath,
             pathVersion = state.pathVersion,
-            handleEvent = handleEvent
+            handleEvent = handleEvent,
+            onDrawingStart = onDrawingStart,
+            onDrawingMove = onDrawingMove,
+            onDrawingEnd = onDrawingEnd
         )
         Image(
             modifier = Modifier.fillMaxSize(),
