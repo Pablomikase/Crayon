@@ -22,20 +22,54 @@ import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 
 /**
+ * Calculates the transformation applied by ContentScale.Fit
+ * Returns (scale, offset) where scale is uniform scaling factor and offset centers the content
+ */
+private fun calculateContentScaleFit(
+    containerWidth: Float,
+    containerHeight: Float,
+    contentWidth: Float,
+    contentHeight: Float
+): Pair<Float, Offset> {
+    // Safety check for invalid dimensions
+    if (contentWidth <= 0f || contentHeight <= 0f ||
+        containerWidth <= 0f || containerHeight <= 0f) {
+        return Pair(1f, Offset.Zero)
+    }
+
+    // ContentScale.Fit scales uniformly to fit inside container
+    val scale = minOf(
+        containerWidth / contentWidth,
+        containerHeight / contentHeight
+    )
+
+    // Calculate scaled dimensions
+    val scaledWidth = contentWidth * scale
+    val scaledHeight = contentHeight * scale
+
+    // Calculate centering offset
+    val offsetX = (containerWidth - scaledWidth) / 2f
+    val offsetY = (containerHeight - scaledHeight) / 2f
+
+    return Pair(scale, Offset(offsetX, offsetY))
+}
+
+/**
  * A magnifier view that displays a zoomed-in (2x) view of the drawing canvas
  * centered on the current touch position.
  *
  * Features:
- * - Always visible above the canvas
+ * - Always visible at last touch position (stays when finger is lifted)
  * - Rectangular shape to maximize visible area
  * - 2x zoom level for detail work
  * - Shows both the drawing template and user strokes
+ * - Replicates ContentScale.Fit transformation for accurate SVG positioning
  * - Double border: inner border shows current brush color, outer border shows rainbow gradient
  * - Glass shadow effect for depth
- * - Brush thickness indicator showing current brush size
+ * - Brush thickness indicator showing current brush size (only when actively drawing)
  *
  * @param modifier Modifier to be applied to the magnifier
- * @param touchPosition Current touch position in canvas coordinates, null when not drawing
+ * @param touchPosition Current/last touch position in canvas coordinates, null before first touch
  * @param canvasBounds Bounds of the main canvas for viewport clamping
  * @param drawingObjects List of all completed drawing paths
  * @param currentPath Currently active drawing path
@@ -44,6 +78,7 @@ import com.pdaa.crayon.paintingcanvas.data.EditorObject
  * @param pathVersion Version counter to trigger recomposition when paths change
  * @param drawingSourceId Resource ID of the drawing template SVG
  * @param drawingName Name of the drawing for content description
+ * @param isActivelyDrawing Whether user is currently touching the screen (for brush indicator)
  */
 @Composable
 fun MagnifierView(
@@ -56,7 +91,8 @@ fun MagnifierView(
     brushColor: Color,
     pathVersion: Long,
     drawingSourceId: Int,
-    drawingName: String
+    drawingName: String,
+    isActivelyDrawing: Boolean = false
 ) {
 
     // Constants for magnifier appearance
@@ -91,6 +127,18 @@ fun MagnifierView(
             @Suppress("UNUSED_EXPRESSION")
             pathVersion
 
+            // Get SVG intrinsic dimensions
+            val svgIntrinsicWidth = svgPainter.intrinsicSize.width
+            val svgIntrinsicHeight = svgPainter.intrinsicSize.height
+
+            // Calculate ContentScale.Fit transformation (same as main canvas)
+            val (svgScale, svgOffset) = calculateContentScaleFit(
+                containerWidth = canvasBounds.width,
+                containerHeight = canvasBounds.height,
+                contentWidth = svgIntrinsicWidth,
+                contentHeight = svgIntrinsicHeight
+            )
+
             // Calculate viewport dimensions (area of original canvas to show)
             val viewportWidth = size.width / zoomLevel
             val viewportHeight = size.height / zoomLevel
@@ -104,22 +152,29 @@ fun MagnifierView(
             // Save canvas state before transformations
             drawContext.canvas.save()
 
-            // Apply transformations
-            // Scale first, then translate the scaled viewport
+            // Apply magnifier viewport transformations
             drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
             drawContext.transform.translate(-viewportLeft, -viewportTop)
 
-            // Draw the SVG template with same transformations
+            // Apply ContentScale.Fit transformation to SVG
+            drawContext.transform.translate(svgOffset.x, svgOffset.y)
+            drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
+
+            // Draw SVG at its intrinsic size
             with(svgPainter) {
                 draw(
                     size = androidx.compose.ui.geometry.Size(
-                        canvasBounds.width,
-                        canvasBounds.height
+                        svgIntrinsicWidth,
+                        svgIntrinsicHeight
                     )
                 )
             }
 
-            // Render all drawing paths at 2x scale
+            // Reset SVG transformations before drawing user strokes
+            drawContext.transform.scale(1f / svgScale, 1f / svgScale, pivot = Offset.Zero)
+            drawContext.transform.translate(-svgOffset.x, -svgOffset.y)
+
+            // Render all drawing paths (in canvas coordinate space)
             (drawingObjects + currentPath)
                 .filterIsInstance<EditorObject.BrushPath>()
                 .forEach { drawingObject ->
@@ -134,8 +189,8 @@ fun MagnifierView(
                     )
                 }
 
-            // Draw brush thickness indicator circle at touch position (only when actively drawing)
-            if (touchPosition != null) {
+            // Draw brush thickness indicator (only when actively drawing)
+            if (isActivelyDrawing) {
                 drawCircle(
                     color = brushColor.copy(alpha = 0.3f),
                     radius = brushThickness / 2f,

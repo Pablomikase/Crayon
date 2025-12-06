@@ -82,7 +82,7 @@ fun DrawingDesk(
 
     // Magnifier state
     var currentTouchPosition by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
-    var isDrawing by remember { mutableStateOf(false) }
+    var isActivelyDrawing by remember { mutableStateOf(false) }
 
 
     androidx.compose.foundation.layout.Column(
@@ -107,7 +107,8 @@ fun DrawingDesk(
                 brushColor = uiState.brushConfiguration.color,
                 pathVersion = uiState.pathVersion,
                 drawingSourceId = viewModel.drawing.sourceId,
-                drawingName = viewModel.drawing.name
+                drawingName = viewModel.drawing.name,
+                isActivelyDrawing = isActivelyDrawing
             )
         }
 
@@ -141,14 +142,14 @@ fun DrawingDesk(
             handleEvent = viewModel::handleEvent,
             onDrawingStart = { position ->
                 currentTouchPosition = position
-                isDrawing = true
+                isActivelyDrawing = true
             },
             onDrawingMove = { position ->
                 currentTouchPosition = position
             },
             onDrawingEnd = {
-                isDrawing = false
-                currentTouchPosition = null
+                isActivelyDrawing = false
+                // Keep currentTouchPosition to maintain magnifier at last position
             }
         )
 
