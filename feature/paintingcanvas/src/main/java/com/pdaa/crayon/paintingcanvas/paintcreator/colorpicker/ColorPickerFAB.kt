@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.paintingcanvas.R
+
 
 @Composable
 fun ColorPickerFAB(
@@ -30,7 +30,7 @@ fun ColorPickerFAB(
     ) {
         Icon(
             imageVector = Icons.Default.Palette,
-            contentDescription = stringResource(R.string.show_hide_color_palette),
+            contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.show_hide_color_palette),
             tint = if (isColorDark(currentColor)) Color.White else Color.Black,
             modifier = Modifier.size(24.dp)
         )

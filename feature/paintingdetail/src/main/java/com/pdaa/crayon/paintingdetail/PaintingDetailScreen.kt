@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,7 +80,7 @@ fun PaintingDetailScreen(
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Navigate back"
+                            contentDescription = stringResource(R.string.navigate_back_description)
                         )
                     }
                 },
@@ -88,7 +89,7 @@ fun PaintingDetailScreen(
                     IconButton(onClick = { viewModel.showDeleteConfirmation() }) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Delete painting",
+                            contentDescription = stringResource(R.string.delete_painting_description),
                             tint = MaterialTheme.colorScheme.error
                         )
                     }
@@ -195,7 +196,7 @@ private fun DeleteConfirmationOverlay(
 
                 // Optional minimal text
                 Text(
-                    text = "¿Borrar?",
+                    text = stringResource(R.string.delete_confirmation_title),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )

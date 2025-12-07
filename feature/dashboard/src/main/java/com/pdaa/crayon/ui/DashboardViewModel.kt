@@ -24,17 +24,17 @@ class DashboardViewModel(
         val SCREENS = listOf(
             BottomNavigationBarItem(
                 name = DestinationNames.DRAWINGS,
-                descriptionId = R.string.bottom_navigation_dashboard_button_description,
+                descriptionId = R.string.bottom_navigation_dashboard_description,
                 iconId = R.drawable.ic_drawings
             ),
             BottomNavigationBarItem(
                 name = DestinationNames.PAINTINGS,
-                descriptionId = R.string.bottom_navigation_dalery_button_description,
+                descriptionId = R.string.bottom_navigation_gallery_description,
                 iconId = R.drawable.ic_paintings_painted
             ),
             /*BottomNavigationBarItem(
                 name = DestinationNames.SETTINGS,
-                descriptionId = R.string.bottom_navigation_options_button_description,
+                descriptionId = R.string.bottom_navigation_options_description,
                 icon = Icons.Filled.Settings
             )*/
         )

@@ -1,5 +1,6 @@
 package com.pdaa.crayon.paintings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -23,14 +25,14 @@ import androidx.compose.ui.unit.dp
 /**
  * Header component for painting categories with expand/collapse functionality
  *
- * @param categoryName Name of the category to display
+ * @param categoryNameResId String resource ID for the category name to display
  * @param paintingCount Number of paintings in the category
  * @param isExpanded Whether the category is currently expanded
  * @param onToggle Callback when the header is clicked to toggle expansion
  */
 @Composable
 fun CategoryHeader(
-    categoryName: String,
+    @StringRes categoryNameResId: Int,
     paintingCount: Int,
     isExpanded: Boolean,
     onToggle: () -> Unit,
@@ -56,14 +58,15 @@ fun CategoryHeader(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = categoryName,
+                    text = stringResource(categoryNameResId),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = stringResource(
-                        R.string.category_painting_count,
+                    text = LocalContext.current.resources.getQuantityString(
+                        R.plurals.category_painting_count,
+                        paintingCount,
                         paintingCount
                     ),
                     style = MaterialTheme.typography.bodyMedium,
@@ -75,9 +78,9 @@ fun CategoryHeader(
             Icon(
                 imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                 contentDescription = if (isExpanded) {
-                    stringResource(R.string.collapse_category)
+                    stringResource(com.pdaa.crayon.ui.common.R.string.collapse_category)
                 } else {
-                    stringResource(R.string.expand_category)
+                    stringResource(com.pdaa.crayon.ui.common.R.string.expand_category)
                 },
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )

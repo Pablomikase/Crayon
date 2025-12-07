@@ -65,7 +65,7 @@ fun PaintingsScreen(
                         // Category header (full width)
                         item(span = StaggeredGridItemSpan.FullLine) {
                             CategoryHeader(
-                                categoryName = category.name,
+                                categoryNameResId = DrawingNameMapper.getDrawingNameRes(category.name),
                                 paintingCount = category.paintings.size,
                                 isExpanded = category.isExpanded,
                                 onToggle = { viewModel.toggleCategory(category.name) }

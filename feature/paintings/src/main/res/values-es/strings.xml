@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paintings_empty_state_title">Aún no hay dibujos</string>
+    <string name="paintings_empty_state_description">Empieza a crear para ver tus obras aquí</string>
+    <string name="painting_card_content_description">Dibujo</string>
+    <plurals name="category_painting_count">
+        <item quantity="one">%d dibujo</item>
+        <item quantity="other">%d dibujos</item>
+    </plurals>
+</resources>

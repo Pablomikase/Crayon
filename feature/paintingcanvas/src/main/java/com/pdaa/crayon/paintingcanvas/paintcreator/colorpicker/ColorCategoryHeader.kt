@@ -46,6 +46,10 @@ fun ColorCategoryHeader(
         label = "expand_icon_rotation"
     )
 
+    // Get localized strings for expand/collapse
+    val collapseDescription = stringResource(com.pdaa.crayon.ui.common.R.string.collapse_category)
+    val expandDescription = stringResource(com.pdaa.crayon.ui.common.R.string.expand_category)
+
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -93,7 +97,7 @@ fun ColorCategoryHeader(
             // Animated expand/collapse icon
             Icon(
                 imageVector = Icons.Default.ExpandMore,
-                contentDescription = if (isExpanded) "Colapsar" else "Expandir",
+                contentDescription = if (isExpanded) collapseDescription else expandDescription,
                 modifier = Modifier.rotate(rotationAngle),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )

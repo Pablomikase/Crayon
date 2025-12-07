@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="go_back_button_description">Volver</string>
+    <string name="close_story_editor_description">Cerrar Editor</string>
+    <string name="done_button_description">Listo</string>
+
+    <!-- Drawing Tools -->
+    <string name="brush_label">Dibujar con pincel</string>
+    <string name="eraser_label">Borrador</string>
+    <string name="eraser_description_button">Activar/desactivar borrador</string>
+    <string name="undo_description_button">Deshacer</string>
+    <string name="redo_description_button">Rehacer</string>
+    <string name="save">Guardar</string>
+
+    <!-- Color Picker -->
+    <string name="show_hide_color_palette">Mostrar y ocultar paleta de colores</string>
+    <string name="select_thickness_description_button">Seleccionar grosor</string>
+    <string name="color_selected">Seleccionado</string>
+    <string name="expand_category">Expandir categoría</string>
+    <string name="collapse_category">Colapsar categoría</string>
+
+    <!-- Color Categories -->
+    <string name="color_category_basic">Básicos</string>
+    <string name="color_category_pastels">Pasteles</string>
+    <string name="color_category_earth">Tierra</string>
+    <string name="color_category_bright">Vibrantes</string>
+    <string name="color_category_grayscale">Grises</string>
+
+    <!-- Feedback -->
+    <string name="feedback_successful_saved_paint">Tu dibujo ha sido guardado :)</string>
+    <string name="feedback_error_generic">😢 ¡Ups!</string>
+
+    <!-- Animal Drawing Names -->
+    <string name="drawing_name_ardilla">Ardilla</string>
+    <string name="drawing_name_buho">Búho</string>
+    <string name="drawing_name_elefante">Elefante</string>
+    <string name="drawing_name_jirafa">Jirafa</string>
+    <string name="drawing_name_leon">León</string>
+    <string name="drawing_name_mono">Mono</string>
+    <string name="drawing_name_oso">Oso</string>
+    <string name="drawing_name_oso_feliz">Oso Feliz</string>
+    <string name="drawing_name_perro">Perro</string>
+    <string name="drawing_name_zorro">Zorro</string>
+    <string name="drawing_name_pollito">Pollito</string>
+    <string name="drawing_name_koala">Koala</string>
+    <string name="drawing_name_elefantito">Elefantito</string>
+    <string name="drawing_name_gato">Gato</string>
+    <string name="drawing_name_gatito">Gatito</string>
+    <string name="drawing_name_leon_mirando">León Mirando</string>
+    <string name="drawing_name_perrito">Perrito</string>
+    <string name="drawing_name_perro_peludo">Perro Peludo</string>
+    <string name="drawing_name_pollito_y_su_hijo">Pollito y su Hijo</string>
+    <string name="drawing_name_venado">Venado</string>
+    <string name="drawing_name_venado_feliz">Venado Feliz</string>
+    <string name="drawing_name_zorro_feliz">Zorro Feliz</string>
+</resources>

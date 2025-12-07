@@ -1,8 +1,56 @@
 <resources>
-    <!-- Color Category Names -->
-    <string name="color_category_basic">Básicos</string>
-    <string name="color_category_pastels">Pasteles</string>
-    <string name="color_category_earth">Tierra</string>
-    <string name="color_category_bright">Vibrantes</string>
-    <string name="color_category_grayscale">Grises</string>
+    <!-- Navigation -->
+    <string name="go_back_button_description">Go back</string>
+    <string name="close_story_editor_description">Close Editor</string>
+    <string name="done_button_description">Done</string>
+
+    <!-- Drawing Tools -->
+    <string name="brush_label">Draw with brush</string>
+    <string name="eraser_label">Eraser</string>
+    <string name="eraser_description_button">Toggle eraser</string>
+    <string name="undo_description_button">Undo</string>
+    <string name="redo_description_button">Redo</string>
+    <string name="save">Save</string>
+
+    <!-- Color Picker -->
+    <string name="show_hide_color_palette">Show and hide color palette</string>
+    <string name="select_thickness_description_button">Select thickness</string>
+    <string name="color_selected">Selected</string>
+    <string name="expand_category">Expand category</string>
+    <string name="collapse_category">Collapse category</string>
+
+    <!-- Color Categories -->
+    <string name="color_category_basic">Basic</string>
+    <string name="color_category_pastels">Pastels</string>
+    <string name="color_category_earth">Earth Tones</string>
+    <string name="color_category_bright">Bright</string>
+    <string name="color_category_grayscale">Grayscale</string>
+
+    <!-- Feedback -->
+    <string name="feedback_successful_saved_paint">Your drawing has been saved :)</string>
+    <string name="feedback_error_generic">😢 Oops!</string>
+
+    <!-- Animal Drawing Names -->
+    <string name="drawing_name_ardilla">Squirrel</string>
+    <string name="drawing_name_buho">Owl</string>
+    <string name="drawing_name_elefante">Elephant</string>
+    <string name="drawing_name_jirafa">Giraffe</string>
+    <string name="drawing_name_leon">Lion</string>
+    <string name="drawing_name_mono">Monkey</string>
+    <string name="drawing_name_oso">Bear</string>
+    <string name="drawing_name_oso_feliz">Happy Bear</string>
+    <string name="drawing_name_perro">Dog</string>
+    <string name="drawing_name_zorro">Fox</string>
+    <string name="drawing_name_pollito">Chick</string>
+    <string name="drawing_name_koala">Koala</string>
+    <string name="drawing_name_elefantito">Baby Elephant</string>
+    <string name="drawing_name_gato">Cat</string>
+    <string name="drawing_name_gatito">Kitten</string>
+    <string name="drawing_name_leon_mirando">Watching Lion</string>
+    <string name="drawing_name_perrito">Puppy</string>
+    <string name="drawing_name_perro_peludo">Fluffy Dog</string>
+    <string name="drawing_name_pollito_y_su_hijo">Chick and Baby</string>
+    <string name="drawing_name_venado">Deer</string>
+    <string name="drawing_name_venado_feliz">Happy Deer</string>
+    <string name="drawing_name_zorro_feliz">Happy Fox</string>
 </resources>

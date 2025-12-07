@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delete_painting_description">Eliminar dibujo</string>
+    <string name="navigate_back_description">Volver</string>
+    <string name="delete_confirmation_title">¿Borrar?</string>
+</resources>

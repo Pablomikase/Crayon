@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.pdaa.crayon.paintingcanvas.R
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
 
 @Composable
@@ -29,7 +28,7 @@ fun EditorToolBar(
             Icon(
                 imageVector = Icons.Default.Close,
                 contentDescription = stringResource(
-                    id = R.string.close_story_editor_description),
+                    id = com.pdaa.crayon.ui.common.R.string.close_story_editor_description),
                 tint = Color.White
             )
         }

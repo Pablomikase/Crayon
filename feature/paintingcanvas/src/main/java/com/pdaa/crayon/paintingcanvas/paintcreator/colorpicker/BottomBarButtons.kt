@@ -23,7 +23,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import com.pdaa.crayon.paintingcanvas.R
+
 
 @Composable
 fun UndoButton(
@@ -36,7 +36,7 @@ fun UndoButton(
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Undo,
-            contentDescription = stringResource(id = R.string.undo_description_button),
+            contentDescription = stringResource(id = com.pdaa.crayon.ui.common.R.string.undo_description_button),
             tint = Color.Gray
         )
     }
@@ -52,7 +52,7 @@ fun SelectThicknessButton(
         onClick = { onClick() }) {
         Icon(
             imageVector = Icons.Default.LineWeight,
-            contentDescription = stringResource(id = R.string.select_thickness_description_button),
+            contentDescription = stringResource(id = com.pdaa.crayon.ui.common.R.string.select_thickness_description_button),
             tint = Color.Gray
         )
     }
@@ -133,7 +133,7 @@ fun RedoButton(
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Redo,
-            contentDescription = stringResource(R.string.redo_description_button),
+            contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.redo_description_button),
             tint = if (enabled) Color.Gray else Color.Gray.copy(alpha = 0.3f)
         )
     }
@@ -163,7 +163,7 @@ fun EraserButton(
     ) {
         Icon(
             imageVector = Icons.Default.Backspace,
-            contentDescription = stringResource(R.string.eraser_description_button),
+            contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.eraser_description_button),
             tint = iconColor
         )
     }

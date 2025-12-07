@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.pdaa.crayon.paintingcanvas.R
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
@@ -54,7 +53,7 @@ fun ActionsBar(
                             imageVector = Icons.AutoMirrored.Filled.Undo,
                             contentDescription =
                             stringResource(
-                                id = R.string.undo_description_button),
+                                id = com.pdaa.crayon.ui.common.R.string.undo_description_button),
                             tint = Color.White
                         )
                     }
@@ -66,7 +65,7 @@ fun ActionsBar(
                     Icon(
                         imageVector = Icons.Default.Done,
                         contentDescription = stringResource(
-                            id = R.string.done_button_description), tint = Color.White
+                            id = com.pdaa.crayon.ui.common.R.string.done_button_description), tint = Color.White
                     )
                 }
             }
