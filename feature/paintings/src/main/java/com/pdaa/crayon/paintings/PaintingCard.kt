@@ -18,6 +18,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.entity.PaintingUI
 import java.io.File
 
@@ -45,7 +46,7 @@ fun PaintingCard(
                 .fillMaxWidth()
                 .aspectRatio(painting.aspectRatio)  // Dynamic aspect ratio
                 .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .background(CanvasConstants.CANVAS_BACKGROUND_COLOR)
         ) {
             AsyncImage(
                 model = File(painting.path),

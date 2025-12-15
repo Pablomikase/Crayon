@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import com.pdaa.crayon.common.utils.CanvasConstants
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.pdaa.crayon.paintingcanvas.EditorViewModel
@@ -30,7 +31,7 @@ fun PaintCreator(
 
     Box(
         modifier = modifier
-            .background(Color.White)
+            .background(CanvasConstants.CANVAS_BACKGROUND_COLOR)
             .fillMaxSize()
     ) {
         DrawingArea(

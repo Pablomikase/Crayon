@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.common.utils.CanvasConstants
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -104,7 +105,7 @@ fun PaintingDetailScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .background(MaterialTheme.colorScheme.background)
+                .background(CanvasConstants.CANVAS_BACKGROUND_COLOR)
         ) {
             when (val currentState = state) {
                 is PaintingDetailState.Loading -> {

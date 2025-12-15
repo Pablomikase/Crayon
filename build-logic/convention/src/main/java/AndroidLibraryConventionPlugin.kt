@@ -15,6 +15,12 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
 
             extensions.configure<LibraryExtension> {
                 configureKotlinAndroid(this)
+
+                testOptions {
+                    unitTests {
+                        isReturnDefaultValues = true
+                    }
+                }
             }
         }
     }

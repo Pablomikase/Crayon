@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.ContextCompat
+import com.pdaa.crayon.common.utils.CanvasConstants
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -101,7 +102,7 @@ class EditorViewModel(
 
                         // Eraser = white color when in eraser mode
                         val effectiveConfiguration = if (uiState.value.isEraserMode) {
-                            uiState.value.brushConfiguration.copy(color = androidx.compose.ui.graphics.Color.White)
+                            uiState.value.brushConfiguration.copy(color = CanvasConstants.CANVAS_BACKGROUND_COLOR)
                         } else {
                             uiState.value.brushConfiguration
                         }
@@ -209,6 +210,13 @@ class EditorViewModel(
         // Calculate scale factors to convert UI canvas coordinates to output bitmap coordinates
         val scaleX = outputWidth.toFloat() / uiCanvasWidth.toFloat()
         val scaleY = outputHeight.toFloat() / uiCanvasHeight.toFloat()
+
+        // 0. Draw white background layer FIRST (prevents transparency)
+        val backgroundPaint = Paint().apply {
+            color = CanvasConstants.CANVAS_BACKGROUND_COLOR.toArgb()
+            style = Paint.Style.FILL
+        }
+        canvas.drawRect(0f, 0f, outputWidth.toFloat(), outputHeight.toFloat(), backgroundPaint)
 
         // 1. Draw all paths first (user painting goes behind)
         editorObjects.forEach { obj ->
