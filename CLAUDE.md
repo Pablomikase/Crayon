@@ -65,6 +65,88 @@ The project uses **Gradle with Kotlin DSL** and **custom convention plugins** fo
 
 ---
 
+## Versioning and Releases
+
+The project follows **Semantic Versioning** for releases published to Google Play Store.
+
+### Version Configuration
+
+Version information is centralized in `gradle/libs.versions.toml`:
+
+```toml
+[versions]
+# App versioning
+projectApplicationId = "com.pdaa.crayon"
+projectVersionCode = "9"        # Build number (increments with each release)
+projectVersionName = "1.2"      # User-facing version (semantic versioning)
+```
+
+### Versioning Strategy
+
+- **versionCode**: Integer that increments with each release (used by Play Store for updates)
+- **versionName**: Semantic version string (MAJOR.MINOR) displayed to users
+  - **MAJOR**: Incremented for significant changes or complete redesigns (1.x → 2.x)
+  - **MINOR**: Incremented for new features or notable improvements (1.1 → 1.2)
+
+### Creating Release Tags
+
+When publishing a new version to the Google Play Store, create an annotated Git tag using the **versionName** with `v` prefix:
+
+```bash
+# 1. Update version in gradle/libs.versions.toml
+# Update projectVersionCode and projectVersionName
+
+# 2. Commit the version bump
+git add gradle/libs.versions.toml
+git commit -m "Release: Bump version to 1.2 (build 9)"
+
+# 3. Create annotated tag with versionName
+git tag -a v1.2 -m "Release version 1.2 (build 9)
+
+Published to Google Play Store on December 15, 2025.
+"
+
+# 4. Push commits and tags to remote
+git push origin main
+git push origin v1.2
+```
+
+### Tag Naming Convention
+
+- **Format**: `v{MAJOR}.{MINOR}` (matches versionName)
+- **Examples**: `v1.0`, `v1.1`, `v1.2`, `v2.0`
+- **NOT**: `v9` (versionCode), `release/1.2`, `1.2` (without v prefix)
+
+### Release Checklist
+
+Before creating a release tag:
+
+1. ✅ Update `projectVersionCode` (increment by 1)
+2. ✅ Update `projectVersionName` (follow semantic versioning)
+3. ✅ Run full test suite: `./gradlew test connectedAndroidTest`
+4. ✅ Generate coverage report: `./gradlew jacocoTestReport`
+5. ✅ Build release APK: `./gradlew assembleRelease`
+6. ✅ Test release build on multiple devices
+7. ✅ Commit version changes with clear message
+8. ✅ Create annotated tag with release notes
+9. ✅ Push commits and tags to repository
+10. ✅ Upload to Google Play Console
+
+### Viewing Release History
+
+```bash
+# List all release tags
+git tag -l "v*"
+
+# Show tag details
+git show v1.2
+
+# List tags with messages
+git tag -l -n9 "v*"
+```
+
+---
+
 ## Module Structure
 
 The project follows a **multi-module architecture** organized by layers and features:
@@ -784,4 +866,4 @@ fun MyScreen() {
 
 ---
 
-**Last Updated**: December 2025 - Added paintings gallery, painting detail views, bottom navigation in dashboard, and dependency management guidelines
+**Last Updated**: December 2025 - Added versioning and release management guidelines with semantic versioning standard (v1.2)
