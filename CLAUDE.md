@@ -550,11 +550,279 @@ Configured to include:
 
 ---
 
+## Material 3 Expressive Design System
+
+**Crayon utiliza Material 3 Expressive**, un sistema de diseño expresivo y dinámico de Google respaldado por extensa investigación de UX (46 estudios, 18,000+ participantes). Este sistema está optimizado para crear experiencias vibrantes, emotivas y delightful - perfectamente alineado con nuestra audiencia infantil.
+
+### ¿Qué es Material 3 Expressive?
+
+Material 3 Expressive es una expansión de Material Design 3 presentada en mayo de 2025, que incluye:
+
+- **Deeper tonal palettes**: Paletas de color más profundas y ricas
+- **Variable fonts**: Tipografía dinámica con ejes ajustables (peso/ancho)
+- **Expressive shapes**: Formas distintivas más orgánicas y redondeadas
+- **Enhanced motion**: Sistema de física con animaciones spring expresivas
+- **Updated components**: Componentes con mayor personalidad visual
+
+**Referencias oficiales:**
+- [Material 3 Styles Overview](https://m3.material.io/styles)
+- [Compose Material3 Releases](https://developer.android.com/jetpack/androidx/releases/compose-material3)
+- [Material 3 Expressive Research](https://supercharge.design/blog/material-3-expressive)
+
+### Implementación en Crayon
+
+#### Theme Provider
+
+**Ubicación**: `feature/common/src/main/java/com/pdaa/crayon/common/theme/Theme.kt`
+
+```kotlin
+@Composable
+fun CrayonTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    MaterialTheme(
+        colorScheme = colorScheme,  // Light/Dark/Dynamic
+        typography = Typography,     // Complete M3 Expressive scale
+        shapes = Shapes,             // Centralized organic shapes
+        content = content
+    )
+}
+```
+
+**Características:**
+- Soporte para dynamic color (Material You en Android 12+)
+- Esquemas light/dark completos
+- Edge-to-edge con window insets
+- Material3 1.5.0-alpha10 (latest con componentes Expressive)
+
+---
+
+#### Typography System
+
+**Ubicación**: `feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt`
+
+Crayon implementa la **escala tipográfica completa** de Material 3 Expressive con 13 estilos:
+
+| Categoría | Estilos | Tamaños | Uso |
+|-----------|---------|---------|-----|
+| **Display** | Large, Medium, Small | 57sp, 45sp, 36sp | Titulares grandes y expresivos |
+| **Headline** | Large, Medium, Small | 32sp, 28sp, 24sp | Encabezados de secciones |
+| **Title** | Large, Medium, Small | 22sp, 16sp, 14sp | Títulos de componentes |
+| **Body** | Large, Medium, Small | 16sp, 14sp, 12sp | Texto de contenido |
+| **Label** | Large, Medium, Small | 14sp, 12sp, 11sp | Etiquetas UI |
+
+**Uso:**
+```kotlin
+Text(
+    text = "¡Bienvenido!",
+    style = MaterialTheme.typography.headlineLarge
+)
+
+Text(
+    text = "Descripción del dibujo",
+    style = MaterialTheme.typography.bodyMedium
+)
+```
+
+**Nota:** Todas las tipografías usan `FontFamily.Default`. En el futuro se puede considerar una fuente rounded (ej: Nunito, Quicksand) más amigable para niños.
+
+---
+
+#### Shape System
+
+**Ubicación**: `feature/common/src/main/java/com/pdaa/crayon/common/theme/Shape.kt`
+
+Sistema centralizado de formas expresivas y redondeadas:
+
+**Material3 Shapes estándar:**
+```kotlin
+val Shapes = Shapes(
+    extraSmall = RoundedCornerShape(4.dp),   // Elementos muy pequeños
+    small = RoundedCornerShape(8.dp),        // Chips, badges
+    medium = RoundedCornerShape(12.dp),      // Cards, buttons
+    large = RoundedCornerShape(16.dp),       // Modals, sheets
+    extraLarge = RoundedCornerShape(28.dp)   // Dialogs, heroes
+)
+```
+
+**Shapes específicas de Crayon:**
+```kotlin
+object CrayonShapes {
+    // Canvas y elementos de dibujo
+    val canvasContainer = RoundedCornerShape(16.dp)
+    val toolButton = RoundedCornerShape(12.dp)
+    val colorPicker = RoundedCornerShape(24.dp)
+
+    // Gallery y paintings
+    val paintingCard = RoundedCornerShape(20.dp)
+    val categoryHeader = RoundedCornerShape(16.dp)
+
+    // Feedback overlays
+    val successOverlay = RoundedCornerShape(24.dp)
+    val errorMessage = RoundedCornerShape(16.dp)
+
+    // Bottom sheets
+    val bottomSheet = RoundedCornerShape(
+        topStart = 28.dp, topEnd = 28.dp,
+        bottomStart = 0.dp, bottomEnd = 0.dp
+    )
+}
+```
+
+**Uso:**
+```kotlin
+// Shapes estándar de Material3
+Surface(shape = MaterialTheme.shapes.medium) { /* ... */ }
+
+// Shapes específicas de Crayon
+Surface(shape = CrayonShapes.paintingCard) { /* ... */ }
+```
+
+---
+
+#### Color System
+
+**Ubicación**: `feature/common/src/main/java/com/pdaa/crayon/common/theme/Color.kt`
+
+**Esquema de colores** sigue Material 3 con soporte para:
+- ✅ Light theme (primarios azules, secundarios dorados)
+- ✅ Dark theme (primarios azul claro, secundarios amarillo)
+- ✅ Dynamic color (Material You en Android 12+)
+
+**Tokens principales:**
+- `primary` / `onPrimary`: Acciones principales, selección
+- `secondary` / `onSecondary`: Acciones secundarias, controles
+- `tertiary` / `onTertiary`: Acentos, elementos destacados
+- `error` / `onError`: Mensajes de error
+- `surface` / `onSurface`: Fondos de contenedores
+- `surfaceVariant`: Contenedores sutiles
+- `background`: Fondo de pantalla
+
+**Uso:**
+```kotlin
+Box(
+    modifier = Modifier
+        .background(MaterialTheme.colorScheme.primary)
+)
+
+Text(
+    text = "Error",
+    color = MaterialTheme.colorScheme.onErrorContainer
+)
+```
+
+**Paletas de dibujo** (`ColorPalette.kt`):
+- BASIC (18 colores): Colores primarios
+- PASTELS (20 colores): Tonos suaves
+- EARTH_TONES (18 colores): Marrones y verdes naturales
+- BRIGHT (20 colores): Colores saturados y vivos
+- GRAYSCALE (15 colores): Espectro completo de grises
+
+---
+
+### Best Practices para Material 3 Expressive
+
+#### 1. Usar Typography Semántica
+
+```kotlin
+// ❌ EVITAR - Tamaño fijo hardcoded
+Text(text = "Título", fontSize = 24.sp)
+
+// ✅ CORRECTO - Escala semántica del tema
+Text(text = "Título", style = MaterialTheme.typography.headlineSmall)
+```
+
+**Por qué:** Las escalas semánticas se ajustan automáticamente si cambias el tema, mantienen consistencia visual, y facilitan accesibilidad.
+
+---
+
+#### 2. Usar Shapes Centralizadas
+
+```kotlin
+// ❌ EVITAR - Shape inline repetida
+Surface(shape = RoundedCornerShape(12.dp)) { /* ... */ }
+
+// ✅ CORRECTO - Shape del sistema
+Surface(shape = MaterialTheme.shapes.medium) { /* ... */ }
+
+// ✅ CORRECTO - Shape específica de Crayon
+Surface(shape = CrayonShapes.canvasContainer) { /* ... */ }
+```
+
+**Por qué:** Centralización permite cambiar todos los radios de una vez, mantiene consistencia visual, y facilita adopción de nuevos estilos de M3 Expressive.
+
+---
+
+#### 3. Acceder Colores del Tema
+
+```kotlin
+// ❌ EVITAR - Color hardcoded
+Box(modifier = Modifier.background(Color.Blue))
+
+// ✅ CORRECTO - Color del tema
+Box(modifier = Modifier.background(MaterialTheme.colorScheme.primary))
+```
+
+**Por qué:** Los colores del tema se adaptan a light/dark mode y dynamic color automáticamente, manteniendo contraste apropiado.
+
+---
+
+#### 4. Animaciones Expresivas
+
+Material 3 Expressive enfatiza animaciones **spring** para feedback playful:
+
+```kotlin
+// ✅ BUENO - Spring animation para feedback visual
+val scale by animateFloatAsState(
+    targetValue = if (isPressed) 0.9f else 1f,
+    animationSpec = spring(
+        dampingRatio = Spring.DampingRatioMediumBouncy,
+        stiffness = Spring.StiffnessLow
+    )
+)
+
+// Ejemplo en SavePaintButton
+animate(
+    targetValue = targetSize,
+    animationSpec = spring(
+        dampingRatio = Spring.DampingRatioMediumBouncy
+    )
+)
+```
+
+**Principios de motion expresivo:**
+- Usar spring physics en lugar de tween para naturalidad
+- DampingRatioMediumBouncy para feedback juguetón
+- Duraciones cortas (300-600ms) para respuesta inmediata
+- Auto-dismissal en feedback overlays (2-3 segundos)
+
+---
+
+### Dependencies
+
+**Versión de Material3** (`gradle/libs.versions.toml`):
+```toml
+material3 = "1.5.0-alpha10"  # Soporta componentes M3 Expressive
+```
+
+**Nota:** Material 3 Expressive está en fase **alpha**. Las APIs están estabilizándose. Se recomienda actualizar a versiones beta/stable cuando estén disponibles.
+
+**Instalación:**
+```kotlin
+dependencies {
+    implementation("androidx.compose.material3:material3:1.5.0-alpha10")
+}
+```
+
+---
+
 ## Key Technologies
 
 | Category | Technology |
 |----------|-----------|
-| **UI** | Jetpack Compose, Material3 |
+| **UI** | Jetpack Compose, Material 3 Expressive |
 | **Architecture** | MVVM, Clean Architecture |
 | **Navigation** | Compose Navigation (Single Activity) |
 | **DI** | Koin |

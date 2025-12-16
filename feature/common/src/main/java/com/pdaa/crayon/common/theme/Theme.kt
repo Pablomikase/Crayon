@@ -109,9 +109,13 @@ fun CrayonTheme(
         }
     }
 
+    // Material 3 Theme with Expressive design principles
+    // Using latest Material3 alpha (1.5.0-alpha10) with complete Typography scale,
+    // centralized Shapes system, and expressive color scheme - aligned with M3 Expressive guidelines
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = Shapes,
         content = content
     )
 }

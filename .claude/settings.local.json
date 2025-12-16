@@ -44,7 +44,13 @@
       "Bash(curl:*)",
       "Bash(adb devices:*)",
       "Bash(adb:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(git tag:*)",
+      "WebSearch",
+      "WebFetch(domain:composables.com)",
+      "WebFetch(domain:m3.material.io)",
+      "WebFetch(domain:navczydev.medium.com)",
+      "WebFetch(domain:github.com)"
     ],
     "deny": [],
     "ask": []
