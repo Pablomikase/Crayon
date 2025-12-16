@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.common.utils.CanvasConstants
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
@@ -70,7 +71,8 @@ fun PaintingDetailScreen(
 ) {
     val state by viewModel.paintingState.collectAsState()
 
-    Scaffold(
+    CrayonTheme {
+        Scaffold(
         modifier = modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.systemBars),
@@ -96,7 +98,7 @@ fun PaintingDetailScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
+                    containerColor = Color.Transparent
                 )
             )
         }
@@ -159,6 +161,7 @@ fun PaintingDetailScreen(
             DeleteErrorOverlay(message = errorMessage)
         }
     }
+    }
 }
 
 /**
@@ -172,7 +175,7 @@ private fun DeleteConfirmationOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.5f))
+            .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f))
             .clickable { onCancel() }, // Tap outside to cancel
         contentAlignment = Alignment.Center
     ) {
@@ -264,19 +267,19 @@ private fun DeleteSuccessOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.3f))
+            .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.3f))
             .clickable(enabled = false) { },
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = "✓",
             fontSize = 120.sp,
-            color = Color.Green,
+            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .size(200.dp)
                 .background(
-                    Color.White.copy(alpha = 0.9f),
+                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.95f),
                     shape = CircleShape
                 )
                 .wrapContentSize(Alignment.Center)

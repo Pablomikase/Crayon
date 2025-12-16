@@ -50,7 +50,8 @@
       "WebFetch(domain:composables.com)",
       "WebFetch(domain:m3.material.io)",
       "WebFetch(domain:navczydev.medium.com)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(git show:*)"
     ],
     "deny": [],
     "ask": []
