@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.dp
 
 // Material 3 Expressive Shape System
 // More organic and rounded shapes optimized for child-friendly experiences
+// Increased radii for more expressive, playful look
 val Shapes = Shapes(
     // Extra Small - Elementos muy pequeños
     extraSmall = RoundedCornerShape(4.dp),
@@ -13,14 +14,14 @@ val Shapes = Shapes(
     // Small - Chips, badges
     small = RoundedCornerShape(8.dp),
 
-    // Medium - Cards, buttons, inputs
-    medium = RoundedCornerShape(12.dp),
+    // Medium - Cards, buttons, inputs (12dp → 16dp more expressive)
+    medium = RoundedCornerShape(16.dp),
 
-    // Large - Modals, bottom sheets
-    large = RoundedCornerShape(16.dp),
+    // Large - Modals, bottom sheets (16dp → 20dp more generous)
+    large = RoundedCornerShape(20.dp),
 
-    // Extra Large - Full-screen dialogs, hero elements
-    extraLarge = RoundedCornerShape(28.dp)
+    // Extra Large - Full-screen dialogs, hero elements (28dp → 32dp very rounded)
+    extraLarge = RoundedCornerShape(32.dp)
 )
 
 // Shapes adicionales para casos específicos de Crayon

@@ -180,7 +180,7 @@ private fun DeleteConfirmationOverlay(
         contentAlignment = Alignment.Center
     ) {
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 8.dp,
             modifier = Modifier
@@ -219,7 +219,7 @@ private fun DeleteConfirmationOverlay(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant
                         ),
-                        shape = RoundedCornerShape(16.dp)
+                        shape = MaterialTheme.shapes.large
                     ) {
                         Text(
                             text = "✗",
@@ -237,7 +237,7 @@ private fun DeleteConfirmationOverlay(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
-                        shape = RoundedCornerShape(16.dp)
+                        shape = MaterialTheme.shapes.large
                     ) {
                         Text(
                             text = "✓",
@@ -302,7 +302,7 @@ private fun DeleteErrorOverlay(
         contentAlignment = Alignment.TopCenter
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.errorContainer,
             tonalElevation = 4.dp,
             modifier = Modifier.padding(16.dp)

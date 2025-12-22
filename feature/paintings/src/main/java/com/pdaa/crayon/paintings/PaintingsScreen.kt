@@ -1,5 +1,6 @@
 package com.pdaa.crayon.paintings
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -64,20 +65,26 @@ fun PaintingsScreen(
                     state.data.forEach { category ->
                         // Category header (full width)
                         item(span = StaggeredGridItemSpan.FullLine) {
-                            CategoryHeader(
-                                categoryNameResId = DrawingNameMapper.getDrawingNameRes(category.name),
+                            VisualCategoryHeader(
+                                drawingName = category.name,
                                 paintingCount = category.paintings.size,
                                 isExpanded = category.isExpanded,
                                 onToggle = { viewModel.toggleCategory(category.name) }
                             )
                         }
 
-                        // Paintings grid (staggered) - only visible when expanded
-                        if (category.isExpanded) {
-                            items(
-                                items = category.paintings,
-                                key = { it.id }
-                            ) { painting ->
+                        // Paintings grid (staggered) - with animated visibility
+                        items(
+                            items = category.paintings,
+                            key = { it.id }
+                        ) { painting ->
+                            val index = category.paintings.indexOf(painting)
+
+                            AnimatedVisibility(
+                                visible = category.isExpanded,
+                                enter = CategoryAnimations.cardEnterTransition(index),
+                                exit = CategoryAnimations.cardExitTransition
+                            ) {
                                 PaintingCard(
                                     painting = painting,
                                     onClick = { onPaintingClick(painting.id) }

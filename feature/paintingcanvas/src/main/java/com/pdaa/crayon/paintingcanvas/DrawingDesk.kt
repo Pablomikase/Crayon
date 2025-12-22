@@ -2,12 +2,13 @@ package com.pdaa.crayon.paintingcanvas
 
 
 import android.os.Build
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.ScrollableState
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,12 +25,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -42,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -53,7 +55,6 @@ import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.pdaa.crayon.common.utils.AspectRatioConstants
-import com.pdaa.crayon.paintingcanvas.colorPalete.ColorPaletteFloatingActBut
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ColorPickerFAB
@@ -64,6 +65,7 @@ import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SavePaintButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SelectThicknessButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.UndoButton
+import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -83,6 +85,7 @@ fun DrawingDesk(
     // Magnifier state
     var currentTouchPosition by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
     var isActivelyDrawing by remember { mutableStateOf(false) }
+    var showMagnifier by remember { mutableStateOf(false) }
 
 
     androidx.compose.foundation.layout.Column(
@@ -92,24 +95,61 @@ fun DrawingDesk(
         var composableBounds by remember { mutableStateOf<Rect?>(null) }
         val uiState = viewModel.uiState.collectAsState().value
 
-        // Magnifier - always visible above the canvas
+        // Magnifier - space always reserved, appears on touch with animation
         composableBounds?.let { bounds ->
-            com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
+            val magnifierAlpha by animateFloatAsState(
+                targetValue = if (showMagnifier) 1f else 0f,
+                animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
+                label = "magnifierAlpha"
+            )
+            val magnifierScale by animateFloatAsState(
+                targetValue = if (showMagnifier) 1f else 0.8f,
+                animationSpec = if (showMagnifier) {
+                    spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMedium
+                    )
+                } else {
+                    tween(durationMillis = 200)
+                },
+                label = "magnifierScale"
+            )
+
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                touchPosition = currentTouchPosition,
-                canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
-                drawingObjects = uiState.drawingObjects,
-                currentPath = uiState.currentDrawingPath,
-                brushThickness = uiState.brushConfiguration.thickness,
-                brushColor = uiState.brushConfiguration.color,
-                pathVersion = uiState.pathVersion,
-                drawingSourceId = viewModel.drawing.sourceId,
-                drawingName = viewModel.drawing.name,
-                isActivelyDrawing = isActivelyDrawing
-            )
+                contentAlignment = Alignment.Center
+            ) {
+                com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            alpha = magnifierAlpha
+                            scaleX = magnifierScale
+                            scaleY = magnifierScale
+                        },
+                    touchPosition = currentTouchPosition,
+                    canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
+                    drawingObjects = uiState.drawingObjects,
+                    currentPath = uiState.currentDrawingPath,
+                    brushThickness = uiState.brushConfiguration.thickness,
+                    brushColor = uiState.brushConfiguration.color,
+                    pathVersion = uiState.pathVersion,
+                    drawingSourceId = viewModel.drawing.sourceId,
+                    drawingName = viewModel.drawing.name,
+                    isActivelyDrawing = isActivelyDrawing
+                )
+            }
+        }
+
+        // Auto-hide magnifier after 1.5s when drawing stops
+        LaunchedEffect(isActivelyDrawing) {
+            if (!isActivelyDrawing && showMagnifier) {
+                delay(1500)
+                showMagnifier = false
+            }
         }
 
         // Canvas area
@@ -143,6 +183,7 @@ fun DrawingDesk(
             onDrawingStart = { position ->
                 currentTouchPosition = position
                 isActivelyDrawing = true
+                showMagnifier = true
             },
             onDrawingMove = { position ->
                 currentTouchPosition = position

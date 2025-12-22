@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import com.pdaa.crayon.common.theme.CrayonAnimations
 
 
 @Composable
@@ -37,7 +38,7 @@ fun UndoButton(
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Undo,
             contentDescription = stringResource(id = com.pdaa.crayon.ui.common.R.string.undo_description_button),
-            tint = Color.Gray
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -53,7 +54,7 @@ fun SelectThicknessButton(
         Icon(
             imageVector = Icons.Default.LineWeight,
             contentDescription = stringResource(id = com.pdaa.crayon.ui.common.R.string.select_thickness_description_button),
-            tint = Color.Gray
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -96,9 +97,9 @@ fun SavePaintButton(
         targetValue = when {
             showSuccessAnimation -> Color(0xFF4CAF50) // Green
             isSaving -> Color(0xFFFF9800) // Orange
-            else -> Color.Gray
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
         },
-        animationSpec = tween(durationMillis = 300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "save_button_color"
     )
 
@@ -134,7 +135,7 @@ fun RedoButton(
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Redo,
             contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.redo_description_button),
-            tint = if (enabled) Color.Gray else Color.Gray.copy(alpha = 0.3f)
+            tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
         )
     }
 }
@@ -146,7 +147,7 @@ fun EraserButton(
     isActive: Boolean = false
 ) {
     val iconColor by animateColorAsState(
-        targetValue = if (isActive) MaterialTheme.colorScheme.primary else Color.Gray,
+        targetValue = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         animationSpec = tween(300),
         label = "eraser_color"
     )

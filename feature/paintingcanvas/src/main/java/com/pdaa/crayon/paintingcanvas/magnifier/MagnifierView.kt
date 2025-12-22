@@ -61,7 +61,8 @@ private fun calculateContentScaleFit(
  * centered on the current touch position.
  *
  * Features:
- * - Always visible at last touch position (stays when finger is lifted)
+ * - Appears when user touches canvas, auto-hides 1.5s after finger lifts
+ * - Smooth fade + scale animations following Material 3 Expressive principles
  * - Rectangular shape to maximize visible area
  * - 2x zoom level for detail work
  * - Shows both the drawing template and user strokes
@@ -71,7 +72,7 @@ private fun calculateContentScaleFit(
  * - Brush thickness indicator showing current brush size (only when actively drawing)
  *
  * @param modifier Modifier to be applied to the magnifier
- * @param touchPosition Current/last touch position in canvas coordinates, null before first touch
+ * @param touchPosition Current/last touch position in canvas coordinates
  * @param canvasBounds Bounds of the main canvas for viewport clamping
  * @param drawingObjects List of all completed drawing paths
  * @param currentPath Currently active drawing path

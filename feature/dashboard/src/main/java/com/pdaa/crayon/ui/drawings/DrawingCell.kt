@@ -1,9 +1,9 @@
 package com.pdaa.crayon.ui.drawings
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -18,12 +18,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.bounceClickable
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
@@ -128,18 +132,26 @@ fun DrawingCell(
     onDrawingClicked: (DrawingUI) -> Unit,
     isSelected: Boolean
 ) {
-    val roundedCornersShape = RoundedCornerShape(10.dp)
+    // Scale animation for selection
+    val targetScale = if (isSelected) 1.05f else 1.0f
+    val scale by animateFloatAsState(
+        targetValue = targetScale,
+        animationSpec = CrayonAnimations.scaleSpring,
+        label = "drawing_cell_scale"
+    )
+
     Box(
         modifier = modifier
+            .scale(scale)
             .border(
                 width = 8.dp,
                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
-                shape = roundedCornersShape
+                shape = MaterialTheme.shapes.medium
             )
-            .clip(shape = roundedCornersShape)
+            .clip(shape = MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.onPrimary)
             .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-            .clickable { onDrawingClicked(drawingUI) }
+            .bounceClickable { onDrawingClicked(drawingUI) }
 
     ) {
         Image(

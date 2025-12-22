@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -28,7 +29,7 @@ fun ActionsBar(
 ) {
     Surface(
         modifier = modifier,
-        color = Color.Black.copy(alpha = 0.4f)
+        color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.4f)
     ) {
         if (selectedTool == null) {
             EditorToolBar(
@@ -54,7 +55,7 @@ fun ActionsBar(
                             contentDescription =
                             stringResource(
                                 id = com.pdaa.crayon.ui.common.R.string.undo_description_button),
-                            tint = Color.White
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -65,7 +66,7 @@ fun ActionsBar(
                     Icon(
                         imageVector = Icons.Default.Done,
                         contentDescription = stringResource(
-                            id = com.pdaa.crayon.ui.common.R.string.done_button_description), tint = Color.White
+                            id = com.pdaa.crayon.ui.common.R.string.done_button_description), tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }

@@ -51,7 +51,9 @@
       "WebFetch(domain:m3.material.io)",
       "WebFetch(domain:navczydev.medium.com)",
       "WebFetch(domain:github.com)",
-      "Bash(git show:*)"
+      "Bash(git show:*)",
+      "Bash(ls -lh *.ttf)",
+      "Bash(xargs basename:*)"
     ],
     "deny": [],
     "ask": []
