@@ -137,7 +137,7 @@ fun DrawingDesk(
                     brushThickness = uiState.brushConfiguration.thickness,
                     brushColor = uiState.brushConfiguration.color,
                     pathVersion = uiState.pathVersion,
-                    drawingSourceId = viewModel.drawing.sourceId,
+                    drawingSourceId = viewModel.drawing.sourceId ?: 0,
                     drawingName = viewModel.drawing.name,
                     isActivelyDrawing = isActivelyDrawing
                 )

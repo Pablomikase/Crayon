@@ -279,7 +279,7 @@ class EditorViewModel(
                     uiCanvasHeight = canvasHeight,
                     outputWidth = AspectRatioConstants.CANVAS_WIDTH_STANDARD,
                     outputHeight = AspectRatioConstants.CANVAS_HEIGHT_STANDARD,
-                    drawableId = drawing.sourceId,
+                    drawableId = drawing.sourceId ?: 0,
                     editorObjects = uiState.value.drawingObjects
                 )
 

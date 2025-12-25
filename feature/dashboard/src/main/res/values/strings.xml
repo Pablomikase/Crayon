@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="bottom_navigation_home_description">Home</string>
     <string name="bottom_navigation_dashboard_description">Dashboard</string>
     <string name="bottom_navigation_gallery_description">Gallery</string>
     <string name="bottom_navigation_create_new_description">Create new</string>

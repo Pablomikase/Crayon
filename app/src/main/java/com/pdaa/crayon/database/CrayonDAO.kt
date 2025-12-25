@@ -4,7 +4,9 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.pdaa.crayon.database.models.DrawingDB
+import com.pdaa.crayon.database.models.ManifestMetadataDB
 import com.pdaa.crayon.database.models.PaintingDB
 import kotlinx.coroutines.flow.Flow
 
@@ -37,5 +39,31 @@ interface CrayonDAO {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveDrawings(drawings: List<DrawingDB>)
+
+    /**
+     * Gets IDs of all remote drawings (non-blocking).
+     * Used by sync to check which drawings are already in database.
+     *
+     * @return List of drawing IDs for remote drawings (isLocal = 0)
+     */
+    @Query("SELECT drawingId FROM drawing WHERE isLocal = 0")
+    suspend fun getRemoteDrawingIds(): List<String>
+
+    /**
+     * Batch upsert drawings using the UPSERT operation.
+     * If drawing with same drawingId exists, it will be updated.
+     * Otherwise, it will be inserted.
+     *
+     * @param drawings List of drawings to upsert
+     */
+    @Upsert
+    suspend fun upsertDrawings(drawings: List<DrawingDB>)
+
+    // Manifest Metadata queries
+    @Query("SELECT * FROM manifest_metadata WHERE id = 1 LIMIT 1")
+    suspend fun getManifestMetadata(): ManifestMetadataDB?
+
+    @Upsert
+    suspend fun upsertManifestMetadata(metadata: ManifestMetadataDB)
 
 }

@@ -45,12 +45,15 @@ fun PaintCreator(
             onDrawingMove = onDrawingMove,
             onDrawingEnd = onDrawingEnd
         )
-        Image(
-            modifier = Modifier.fillMaxSize(),
-            painter = painterResource(id = editorViewModel.drawing.sourceId),
-            contentDescription = editorViewModel.drawing.name,
-            contentScale = ContentScale.Fit
-        )
+        // Only show template image if sourceId is available (local drawings)
+        editorViewModel.drawing.sourceId?.let { sourceId ->
+            Image(
+                modifier = Modifier.fillMaxSize(),
+                painter = painterResource(id = sourceId),
+                contentDescription = editorViewModel.drawing.name,
+                contentScale = ContentScale.Fit
+            )
+        }
     }
 }
 

@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -37,16 +37,21 @@ class MainActivity : ComponentActivity() {
                 startDestination = startDestination
             ) {
                 composable("dashboard") {
-                    val selectedDrawingIndex = rememberSaveable { mutableIntStateOf(0) }
+                    val selectedDrawingId = rememberSaveable { mutableStateOf("") }
 
                     Dashboard(
                         onNavigateToDrawingDesk = {
-                            navController.navigate("canvas/${selectedDrawingIndex.intValue}")
+                            // Convert ID to index for navigation compatibility
+                            val drawingsListState = dashboardViewModel.drawingList.value
+                            val drawingIndex = drawingsListState.data.indexOfFirst { it.id == selectedDrawingId.value }
+                            if (drawingIndex != -1) {
+                                navController.navigate("canvas/$drawingIndex")
+                            }
                         },
                         onNavigateToPaintingDetail = { paintingId ->
                             navController.navigate("painting/$paintingId")
                         },
-                        selectedDrawingIndex = selectedDrawingIndex,
+                        selectedDrawingId = selectedDrawingId,
                         dashboardViewModel = dashboardViewModel
                     )
                 }

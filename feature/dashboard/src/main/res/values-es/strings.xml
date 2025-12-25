@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="bottom_navigation_dashboard_description">Inicio</string>
+    <string name="bottom_navigation_home_description">Principal</string>
+    <string name="bottom_navigation_dashboard_description">Dibujos</string>
     <string name="bottom_navigation_gallery_description">Galería</string>
     <string name="bottom_navigation_create_new_description">Crear nuevo</string>
     <string name="bottom_navigation_options_description">Opciones</string>

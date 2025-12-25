@@ -114,4 +114,87 @@ object DatabaseMigrations {
             db.execSQL("UPDATE painting SET aspectRatio = 0.8 WHERE aspectRatio IS NULL")
         }
     }
+
+    /**
+     * Migration from version 4 to 5
+     * Enhances drawing table to support remote drawings with sync capabilities:
+     * - Unique IDs for local/remote drawings (local_*, animals_*, etc.)
+     * - Category support (animals, shapes)
+     * - Remote file paths (SVG, thumbnails)
+     * - Metadata (difficulty, tags, checksums)
+     * - Sync status tracking
+     *
+     * Also creates manifest_metadata table for version tracking
+     */
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Add new columns to drawing table
+            db.execSQL("ALTER TABLE drawing ADD COLUMN drawingId TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN nameEn TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN category TEXT NOT NULL DEFAULT 'animals'")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'easy'")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN tags TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN svgPath TEXT")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN thumbnailPath TEXT")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN aspectRatio REAL NOT NULL DEFAULT 0.8")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN width INTEGER NOT NULL DEFAULT 1200")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN height INTEGER NOT NULL DEFAULT 1500")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN fileSize INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN premium INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN addedDate INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN checksum TEXT")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN isLocal INTEGER NOT NULL DEFAULT 1")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN syncStatus TEXT NOT NULL DEFAULT 'LOCAL_ONLY'")
+
+            // Assign local_* IDs to existing 22 drawings
+            db.execSQL(
+                """
+                UPDATE drawing
+                SET drawingId = 'local_' || LOWER(REPLACE(name, ' ', '_')),
+                    isLocal = 1,
+                    syncStatus = 'LOCAL_ONLY'
+                WHERE drawingId = ''
+                """.trimIndent()
+            )
+
+            // Create indices for optimized queries
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_drawing_drawingId ON drawing(drawingId)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_drawing_category ON drawing(category)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_drawing_syncStatus ON drawing(syncStatus)")
+
+            // Create manifest_metadata table for version tracking
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS manifest_metadata (
+                    id INTEGER PRIMARY KEY NOT NULL DEFAULT 1,
+                    currentVersion INTEGER NOT NULL DEFAULT 0,
+                    lastSyncTimestamp INTEGER NOT NULL DEFAULT 0,
+                    lastSuccessfulSyncTimestamp INTEGER,
+                    syncInProgress INTEGER NOT NULL DEFAULT 0,
+                    CHECK (id = 1)
+                )
+                """.trimIndent()
+            )
+
+            // Insert initial row with version 0 (will be updated on first sync)
+            db.execSQL("INSERT INTO manifest_metadata (id, currentVersion) VALUES (1, 0)")
+        }
+    }
+
+    /**
+     * Migration from version 5 to 6
+     * Adds remote URL fields for offline-first architecture:
+     * - thumbnailUrl: Remote URL for thumbnail image (displayed before download)
+     * - svgUrl: Remote URL for SVG file (for lazy download)
+     *
+     * This allows displaying drawings from manifest immediately while
+     * downloading files in the background.
+     */
+    val MIGRATION_5_6 = object : Migration(5, 6) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Add remote URL columns
+            db.execSQL("ALTER TABLE drawing ADD COLUMN thumbnailUrl TEXT")
+            db.execSQL("ALTER TABLE drawing ADD COLUMN svgUrl TEXT")
+        }
+    }
 }

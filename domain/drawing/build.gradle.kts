@@ -13,5 +13,6 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":domain:sync"))
     implementation(libs.kotlinx.coroutines.core)
 }

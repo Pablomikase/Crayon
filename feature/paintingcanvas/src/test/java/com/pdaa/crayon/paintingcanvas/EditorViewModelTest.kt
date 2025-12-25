@@ -42,7 +42,12 @@ class EditorViewModelTest {
     private lateinit var mockRepository: PaintingDataSource
     private lateinit var mockMotionEvent: MotionEvent
     private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
-    private val testDrawing = Drawing(name = "Test Drawing", sourceId = 1)
+    private val testDrawing = Drawing(
+        id = "test_drawing",
+        name = "Test Drawing",
+        sourceId = 1,
+        category = "test"
+    )
 
     @Before
     fun setup() {

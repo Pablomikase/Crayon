@@ -4,28 +4,50 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.bounceClickable
 import com.pdaa.crayon.common.utils.AspectRatioConstants
@@ -33,17 +55,17 @@ import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.asUiModel
 import com.pdaa.crayon.ui.dashboard.R
-
 import com.pdaa.crayon.ui.fab.FloatingActBut
 import com.pdaa.crayon.ui.stateEntities.DrawingListState
+import java.io.File
 
 // Sample catalog for preview purposes only
 private val previewCatalog = listOf(
-    Drawing(name = "Ardilla", sourceId = R.drawable.drawing_animals_ardilla),
-    Drawing(name = "Buho", sourceId = R.drawable.drawing_animals_buho),
-    Drawing(name = "Elefante", sourceId = R.drawable.drawing_animals_elefante),
-    Drawing(name = "Jirafa", sourceId = R.drawable.drawing_animals_jirafa),
-    Drawing(name = "Leon", sourceId = R.drawable.drawing_animals_leon),
+    Drawing(id = "local_ardilla", name = "Ardilla", sourceId = R.drawable.drawing_animals_ardilla, category = "animals", isLocal = true),
+    Drawing(id = "local_buho", name = "Buho", sourceId = R.drawable.drawing_animals_buho, category = "animals", isLocal = true),
+    Drawing(id = "local_elefante", name = "Elefante", sourceId = R.drawable.drawing_animals_elefante, category = "animals", isLocal = true),
+    Drawing(id = "local_jirafa", name = "Jirafa", sourceId = R.drawable.drawing_animals_jirafa, category = "animals", isLocal = true),
+    Drawing(id = "local_leon", name = "Leon", sourceId = R.drawable.drawing_animals_leon, category = "animals", isLocal = true),
 )
 
 
@@ -53,7 +75,8 @@ fun DrawingsCatalog(
     onNavigateToDrawingDesk: () -> Unit,
     drawingsList: DrawingListState,
     onDrawingClicked: (DrawingUI) -> Unit,
-    selectedDrawingIndex: Int
+    onCategoryToggle: (String) -> Unit,
+    selectedDrawingId: String
 ) {
     Scaffold(
         floatingActionButton = {
@@ -65,12 +88,29 @@ fun DrawingsCatalog(
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
     ) { paddingValues ->
         Surface(modifier = Modifier.padding(paddingValues)) {
-            DrawingCells(
-                modifier = Modifier,
-                drawingList = drawingsList.data,
-                onDrawingClicked = onDrawingClicked,
-                selectedDrawingIndex = selectedDrawingIndex
-            )
+            when {
+                drawingsList.isLoading -> {
+                    LoadingState(modifier = Modifier.padding(paddingValues))
+                }
+                drawingsList.error.isNotEmpty() -> {
+                    ErrorState(
+                        modifier = Modifier.padding(paddingValues),
+                        errorMessage = drawingsList.error
+                    )
+                }
+                drawingsList.categories.isEmpty() -> {
+                    EmptyState(modifier = Modifier.padding(paddingValues))
+                }
+                else -> {
+                    ExpandableDrawingsCatalog(
+                        categories = drawingsList.categories,
+                        onDrawingClicked = onDrawingClicked,
+                        onCategoryToggle = onCategoryToggle,
+                        selectedDrawingId = selectedDrawingId,
+                        modifier = Modifier
+                    )
+                }
+            }
         }
     }
 }
@@ -85,7 +125,8 @@ private fun DrawingsCatalogPreview() {
             data = previewCatalog.map { it.asUiModel() }
         ),
         onDrawingClicked = {},
-        selectedDrawingIndex = 0
+        onCategoryToggle = {},
+        selectedDrawingId = ""
     )
 }
 
@@ -97,22 +138,117 @@ fun DrawingCells(
     onDrawingClicked: (DrawingUI) -> Unit,
     selectedDrawingIndex: Int
 ) {
+    // Separate local and remote drawings
+    val localDrawings = drawingList.filter { it.isLocal }
+    val remoteDrawings = drawingList.filter { !it.isLocal }
+
+    // Group remote drawings by category
+    val drawingsByCategory = remoteDrawings.groupBy { it.category }
+
+    // Category display names and emojis
+    val categoryInfo = mapOf(
+        "animals" to ("Animales" to "\uD83D\uDC3E"),
+        "nature" to ("Naturaleza" to "\uD83C\uDF31"),
+        "food" to ("Comida" to "\uD83C\uDF4E"),
+        "vehicles" to ("Vehículos" to "\uD83D\uDE97"),
+        "characters" to ("Personajes" to "\uD83D\uDC64"),
+        "objects" to ("Objetos" to "\uD83C\uDFA8")
+    )
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
         contentPadding = PaddingValues(
             top = WindowInsets.systemBars.asPaddingValues().calculateTopPadding() + 8.dp,
-            bottom = 8.dp,
+            bottom = 80.dp,
             start = 8.dp,
             end = 8.dp
         ),
     ) {
-        items(drawingList.size) {
-            DrawingCell(
-                Modifier.padding(12.dp),
-                drawingList[it],
-                onDrawingClicked = onDrawingClicked,
-                isSelected = it == selectedDrawingIndex
+        // Show local drawings section if available
+        if (localDrawings.isNotEmpty()) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                CategoryHeader(
+                    emoji = "\uD83D\uDCDD",
+                    title = "Mis Dibujos Locales",
+                    count = localDrawings.size
+                )
+            }
+
+            items(localDrawings.size) { index ->
+                val globalIndex = drawingList.indexOf(localDrawings[index])
+                DrawingCell(
+                    Modifier.padding(12.dp),
+                    localDrawings[index],
+                    onDrawingClicked = onDrawingClicked,
+                    isSelected = globalIndex == selectedDrawingIndex
+                )
+            }
+
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+        }
+
+        // Show remote drawings grouped by category
+        categoryInfo.forEach { (categoryKey, categoryData) ->
+            val (categoryName, emoji) = categoryData
+            val categoryDrawings = drawingsByCategory[categoryKey] ?: emptyList()
+
+            if (categoryDrawings.isNotEmpty()) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    CategoryHeader(
+                        emoji = emoji,
+                        title = categoryName,
+                        count = categoryDrawings.size
+                    )
+                }
+
+                items(categoryDrawings.size) { index ->
+                    val globalIndex = drawingList.indexOf(categoryDrawings[index])
+                    DrawingCell(
+                        Modifier.padding(12.dp),
+                        categoryDrawings[index],
+                        onDrawingClicked = onDrawingClicked,
+                        isSelected = globalIndex == selectedDrawingIndex
+                    )
+                }
+
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryHeader(
+    emoji: String,
+    title: String,
+    count: Int
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = emoji,
+            style = MaterialTheme.typography.headlineMedium
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = "$count dibujos",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -132,6 +268,9 @@ fun DrawingCell(
     onDrawingClicked: (DrawingUI) -> Unit,
     isSelected: Boolean
 ) {
+    // Estado para trackear error de carga de imagen
+    var imageLoadError by remember { mutableStateOf(false) }
+
     // Scale animation for selection
     val targetScale = if (isSelected) 1.05f else 1.0f
     val scale by animateFloatAsState(
@@ -154,11 +293,84 @@ fun DrawingCell(
             .bounceClickable { onDrawingClicked(drawingUI) }
 
     ) {
-        Image(
-            modifier = Modifier.align(Alignment.Center),
-            painter = painterResource(id = drawingUI.sourceId),
-            contentDescription = drawingUI.name
-        )
+        // Display image with fallback chain:
+        // 1. Local sourceId (R.drawable) for local drawings
+        // 2. Remote thumbnailUrl (immediate display)
+        // 3. Downloaded thumbnailPath (cached file)
+        // 4. Placeholder if nothing available
+
+        val sourceId = drawingUI.sourceId
+        val thumbnailUrl = drawingUI.thumbnailUrl
+        val thumbnailPath = drawingUI.thumbnailPath
+
+        when {
+            sourceId != null -> {
+                // Local drawing with R.drawable resource
+                Image(
+                    modifier = Modifier.align(Alignment.Center),
+                    painter = painterResource(id = sourceId),
+                    contentDescription = drawingUI.name
+                )
+            }
+            thumbnailUrl != null -> {
+                // Remote thumbnail URL (display immediately while downloading)
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(thumbnailUrl)
+                        .crossfade(true)
+                        .listener(
+                            onError = { _, _ -> imageLoadError = true },
+                            onSuccess = { _, _ -> imageLoadError = false }
+                        )
+                        .build(),
+                    contentDescription = drawingUI.name,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+            }
+            thumbnailPath != null -> {
+                // Downloaded thumbnail file (local cache)
+                AsyncImage(
+                    model = File(thumbnailPath),
+                    contentDescription = drawingUI.name,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+            }
+            else -> {
+                // Placeholder for drawings with no image available
+                Text(
+                    text = "\uD83C\uDFA8",
+                    style = MaterialTheme.typography.displayLarge,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+        }
+
+        // Overlay de error discreto (solo para imágenes remotas que fallen al cargar)
+        if (imageLoadError && !drawingUI.isLocal) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp)
+                    .size(28.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        shape = CircleShape
+                    )
+                    .border(
+                        width = 2.dp,
+                        color = MaterialTheme.colorScheme.error,
+                        shape = CircleShape
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "⚠️",
+                    fontSize = 16.sp
+                )
+            }
+        }
     }
 }
 
@@ -169,8 +381,10 @@ private fun DrawingCellPreview() {
     DrawingCell(
         Modifier,
         DrawingUI(
+            id = "preview_1",
             sourceId = R.drawable.ic_drawings,
             name = "prueba",
+            category = "animals",
             isSelected = false
         ),
         onDrawingClicked = {},
@@ -185,11 +399,96 @@ private fun DrawingCellPreviewSelected() {
     DrawingCell(
         Modifier,
         DrawingUI(
+            id = "preview_2",
             sourceId = R.drawable.drawing_animals_zorro,
             name = "prueba",
+            category = "animals",
             isSelected = true
         ),
         onDrawingClicked = {},
         true
     )
+}
+
+@Composable
+private fun LoadingState(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxWidth().padding(32.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text(
+                text = "⏳",
+                style = MaterialTheme.typography.displayLarge
+            )
+            Text(
+                text = "Cargando dibujos...",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun ErrorState(
+    modifier: Modifier = Modifier,
+    errorMessage: String
+) {
+    Box(
+        modifier = modifier.fillMaxWidth().padding(32.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text(
+                text = "😕",
+                style = MaterialTheme.typography.displayLarge
+            )
+            Text(
+                text = "Oops!",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.error
+            )
+            Text(
+                text = "No pudimos cargar los dibujos",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun EmptyState(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxWidth().padding(32.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text(
+                text = "🎨",
+                style = MaterialTheme.typography.displayLarge
+            )
+            Text(
+                text = "No hay dibujos",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "Todavía no hay dibujos disponibles",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }

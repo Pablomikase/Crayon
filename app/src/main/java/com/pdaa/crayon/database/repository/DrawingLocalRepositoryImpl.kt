@@ -5,31 +5,57 @@ import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.database.CrayonDAO
 import com.pdaa.crayon.database.models.asDBModel
 import com.pdaa.crayon.database.models.asUIModel
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withTimeout
+import timber.log.Timber
+import kotlin.time.Duration.Companion.seconds
 
 class DrawingLocalRepositoryImpl(
     private val crayonDAO: CrayonDAO,
     private val catalogRepository: DrawingCatalogRepository
 ): DrawingLocalDataSource {
-    override fun getAllDrawings(): Flow<List<DrawingUI>> = flow {
-        // Initialize database with catalog if empty
-        val existingDrawings = crayonDAO.getDrawings().first()
-        if (existingDrawings.isEmpty()) {
-            val catalog = catalogRepository.getAllDrawings()
-            val drawingsToInsert = catalog.map { it.asDBModel() }
-            crayonDAO.saveDrawings(drawingsToInsert)
+    override fun getAllDrawings(): Flow<List<DrawingUI>> {
+        // Simply emit all drawings from database (local + remote)
+        // The Flow will automatically emit updates when database changes
+        return crayonDAO.getDrawings().map { drawingList ->
+            drawingList.mapIndexed { index, drawingDB ->
+                drawingDB.asUIModel(isSelected = index == 0)
+            }
         }
+    }
 
-        // Emit drawings from database
-        crayonDAO.getDrawings().collect { drawingList ->
-            emit(
-                drawingList.mapIndexed { index, drawingDB ->
+    override suspend fun saveDrawing(drawing: Drawing) {
+        val drawingDB = drawing.asDBModel()
+        crayonDAO.saveDrawing(drawingDB)
+    }
+
+    override suspend fun saveDrawings(drawings: List<Drawing>) {
+        val drawingsDB = drawings.map { it.asDBModel() }
+        crayonDAO.upsertDrawings(drawingsDB)
+    }
+
+    override suspend fun getAllRemoteDrawingIds(): Set<String> {
+        return try {
+            // Use new non-blocking query instead of Flow.first()
+            crayonDAO.getRemoteDrawingIds().toSet()
+        } catch (e: Exception) {
+            Timber.e(e, "Error fetching remote drawing IDs, returning empty set")
+            emptySet()
+        }
+    }
+
+    override fun getDrawingsByCategory(category: String): Flow<List<DrawingUI>> {
+        return crayonDAO.getDrawings().map { drawingList ->
+            drawingList
+                .filter { it.category == category }
+                .mapIndexed { index, drawingDB ->
                     drawingDB.asUIModel(isSelected = index == 0)
                 }
-            )
         }
     }
 }

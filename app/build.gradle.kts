@@ -7,10 +7,15 @@ plugins {
     id("pdaa.android.firebase")
     id("pdaa.android.jacoco")
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlinxSerialization)
 }
 
 android {
     namespace = "com.pdaa.crayon"
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     // Most configuration is handled by convention plugins:
     // - pdaa.android.application: compileSdk, minSdk, targetSdk, applicationId, versionCode, versionName
@@ -37,11 +42,16 @@ dependencies {
     implementation(project(":feature:paintingcanvas"))
     implementation(project(":feature:paintings"))
     implementation(project(":feature:paintingdetail"))
+    implementation(project(":feature:home"))
     implementation(project(":feature:common"))
 
     // Domain modules
     implementation(project(":domain:painting"))
     implementation(project(":domain:drawing"))
+    implementation(project(":domain:sync"))
+
+    // Data modules
+    implementation(project(":data:network"))
 
     // App-specific dependencies (not provided by convention plugins)
 
@@ -64,6 +74,19 @@ dependencies {
 
     // Glide for image loading
     implementation(libs.glide)
+
+    // Networking - Required for NetworkModule
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.kotlinx.serialization.json)
+
+    // Logging
+    implementation(libs.timber)
+
+    // WorkManager - Background sync
+    implementation(libs.androidx.work.runtime.ktx)
 
     // Note: The following are now provided by convention plugins:
     // - Core KTX, Lifecycle: pdaa.android.application
