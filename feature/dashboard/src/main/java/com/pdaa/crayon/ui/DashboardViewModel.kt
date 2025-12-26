@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.DrawingCatalogRepository
+import com.pdaa.crayon.data.DrawingDownloadManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.ui.dashboard.R
 import com.pdaa.crayon.ui.drawings.data.DrawingCategory
@@ -22,7 +24,8 @@ class DashboardViewModel(
     private val applicationContext: Context,
     private val drawingDataSource: DrawingLocalDataSource,
     private val catalogRepository: DrawingCatalogRepository,
-    private val syncManager: DrawingSyncManager
+    private val syncManager: DrawingSyncManager,
+    val downloadManager: DrawingDownloadManager
 ) : ViewModel() {
 
     companion object {
@@ -235,6 +238,16 @@ class DashboardViewModel(
             }
         }
         _drawingList.value = _drawingList.value.copy(categories = updatedCategories)
+    }
+
+    /**
+     * Checks if a drawing's SVG is already downloaded locally.
+     *
+     * @param drawing Drawing to check
+     * @return true if SVG file exists and is valid
+     */
+    suspend fun isDrawingDownloaded(drawing: Drawing): Boolean {
+        return downloadManager.isDrawingDownloaded(drawing)
     }
 
 

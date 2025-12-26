@@ -4,9 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -14,11 +19,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.asDrawing
 import com.pdaa.crayon.paintingcanvas.CanvasScreen
 import com.pdaa.crayon.paintingdetail.PaintingDetailScreen
 import com.pdaa.crayon.ui.Dashboard
 import com.pdaa.crayon.ui.DashboardViewModel
+import com.pdaa.crayon.ui.drawings.DrawingLoadingScreen
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -66,17 +73,74 @@ class MainActivity : ComponentActivity() {
                     )
                 ) { backStackEntry ->
                     val drawingIndex = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
-                    val drawingsListState = dashboardViewModel.drawingList.collectAsState().value
-                    val drawings = drawingsListState.data
-                    val drawing = drawings.getOrNull(drawingIndex) ?: drawings.firstOrNull()
 
-                    drawing?.let {
-                        CanvasScreen(
-                            drawing = it.asDrawing(),
-                            onNavigateBack = {
+                    // Capture the initial drawing ONCE - don't update when list changes
+                    val initialDrawing = remember(drawingIndex) {
+                        val drawingsListState = dashboardViewModel.drawingList.value
+                        drawingsListState.data.getOrNull(drawingIndex)?.asDrawing()
+                    }
+
+                    when {
+                        initialDrawing == null -> {
+                            // No drawing found - navigate back
+                            LaunchedEffect(Unit) {
                                 navController.popBackStack()
                             }
-                        )
+                        }
+
+                        initialDrawing.isLocal -> {
+                            // Local drawing - go directly to canvas
+                            CanvasScreen(
+                                drawing = initialDrawing,
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        else -> {
+                            // Remote drawing - check if downloaded
+                            val isDownloaded by produceState(initialValue = false, initialDrawing) {
+                                value = dashboardViewModel.isDrawingDownloaded(initialDrawing)
+                            }
+
+                            // State to track if download completed in this session
+                            var downloadedDrawing by remember(initialDrawing.id) { mutableStateOf<Drawing?>(null) }
+
+                            when {
+                                // Download completed - use updated drawing
+                                downloadedDrawing != null -> {
+                                    CanvasScreen(
+                                        drawing = downloadedDrawing!!,
+                                        onNavigateBack = { navController.popBackStack() }
+                                    )
+                                }
+
+                                // Already downloaded - go directly to canvas
+                                isDownloaded -> {
+                                    CanvasScreen(
+                                        drawing = initialDrawing,
+                                        onNavigateBack = { navController.popBackStack() }
+                                    )
+                                }
+
+                                // Not downloaded - show loading screen
+                                else -> {
+                                    DrawingLoadingScreen(
+                                        drawing = initialDrawing,
+                                        downloadManager = dashboardViewModel.downloadManager,
+                                        onDownloadSuccess = { updatedDrawing ->
+                                            // Store updated drawing and trigger recomposition
+                                            downloadedDrawing = updatedDrawing
+                                        },
+                                        onDownloadError = {
+                                            navController.popBackStack()
+                                        },
+                                        onNavigateBack = {
+                                            navController.popBackStack()
+                                        }
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
 

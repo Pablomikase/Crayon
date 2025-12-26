@@ -13,6 +13,10 @@ dependencies {
     // Lottie for animations
     implementation(libs.lottie.compose)
 
+    // Coil for image loading (including SVG support)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.svg)
+
     // Testing dependencies
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

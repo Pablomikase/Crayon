@@ -96,51 +96,54 @@ fun DrawingDesk(
         val uiState = viewModel.uiState.collectAsState().value
 
         // Magnifier - space always reserved, appears on touch with animation
+        // Only show magnifier for local drawings (remote drawings don't have sourceId)
         composableBounds?.let { bounds ->
-            val magnifierAlpha by animateFloatAsState(
-                targetValue = if (showMagnifier) 1f else 0f,
-                animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
-                label = "magnifierAlpha"
-            )
-            val magnifierScale by animateFloatAsState(
-                targetValue = if (showMagnifier) 1f else 0.8f,
-                animationSpec = if (showMagnifier) {
-                    spring(
-                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                        stiffness = Spring.StiffnessMedium
-                    )
-                } else {
-                    tween(durationMillis = 200)
-                },
-                label = "magnifierScale"
-            )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(140.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .graphicsLayer {
-                            alpha = magnifierAlpha
-                            scaleX = magnifierScale
-                            scaleY = magnifierScale
-                        },
-                    touchPosition = currentTouchPosition,
-                    canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
-                    drawingObjects = uiState.drawingObjects,
-                    currentPath = uiState.currentDrawingPath,
-                    brushThickness = uiState.brushConfiguration.thickness,
-                    brushColor = uiState.brushConfiguration.color,
-                    pathVersion = uiState.pathVersion,
-                    drawingSourceId = viewModel.drawing.sourceId ?: 0,
-                    drawingName = viewModel.drawing.name,
-                    isActivelyDrawing = isActivelyDrawing
+            viewModel.drawing.sourceId?.let { sourceId ->
+                val magnifierAlpha by animateFloatAsState(
+                    targetValue = if (showMagnifier) 1f else 0f,
+                    animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
+                    label = "magnifierAlpha"
                 )
+                val magnifierScale by animateFloatAsState(
+                    targetValue = if (showMagnifier) 1f else 0.8f,
+                    animationSpec = if (showMagnifier) {
+                        spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessMedium
+                        )
+                    } else {
+                        tween(durationMillis = 200)
+                    },
+                    label = "magnifierScale"
+                )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(140.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                alpha = magnifierAlpha
+                                scaleX = magnifierScale
+                                scaleY = magnifierScale
+                            },
+                        touchPosition = currentTouchPosition,
+                        canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
+                        drawingObjects = uiState.drawingObjects,
+                        currentPath = uiState.currentDrawingPath,
+                        brushThickness = uiState.brushConfiguration.thickness,
+                        brushColor = uiState.brushConfiguration.color,
+                        pathVersion = uiState.pathVersion,
+                        drawingSourceId = sourceId,
+                        drawingName = viewModel.drawing.name,
+                        isActivelyDrawing = isActivelyDrawing
+                    )
+                }
             }
         }
 

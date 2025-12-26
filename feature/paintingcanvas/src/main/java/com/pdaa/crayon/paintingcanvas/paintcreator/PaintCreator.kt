@@ -5,13 +5,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import com.pdaa.crayon.common.utils.CanvasConstants
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import coil.compose.AsyncImage
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
+import com.pdaa.crayon.common.utils.CanvasConstants
+import java.io.File
 import com.pdaa.crayon.paintingcanvas.EditorViewModel
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorState
@@ -45,14 +48,40 @@ fun PaintCreator(
             onDrawingMove = onDrawingMove,
             onDrawingEnd = onDrawingEnd
         )
-        // Only show template image if sourceId is available (local drawings)
-        editorViewModel.drawing.sourceId?.let { sourceId ->
-            Image(
-                modifier = Modifier.fillMaxSize(),
-                painter = painterResource(id = sourceId),
-                contentDescription = editorViewModel.drawing.name,
-                contentScale = ContentScale.Fit
-            )
+
+        // Template image overlay (supports both local R.drawable and remote SVG files)
+        val sourceId = editorViewModel.drawing.sourceId
+        val svgPath = editorViewModel.drawing.svgPath
+
+        when {
+            // Local drawing with R.drawable resource
+            sourceId != null -> {
+                Image(
+                    modifier = Modifier.fillMaxSize(),
+                    painter = painterResource(id = sourceId),
+                    contentDescription = editorViewModel.drawing.name,
+                    contentScale = ContentScale.Fit
+                )
+            }
+
+            // Remote drawing with downloaded SVG file
+            svgPath != null -> {
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(File(svgPath))
+                        .decoderFactory(SvgDecoder.Factory())
+                        .crossfade(true)
+                        .build(),
+                    contentDescription = editorViewModel.drawing.name,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+            }
+
+            // No template available (shouldn't happen, but handle gracefully)
+            else -> {
+                // Draw nothing - user paints on blank canvas
+            }
         }
     }
 }

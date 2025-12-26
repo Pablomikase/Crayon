@@ -37,6 +37,7 @@ runtime = "1.9.1"
 coroutines = "1.10.2"
 material3 = "1.5.0-alpha10"
 coil = "2.7.0"
+coilSvg = "2.7.0"
 okhttp = "5.1.0"
 retrofit = "3.0.0"
 kotlinxSerialization = "1.9.0"
@@ -92,6 +93,7 @@ koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", versi
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+coil-svg = { group = "io.coil-kt", name = "coil-svg", version.ref = "coilSvg" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }

@@ -3,9 +3,11 @@ package com.pdaa.crayon
 import android.app.Application
 import com.pdaa.crayon.paintingcanvas.EditorViewModel
 import com.pdaa.crayon.data.DrawingCatalogRepository
+import com.pdaa.crayon.data.DrawingDownloadManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.database.repository.DrawingCatalogRepositoryImpl
+import com.pdaa.crayon.database.repository.DrawingDownloadManagerImpl
 import com.pdaa.crayon.database.repository.PaintingLocalRepository
 import com.pdaa.crayon.database.getDataBase
 import com.pdaa.crayon.database.repository.DrawingLocalRepositoryImpl
@@ -38,6 +40,12 @@ class CrayonApp : Application() {
             single { PaintingLocalRepository(get(), androidContext()) as PaintingDataSource }
             single { DrawingCatalogRepositoryImpl() as DrawingCatalogRepository }
             single { DrawingLocalRepositoryImpl(get(), get()) as DrawingLocalDataSource }
+            single {
+                DrawingDownloadManagerImpl(
+                    remoteDrawingDataSource = get(),
+                    drawingLocalDataSource = get()
+                ) as DrawingDownloadManager
+            }
 
             // Use Cases
             factory { CalculateAspectRatioUseCase() }
@@ -57,7 +65,8 @@ class CrayonApp : Application() {
                     androidContext(),
                     get() as DrawingLocalDataSource,
                     get() as DrawingCatalogRepository,
-                    get() // DrawingSyncManager from syncModule
+                    get(), // DrawingSyncManager from syncModule
+                    get()  // DrawingDownloadManager
                 )
             }
 

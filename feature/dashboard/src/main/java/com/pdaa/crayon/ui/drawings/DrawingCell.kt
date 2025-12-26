@@ -314,19 +314,33 @@ fun DrawingCell(
             }
             thumbnailUrl != null -> {
                 // Remote thumbnail URL (display immediately while downloading)
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(thumbnailUrl)
-                        .crossfade(true)
-                        .listener(
-                            onError = { _, _ -> imageLoadError = true },
-                            onSuccess = { _, _ -> imageLoadError = false }
-                        )
-                        .build(),
-                    contentDescription = drawingUI.name,
+                // Show emoji placeholder while loading
+                Box(
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
-                )
+                    contentAlignment = Alignment.Center
+                ) {
+                    // Placeholder emoji shown while image loads
+                    Text(
+                        text = "🎨",
+                        style = MaterialTheme.typography.displayLarge,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+
+                    // Actual image overlays placeholder when loaded
+                    AsyncImage(
+                        model = ImageRequest.Builder(LocalContext.current)
+                            .data(thumbnailUrl)
+                            .crossfade(true)
+                            .listener(
+                                onError = { _, _ -> imageLoadError = true },
+                                onSuccess = { _, _ -> imageLoadError = false }
+                            )
+                            .build(),
+                        contentDescription = drawingUI.name,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Fit
+                    )
+                }
             }
             thumbnailPath != null -> {
                 // Downloaded thumbnail file (local cache)
