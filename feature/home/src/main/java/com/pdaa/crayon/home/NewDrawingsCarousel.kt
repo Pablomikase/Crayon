@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pdaa.crayon.entity.DrawingUI
+import java.util.Locale
 
 /**
  * Carousel displaying new remote drawings with NEW badge and Material 3 Expressive animations.
@@ -122,26 +123,23 @@ private fun NewDrawingCard(
                         .background(MaterialTheme.colorScheme.surface),
                     contentAlignment = Alignment.Center
                 ) {
-                    drawing.sourceId?.let { sourceId ->
-                        Image(
-                            painter = painterResource(id = sourceId),
-                            contentDescription = drawing.name,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } ?: run {
-                        // Fallback to emoji if no sourceId
-                        Text(
-                            text = "🎨",
-                            fontSize = 48.sp
-                        )
-                    }
+                    DrawingThumbnail(
+                        drawing = drawing,
+                        modifier = Modifier.fillMaxSize()
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Drawing name
+                // Drawing name with locale support
+                val drawingName = if (Locale.getDefault().language == "en") {
+                    drawing.nameEn
+                } else {
+                    drawing.name
+                }
+
                 Text(
-                    text = drawing.name,
+                    text = drawingName,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     maxLines = 2,

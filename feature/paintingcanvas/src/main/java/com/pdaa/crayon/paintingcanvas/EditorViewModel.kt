@@ -35,6 +35,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.Locale
 import java.util.UUID
 
 class EditorViewModel(
@@ -383,11 +384,18 @@ class EditorViewModel(
                         val paintingId = result.relativePath.substringBeforeLast(".png")
                         val timestamp = System.currentTimeMillis()
 
+                        // Use localized drawing name for display
+                        val localizedDrawingName = if (Locale.getDefault().language == "en") {
+                            drawing.nameEn
+                        } else {
+                            drawing.name
+                        }
+
                         crayonDataSource.savePainting(
                             PaintingUI(
                                 id = paintingId,
                                 name = result.relativePath,
-                                displayName = drawing.name,
+                                displayName = localizedDrawingName,
                                 thumbnailPath = "", // TODO: Generate thumbnail in Phase 3
                                 width = result.width,
                                 height = result.height,

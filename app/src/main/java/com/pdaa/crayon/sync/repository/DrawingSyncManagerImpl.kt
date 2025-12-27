@@ -76,6 +76,16 @@ class DrawingSyncManagerImpl(
                 )
             }
 
+            // Save categories to database
+            Timber.d("DrawingSyncManager: Saving ${manifest.categories.size} categories to database...")
+            try {
+                localDrawingDataSource.saveCategories(manifest.categories)
+                Timber.d("DrawingSyncManager: Categories saved successfully")
+            } catch (e: Exception) {
+                Timber.e(e, "DrawingSyncManager: Failed to save categories (non-fatal)")
+                // Non-fatal - continue sync even if category save fails
+            }
+
             // Step 3: Check if update is needed
             val currentVersion = manifestDataSource.getCurrentManifestVersion()
             Timber.d("DrawingSyncManager: Current local version = $currentVersion")

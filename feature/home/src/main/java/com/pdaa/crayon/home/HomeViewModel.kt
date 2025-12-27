@@ -32,6 +32,7 @@ class HomeViewModel(
         observeSyncStatus()
         triggerDailySyncIfNeeded()
         loadHomeData()
+        loadCategories()
     }
 
     private fun loadHomeData() {
@@ -128,6 +129,23 @@ class HomeViewModel(
             }
             .shuffled()
             .take(8)
+    }
+
+    /**
+     * Loads categories from the database.
+     * Categories are synced from the manifest and stored in Room.
+     */
+    private fun loadCategories() {
+        viewModelScope.launch {
+            try {
+                drawingDataSource.getCategories()
+                    .collect { categories ->
+                        _state.value = _state.value.copy(categories = categories)
+                    }
+            } catch (e: Exception) {
+                // Non-fatal - UI will show empty categories
+            }
+        }
     }
 
     /**

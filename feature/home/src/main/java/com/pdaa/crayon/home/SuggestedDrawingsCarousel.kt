@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pdaa.crayon.entity.DrawingUI
+import java.util.Locale
 
 /**
  * Carousel displaying suggested drawings with Material 3 Expressive animations.
@@ -120,46 +121,28 @@ private fun SuggestedDrawingCard(
                     .background(MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
-                drawing.sourceId?.let { sourceId ->
-                    Image(
-                        painter = painterResource(id = sourceId),
-                        contentDescription = drawing.name,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } ?: run {
-                    // Fallback to emoji if no sourceId
-                    Text(
-                        text = getCategoryEmoji(drawing.category),
-                        fontSize = 48.sp
-                    )
-                }
+                DrawingThumbnail(
+                    drawing = drawing,
+                    modifier = Modifier.fillMaxSize()
+                )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Drawing name
+            // Drawing name with locale support
+            val drawingName = if (Locale.getDefault().language == "en") {
+                drawing.nameEn
+            } else {
+                drawing.name
+            }
+
             Text(
-                text = drawing.name,
+                text = drawingName,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
-    }
-}
-
-/**
- * Returns an emoji representing the drawing category.
- */
-private fun getCategoryEmoji(category: String): String {
-    return when (category.lowercase()) {
-        "animals" -> "🐾"
-        "nature" -> "🌿"
-        "food" -> "🍎"
-        "vehicles" -> "🚗"
-        "characters" -> "👤"
-        "objects" -> "🎨"
-        else -> "✏️"
     }
 }

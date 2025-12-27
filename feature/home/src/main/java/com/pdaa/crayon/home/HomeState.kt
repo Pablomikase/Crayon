@@ -1,8 +1,9 @@
 package com.pdaa.crayon.home
 
+import com.pdaa.crayon.domain.sync.entity.DrawingCategory
+import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
-import com.pdaa.crayon.domain.sync.entity.SyncStatus
 
 /**
  * UI state for the Home screen.
@@ -13,6 +14,7 @@ data class HomeState(
     val newDrawings: List<DrawingUI> = emptyList(),
     val suggestedDrawings: List<DrawingUI> = emptyList(),
     val allDrawings: List<DrawingUI> = emptyList(),
+    val categories: List<DrawingCategory> = emptyList(),
     val syncStatus: SyncStatus = SyncStatus.NOT_SYNCED,
     val isLoading: Boolean = true,
     val error: String? = null

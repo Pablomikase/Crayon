@@ -4,7 +4,9 @@ import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.database.CrayonDAO
 import com.pdaa.crayon.database.models.asDBModel
+import com.pdaa.crayon.database.models.asDomainModel
 import com.pdaa.crayon.database.models.asUIModel
+import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import kotlinx.coroutines.flow.Flow
@@ -56,6 +58,17 @@ class DrawingLocalRepositoryImpl(
                 .mapIndexed { index, drawingDB ->
                     drawingDB.asUIModel(isSelected = index == 0)
                 }
+        }
+    }
+
+    override suspend fun saveCategories(categories: List<DrawingCategory>) {
+        val categoriesDB = categories.map { it.asDBModel() }
+        crayonDAO.upsertCategories(categoriesDB)
+    }
+
+    override fun getCategories(): Flow<List<DrawingCategory>> {
+        return crayonDAO.getCategories().map { categoryDBs ->
+            categoryDBs.map { it.asDomainModel() }
         }
     }
 }

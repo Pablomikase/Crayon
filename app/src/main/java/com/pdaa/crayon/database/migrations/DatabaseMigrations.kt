@@ -197,4 +197,32 @@ object DatabaseMigrations {
             db.execSQL("ALTER TABLE drawing ADD COLUMN svgUrl TEXT")
         }
     }
+
+    /**
+     * Migration from version 6 to 7
+     * Adds category table for dynamic categories from manifest:
+     * - categoryId: Unique identifier (animals, shapes)
+     * - name: Spanish name
+     * - nameEn: English name
+     * - iconUrl: Remote icon URL
+     */
+    val MIGRATION_6_7 = object : Migration(6, 7) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Create category table
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS category (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    categoryId TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    nameEn TEXT NOT NULL,
+                    iconUrl TEXT NOT NULL
+                )
+                """.trimIndent()
+            )
+
+            // Create unique index on categoryId
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_category_categoryId ON category(categoryId)")
+        }
+    }
 }

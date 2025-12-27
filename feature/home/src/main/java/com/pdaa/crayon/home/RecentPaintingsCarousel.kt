@@ -31,7 +31,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
+import java.util.Locale
 
 /**
  * Carousel displaying recent paintings with Material 3 Expressive animations.
@@ -39,6 +41,7 @@ import com.pdaa.crayon.entity.PaintingUI
 @Composable
 fun RecentPaintingsCarousel(
     paintings: List<PaintingUI>,
+    allDrawings: List<DrawingUI>,
     onPaintingClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -60,6 +63,7 @@ fun RecentPaintingsCarousel(
             items(paintings) { painting ->
                 PaintingCard(
                     painting = painting,
+                    allDrawings = allDrawings,
                     onClick = { onPaintingClick(painting.id) }
                 )
             }
@@ -70,6 +74,7 @@ fun RecentPaintingsCarousel(
 @Composable
 private fun PaintingCard(
     painting: PaintingUI,
+    allDrawings: List<DrawingUI>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -102,7 +107,7 @@ private fun PaintingCard(
             // Painting image
             AsyncImage(
                 model = painting.path,
-                contentDescription = "Painting: ${painting.name}",
+                contentDescription = "Painting: ${painting.displayName}",
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp)
@@ -114,8 +119,18 @@ private fun PaintingCard(
             Column(
                 modifier = Modifier.padding(12.dp)
             ) {
+                // Find corresponding drawing and get localized name
+                val drawing = allDrawings.find { it.name == painting.drawingName }
+                val displayName = drawing?.let {
+                    if (Locale.getDefault().language == "en") {
+                        it.nameEn
+                    } else {
+                        it.name
+                    }
+                } ?: painting.displayName  // Fallback to stored displayName if drawing not found
+
                 Text(
-                    text = painting.name,
+                    text = displayName,
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -28,34 +29,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-data class DrawingCategory(
-    val name: String,
-    val emoji: String,
-    val id: String
-)
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import com.pdaa.crayon.domain.sync.entity.DrawingCategory
+import java.util.Locale
 
 /**
- * Grid displaying drawing categories with emoji icons and Material 3 Expressive animations.
+ * Grid displaying drawing categories with remote icons and Material 3 Expressive animations.
+ * Categories are loaded dynamically from the database (synced from manifest).
  */
 @Composable
 fun CategoriesGrid(
+    categories: List<DrawingCategory>,
     onCategoryClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val categories = listOf(
-        DrawingCategory("Animals", "🐾", "animals"),
-        DrawingCategory("Nature", "🌿", "nature"),
-        DrawingCategory("Food", "🍎", "food"),
-        DrawingCategory("Vehicles", "🚗", "vehicles"),
-        DrawingCategory("Characters", "👤", "characters"),
-        DrawingCategory("Objects", "🎨", "objects")
-    )
-
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
@@ -125,21 +119,63 @@ private fun CategoryCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Category emoji
-            Text(
-                text = category.emoji,
-                fontSize = 48.sp
-            )
+            // Category icon (remote iconUrl with emoji fallback)
+            Box(
+                modifier = Modifier.size(48.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                // Emoji fallback while loading
+                Text(
+                    text = getCategoryEmojiById(category.id),
+                    fontSize = 48.sp
+                )
+
+                // Remote icon overlay (if available)
+                if (category.iconUrl.isNotEmpty()) {
+                    AsyncImage(
+                        model = ImageRequest.Builder(LocalContext.current)
+                            .data(category.iconUrl)
+                            .crossfade(true)
+                            .build(),
+                        contentDescription = category.name,
+                        modifier = Modifier.size(48.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Category name
+            // Category name (localized based on system locale)
+            val categoryName = if (Locale.getDefault().language == "en") {
+                category.nameEn
+            } else {
+                category.name
+            }
+
             Text(
-                text = category.name,
+                text = categoryName,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center
             )
         }
+    }
+}
+
+/**
+ * Returns emoji fallback for category by ID.
+ * Used while remote iconUrl loads or if icon is unavailable.
+ */
+private fun getCategoryEmojiById(id: String): String {
+    return when (id.lowercase()) {
+        "animals" -> "🐾"
+        "shapes" -> "🔷"
+        "nature" -> "🌱"
+        "food" -> "🍎"
+        "vehicles" -> "🚗"
+        "characters" -> "👤"
+        "objects" -> "🎨"
+        else -> "✏️"
     }
 }

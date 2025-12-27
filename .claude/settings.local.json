@@ -53,7 +53,8 @@
       "WebFetch(domain:github.com)",
       "Bash(git show:*)",
       "Bash(ls -lh *.ttf)",
-      "Bash(xargs basename:*)"
+      "Bash(xargs basename:*)",
+      "Bash(perl -pe:*)"
     ],
     "deny": [],
     "ask": []

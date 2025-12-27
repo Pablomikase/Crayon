@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
+import com.pdaa.crayon.database.models.CategoryDB
 import com.pdaa.crayon.database.models.DrawingDB
 import com.pdaa.crayon.database.models.ManifestMetadataDB
 import com.pdaa.crayon.database.models.PaintingDB
@@ -65,5 +66,15 @@ interface CrayonDAO {
 
     @Upsert
     suspend fun upsertManifestMetadata(metadata: ManifestMetadataDB)
+
+    // Category queries
+    @Query("SELECT * FROM category ORDER BY categoryId ASC")
+    fun getCategories(): Flow<List<CategoryDB>>
+
+    @Upsert
+    suspend fun upsertCategories(categories: List<CategoryDB>)
+
+    @Query("DELETE FROM category")
+    suspend fun deleteAllCategories()
 
 }

@@ -1,5 +1,6 @@
 package com.pdaa.crayon.data
 
+import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
 import kotlinx.coroutines.flow.Flow
@@ -43,4 +44,20 @@ interface DrawingLocalDataSource {
      * @return Flow of drawings in that category
      */
     fun getDrawingsByCategory(category: String): Flow<List<DrawingUI>>
+
+    /**
+     * Saves categories to the database (upsert operation).
+     * Used during manifest sync to update categories from backend.
+     *
+     * @param categories List of categories to save
+     */
+    suspend fun saveCategories(categories: List<DrawingCategory>)
+
+    /**
+     * Gets all categories as a reactive Flow.
+     * Emits updates whenever categories change in the database.
+     *
+     * @return Flow of all categories
+     */
+    fun getCategories(): Flow<List<DrawingCategory>>
 }
