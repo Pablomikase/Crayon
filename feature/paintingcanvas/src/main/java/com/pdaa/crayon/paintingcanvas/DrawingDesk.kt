@@ -88,7 +88,7 @@ fun DrawingDesk(
     var showMagnifier by remember { mutableStateOf(false) }
 
 
-    androidx.compose.foundation.layout.Column(
+    Column(
         modifier = modifier
             .fillMaxSize()
     ) {
@@ -96,54 +96,53 @@ fun DrawingDesk(
         val uiState = viewModel.uiState.collectAsState().value
 
         // Magnifier - space always reserved, appears on touch with animation
-        // Only show magnifier for local drawings (remote drawings don't have sourceId)
+        // Shows for both local (sourceId) and remote (svgPath) drawings
         composableBounds?.let { bounds ->
-            viewModel.drawing.sourceId?.let { sourceId ->
-                val magnifierAlpha by animateFloatAsState(
-                    targetValue = if (showMagnifier) 1f else 0f,
-                    animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
-                    label = "magnifierAlpha"
-                )
-                val magnifierScale by animateFloatAsState(
-                    targetValue = if (showMagnifier) 1f else 0.8f,
-                    animationSpec = if (showMagnifier) {
-                        spring(
-                            dampingRatio = Spring.DampingRatioMediumBouncy,
-                            stiffness = Spring.StiffnessMedium
-                        )
-                    } else {
-                        tween(durationMillis = 200)
-                    },
-                    label = "magnifierScale"
-                )
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(140.dp)
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .graphicsLayer {
-                                alpha = magnifierAlpha
-                                scaleX = magnifierScale
-                                scaleY = magnifierScale
-                            },
-                        touchPosition = currentTouchPosition,
-                        canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
-                        drawingObjects = uiState.drawingObjects,
-                        currentPath = uiState.currentDrawingPath,
-                        brushThickness = uiState.brushConfiguration.thickness,
-                        brushColor = uiState.brushConfiguration.color,
-                        pathVersion = uiState.pathVersion,
-                        drawingSourceId = sourceId,
-                        drawingName = viewModel.drawing.name,
-                        isActivelyDrawing = isActivelyDrawing
+            val magnifierAlpha by animateFloatAsState(
+                targetValue = if (showMagnifier) 1f else 0f,
+                animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
+                label = "magnifierAlpha"
+            )
+            val magnifierScale by animateFloatAsState(
+                targetValue = if (showMagnifier) 1f else 0.8f,
+                animationSpec = if (showMagnifier) {
+                    spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMedium
                     )
-                }
+                } else {
+                    tween(durationMillis = 200)
+                },
+                label = "magnifierScale"
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(140.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            alpha = magnifierAlpha
+                            scaleX = magnifierScale
+                            scaleY = magnifierScale
+                        },
+                    touchPosition = currentTouchPosition,
+                    canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
+                    drawingObjects = uiState.drawingObjects,
+                    currentPath = uiState.currentDrawingPath,
+                    brushThickness = uiState.brushConfiguration.thickness,
+                    brushColor = uiState.brushConfiguration.color,
+                    pathVersion = uiState.pathVersion,
+                    drawingSourceId = viewModel.drawing.sourceId,
+                    drawingSvgPath = viewModel.drawing.svgPath,
+                    drawingName = viewModel.drawing.name,
+                    isActivelyDrawing = isActivelyDrawing
+                )
             }
         }
 
@@ -171,7 +170,7 @@ fun DrawingDesk(
                 .clip(RoundedCornerShape(16.dp))
                 .border(
                     width = 4.dp,
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.primary,
                     shape = RoundedCornerShape(16.dp)
                 )
                 .onGloballyPositioned {

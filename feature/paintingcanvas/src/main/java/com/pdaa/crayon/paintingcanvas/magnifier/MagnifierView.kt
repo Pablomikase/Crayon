@@ -18,10 +18,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImagePainter
+import coil.compose.rememberAsyncImagePainter
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
+import java.io.File
 
 /**
  * Calculates the transformation applied by ContentScale.Fit
@@ -79,7 +87,8 @@ private fun calculateContentScaleFit(
  * @param brushThickness Current brush thickness for indicator circle
  * @param brushColor Current brush color for indicator and inner border
  * @param pathVersion Version counter to trigger recomposition when paths change
- * @param drawingSourceId Resource ID of the drawing template SVG
+ * @param drawingSourceId Resource ID of the drawing template SVG (for local drawings)
+ * @param drawingSvgPath File path to downloaded SVG (for remote drawings)
  * @param drawingName Name of the drawing for content description
  * @param isActivelyDrawing Whether user is currently touching the screen (for brush indicator)
  */
@@ -93,7 +102,8 @@ fun MagnifierView(
     brushThickness: Float,
     brushColor: Color,
     pathVersion: Long,
-    drawingSourceId: Int,
+    drawingSourceId: Int? = null,
+    drawingSvgPath: String? = null,
     drawingName: String,
     isActivelyDrawing: Boolean = false
 ) {
@@ -101,7 +111,38 @@ fun MagnifierView(
     // Constants for magnifier appearance
     val zoomLevel = remember { 2f }
     val cornerRadius = remember { 16.dp }
-    val svgPainter = painterResource(id = drawingSourceId)
+    val context = LocalContext.current
+
+    // State to trigger Canvas recomposition when async image loads
+    val invalidationTrigger = remember { mutableLongStateOf(0L) }
+
+    // Load SVG painter based on available source (local resource or downloaded file)
+    val svgPainter = when {
+        drawingSourceId != null -> painterResource(id = drawingSourceId)
+        drawingSvgPath != null -> {
+            val painter = rememberAsyncImagePainter(
+                model = ImageRequest.Builder(context)
+                    .data(File(drawingSvgPath))
+                    .decoderFactory(SvgDecoder.Factory())
+                    // CRITICAL: SVGs need explicit size for Coil to decode them
+                    .size(
+                        width = canvasBounds.width.toInt(),
+                        height = canvasBounds.height.toInt()
+                    )
+                    .build()
+            )
+
+            // Trigger recomposition when painter finishes loading
+            LaunchedEffect(painter.state) {
+                if (painter.state is AsyncImagePainter.State.Success) {
+                    invalidationTrigger.longValue = System.currentTimeMillis()
+                }
+            }
+
+            painter
+        }
+        else -> null
+    }
 
     // Default to center of canvas when not touching
     val effectiveTouchPosition = touchPosition ?: Offset(
@@ -129,22 +170,27 @@ fun MagnifierView(
                 shape = RoundedCornerShape(cornerRadius)
             )
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            // Force read of pathVersion to trigger recomposition when paths change
-            @Suppress("UNUSED_EXPRESSION")
-            pathVersion
-
-            // Get SVG intrinsic dimensions
-            val svgIntrinsicWidth = svgPainter.intrinsicSize.width
-            val svgIntrinsicHeight = svgPainter.intrinsicSize.height
+        // Force recomposition key when async image loads or paths change
+        androidx.compose.runtime.key(invalidationTrigger.longValue, pathVersion) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+            // Get SVG intrinsic dimensions (if painter is available)
+            // Note: AsyncImagePainter may have unspecified size (0x0 or NaN) while loading
+            val svgIntrinsicSize = svgPainter?.intrinsicSize
+            val svgIntrinsicWidth = svgIntrinsicSize?.width?.takeIf { it.isFinite() && it > 0f } ?: 0f
+            val svgIntrinsicHeight = svgIntrinsicSize?.height?.takeIf { it.isFinite() && it > 0f } ?: 0f
 
             // Calculate ContentScale.Fit transformation (same as main canvas)
-            val (svgScale, svgOffset) = calculateContentScaleFit(
-                containerWidth = canvasBounds.width,
-                containerHeight = canvasBounds.height,
-                contentWidth = svgIntrinsicWidth,
-                contentHeight = svgIntrinsicHeight
-            )
+            // Only calculate if painter has valid dimensions (> 0)
+            val (svgScale, svgOffset) = if (svgPainter != null && svgIntrinsicWidth > 0f && svgIntrinsicHeight > 0f) {
+                calculateContentScaleFit(
+                    containerWidth = canvasBounds.width,
+                    containerHeight = canvasBounds.height,
+                    contentWidth = svgIntrinsicWidth,
+                    contentHeight = svgIntrinsicHeight
+                )
+            } else {
+                Pair(1f, Offset.Zero)
+            }
 
             // Calculate viewport dimensions (area of original canvas to show)
             val viewportWidth = size.width / zoomLevel
@@ -156,14 +202,16 @@ fun MagnifierView(
             val viewportTop = (effectiveTouchPosition.y - viewportHeight / 2f)
                 .coerceIn(0f, canvasBounds.height - viewportHeight)
 
-            // Save canvas state before transformations
+            // ========================================
+            // LAYER 1: User Strokes (bottom layer)
+            // ========================================
             drawContext.canvas.save()
 
-            // Apply magnifier viewport transformations
+            // Apply viewport transformations
             drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
             drawContext.transform.translate(-viewportLeft, -viewportTop)
 
-            // Render all drawing paths first (bottom layer, in canvas coordinate space)
+            // Render all drawing paths in canvas coordinate space
             (drawingObjects + currentPath)
                 .filterIsInstance<EditorObject.BrushPath>()
                 .forEach { drawingObject ->
@@ -178,36 +226,56 @@ fun MagnifierView(
                     )
                 }
 
-            // Apply ContentScale.Fit transformation for SVG (top layer)
-            drawContext.transform.translate(svgOffset.x, svgOffset.y)
-            drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
+            drawContext.canvas.restore()
 
-            // Draw SVG at its intrinsic size
-            with(svgPainter) {
-                draw(
-                    size = androidx.compose.ui.geometry.Size(
-                        svgIntrinsicWidth,
-                        svgIntrinsicHeight
+            // ========================================
+            // LAYER 2: SVG Template (middle layer)
+            // ========================================
+            if (svgPainter != null && svgIntrinsicWidth > 0f && svgIntrinsicHeight > 0f) {
+                drawContext.canvas.save()
+
+                // Apply viewport transformations (identical to Layer 1)
+                drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
+                drawContext.transform.translate(-viewportLeft, -viewportTop)
+
+                // Apply ContentScale.Fit transformation in canvas coordinate space
+                drawContext.transform.translate(svgOffset.x, svgOffset.y)
+                drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
+
+                // Draw SVG at its intrinsic size
+                with(svgPainter) {
+                    draw(
+                        size = androidx.compose.ui.geometry.Size(
+                            svgIntrinsicWidth,
+                            svgIntrinsicHeight
+                        )
                     )
-                )
+                }
+
+                drawContext.canvas.restore()
             }
 
-            // Reset SVG transformations before drawing brush indicator
-            drawContext.transform.scale(1f / svgScale, 1f / svgScale, pivot = Offset.Zero)
-            drawContext.transform.translate(-svgOffset.x, -svgOffset.y)
-
-            // Draw brush thickness indicator (only when actively drawing)
+            // ========================================
+            // LAYER 3: Brush Indicator (top layer)
+            // ========================================
             if (isActivelyDrawing) {
+                drawContext.canvas.save()
+
+                // Apply viewport transformations (identical to other layers)
+                drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
+                drawContext.transform.translate(-viewportLeft, -viewportTop)
+
+                // Draw brush indicator at touch position in canvas coordinate space
                 drawCircle(
                     color = brushColor.copy(alpha = 0.3f),
                     radius = brushThickness / 2f,
                     center = effectiveTouchPosition,
                     style = Stroke(width = 2f)
                 )
-            }
 
-            // Restore canvas state after transformations
-            drawContext.canvas.restore()
+                drawContext.canvas.restore()
+            }
+            }
         }
     }
 }

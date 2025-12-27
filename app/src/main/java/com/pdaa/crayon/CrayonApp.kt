@@ -73,7 +73,7 @@ class CrayonApp : Application() {
             viewModel {
                 PaintingsViewModel(
                     get() as PaintingDataSource,
-                    get() as DrawingCatalogRepository
+                    get() as DrawingLocalDataSource
                 )
             }
 

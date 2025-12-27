@@ -4,16 +4,20 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.drawable.BitmapDrawable
 import android.util.Log
 import android.view.MotionEvent
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.ContextCompat
-import com.pdaa.crayon.common.utils.CanvasConstants
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import coil.ImageLoader
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
+import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
@@ -195,12 +199,69 @@ class EditorViewModel(
         }
     }
 
+    /**
+     * Loads an SVG file and converts it to a Bitmap at the specified dimensions.
+     * Uses Coil ImageLoader to decode SVG files.
+     *
+     * @param file The SVG file to load
+     * @param width Target width for the bitmap
+     * @param height Target height for the bitmap
+     * @return Bitmap representation of the SVG, or null if loading fails
+     */
+    private suspend fun loadSvgFromFile(
+        file: File,
+        width: Int,
+        height: Int
+    ): Bitmap? {
+        return withContext(Dispatchers.IO) {
+            try {
+                Log.d(TAG, "loadSvgFromFile: Loading ${file.absolutePath} (exists=${file.exists()}, size=${file.length()})")
+
+                if (!file.exists()) {
+                    Log.e(TAG, "loadSvgFromFile: SVG file does not exist: ${file.absolutePath}")
+                    return@withContext null
+                }
+
+                // Create ImageLoader instance with SVG support
+                val imageLoader = ImageLoader.Builder(applicationContext)
+                    .components {
+                        add(SvgDecoder.Factory())
+                    }
+                    .build()
+
+                // Build request to load and decode SVG
+                val request = ImageRequest.Builder(applicationContext)
+                    .data(file)
+                    .size(width, height)
+                    .build()
+
+                Log.d(TAG, "loadSvgFromFile: Executing Coil request for ${file.name}")
+
+                // Execute request and extract bitmap
+                val result = imageLoader.execute(request)
+                val bitmap = (result.drawable as? BitmapDrawable)?.bitmap
+
+                if (bitmap != null) {
+                    Log.d(TAG, "loadSvgFromFile: Successfully loaded bitmap ${bitmap.width}x${bitmap.height}")
+                } else {
+                    Log.e(TAG, "loadSvgFromFile: Failed to extract bitmap from drawable (drawable=${result.drawable})")
+                }
+
+                bitmap
+            } catch (e: Exception) {
+                Log.e(TAG, "loadSvgFromFile: Exception loading SVG from ${file.absolutePath}", e)
+                null
+            }
+        }
+    }
+
     private suspend fun renderCanvasToBitmap(
         uiCanvasWidth: Int,
         uiCanvasHeight: Int,
         outputWidth: Int,
         outputHeight: Int,
-        drawableId: Int,
+        drawableId: Int?,
+        svgFilePath: String?,
         editorObjects: List<EditorObject>
     ): Bitmap = withContext(Dispatchers.Default) {
         // Create bitmap with standard output dimensions
@@ -243,11 +304,33 @@ class EditorViewModel(
         }
 
         // 2. Draw background on top (drawing template goes on top)
-        val backgroundDrawable = ContextCompat.getDrawable(applicationContext, drawableId)
-        val backgroundBitmap = backgroundDrawable?.toBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
+        // Support both local drawings (drawableId) and remote drawings (svgFilePath)
+        Log.d(TAG, "renderCanvasToBitmap: drawableId=$drawableId, svgFilePath=$svgFilePath")
+
+        val backgroundBitmap = when {
+            drawableId != null && drawableId != 0 -> {
+                Log.d(TAG, "renderCanvasToBitmap: Loading local drawable $drawableId")
+                // Local drawing - use resource ID
+                val drawable = ContextCompat.getDrawable(applicationContext, drawableId)
+                drawable?.toBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
+            }
+            svgFilePath != null -> {
+                Log.d(TAG, "renderCanvasToBitmap: Loading remote SVG from $svgFilePath")
+                // Remote drawing - load from file path
+                val file = File(svgFilePath)
+                loadSvgFromFile(file, outputWidth, outputHeight)
+            }
+            else -> {
+                Log.w(TAG, "renderCanvasToBitmap: No background source available (neither drawableId nor svgFilePath)")
+                null
+            }
+        }
 
         if (backgroundBitmap != null) {
+            Log.d(TAG, "renderCanvasToBitmap: Drawing background bitmap ${backgroundBitmap.width}x${backgroundBitmap.height}")
             canvas.drawBitmap(backgroundBitmap, 0f, 0f, null)
+        } else {
+            Log.e(TAG, "renderCanvasToBitmap: Failed to load background bitmap")
         }
 
         return@withContext bitmap
@@ -279,7 +362,8 @@ class EditorViewModel(
                     uiCanvasHeight = canvasHeight,
                     outputWidth = AspectRatioConstants.CANVAS_WIDTH_STANDARD,
                     outputHeight = AspectRatioConstants.CANVAS_HEIGHT_STANDARD,
-                    drawableId = drawing.sourceId ?: 0,
+                    drawableId = drawing.sourceId,
+                    svgFilePath = drawing.svgPath,
                     editorObjects = uiState.value.drawingObjects
                 )
 

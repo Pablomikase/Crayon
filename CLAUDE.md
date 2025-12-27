@@ -1067,6 +1067,51 @@ The paintings gallery displays completed artwork:
 - Tap to view full-screen detail
 - Images loaded with Coil AsyncImage
 
+### MagnifierView and Remote SVG Handling
+
+**Location**: `feature/paintingcanvas/src/main/java/com/pdaa/crayon/paintingcanvas/magnifier/MagnifierView.kt`
+
+The MagnifierView displays a 2x zoomed view of the drawing canvas, showing both user strokes and SVG templates (local or remote).
+
+**Critical Implementation Detail - AsyncImagePainter with SVGs**:
+
+When using `rememberAsyncImagePainter` to load SVG files, you **MUST** specify an explicit size in the `ImageRequest`, otherwise Coil cannot determine what dimensions to use for decoding the vector graphic and the painter will remain stuck in `Loading` state indefinitely.
+
+```kotlin
+// ❌ BAD - AsyncImagePainter will never finish loading
+val painter = rememberAsyncImagePainter(
+    model = ImageRequest.Builder(context)
+        .data(File(svgPath))
+        .decoderFactory(SvgDecoder.Factory())
+        .build()
+)
+
+// ✅ GOOD - Explicit size allows SVG decoding
+val painter = rememberAsyncImagePainter(
+    model = ImageRequest.Builder(context)
+        .data(File(svgPath))
+        .decoderFactory(SvgDecoder.Factory())
+        .size(
+            width = canvasBounds.width.toInt(),
+            height = canvasBounds.height.toInt()
+        )
+        .build()
+)
+```
+
+**Why this happens**:
+- SVGs are vector graphics with no inherent pixel dimensions
+- Coil needs to know what size to rasterize the SVG to
+- `AsyncImage` composable handles this automatically via its size constraints
+- `rememberAsyncImagePainter` requires manual size specification
+
+**Additional considerations**:
+- Use `androidx.compose.runtime.key()` to force Canvas recomposition when async images load
+- Handle `Size.Unspecified` and NaN values with `.takeIf { it.isFinite() && it > 0f }`
+- Each rendering layer (user strokes, SVG, brush indicator) should use independent `save()`/`restore()` pairs to avoid transformation accumulation
+
+**Reference**: Fixed in commit addressing MagnifierView SVG rendering for remote drawings.
+
 ---
 
 ## Code Quality Guidelines
@@ -1109,6 +1154,74 @@ fun MyScreen() {
 - Only add dependencies that are actively used in the module
 - If removing code, check if any dependencies can be removed
 - Prefer `implementation` over `api` unless exposing transitive dependencies
+
+### Fully Qualified Names vs Imports
+
+**IMPORTANT**: Always use `import` statements instead of fully qualified package names.
+
+**Examples**:
+```kotlin
+// ❌ BAD - Using fully qualified names
+fun logMessage() {
+    android.util.Log.d("Tag", "Message")
+}
+
+val size = androidx.compose.ui.geometry.Size(100f, 100f)
+
+// ✅ GOOD - Using imports
+import android.util.Log
+import androidx.compose.ui.geometry.Size
+
+fun logMessage() {
+    Log.d("Tag", "Message")
+}
+
+val size = Size(100f, 100f)
+```
+
+**Why?**
+- Improves code readability
+- Reduces visual clutter
+- Makes refactoring easier
+- Follows Kotlin/Android conventions
+
+### Logging Best Practices
+
+**Use Timber for logging** instead of Android's built-in `Log` class:
+
+```kotlin
+// ❌ BAD - Using android.util.Log
+import android.util.Log
+
+Log.d("MyTag", "Debug message")
+Log.e("MyTag", "Error message", exception)
+
+// ✅ GOOD - Using Timber
+import timber.log.Timber
+
+Timber.d("Debug message")
+Timber.e(exception, "Error message")
+```
+
+**Timber advantages**:
+- Automatic tagging based on calling class
+- No-op in release builds (when not planted)
+- Easier to add custom logging behavior
+- Prevents crashes from null messages
+- Better integration with crash reporting tools
+
+**Note**: Timber must be initialized in the Application class:
+```kotlin
+class CrayonApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
+    }
+}
+```
 
 ---
 

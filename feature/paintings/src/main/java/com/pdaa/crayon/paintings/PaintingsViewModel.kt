@@ -2,22 +2,21 @@ package com.pdaa.crayon.paintings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pdaa.crayon.data.DrawingCatalogRepository
+import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.paintings.data.PaintingCategory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 
 class PaintingsViewModel(
     private val paintingDataSource: PaintingDataSource,
-    private val catalogRepository: DrawingCatalogRepository
+    private val drawingDataSource: DrawingLocalDataSource
 ) : ViewModel() {
-
-    private val catalog = catalogRepository.getAllDrawings()
 
     private val _paintingList = MutableStateFlow(PaintingsListState())
     val paintingList: StateFlow<PaintingsListState> = _paintingList.asStateFlow()
@@ -28,15 +27,20 @@ class PaintingsViewModel(
 
     private fun requestPaintingsList() {
         viewModelScope.launch {
-            paintingDataSource.getAllPaintings()
+            combine(
+                paintingDataSource.getAllPaintings(),
+                drawingDataSource.getAllDrawings()
+            ) { paintings, drawings ->
+                Pair(paintings, drawings)
+            }
                 .onStart {
                     _paintingList.value = PaintingsListState(isLoading = true)
                 }.catch {
                     _paintingList.value =
                         PaintingsListState(error = it.localizedMessage ?: "undefined error")
-                }.collect { paintingsInDB ->
+                }.collect { (paintingsInDB, allDrawings) ->
                     val categories = mutableListOf<PaintingCategory>()
-                    catalog.forEachIndexed { index, drawing ->
+                    allDrawings.forEachIndexed { index, drawing ->
                         val drawingPaintings = paintingsInDB.filter { it.drawingName == drawing.name }
                         if (drawingPaintings.isNotEmpty()) {
                             categories.add(

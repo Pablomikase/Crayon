@@ -48,6 +48,13 @@ class DrawingDownloadManagerImpl(
             "Drawing must have svgUrl for download (drawing.id=${drawing.id})"
         }
 
+        // Check if already downloaded - if so, emit success immediately
+        if (isDrawingDownloaded(drawing)) {
+            Timber.d("DrawingDownloadManager: Drawing ${drawing.id} already downloaded, skipping")
+            _downloadState.value = DrawingDownloadState.Success(drawing)
+            return
+        }
+
         // Check if already downloading
         if (_downloadState.value is DrawingDownloadState.Downloading) {
             Timber.w("DrawingDownloadManager: Download already in progress, ignoring request")
