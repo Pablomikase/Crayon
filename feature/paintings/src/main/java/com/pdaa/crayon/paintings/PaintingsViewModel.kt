@@ -47,7 +47,11 @@ class PaintingsViewModel(
                                 PaintingCategory(
                                     name = drawing.name,
                                     paintings = drawingPaintings,
-                                    isExpanded = index == 0  // Only first category expanded
+                                    isExpanded = index == 0,  // Only first category expanded
+                                    drawingSourceId = drawing.sourceId,
+                                    drawingThumbnailUrl = drawing.thumbnailUrl,
+                                    drawingThumbnailPath = drawing.thumbnailPath,
+                                    isLocalDrawing = drawing.isLocal
                                 )
                             )
                         }

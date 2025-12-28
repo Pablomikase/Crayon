@@ -28,12 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
-import java.util.Locale
 
 /**
  * Carousel displaying recent paintings with Material 3 Expressive animations.
@@ -119,15 +120,14 @@ private fun PaintingCard(
             Column(
                 modifier = Modifier.padding(12.dp)
             ) {
-                // Find corresponding drawing and get localized name
+                // Get localized painting display name using app translations
+                val context = LocalContext.current
                 val drawing = allDrawings.find { it.name == painting.drawingName }
-                val displayName = drawing?.let {
-                    if (Locale.getDefault().language == "en") {
-                        it.nameEn
-                    } else {
-                        it.name
-                    }
-                } ?: painting.displayName  // Fallback to stored displayName if drawing not found
+                val displayName = remember(painting.id, drawing?.id) {
+                    drawing?.let {
+                        LocalizationUtils.getLocalizedDrawingName(context, it)
+                    } ?: painting.displayName.ifBlank { painting.name }
+                }
 
                 Text(
                     text = displayName,

@@ -1,181 +1,218 @@
 package com.pdaa.crayon.common.utils
 
+import android.content.Context
+import android.content.res.Resources
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.entity.DrawingUI
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
-import java.util.Locale
 
 class LocalizationUtilsTest {
 
+    private lateinit var mockContext: Context
+    private lateinit var mockResources: Resources
+
+    @Before
+    fun setup() {
+        mockContext = mockk()
+        mockResources = mockk()
+
+        every { mockContext.resources } returns mockResources
+        every { mockContext.packageName } returns "com.pdaa.crayon"
+    }
+
+    // ==================== getLocalizedDrawingName Tests ====================
+
     @Test
-    fun `getLocalizedDrawingName returns English name when locale is English`() {
+    fun `getLocalizedDrawingName returns app translation when resource exists`() {
         // Given
         val drawing = DrawingUI(
-            id = "star",
-            name = "Estrella",
-            nameEn = "Star",
-            category = "shapes"
+            id = "animals_horse",
+            name = "Caballo",
+            nameEn = "Horse",
+            category = "animals"
         )
-        val englishLocale = Locale.ENGLISH
+
+        every { mockResources.getIdentifier("drawing_animals_horse", "string", "com.pdaa.crayon") } returns 123
+        every { mockContext.getString(123) } returns "Horse"
 
         // When
-        val result = LocalizationUtils.getLocalizedDrawingName(drawing, englishLocale)
+        val result = LocalizationUtils.getLocalizedDrawingName(mockContext, drawing)
 
         // Then
-        assertEquals("Star", result)
+        assertEquals("Horse", result)
     }
 
     @Test
-    fun `getLocalizedDrawingName returns Spanish name when locale is Spanish`() {
+    fun `getLocalizedDrawingName falls back to backend nameEn when resource not found`() {
         // Given
         val drawing = DrawingUI(
-            id = "star",
-            name = "Estrella",
-            nameEn = "Star",
-            category = "shapes"
+            id = "unknown_drawing",
+            name = "Desconocido",
+            nameEn = "Unknown",
+            category = "test"
         )
-        val spanishLocale = Locale("es")
+
+        every { mockResources.getIdentifier("drawing_unknown_drawing", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedDrawingName(drawing, spanishLocale)
+        val result = LocalizationUtils.getLocalizedDrawingName(mockContext, drawing)
 
         // Then
-        assertEquals("Estrella", result)
+        assertEquals("Unknown", result) // English is default locale in tests
     }
 
     @Test
-    fun `getLocalizedDrawingName returns Spanish name for non-English locale`() {
+    fun `getLocalizedDrawingName falls back to backend name when nameEn is blank`() {
         // Given
         val drawing = DrawingUI(
-            id = "star",
-            name = "Estrella",
-            nameEn = "Star",
-            category = "shapes"
+            id = "unknown_drawing",
+            name = "Desconocido",
+            nameEn = "",
+            category = "test"
         )
-        val frenchLocale = Locale.FRENCH
+
+        every { mockResources.getIdentifier("drawing_unknown_drawing", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedDrawingName(drawing, frenchLocale)
+        val result = LocalizationUtils.getLocalizedDrawingName(mockContext, drawing)
 
         // Then
-        assertEquals("Estrella", result)
+        assertEquals("Desconocido", result)
     }
 
     @Test
-    fun `getLocalizedCategoryName returns English name when locale is English`() {
+    fun `getLocalizedDrawingName capitalizes ID when both resource and backend text are empty`() {
         // Given
+        val drawing = DrawingUI(
+            id = "animals_horse",
+            name = "",
+            nameEn = "",
+            category = "animals"
+        )
+
+        every { mockResources.getIdentifier("drawing_animals_horse", "string", "com.pdaa.crayon") } returns 0
+
+        // When
+        val result = LocalizationUtils.getLocalizedDrawingName(mockContext, drawing)
+
+        // Then
+        assertEquals("Horse", result) // Capitalized from ID
+    }
+
+    @Test
+    fun `getLocalizedDrawingName replaces hyphens with underscores in resource lookup`() {
+        // Given
+        val drawing = DrawingUI(
+            id = "animals-horse-head",
+            name = "Cabeza de Caballo",
+            nameEn = "Horse Head",
+            category = "animals"
+        )
+
+        every { mockResources.getIdentifier("drawing_animals_horse_head", "string", "com.pdaa.crayon") } returns 456
+        every { mockContext.getString(456) } returns "Horse Head"
+
+        // When
+        val result = LocalizationUtils.getLocalizedDrawingName(mockContext, drawing)
+
+        // Then
+        assertEquals("Horse Head", result)
+    }
+
+    // ==================== getLocalizedCategoryName Tests ====================
+
+    @Test
+    fun `getLocalizedCategoryName returns app translation when resource exists`() {
+        // Given
+        val categoryId = "animals"
         val category = DrawingCategory(
             id = "animals",
             name = "Animales",
             nameEn = "Animals",
             iconUrl = ""
         )
-        val englishLocale = Locale.ENGLISH
+
+        every { mockResources.getIdentifier("category_animals", "string", "com.pdaa.crayon") } returns 789
+        every { mockContext.getString(789) } returns "Animals"
 
         // When
-        val result = LocalizationUtils.getLocalizedCategoryName(category, englishLocale)
+        val result = LocalizationUtils.getLocalizedCategoryName(
+            context = mockContext,
+            categoryId = categoryId,
+            backendCategory = category
+        )
 
         // Then
         assertEquals("Animals", result)
     }
 
     @Test
-    fun `getLocalizedCategoryName returns Spanish name when locale is Spanish`() {
+    fun `getLocalizedCategoryName falls back to backend nameEn when resource not found`() {
         // Given
+        val categoryId = "unknown"
         val category = DrawingCategory(
-            id = "animals",
-            name = "Animales",
-            nameEn = "Animals",
+            id = "unknown",
+            name = "Desconocida",
+            nameEn = "Unknown",
             iconUrl = ""
         )
-        val spanishLocale = Locale("es")
+
+        every { mockResources.getIdentifier("category_unknown", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedCategoryName(category, spanishLocale)
+        val result = LocalizationUtils.getLocalizedCategoryName(
+            context = mockContext,
+            categoryId = categoryId,
+            backendCategory = category
+        )
 
         // Then
-        assertEquals("Animales", result)
+        assertEquals("Unknown", result)
     }
 
     @Test
-    fun `getLocalizedPaintingDisplayName returns English name when drawing found and locale is English`() {
+    fun `getLocalizedCategoryName falls back to backend name when nameEn is blank`() {
         // Given
-        val allDrawings = listOf(
-            DrawingUI(
-                id = "star",
-                name = "Estrella",
-                nameEn = "Star",
-                category = "shapes"
-            ),
-            DrawingUI(
-                id = "circle",
-                name = "Círculo",
-                nameEn = "Circle",
-                category = "shapes"
-            )
+        val categoryId = "unknown"
+        val category = DrawingCategory(
+            id = "unknown",
+            name = "Desconocida",
+            nameEn = "",
+            iconUrl = ""
         )
-        val englishLocale = Locale.ENGLISH
+
+        every { mockResources.getIdentifier("category_unknown", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedPaintingDisplayName(
-            paintingDrawingName = "Estrella",
-            allDrawings = allDrawings,
-            fallbackDisplayName = "Unknown",
-            locale = englishLocale
+        val result = LocalizationUtils.getLocalizedCategoryName(
+            context = mockContext,
+            categoryId = categoryId,
+            backendCategory = category
         )
 
         // Then
-        assertEquals("Star", result)
+        assertEquals("Desconocida", result)
     }
 
     @Test
-    fun `getLocalizedPaintingDisplayName returns fallback when drawing not found`() {
+    fun `getLocalizedCategoryName capitalizes ID when no backend category provided`() {
         // Given
-        val allDrawings = listOf(
-            DrawingUI(
-                id = "star",
-                name = "Estrella",
-                nameEn = "Star",
-                category = "shapes"
-            )
-        )
-        val englishLocale = Locale.ENGLISH
+        val categoryId = "unknown"
+
+        every { mockResources.getIdentifier("category_unknown", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedPaintingDisplayName(
-            paintingDrawingName = "Unknown Drawing",
-            allDrawings = allDrawings,
-            fallbackDisplayName = "My Painting",
-            locale = englishLocale
+        val result = LocalizationUtils.getLocalizedCategoryName(
+            context = mockContext,
+            categoryId = categoryId,
+            backendCategory = null
         )
 
         // Then
-        assertEquals("My Painting", result)
-    }
-
-    @Test
-    fun `getLocalizedPaintingDisplayName returns Spanish name when drawing found and locale is Spanish`() {
-        // Given
-        val allDrawings = listOf(
-            DrawingUI(
-                id = "star",
-                name = "Estrella",
-                nameEn = "Star",
-                category = "shapes"
-            )
-        )
-        val spanishLocale = Locale("es")
-
-        // When
-        val result = LocalizationUtils.getLocalizedPaintingDisplayName(
-            paintingDrawingName = "Estrella",
-            allDrawings = allDrawings,
-            fallbackDisplayName = "Unknown",
-            locale = spanishLocale
-        )
-
-        // Then
-        assertEquals("Estrella", result)
+        assertEquals("Unknown", result)
     }
 }

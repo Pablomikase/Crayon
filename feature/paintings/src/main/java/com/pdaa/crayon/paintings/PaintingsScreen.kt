@@ -69,7 +69,11 @@ fun PaintingsScreen(
                                 drawingName = category.name,
                                 paintingCount = category.paintings.size,
                                 isExpanded = category.isExpanded,
-                                onToggle = { viewModel.toggleCategory(category.name) }
+                                onToggle = { viewModel.toggleCategory(category.name) },
+                                drawingSourceId = category.drawingSourceId,
+                                drawingThumbnailUrl = category.drawingThumbnailUrl,
+                                drawingThumbnailPath = category.drawingThumbnailPath,
+                                isLocalDrawing = category.isLocalDrawing
                             )
                         }
 

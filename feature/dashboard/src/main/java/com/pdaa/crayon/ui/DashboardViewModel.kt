@@ -3,6 +3,7 @@ package com.pdaa.crayon.ui
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingDownloadManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
@@ -180,7 +181,10 @@ class DashboardViewModel(
             categories.add(
                 DrawingCategory(
                     categoryKey = "local",
-                    categoryName = "Mis Dibujos",
+                    categoryName = LocalizationUtils.getLocalizedCategoryName(
+                        context = applicationContext,
+                        categoryId = "local"
+                    ),
                     emoji = "📝",
                     drawings = localDrawings,
                     isExpanded = true // Local category expanded by default
@@ -188,29 +192,32 @@ class DashboardViewModel(
             )
         }
 
-        // Remote categories from backend (animals, shapes, etc.)
-        val remoteCategoryInfo = mapOf(
-            "animals" to ("Animales" to "🐾"),
-            "shapes" to ("Formas" to "🔷"),
-            "nature" to ("Naturaleza" to "🌱"),
-            "food" to ("Comida" to "🍎"),
-            "vehicles" to ("Vehículos" to "🚗"),
-            "characters" to ("Personajes" to "👤"),
-            "objects" to ("Objetos" to "🎨")
+        // Category emoji mapping (language-independent)
+        val categoryEmojiMap = mapOf(
+            "animals" to "🐾",
+            "shapes" to "🔷",
+            "nature" to "🌱",
+            "food" to "🍎",
+            "vehicles" to "🚗",
+            "characters" to "👤",
+            "objects" to "🎨"
         )
 
         // Group remote drawings by category
         val remoteByCategory = remoteDrawings.groupBy { it.category }
 
         // Add each remote category (only if it has drawings)
-        remoteCategoryInfo.forEach { (key, info) ->
-            val categoryDrawings = remoteByCategory[key] ?: emptyList()
+        categoryEmojiMap.forEach { (categoryId, emoji) ->
+            val categoryDrawings = remoteByCategory[categoryId] ?: emptyList()
             if (categoryDrawings.isNotEmpty()) {
                 categories.add(
                     DrawingCategory(
-                        categoryKey = key,
-                        categoryName = info.first,
-                        emoji = info.second,
+                        categoryKey = categoryId,
+                        categoryName = LocalizationUtils.getLocalizedCategoryName(
+                            context = applicationContext,
+                            categoryId = categoryId
+                        ),
+                        emoji = emoji,
                         drawings = categoryDrawings,
                         isExpanded = false // Remote categories collapsed by default
                     )

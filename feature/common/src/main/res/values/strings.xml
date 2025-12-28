@@ -30,7 +30,17 @@
     <string name="feedback_successful_saved_paint">Your drawing has been saved :)</string>
     <string name="feedback_error_generic">😢 Oops!</string>
 
-    <!-- Animal Drawing Names -->
+    <!-- Drawing Categories -->
+    <string name="category_animals">Animals</string>
+    <string name="category_shapes">Shapes</string>
+    <string name="category_nature">Nature</string>
+    <string name="category_food">Food</string>
+    <string name="category_vehicles">Vehicles</string>
+    <string name="category_characters">Characters</string>
+    <string name="category_objects">Objects</string>
+    <string name="category_local">My Drawings</string>
+
+    <!-- Local Drawing Names (legacy) -->
     <string name="drawing_name_ardilla">Squirrel</string>
     <string name="drawing_name_buho">Owl</string>
     <string name="drawing_name_elefante">Elephant</string>
@@ -53,4 +63,58 @@
     <string name="drawing_name_venado">Deer</string>
     <string name="drawing_name_venado_feliz">Happy Deer</string>
     <string name="drawing_name_zorro_feliz">Happy Fox</string>
+
+    <!-- Remote Drawing Names - Animals Category -->
+    <string name="drawing_animals_horse">Horse</string>
+    <string name="drawing_animals_hippopotamus_head">Hippopotamus Head</string>
+    <string name="drawing_animals_lion_head">Lion Head</string>
+    <string name="drawing_animals_bear_head">Bear Head</string>
+    <string name="drawing_animals_goat">Goat</string>
+    <string name="drawing_animals_cammel">Camel</string>
+    <string name="drawing_animals_donkey_face">Donkey Face</string>
+    <string name="drawing_animals_camel_face">Camel Face</string>
+    <string name="drawing_animals_zebra_face">Zebra Face</string>
+    <string name="drawing_animals_elephant_face">Elephant Face</string>
+    <string name="drawing_animals_cat_face">Cat Face</string>
+    <string name="drawing_animals_hippopotamus_face">Hippopotamus Face</string>
+    <string name="drawing_animals_wolf_face">Wolf Face</string>
+    <string name="drawing_animals_monkey_face">Monkey Face</string>
+    <string name="drawing_animals_bear_face">Bear Face</string>
+    <string name="drawing_animals_dog_face">Dog Face</string>
+    <string name="drawing_animals_penguin_face">Penguin Face</string>
+    <string name="drawing_animals_bird_face">Bird Face</string>
+    <string name="drawing_animals_mouse_face">Mouse Face</string>
+    <string name="drawing_animals_rhinoceros_face">Rhinoceros Face</string>
+    <string name="drawing_animals_tiger_face">Tiger Face</string>
+    <string name="drawing_animals_turtle_face">Turtle Face</string>
+    <string name="drawing_animals_fox_face">Fox Face</string>
+    <string name="drawing_animals_pig">Pig</string>
+    <string name="drawing_animals_rabbit">Rabbit</string>
+    <string name="drawing_animals_dolphin">Dolphin</string>
+    <string name="drawing_animals_chicken">Chicken</string>
+    <string name="drawing_animals_wolf">Wolf</string>
+    <string name="drawing_animals_parrot">Parrot</string>
+    <string name="drawing_animals_sheep">Sheep</string>
+    <string name="drawing_animals_penguin">Penguin</string>
+    <string name="drawing_animals_bird">Bird</string>
+    <string name="drawing_animals_turtle">Turtle</string>
+    <string name="drawing_animals_cow">Cow</string>
+
+    <!-- Remote Drawing Names - Shapes Category -->
+    <string name="drawing_shapes_corazon">Heart</string>
+    <string name="drawing_shapes_cruz">Cross</string>
+    <string name="drawing_shapes_cuadrado">Square</string>
+    <string name="drawing_shapes_decagono">Decagon</string>
+    <string name="drawing_shapes_dodecagono">Dodecagon</string>
+    <string name="drawing_shapes_estrella">Star</string>
+    <string name="drawing_shapes_heptagono">Heptagon</string>
+    <string name="drawing_shapes_hexagono">Hexagon</string>
+    <string name="drawing_shapes_luna_creciente">Crescent Moon</string>
+    <string name="drawing_shapes_octagono">Octagon</string>
+    <string name="drawing_shapes_pentagono">Pentagon</string>
+    <string name="drawing_shapes_rectangulo">Rectangle</string>
+    <string name="drawing_shapes_rombo">Diamond</string>
+    <string name="drawing_shapes_trapecio">Trapezoid</string>
+    <string name="drawing_shapes_triangulo">Triangle</string>
+    <string name="drawing_shapes_ovalo">Oval</string>
 </resources>

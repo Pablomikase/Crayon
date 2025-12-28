@@ -22,6 +22,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.components.ImageErrorBadge
 import com.pdaa.crayon.common.components.ImageLoadingIndicator
+import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
 import java.io.File
 
@@ -43,6 +44,12 @@ fun DrawingThumbnail(
     var imageLoadError by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
 
+    // Localized drawing name for accessibility
+    val context = LocalContext.current
+    val localizedName = remember(drawing.id) {
+        LocalizationUtils.getLocalizedDrawingName(context, drawing)
+    }
+
     Box(modifier = modifier) {
         // 4-tier fallback strategy
         val sourceId = drawing.sourceId
@@ -55,7 +62,7 @@ fun DrawingThumbnail(
                 Image(
                     modifier = Modifier.fillMaxSize(),
                     painter = painterResource(id = sourceId),
-                    contentDescription = drawing.name,
+                    contentDescription = localizedName,
                     contentScale = ContentScale.Fit
                 )
             }
@@ -96,7 +103,7 @@ fun DrawingThumbnail(
                                 }
                             )
                             .build(),
-                        contentDescription = drawing.name,
+                        contentDescription = localizedName,
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )
@@ -131,7 +138,7 @@ fun DrawingThumbnail(
                                 }
                             )
                             .build(),
-                        contentDescription = drawing.name,
+                        contentDescription = localizedName,
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )

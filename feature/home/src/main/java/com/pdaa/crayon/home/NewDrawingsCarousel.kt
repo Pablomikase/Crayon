@@ -33,13 +33,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
-import java.util.Locale
 
 /**
  * Carousel displaying new remote drawings with NEW badge and Material 3 Expressive animations.
@@ -131,11 +132,10 @@ private fun NewDrawingCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Drawing name with locale support
-                val drawingName = if (Locale.getDefault().language == "en") {
-                    drawing.nameEn
-                } else {
-                    drawing.name
+                // Drawing name with localized app translation
+                val context = LocalContext.current
+                val drawingName = remember(drawing.id) {
+                    LocalizationUtils.getLocalizedDrawingName(context, drawing)
                 }
 
                 Text(

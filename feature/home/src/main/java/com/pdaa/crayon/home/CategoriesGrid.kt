@@ -37,8 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
-import java.util.Locale
 
 /**
  * Grid displaying drawing categories with remote icons and Material 3 Expressive animations.
@@ -146,11 +146,14 @@ private fun CategoryCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Category name (localized based on system locale)
-            val categoryName = if (Locale.getDefault().language == "en") {
-                category.nameEn
-            } else {
-                category.name
+            // Category name with localized app translation
+            val context = LocalContext.current
+            val categoryName = remember(category.id) {
+                LocalizationUtils.getLocalizedCategoryName(
+                    context = context,
+                    categoryId = category.id,
+                    backendCategory = category
+                )
             }
 
             Text(

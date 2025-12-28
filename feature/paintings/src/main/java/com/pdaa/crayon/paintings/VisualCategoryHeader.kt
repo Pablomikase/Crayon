@@ -29,16 +29,20 @@ import com.pdaa.crayon.common.theme.CrayonShapes
 /**
  * Visual category header component for kid-friendly navigation
  * Replaces text-based CategoryHeader with visual elements:
- * - Drawing thumbnail (animal icon)
+ * - Drawing thumbnail (from local drawable or remote URL)
  * - Visual counter (colored dots)
  * - Animated expand/collapse icon
  *
  * Designed to be understood without reading ability
  *
- * @param drawingName Internal name of the drawing (e.g., "Ardilla", "Leon")
+ * @param drawingName Internal name of the drawing (e.g., "Ardilla", "Leon", "Caballo")
  * @param paintingCount Number of paintings in the category
  * @param isExpanded Current expansion state of the category
  * @param onToggle Callback when header is tapped to toggle expansion
+ * @param drawingSourceId Drawable resource ID for local drawings (null for remote)
+ * @param drawingThumbnailUrl Remote URL for drawing thumbnail (null for local)
+ * @param drawingThumbnailPath Local file path for downloaded thumbnail (null if not downloaded)
+ * @param isLocalDrawing Whether this is a local or remote drawing
  * @param modifier Optional modifier for additional styling
  */
 @Composable
@@ -47,6 +51,10 @@ fun VisualCategoryHeader(
     paintingCount: Int,
     isExpanded: Boolean,
     onToggle: () -> Unit,
+    drawingSourceId: Int? = null,
+    drawingThumbnailUrl: String? = null,
+    drawingThumbnailPath: String? = null,
+    isLocalDrawing: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     var isPressed by remember { mutableStateOf(false) }
@@ -93,7 +101,11 @@ fun VisualCategoryHeader(
                     drawingName = drawingName,
                     size = ThumbnailSize.MEDIUM,
                     circular = true,
-                    showBorder = true
+                    showBorder = true,
+                    drawingSourceId = drawingSourceId,
+                    drawingThumbnailUrl = drawingThumbnailUrl,
+                    drawingThumbnailPath = drawingThumbnailPath,
+                    isLocalDrawing = isLocalDrawing
                 )
 
                 VisualCounter(
