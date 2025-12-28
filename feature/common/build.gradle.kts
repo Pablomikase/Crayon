@@ -9,6 +9,11 @@ android {
 dependencies {
 
     implementation(libs.androidx.activity.compose)
+
+    // Domain dependencies for LocalizationUtils
+    implementation(project(":domain:drawing"))
+    implementation(project(":domain:sync"))
+
     testImplementation("junit:junit:4.13.2")
 
     // Dependencias para tests instrumentados
