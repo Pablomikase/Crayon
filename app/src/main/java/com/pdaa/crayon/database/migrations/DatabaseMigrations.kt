@@ -327,4 +327,77 @@ object DatabaseMigrations {
             db.execSQL("ALTER TABLE drawing_new RENAME TO drawing")
         }
     }
+
+    /**
+     * Migration from version 8 to 9
+     * Cleans up SQL DEFAULT values from drawing table that were incorrectly added
+     * in earlier versions of MIGRATION_7_8.
+     *
+     * CONTEXT: Some users may have database v8 created with DEFAULT values in SQL.
+     * This migration recreates the table WITHOUT those defaults, matching the
+     * expected schema where Room handles defaults in Kotlin code.
+     *
+     * This migration is IDENTICAL in structure to MIGRATION_7_8, but operates
+     * on v8→v9 to fix databases already at v8.
+     */
+    val MIGRATION_8_9 = object : Migration(8, 9) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Step 1: Create new drawing table WITHOUT SQL defaults
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS drawing_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    drawingId TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    nameEn TEXT NOT NULL,
+                    sourceId INTEGER,
+                    category TEXT NOT NULL,
+                    difficulty TEXT NOT NULL,
+                    tags TEXT NOT NULL,
+                    svgPath TEXT,
+                    thumbnailPath TEXT,
+                    svgUrl TEXT,
+                    thumbnailUrl TEXT,
+                    aspectRatio TEXT NOT NULL,
+                    width INTEGER NOT NULL,
+                    height INTEGER NOT NULL,
+                    fileSize INTEGER NOT NULL,
+                    premium INTEGER NOT NULL,
+                    addedDate TEXT NOT NULL,
+                    checksum TEXT,
+                    isLocal INTEGER NOT NULL,
+                    syncStatus TEXT NOT NULL
+                )
+                """.trimIndent()
+            )
+
+            // Step 2: Copy all data from existing v8 table
+            // Data is already in correct format (TEXT types), just copy as-is
+            db.execSQL(
+                """
+                INSERT INTO drawing_new (
+                    id, drawingId, name, nameEn, sourceId, category, difficulty, tags,
+                    svgPath, thumbnailPath, svgUrl, thumbnailUrl, aspectRatio,
+                    width, height, fileSize, premium, addedDate, checksum, isLocal, syncStatus
+                )
+                SELECT
+                    id, drawingId, name, nameEn, sourceId, category, difficulty, tags,
+                    svgPath, thumbnailPath, svgUrl, thumbnailUrl, aspectRatio,
+                    width, height, fileSize, premium, addedDate, checksum, isLocal, syncStatus
+                FROM drawing
+                """.trimIndent()
+            )
+
+            // Step 3: Recreate indices on new table
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_drawing_drawingId ON drawing_new(drawingId)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_drawing_category ON drawing_new(category)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_drawing_syncStatus ON drawing_new(syncStatus)")
+
+            // Step 4: Drop old table
+            db.execSQL("DROP TABLE drawing")
+
+            // Step 5: Rename new table to drawing
+            db.execSQL("ALTER TABLE drawing_new RENAME TO drawing")
+        }
+    }
 }
