@@ -225,4 +225,101 @@ object DatabaseMigrations {
             db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_category_categoryId ON category(categoryId)")
         }
     }
+
+    /**
+     * Migration from version 7 to 8
+     * Fixes data type mismatches in drawing table:
+     * - addedDate: INTEGER → TEXT (to match DrawingDB entity)
+     * - aspectRatio: REAL → TEXT (to match DrawingDB entity, e.g., "4:5")
+     *
+     * SQLite doesn't support ALTER COLUMN TYPE, so we:
+     * 1. Create temporary table with correct types
+     * 2. Copy and convert data
+     * 3. Drop old table and rename new table
+     */
+    val MIGRATION_7_8 = object : Migration(7, 8) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Step 1: Create new drawing table with correct types
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS drawing_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    drawingId TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    nameEn TEXT NOT NULL DEFAULT '',
+                    sourceId INTEGER,
+                    category TEXT NOT NULL,
+                    difficulty TEXT NOT NULL DEFAULT 'easy',
+                    tags TEXT NOT NULL DEFAULT '',
+                    svgPath TEXT,
+                    thumbnailPath TEXT,
+                    svgUrl TEXT,
+                    thumbnailUrl TEXT,
+                    aspectRatio TEXT NOT NULL DEFAULT '4:5',
+                    width INTEGER NOT NULL DEFAULT 1200,
+                    height INTEGER NOT NULL DEFAULT 1500,
+                    fileSize INTEGER NOT NULL DEFAULT 0,
+                    premium INTEGER NOT NULL DEFAULT 0,
+                    addedDate TEXT NOT NULL DEFAULT '',
+                    checksum TEXT,
+                    isLocal INTEGER NOT NULL DEFAULT 1,
+                    syncStatus TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                )
+                """.trimIndent()
+            )
+
+            // Step 2: Copy data from old table, converting types:
+            // - aspectRatio: REAL → TEXT (convert 0.8 to "4:5", 1.0 to "1:1", etc.)
+            // - addedDate: INTEGER → TEXT (convert timestamp to empty string for now)
+            db.execSQL(
+                """
+                INSERT INTO drawing_new (
+                    id, drawingId, name, nameEn, sourceId, category, difficulty, tags,
+                    svgPath, thumbnailPath, svgUrl, thumbnailUrl, aspectRatio,
+                    width, height, fileSize, premium, addedDate, checksum, isLocal, syncStatus
+                )
+                SELECT
+                    id,
+                    drawingId,
+                    name,
+                    nameEn,
+                    sourceId,
+                    category,
+                    difficulty,
+                    tags,
+                    svgPath,
+                    thumbnailPath,
+                    svgUrl,
+                    thumbnailUrl,
+                    CASE
+                        WHEN aspectRatio >= 0.79 AND aspectRatio <= 0.81 THEN '4:5'
+                        WHEN aspectRatio >= 0.99 AND aspectRatio <= 1.01 THEN '1:1'
+                        WHEN aspectRatio >= 1.32 AND aspectRatio <= 1.34 THEN '4:3'
+                        WHEN aspectRatio >= 1.76 AND aspectRatio <= 1.78 THEN '16:9'
+                        ELSE '4:5'
+                    END AS aspectRatio,
+                    width,
+                    height,
+                    fileSize,
+                    premium,
+                    '' AS addedDate,
+                    checksum,
+                    isLocal,
+                    syncStatus
+                FROM drawing
+                """.trimIndent()
+            )
+
+            // Step 3: Recreate indices on new table
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_drawing_drawingId ON drawing_new(drawingId)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_drawing_category ON drawing_new(category)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_drawing_syncStatus ON drawing_new(syncStatus)")
+
+            // Step 4: Drop old table
+            db.execSQL("DROP TABLE drawing")
+
+            // Step 5: Rename new table to drawing
+            db.execSQL("ALTER TABLE drawing_new RENAME TO drawing")
+        }
+    }
 }
