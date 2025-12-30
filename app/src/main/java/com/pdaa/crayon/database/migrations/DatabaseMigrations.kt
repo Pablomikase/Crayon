@@ -232,38 +232,42 @@ object DatabaseMigrations {
      * - addedDate: INTEGER → TEXT (to match DrawingDB entity)
      * - aspectRatio: REAL → TEXT (to match DrawingDB entity, e.g., "4:5")
      *
+     * IMPORTANT: NO SQL DEFAULT values - Room handles defaults in Kotlin code.
+     * Having DEFAULT in SQL causes "Migration didn't properly handle" errors.
+     *
      * SQLite doesn't support ALTER COLUMN TYPE, so we:
-     * 1. Create temporary table with correct types
+     * 1. Create temporary table with correct types (no SQL defaults)
      * 2. Copy and convert data
      * 3. Drop old table and rename new table
      */
     val MIGRATION_7_8 = object : Migration(7, 8) {
         override fun migrate(db: SupportSQLiteDatabase) {
             // Step 1: Create new drawing table with correct types
+            // NO SQL DEFAULT values - defaults are handled in DrawingDB Kotlin entity
             db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS drawing_new (
                     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                     drawingId TEXT NOT NULL,
                     name TEXT NOT NULL,
-                    nameEn TEXT NOT NULL DEFAULT '',
+                    nameEn TEXT NOT NULL,
                     sourceId INTEGER,
                     category TEXT NOT NULL,
-                    difficulty TEXT NOT NULL DEFAULT 'easy',
-                    tags TEXT NOT NULL DEFAULT '',
+                    difficulty TEXT NOT NULL,
+                    tags TEXT NOT NULL,
                     svgPath TEXT,
                     thumbnailPath TEXT,
                     svgUrl TEXT,
                     thumbnailUrl TEXT,
-                    aspectRatio TEXT NOT NULL DEFAULT '4:5',
-                    width INTEGER NOT NULL DEFAULT 1200,
-                    height INTEGER NOT NULL DEFAULT 1500,
-                    fileSize INTEGER NOT NULL DEFAULT 0,
-                    premium INTEGER NOT NULL DEFAULT 0,
-                    addedDate TEXT NOT NULL DEFAULT '',
+                    aspectRatio TEXT NOT NULL,
+                    width INTEGER NOT NULL,
+                    height INTEGER NOT NULL,
+                    fileSize INTEGER NOT NULL,
+                    premium INTEGER NOT NULL,
+                    addedDate TEXT NOT NULL,
                     checksum TEXT,
-                    isLocal INTEGER NOT NULL DEFAULT 1,
-                    syncStatus TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                    isLocal INTEGER NOT NULL,
+                    syncStatus TEXT NOT NULL
                 )
                 """.trimIndent()
             )
@@ -271,6 +275,7 @@ object DatabaseMigrations {
             // Step 2: Copy data from old table, converting types:
             // - aspectRatio: REAL → TEXT (convert 0.8 to "4:5", 1.0 to "1:1", etc.)
             // - addedDate: INTEGER → TEXT (convert timestamp to empty string for now)
+            // - Apply Kotlin defaults for missing values
             db.execSQL(
                 """
                 INSERT INTO drawing_new (
@@ -282,11 +287,11 @@ object DatabaseMigrations {
                     id,
                     drawingId,
                     name,
-                    nameEn,
+                    COALESCE(nameEn, '') AS nameEn,
                     sourceId,
                     category,
-                    difficulty,
-                    tags,
+                    COALESCE(difficulty, 'easy') AS difficulty,
+                    COALESCE(tags, '') AS tags,
                     svgPath,
                     thumbnailPath,
                     svgUrl,
@@ -298,14 +303,14 @@ object DatabaseMigrations {
                         WHEN aspectRatio >= 1.76 AND aspectRatio <= 1.78 THEN '16:9'
                         ELSE '4:5'
                     END AS aspectRatio,
-                    width,
-                    height,
-                    fileSize,
-                    premium,
+                    COALESCE(width, 1200) AS width,
+                    COALESCE(height, 1500) AS height,
+                    COALESCE(fileSize, 0) AS fileSize,
+                    COALESCE(premium, 0) AS premium,
                     '' AS addedDate,
                     checksum,
-                    isLocal,
-                    syncStatus
+                    COALESCE(isLocal, 1) AS isLocal,
+                    COALESCE(syncStatus, 'LOCAL_ONLY') AS syncStatus
                 FROM drawing
                 """.trimIndent()
             )
