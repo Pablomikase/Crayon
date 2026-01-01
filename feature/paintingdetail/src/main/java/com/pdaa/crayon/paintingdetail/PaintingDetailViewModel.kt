@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,8 @@ import kotlinx.coroutines.launch
  */
 class PaintingDetailViewModel(
     private val paintingDataSource: PaintingDataSource,
-    private val paintingId: String
+    private val paintingId: String,
+    private val analyticsManager: AnalyticsManager
 ) : ViewModel() {
 
     private val _paintingState = MutableStateFlow<PaintingDetailState>(
@@ -50,6 +52,11 @@ class PaintingDetailViewModel(
             try {
                 val painting = paintingDataSource.getPaintingById(paintingId)
                 _paintingState.value = if (painting != null) {
+                    // Track detail opened
+                    analyticsManager.logPaintingDetailOpened(
+                        paintingId = painting.id,
+                        drawingName = painting.drawingName
+                    )
                     PaintingDetailState.Success(painting)
                 } else {
                     PaintingDetailState.Error("Painting not found")
@@ -66,6 +73,8 @@ class PaintingDetailViewModel(
      * Shows the delete confirmation dialog
      */
     fun showDeleteConfirmation() {
+        // Track delete requested
+        analyticsManager.logDeletePaintingRequested(paintingId)
         _showDeleteConfirmation.value = true
     }
 
@@ -85,12 +94,28 @@ class PaintingDetailViewModel(
                 // Hide confirmation dialog first
                 _showDeleteConfirmation.value = false
 
+                // Get painting info before deleting
+                val painting = paintingDataSource.getPaintingById(paintingId)
+                val drawingName = painting?.drawingName ?: "unknown"
+
                 // Perform deletion
                 paintingDataSource.deletePainting(paintingId)
+
+                // Track successful deletion
+                analyticsManager.logPaintingDeleted(
+                    paintingId = paintingId,
+                    drawingName = drawingName
+                )
 
                 // Show success feedback (overlay will handle navigation)
                 _deleteSuccess.value = true
             } catch (e: Exception) {
+                // Track delete error
+                analyticsManager.logPaintingDeleteError(
+                    errorMessage = e.message ?: "Unknown error",
+                    paintingId = paintingId
+                )
+
                 // Show error feedback
                 _deleteError.value = "😢 Error al borrar"
 

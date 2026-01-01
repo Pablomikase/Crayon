@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.paintings.data.PaintingCategory
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,7 +17,8 @@ import kotlinx.coroutines.launch
 
 class PaintingsViewModel(
     private val paintingDataSource: PaintingDataSource,
-    private val drawingDataSource: DrawingLocalDataSource
+    private val drawingDataSource: DrawingLocalDataSource,
+    private val analyticsManager: AnalyticsManager
 ) : ViewModel() {
 
     private val _paintingList = MutableStateFlow(PaintingsListState())
@@ -39,6 +42,9 @@ class PaintingsViewModel(
                     _paintingList.value =
                         PaintingsListState(error = it.localizedMessage ?: "undefined error")
                 }.collect { (paintingsInDB, allDrawings) ->
+                    // Track gallery opened with total paintings count
+                    analyticsManager.logPaintingsGalleryOpened(paintingsInDB.size)
+
                     val categories = mutableListOf<PaintingCategory>()
                     allDrawings.forEachIndexed { index, drawing ->
                         val drawingPaintings = paintingsInDB.filter { it.drawingName == drawing.name }
@@ -65,11 +71,28 @@ class PaintingsViewModel(
         val currentCategories = _paintingList.value.data
         val updatedCategories = currentCategories.map { category ->
             if (category.name == categoryName) {
-                category.copy(isExpanded = !category.isExpanded)
+                val newExpanded = !category.isExpanded
+
+                // Track toggle event
+                if (newExpanded) {
+                    analyticsManager.logPaintingCategoryExpanded(
+                        category.name,
+                        category.paintings.size
+                    )
+                } else {
+                    analyticsManager.logPaintingCategoryCollapsed(category.name)
+                }
+
+                category.copy(isExpanded = newExpanded)
             } else {
                 category
             }
         }
         _paintingList.value = _paintingList.value.copy(data = updatedCategories)
+    }
+
+    // UI event tracking method
+    fun onPaintingSelectedForDetail(painting: PaintingUI) {
+        analyticsManager.logPaintingSelectedForDetail(painting.id, painting.drawingName)
     }
 }

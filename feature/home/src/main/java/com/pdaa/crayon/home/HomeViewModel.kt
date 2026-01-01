@@ -8,6 +8,7 @@ import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,13 +23,17 @@ import kotlinx.coroutines.launch
 class HomeViewModel(
     private val paintingDataSource: PaintingDataSource,
     private val drawingDataSource: DrawingLocalDataSource,
-    private val syncManager: DrawingSyncManager
+    private val syncManager: DrawingSyncManager,
+    private val analyticsManager: AnalyticsManager
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeState())
     val state: StateFlow<HomeState> = _state.asStateFlow()
 
     init {
+        // Track home screen opened
+        analyticsManager.logHomeScreenOpened()
+
         observeSyncStatus()
         triggerDailySyncIfNeeded()
         loadHomeData()
@@ -86,18 +91,27 @@ class HomeViewModel(
                     // Keep loading state true while syncing
                     _state.value = _state.value.copy(isLoading = true)
 
+                    // Track sync triggered
+                    analyticsManager.logSyncTriggered(triggerType = "auto")
+                    val syncStartTime = System.currentTimeMillis()
+
                     // Trigger sync with force to ensure it runs
                     val result = syncManager.syncDrawings(forceSync = true)
 
-                    // If sync fails, update error state but don't block the app
-                    if (!result.success) {
-                        // Sync failed but continue loading home data
-                        // Error will be logged but user won't see it
+                    // Track result
+                    if (result.success) {
+                        val duration = System.currentTimeMillis() - syncStartTime
+                        val totalDrawings = result.newDrawingsCount + result.updatedDrawingsCount
+                        analyticsManager.logSyncCompleted(duration, totalDrawings)
+                    } else {
+                        analyticsManager.logSyncFailed(result.error ?: "Auto sync failed")
                     }
 
                     // Loading state will be set to false when loadHomeData completes
                 }
             } catch (e: Exception) {
+                // Track exception
+                analyticsManager.logSyncFailed(e.message ?: "Exception during auto sync")
                 // Silent failure - sync is optional, don't block home screen
                 // Continue with loading home data
             }
@@ -153,7 +167,36 @@ class HomeViewModel(
      */
     fun refreshSync() {
         viewModelScope.launch {
-            syncManager.syncDrawings(forceSync = true)
+            try {
+                analyticsManager.logSyncTriggered(triggerType = "manual")
+                val syncStartTime = System.currentTimeMillis()
+
+                val result = syncManager.syncDrawings(forceSync = true)
+
+                // Track result
+                if (result.success) {
+                    val duration = System.currentTimeMillis() - syncStartTime
+                    val totalDrawings = result.newDrawingsCount + result.updatedDrawingsCount
+                    analyticsManager.logSyncCompleted(duration, totalDrawings)
+                } else {
+                    analyticsManager.logSyncFailed(result.error ?: "Manual sync failed")
+                }
+            } catch (e: Exception) {
+                analyticsManager.logSyncFailed(e.message ?: "Exception during manual sync")
+            }
         }
+    }
+
+    // UI event tracking methods
+    fun onRecentPaintingTapped(painting: PaintingUI) {
+        analyticsManager.logRecentPaintingTapped(painting.id, painting.drawingName)
+    }
+
+    fun onNewDrawingExplored(drawing: DrawingUI) {
+        analyticsManager.logNewDrawingExplored(drawing.name, drawing.id)
+    }
+
+    fun onSuggestedDrawingSelected(drawing: DrawingUI) {
+        analyticsManager.logSuggestedDrawingSelected(drawing.name, drawing.id)
     }
 }

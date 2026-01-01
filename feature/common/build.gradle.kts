@@ -4,11 +4,22 @@ plugins {
 
 android {
     namespace = "com.pdaa.crayon.ui.common"
+
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {
 
     implementation(libs.androidx.activity.compose)
+
+    // Firebase Analytics for AnalyticsManager
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+
+    // Timber for logging
+    implementation(libs.timber)
 
     // Domain dependencies for LocalizationUtils
     implementation(project(":domain:drawing"))

@@ -11,6 +11,7 @@ import com.pdaa.crayon.database.repository.DrawingDownloadManagerImpl
 import com.pdaa.crayon.database.repository.PaintingLocalRepository
 import com.pdaa.crayon.database.getDataBase
 import com.pdaa.crayon.database.repository.DrawingLocalRepositoryImpl
+import com.pdaa.crayon.di.analyticsModule
 import com.pdaa.crayon.di.networkModule
 import com.pdaa.crayon.di.syncModule
 import com.pdaa.crayon.sync.worker.WorkManagerInitializer
@@ -56,7 +57,8 @@ class CrayonApp : Application() {
                     androidContext(),
                     get(),
                     params.get(),
-                    get()
+                    get(),
+                    get() // AnalyticsManager
                 )
             }
 
@@ -66,21 +68,24 @@ class CrayonApp : Application() {
                     get() as DrawingLocalDataSource,
                     get() as DrawingCatalogRepository,
                     get(), // DrawingSyncManager from syncModule
-                    get()  // DrawingDownloadManager
+                    get(), // DrawingDownloadManager
+                    get()  // AnalyticsManager
                 )
             }
 
             viewModel {
                 PaintingsViewModel(
                     get() as PaintingDataSource,
-                    get() as DrawingLocalDataSource
+                    get() as DrawingLocalDataSource,
+                    get() // AnalyticsManager
                 )
             }
 
             viewModel { params ->
                 PaintingDetailViewModel(
                     get() as PaintingDataSource,
-                    params.get()
+                    params.get(),
+                    get() // AnalyticsManager
                 )
             }
 
@@ -88,7 +93,8 @@ class CrayonApp : Application() {
                 HomeViewModel(
                     get() as PaintingDataSource,
                     get() as DrawingLocalDataSource,
-                    get()
+                    get(),
+                    get() // AnalyticsManager
                 )
             }
         }
@@ -97,7 +103,8 @@ class CrayonApp : Application() {
             modules(
                 appModule,
                 networkModule,
-                syncModule
+                syncModule,
+                analyticsModule
             )
         }
 

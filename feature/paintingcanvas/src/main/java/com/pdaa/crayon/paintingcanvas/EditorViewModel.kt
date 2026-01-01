@@ -27,6 +27,7 @@ import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorState
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,8 +43,12 @@ class EditorViewModel(
     private val applicationContext: Context,
     private val crayonDataSource: PaintingDataSource,
     val drawing: Drawing,
-    private val calculateAspectRatioUseCase: CalculateAspectRatioUseCase
+    private val calculateAspectRatioUseCase: CalculateAspectRatioUseCase,
+    private val analyticsManager: AnalyticsManager
 ) : ViewModel() {
+
+    // Track session duration for analytics
+    private val sessionStartTime = System.currentTimeMillis()
 
     val uiState = MutableStateFlow(
         EditorState(
@@ -60,9 +65,23 @@ class EditorViewModel(
     val showSuccessAnimation = MutableStateFlow(false)
     val saveError = MutableStateFlow<String?>(null)
 
+    init {
+        // Track canvas opened
+        analyticsManager.logCanvasScreenOpened(
+            drawingName = drawing.name,
+            drawingId = drawing.id
+        )
+    }
+
     fun handleEvent(contentEvent: EditorEvent) {
         when (contentEvent) {
             is EditorEvent.ToolSelected -> {
+                val toolName = when (contentEvent.tool) {
+                    is com.pdaa.crayon.paintingcanvas.data.EditorTool.Brush -> "brush"
+                    is com.pdaa.crayon.paintingcanvas.data.EditorTool.Eraser -> "eraser"
+                }
+                analyticsManager.logToolSelected(toolName)
+
                 uiState.value = uiState.value.copy(
                     selectedTool = contentEvent.tool
                 )
@@ -79,6 +98,8 @@ class EditorViewModel(
             }
 
             is EditorEvent.Undo -> {
+                analyticsManager.logUndoPressed()
+
                 val objects = uiState.value.drawingObjects
                 if (objects.isNotEmpty()) {
                     val removedObject = objects.last()
@@ -152,6 +173,12 @@ class EditorViewModel(
             }
 
             is EditorEvent.UpdateToolColor -> {
+                val expandedPalette = uiState.value.colorPalettes.firstOrNull { it.isExpanded }
+                analyticsManager.logColorSelected(
+                    colorValue = String.format("#%08X", contentEvent.color.value.toInt()),
+                    paletteName = expandedPalette?.category?.name ?: "unknown"
+                )
+
                 uiState.value = uiState.value.copy(
                     brushConfiguration = uiState.value.brushConfiguration.copy(
                         color = contentEvent.color
@@ -160,6 +187,8 @@ class EditorViewModel(
             }
 
             is EditorEvent.UpdateToolThickness -> {
+                analyticsManager.logBrushThicknessChanged(contentEvent.thickness)
+
                 uiState.value = uiState.value.copy(
                     brushConfiguration = uiState.value.brushConfiguration.copy(
                         thickness = contentEvent.thickness
@@ -168,6 +197,10 @@ class EditorViewModel(
             }
 
             is EditorEvent.ToggleColorCategory -> {
+                val palette = uiState.value.colorPalettes[contentEvent.categoryIndex]
+                val newExpanded = !palette.isExpanded
+                analyticsManager.logColorPaletteToggled(palette.category.name, newExpanded)
+
                 val updatedPalettes = uiState.value.colorPalettes.mapIndexed { index, palette ->
                     if (index == contentEvent.categoryIndex) {
                         // Toggle this category
@@ -184,6 +217,8 @@ class EditorViewModel(
             }
 
             is EditorEvent.Redo -> {
+                analyticsManager.logRedoPressed()
+
                 val redoStack = uiState.value.redoStack
                 if (redoStack.isNotEmpty()) {
                     val objectToRestore = redoStack.last()
@@ -195,6 +230,8 @@ class EditorViewModel(
             }
 
             is EditorEvent.ToggleEraser -> {
+                analyticsManager.logEraserToggled(contentEvent.isEnabled)
+
                 uiState.value = uiState.value.copy(isEraserMode = contentEvent.isEnabled)
             }
         }
@@ -343,6 +380,7 @@ class EditorViewModel(
 
         viewModelScope.launch {
             isSaving.value = true
+            val saveStartTime = System.currentTimeMillis()
 
             try {
                 // Calculate aspect ratio from drawing strokes
@@ -407,6 +445,16 @@ class EditorViewModel(
                                 aspectRatio = aspectRatio
                             )
                         )
+
+                        // Track successful save
+                        val saveDuration = System.currentTimeMillis() - saveStartTime
+                        val strokeCount = uiState.value.drawingObjects.size
+                        analyticsManager.logPaintingSaved(
+                            drawingName = drawing.name,
+                            saveDurationMs = saveDuration,
+                            strokeCount = strokeCount
+                        )
+
                         showSuccessAnimation.value = true
                         viewModelScope.launch {
                             delay(2500) // Animation duration
@@ -415,6 +463,12 @@ class EditorViewModel(
                     }
 
                     is SavingImageResult.Error -> {
+                        // Track save error
+                        analyticsManager.logPaintingSaveError(
+                            errorMessage = result.error.message ?: "Unknown error",
+                            drawingName = drawing.name
+                        )
+
                         saveError.value = "😢 Oops!"
                         viewModelScope.launch {
                             delay(3000)
@@ -428,6 +482,13 @@ class EditorViewModel(
 
             } catch (e: Exception) {
                 Log.e(TAG, "Error saving paint", e)
+
+                // Track exception
+                analyticsManager.logPaintingSaveError(
+                    errorMessage = e.message ?: "Exception during save",
+                    drawingName = drawing.name
+                )
+
                 saveError.value = "😢 Oops!"
                 viewModelScope.launch {
                     delay(3000)
@@ -437,6 +498,18 @@ class EditorViewModel(
                 isSaving.value = false
             }
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        // Track session end
+        val sessionDuration = System.currentTimeMillis() - sessionStartTime
+        val strokesCount = uiState.value.drawingObjects.size
+        analyticsManager.logCanvasScreenClosed(
+            drawingName = drawing.name,
+            sessionDurationMs = sessionDuration,
+            strokesCount = strokesCount
+        )
     }
 
 

@@ -10,6 +10,7 @@ import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.ui.dashboard.R
 import com.pdaa.crayon.ui.drawings.data.DrawingCategory
 import com.pdaa.crayon.ui.stateEntities.DrawingListState
@@ -26,7 +27,8 @@ class DashboardViewModel(
     private val drawingDataSource: DrawingLocalDataSource,
     private val catalogRepository: DrawingCatalogRepository,
     private val syncManager: DrawingSyncManager,
-    val downloadManager: DrawingDownloadManager
+    val downloadManager: DrawingDownloadManager,
+    private val analyticsManager: AnalyticsManager
 ) : ViewModel() {
 
     companion object {
@@ -60,6 +62,9 @@ class DashboardViewModel(
 
 
     init {
+        // Track catalog opened
+        analyticsManager.logDrawingsCatalogOpened()
+
         initializeLocalDrawingsIfNeeded()
         requestDrawingsList()
         checkAndSyncIfNeeded()
@@ -239,7 +244,19 @@ class DashboardViewModel(
         val currentCategories = _drawingList.value.categories
         val updatedCategories = currentCategories.map { category ->
             if (category.categoryKey == categoryKey) {
-                category.copy(isExpanded = !category.isExpanded)
+                val newExpanded = !category.isExpanded
+
+                // Track toggle event
+                if (newExpanded) {
+                    analyticsManager.logDrawingCategoryExpanded(
+                        category.categoryName,
+                        category.drawings.size
+                    )
+                } else {
+                    analyticsManager.logDrawingCategoryCollapsed(category.categoryName)
+                }
+
+                category.copy(isExpanded = newExpanded)
             } else {
                 category
             }
@@ -257,6 +274,23 @@ class DashboardViewModel(
         return downloadManager.isDrawingDownloaded(drawing)
     }
 
+    // UI event tracking methods
+    fun onDrawingSelected(drawing: DrawingUI) {
+        val source = if (drawing.isLocal) "local" else "remote"
+        analyticsManager.logDrawingSelected(drawing.name, drawing.id, source)
+    }
+
+    fun onRemoteDrawingDownloadStarted(drawing: DrawingUI) {
+        analyticsManager.logRemoteDrawingDownloadStarted(drawing.name, drawing.id)
+    }
+
+    fun onRemoteDrawingDownloadCompleted(drawing: DrawingUI, durationMs: Long) {
+        analyticsManager.logRemoteDrawingDownloadCompleted(drawing.name, durationMs)
+    }
+
+    fun onRemoteDrawingDownloadFailed(drawing: DrawingUI, errorMessage: String) {
+        analyticsManager.logRemoteDrawingDownloadFailed(drawing.name, errorMessage)
+    }
 
 }
 
