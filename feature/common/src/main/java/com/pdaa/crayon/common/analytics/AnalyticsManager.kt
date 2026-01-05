@@ -38,6 +38,7 @@ class AnalyticsManager(context: Context) {
 
         // Source parameters
         private const val KEY_SOURCE = "source"
+        private const val KEY_SCREEN_CONTEXT = "screen_context"
 
         // Tool parameters
         private const val KEY_TOOL_NAME = "tool_name"
@@ -143,11 +144,12 @@ class AnalyticsManager(context: Context) {
         }
     }
 
-    fun logDrawingSelected(drawingName: String, drawingId: String, source: String) {
+    fun logDrawingSelected(drawingName: String, drawingId: String, source: String, screenContext: String) {
         logEvent("drawing_selected") {
             param(KEY_DRAWING_NAME, drawingName)
             param(KEY_DRAWING_ID, drawingId)
             param(KEY_SOURCE, source)
+            param(KEY_SCREEN_CONTEXT, screenContext)
             param(KEY_TIMESTAMP, System.currentTimeMillis())
         }
     }

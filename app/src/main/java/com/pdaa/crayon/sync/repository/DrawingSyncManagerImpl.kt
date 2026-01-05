@@ -10,6 +10,7 @@ import com.pdaa.crayon.domain.sync.entity.SyncResult
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.domain.sync.entity.UpdateCheckResult
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.sync.download.ThumbnailDownloader
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +24,8 @@ import timber.log.Timber
 class DrawingSyncManagerImpl(
     private val manifestDataSource: ManifestDataSource,
     private val remoteDrawingDataSource: RemoteDrawingDataSource,
-    private val localDrawingDataSource: DrawingLocalDataSource
+    private val localDrawingDataSource: DrawingLocalDataSource,
+    private val thumbnailDownloader: ThumbnailDownloader
 ) : DrawingSyncManager {
 
     private val _syncStatus = MutableStateFlow<SyncStatus>(SyncStatus.NOT_SYNCED)
@@ -161,11 +163,16 @@ class DrawingSyncManagerImpl(
             Timber.d("DrawingSyncManager: Prepared ${drawings.size} drawings (${newDrawingsCount} new, ${updatedDrawingsCount} updates)")
             Timber.d("DrawingSyncManager: Sample drawing IDs: ${drawings.take(5).map { it.id }}")
 
-            // Batch save all drawings to database immediately (upsert)
-            // This allows UI to show drawings with remote thumbnail URLs right away
-            Timber.d("DrawingSyncManager: Saving ${drawings.size} drawings to database...")
-            localDrawingDataSource.saveDrawings(drawings)
-            Timber.i("DrawingSyncManager: Successfully saved ${drawings.size} drawings to database!")
+            // Download thumbnails BEFORE saving to database to prevent UI flickering
+            Timber.d("DrawingSyncManager: Downloading thumbnails for remote drawings...")
+            val drawingsWithThumbnails = thumbnailDownloader.downloadThumbnails(drawings)
+            Timber.i("DrawingSyncManager: Thumbnail download completed")
+
+            // Batch save all drawings to database (now with local thumbnailPath set)
+            // UI loading state will only clear when thumbnails are ready
+            Timber.d("DrawingSyncManager: Saving ${drawingsWithThumbnails.size} drawings to database...")
+            localDrawingDataSource.saveDrawings(drawingsWithThumbnails)
+            Timber.i("DrawingSyncManager: Successfully saved ${drawingsWithThumbnails.size} drawings to database!")
 
             // Background file downloads can be implemented later as a separate task
             // For now, we display remote thumbnails and download SVGs on-demand

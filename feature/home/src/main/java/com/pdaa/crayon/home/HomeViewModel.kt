@@ -31,9 +31,6 @@ class HomeViewModel(
     val state: StateFlow<HomeState> = _state.asStateFlow()
 
     init {
-        // Track home screen opened
-        analyticsManager.logHomeScreenOpened()
-
         observeSyncStatus()
         triggerDailySyncIfNeeded()
         loadHomeData()
@@ -193,10 +190,32 @@ class HomeViewModel(
     }
 
     fun onNewDrawingExplored(drawing: DrawingUI) {
+        val source = if (drawing.isLocal) "local" else "remote"
+
+        // Track unified event
+        analyticsManager.logDrawingSelected(
+            drawingName = drawing.name,
+            drawingId = drawing.id,
+            source = source,
+            screenContext = "home_new_drawings"
+        )
+
+        // Track context-specific event
         analyticsManager.logNewDrawingExplored(drawing.name, drawing.id)
     }
 
     fun onSuggestedDrawingSelected(drawing: DrawingUI) {
+        val source = if (drawing.isLocal) "local" else "remote"
+
+        // Track unified event
+        analyticsManager.logDrawingSelected(
+            drawingName = drawing.name,
+            drawingId = drawing.id,
+            source = source,
+            screenContext = "home_suggestions"
+        )
+
+        // Track context-specific event
         analyticsManager.logSuggestedDrawingSelected(drawing.name, drawing.id)
     }
 }

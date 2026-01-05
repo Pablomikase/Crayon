@@ -175,7 +175,7 @@ class EditorViewModel(
             is EditorEvent.UpdateToolColor -> {
                 val expandedPalette = uiState.value.colorPalettes.firstOrNull { it.isExpanded }
                 analyticsManager.logColorSelected(
-                    colorValue = String.format("#%08X", contentEvent.color.value.toInt()),
+                    colorValue = String.format("#%08X", contentEvent.color.toArgb()),
                     paletteName = expandedPalette?.category?.name ?: "unknown"
                 )
 

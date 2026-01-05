@@ -312,8 +312,17 @@ fun DrawingCell(
                     contentDescription = drawingUI.name
                 )
             }
+            thumbnailPath != null -> {
+                // PRIORITY 1: Downloaded thumbnail file (local cache, instant load)
+                AsyncImage(
+                    model = File(thumbnailPath),
+                    contentDescription = drawingUI.name,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+            }
             thumbnailUrl != null -> {
-                // Remote thumbnail URL (display immediately while downloading)
+                // PRIORITY 2: Remote thumbnail URL (fallback if local download failed)
                 // Show emoji placeholder while loading
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -341,15 +350,6 @@ fun DrawingCell(
                         contentScale = ContentScale.Fit
                     )
                 }
-            }
-            thumbnailPath != null -> {
-                // Downloaded thumbnail file (local cache)
-                AsyncImage(
-                    model = File(thumbnailPath),
-                    contentDescription = drawingUI.name,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
-                )
             }
             else -> {
                 // Placeholder for drawings with no image available

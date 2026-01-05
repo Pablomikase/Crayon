@@ -4,6 +4,7 @@ import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
 import com.pdaa.crayon.domain.sync.data.ManifestDataSource
 import com.pdaa.crayon.domain.sync.data.RemoteDrawingDataSource
 import com.pdaa.crayon.sync.download.FileDownloader
+import com.pdaa.crayon.sync.download.ThumbnailDownloader
 import com.pdaa.crayon.sync.repository.DrawingSyncManagerImpl
 import com.pdaa.crayon.sync.repository.ManifestRepositoryImpl
 import com.pdaa.crayon.sync.repository.RemoteDrawingRepositoryImpl
@@ -31,6 +32,13 @@ val syncModule = module {
         FileDownloader(api = get())
     }
 
+    single {
+        ThumbnailDownloader(
+            fileDownloader = get(),
+            fileStorage = get()
+        )
+    }
+
     // Repository implementations
     single<ManifestDataSource> {
         ManifestRepositoryImpl(
@@ -53,7 +61,8 @@ val syncModule = module {
         DrawingSyncManagerImpl(
             manifestDataSource = get(),
             remoteDrawingDataSource = get(),
-            localDrawingDataSource = get()
+            localDrawingDataSource = get(),
+            thumbnailDownloader = get()
         )
     }
 }

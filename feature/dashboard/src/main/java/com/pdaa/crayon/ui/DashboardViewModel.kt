@@ -62,9 +62,6 @@ class DashboardViewModel(
 
 
     init {
-        // Track catalog opened
-        analyticsManager.logDrawingsCatalogOpened()
-
         initializeLocalDrawingsIfNeeded()
         requestDrawingsList()
         checkAndSyncIfNeeded()
@@ -277,7 +274,7 @@ class DashboardViewModel(
     // UI event tracking methods
     fun onDrawingSelected(drawing: DrawingUI) {
         val source = if (drawing.isLocal) "local" else "remote"
-        analyticsManager.logDrawingSelected(drawing.name, drawing.id, source)
+        analyticsManager.logDrawingSelected(drawing.name, drawing.id, source, "catalog")
     }
 
     fun onRemoteDrawingDownloadStarted(drawing: DrawingUI) {

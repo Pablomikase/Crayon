@@ -54,7 +54,9 @@
       "Bash(git show:*)",
       "Bash(ls -lh *.ttf)",
       "Bash(xargs basename:*)",
-      "Bash(perl -pe:*)"
+      "Bash(perl -pe:*)",
+      "Bash(ls:*)",
+      "Bash(wc:*)"
     ],
     "deny": [],
     "ask": []

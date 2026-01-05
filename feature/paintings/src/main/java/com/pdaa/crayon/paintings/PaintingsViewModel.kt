@@ -42,9 +42,6 @@ class PaintingsViewModel(
                     _paintingList.value =
                         PaintingsListState(error = it.localizedMessage ?: "undefined error")
                 }.collect { (paintingsInDB, allDrawings) ->
-                    // Track gallery opened with total paintings count
-                    analyticsManager.logPaintingsGalleryOpened(paintingsInDB.size)
-
                     val categories = mutableListOf<PaintingCategory>()
                     allDrawings.forEachIndexed { index, drawing ->
                         val drawingPaintings = paintingsInDB.filter { it.drawingName == drawing.name }
