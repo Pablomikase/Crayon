@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.common.utils.DrawingIconMapper
 import java.io.File
 
@@ -99,9 +100,8 @@ fun DrawingThumbnail(
                     modifier = Modifier.size(size.dp),
                     contentScale = ContentScale.Crop,
                     loading = {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(size.dp * 0.4f),
-                            color = MaterialTheme.colorScheme.primary
+                        CrayonLoadingIndicator(
+                            size = size.dp * 0.4f
                         )
                     },
                     error = {
@@ -147,9 +147,8 @@ private fun RemoteThumbnail(
         modifier = Modifier.size(size.dp),
         contentScale = ContentScale.Crop,
         loading = {
-            CircularProgressIndicator(
-                modifier = Modifier.size(size.dp * 0.4f),
-                color = MaterialTheme.colorScheme.primary
+            CrayonLoadingIndicator(
+                size = size.dp * 0.4f
             )
         },
         error = {

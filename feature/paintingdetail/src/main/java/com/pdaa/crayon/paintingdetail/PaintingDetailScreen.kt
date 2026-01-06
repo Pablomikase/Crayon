@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.common.utils.CanvasConstants
 import kotlinx.coroutines.delay
@@ -111,8 +112,9 @@ fun PaintingDetailScreen(
         ) {
             when (val currentState = state) {
                 is PaintingDetailState.Loading -> {
-                    CircularProgressIndicator(
-                        modifier = Modifier.align(Alignment.Center)
+                    CrayonLoadingIndicator(
+                        modifier = Modifier.align(Alignment.Center),
+                        size = 64.dp
                     )
                 }
 

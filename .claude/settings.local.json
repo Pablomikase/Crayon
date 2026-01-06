@@ -56,7 +56,9 @@
       "Bash(xargs basename:*)",
       "Bash(perl -pe:*)",
       "Bash(ls:*)",
-      "Bash(wc:*)"
+      "Bash(wc:*)",
+      "WebFetch(domain:cs.android.com)",
+      "WebFetch(domain:androidx.dev)"
     ],
     "deny": [],
     "ask": []

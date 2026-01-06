@@ -17,6 +17,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // AndroidX Snapshots repository for latest Material 3 Expressive components
+        maven {
+            url = uri("https://androidx.dev/snapshots/latest/artifacts/repository")
+        }
     }
 }
 
