@@ -35,7 +35,6 @@ appcompat = "1.7.1"
 material = "1.13.0"
 runtime = "1.9.1"
 coroutines = "1.10.2"
-material3 = "1.6.0-SNAPSHOT"
 coil = "2.7.0"
 coilSvg = "2.7.0"
 okhttp = "5.1.0"
@@ -62,6 +61,7 @@ testOrchestrator = "1.4.2"
 # Build plugins
 googleServices = "4.4.2"
 firebaseCrashlytics = "3.0.3"
+material3Version = "1.5.0-alpha04"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -114,7 +114,6 @@ firebase-crashlytics-gradlePlugin = { group = "com.google.firebase", name = "fir
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
-androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 
 # Testing libraries
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
@@ -130,6 +129,7 @@ androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "
 androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigationTesting" }
 androidx-espresso-intents = { group = "androidx.test.espresso", name = "espresso-intents", version.ref = "espressoIntents" }
 androidx-test-orchestrator = { group = "androidx.test", name = "orchestrator", version.ref = "testOrchestrator" }
+material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3Version" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

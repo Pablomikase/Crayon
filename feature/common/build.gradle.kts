@@ -24,6 +24,7 @@ dependencies {
     // Domain dependencies for LocalizationUtils
     implementation(project(":domain:drawing"))
     implementation(project(":domain:sync"))
+    implementation(libs.material3)
 
     testImplementation("junit:junit:4.13.2")
 
