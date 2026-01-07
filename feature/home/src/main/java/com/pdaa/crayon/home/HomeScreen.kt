@@ -135,14 +135,16 @@ fun HomeScreen(
                     }
 
                     // Categories Grid
-                    item {
-                        CategoriesGrid(
-                            categories = state.categories,
-                            onCategoryClick = { category ->
-                                // Navigate to drawings tab
-                                onNavigateToDrawings()
-                            }
-                        )
+                    if (state.categories.isNotEmpty()) {
+                        item {
+                            CategoriesGrid(
+                                categories = state.categories,
+                                onCategoryClick = { category ->
+                                    // Navigate to drawings tab
+                                    onNavigateToDrawings()
+                                }
+                            )
+                        }
                     }
                 }
             }

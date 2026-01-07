@@ -38,8 +38,8 @@ import kotlinx.coroutines.delay
  * Full-screen loading screen for downloading remote drawing SVG files.
  *
  * Features:
- * - Kid-friendly emoji + rotating animation
- * - Auto-dismisses on success (navigates to canvas)
+ * - Kid-friendly loading animation (CrayonLoadingIndicator)
+ * - Auto-navigates to canvas on success (immediate)
  * - Shows error with emoji (auto-dismisses after 3s)
  * - Material 3 Expressive animations
  *
@@ -68,8 +68,7 @@ fun DrawingLoadingScreen(
     LaunchedEffect(downloadState) {
         when (val state = downloadState) {
             is DrawingDownloadState.Success -> {
-                // Wait 500ms for visual feedback, then navigate
-                delay(500)
+                // Navigate immediately - canvas is the success state
                 downloadManager.resetState()
                 onDownloadSuccess(state.drawing)
             }
@@ -100,10 +99,6 @@ fun DrawingLoadingScreen(
                     LoadingContent()
                 }
 
-                is DrawingDownloadState.Success -> {
-                    SuccessContent()
-                }
-
                 is DrawingDownloadState.Error -> {
                     ErrorContent(
                         emoji = (downloadState as DrawingDownloadState.Error).emoji
@@ -125,28 +120,6 @@ private fun LoadingContent() {
         contentAlignment = Alignment.Center
     ) {
         CrayonLoadingIndicator(size = 96.dp)
-    }
-}
-
-@Composable
-private fun SuccessContent() {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = "✅",
-            style = MaterialTheme.typography.displayLarge
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(
-            text = "¡Listo!",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
     }
 }
 
