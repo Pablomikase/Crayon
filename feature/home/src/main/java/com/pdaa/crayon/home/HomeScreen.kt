@@ -1,5 +1,11 @@
 package com.pdaa.crayon.home
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,14 +23,19 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -39,6 +50,59 @@ fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsState()
+
+    // Animation visibility states for staggered appearance
+    var showHeader by remember { mutableStateOf(false) }
+    var showRecentPaintings by remember { mutableStateOf(false) }
+    var showNewDrawings by remember { mutableStateOf(false) }
+    var showSuggestedDrawings by remember { mutableStateOf(false) }
+    var showCategories by remember { mutableStateOf(false) }
+
+    // Trigger staggered animations only for sections with content
+    LaunchedEffect(
+        state.isLoading,
+        state.error,
+        state.recentPaintings.size,
+        state.newDrawings.size,
+        state.suggestedDrawings.size,
+        state.categories.size
+    ) {
+        if (!state.isLoading && state.error == null) {
+            // Reset all visibility states
+            showHeader = false
+            showRecentPaintings = false
+            showNewDrawings = false
+            showSuggestedDrawings = false
+            showCategories = false
+
+            val delayBetweenSections = 100L
+
+            // Header always shows first
+            delay(50)
+            showHeader = true
+
+            // Show sections only if they have content, with staggered delays
+            if (state.recentPaintings.isNotEmpty()) {
+                delay(delayBetweenSections)
+                showRecentPaintings = true
+            }
+
+            if (state.newDrawings.isNotEmpty()) {
+                delay(delayBetweenSections)
+                showNewDrawings = true
+            }
+
+            if (state.suggestedDrawings.isNotEmpty()) {
+                delay(delayBetweenSections)
+                showSuggestedDrawings = true
+            }
+
+            if (state.categories.isNotEmpty()) {
+                delay(delayBetweenSections)
+                showCategories = true
+            }
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -65,85 +129,140 @@ fun HomeScreen(
                 ) {
                     // Welcome header
                     item {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
+                        AnimatedVisibility(
+                            visible = showHeader,
+                            enter = slideInVertically(
+                                initialOffsetY = { -it / 2 },
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                                    stiffness = Spring.StiffnessMediumLow
+                                )
+                            ) + fadeIn(animationSpec = tween(300))
                         ) {
-                            Text(
-                                text = "Welcome!",
-                                style = MaterialTheme.typography.headlineLarge
-                            )
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "What would you like to create today?",
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp)
+                            ) {
+                                Text(
+                                    text = "Welcome!",
+                                    style = MaterialTheme.typography.headlineLarge
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = "What would you like to create today?",
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
 
                     // Recent Paintings Carousel
                     if (state.recentPaintings.isNotEmpty()) {
                         item {
-                            RecentPaintingsCarousel(
-                                paintings = state.recentPaintings,
-                                allDrawings = state.allDrawings,
-                                onPaintingClick = onNavigateToPaintingDetail
-                            )
+                            AnimatedVisibility(
+                                visible = showRecentPaintings,
+                                enter = slideInVertically(
+                                    initialOffsetY = { -it / 2 },
+                                    animationSpec = spring(
+                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                        stiffness = Spring.StiffnessMediumLow
+                                    )
+                                ) + fadeIn(animationSpec = tween(300))
+                            ) {
+                                RecentPaintingsCarousel(
+                                    paintings = state.recentPaintings,
+                                    allDrawings = state.allDrawings,
+                                    onPaintingClick = onNavigateToPaintingDetail
+                                )
+                            }
                         }
                     }
 
                     // New Drawings Carousel
                     if (state.newDrawings.isNotEmpty()) {
                         item {
-                            NewDrawingsCarousel(
-                                drawings = state.newDrawings,
-                                allDrawings = state.allDrawings,
-                                onDrawingClick = { drawing ->
-                                    // Track selection
-                                    viewModel.onNewDrawingExplored(drawing)
+                            AnimatedVisibility(
+                                visible = showNewDrawings,
+                                enter = slideInVertically(
+                                    initialOffsetY = { -it / 2 },
+                                    animationSpec = spring(
+                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                        stiffness = Spring.StiffnessMediumLow
+                                    )
+                                ) + fadeIn(animationSpec = tween(300))
+                            ) {
+                                NewDrawingsCarousel(
+                                    drawings = state.newDrawings,
+                                    allDrawings = state.allDrawings,
+                                    onDrawingClick = { drawing ->
+                                        // Track selection
+                                        viewModel.onNewDrawingExplored(drawing)
 
-                                    // Find drawing index in complete list
-                                    val index = state.allDrawings.indexOfFirst { it.id == drawing.id }
-                                    if (index != -1) {
-                                        onNavigateToCanvas(index)
+                                        // Find drawing index in complete list
+                                        val index = state.allDrawings.indexOfFirst { it.id == drawing.id }
+                                        if (index != -1) {
+                                            onNavigateToCanvas(index)
+                                        }
                                     }
-                                }
-                            )
+                                )
+                            }
                         }
                     }
 
                     // Suggested Drawings Carousel
                     if (state.suggestedDrawings.isNotEmpty()) {
                         item {
-                            SuggestedDrawingsCarousel(
-                                drawings = state.suggestedDrawings,
-                                allDrawings = state.allDrawings,
-                                onDrawingClick = { drawing ->
-                                    // Track selection
-                                    viewModel.onSuggestedDrawingSelected(drawing)
+                            AnimatedVisibility(
+                                visible = showSuggestedDrawings,
+                                enter = slideInVertically(
+                                    initialOffsetY = { -it / 2 },
+                                    animationSpec = spring(
+                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                        stiffness = Spring.StiffnessMediumLow
+                                    )
+                                ) + fadeIn(animationSpec = tween(300))
+                            ) {
+                                SuggestedDrawingsCarousel(
+                                    drawings = state.suggestedDrawings,
+                                    allDrawings = state.allDrawings,
+                                    onDrawingClick = { drawing ->
+                                        // Track selection
+                                        viewModel.onSuggestedDrawingSelected(drawing)
 
-                                    // Find drawing index in complete list
-                                    val index = state.allDrawings.indexOfFirst { it.id == drawing.id }
-                                    if (index != -1) {
-                                        onNavigateToCanvas(index)
+                                        // Find drawing index in complete list
+                                        val index = state.allDrawings.indexOfFirst { it.id == drawing.id }
+                                        if (index != -1) {
+                                            onNavigateToCanvas(index)
+                                        }
                                     }
-                                }
-                            )
+                                )
+                            }
                         }
                     }
 
                     // Categories Grid
                     if (state.categories.isNotEmpty()) {
                         item {
-                            CategoriesGrid(
-                                categories = state.categories,
-                                onCategoryClick = { category ->
-                                    // Navigate to drawings tab
-                                    onNavigateToDrawings()
-                                }
-                            )
+                            AnimatedVisibility(
+                                visible = showCategories,
+                                enter = slideInVertically(
+                                    initialOffsetY = { -it / 2 },
+                                    animationSpec = spring(
+                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                        stiffness = Spring.StiffnessMediumLow
+                                    )
+                                ) + fadeIn(animationSpec = tween(300))
+                            ) {
+                                CategoriesGrid(
+                                    categories = state.categories,
+                                    onCategoryClick = { category ->
+                                        // Navigate to drawings tab
+                                        onNavigateToDrawings()
+                                    }
+                                )
+                            }
                         }
                     }
                 }
