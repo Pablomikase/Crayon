@@ -2,88 +2,55 @@ package com.pdaa.crayon.common.theme
 
 import androidx.compose.ui.graphics.Color
 
-val md_theme_light_primary = Color(0xFF006399)
+// Material 3 Expressive Light Theme Colors
+// Generated for playful, kid-friendly experience with rich and nuanced colors
+// Seed color: #1982C4 (vibrant blue)
+// Design principles: High saturation, clear color separation, visual hierarchy with surface tones
+
+val md_theme_light_primary = Color(0xFF0077C2)  // Vibrant blue - more saturated and brighter
 val md_theme_light_onPrimary = Color(0xFFFFFFFF)
-val md_theme_light_primaryContainer = Color(0xFFCDE5FF)
-val md_theme_light_onPrimaryContainer = Color(0xFF001D32)
-val md_theme_light_secondary = Color(0xFF775A00)
-val md_theme_light_onSecondary = Color(0xFFFFFFFF)
-val md_theme_light_secondaryContainer = Color(0xFFFFDF98)
-val md_theme_light_onSecondaryContainer = Color(0xFF251A00)
-val md_theme_light_tertiary = Color(0xFFB6222F)
+val md_theme_light_primaryContainer = Color(0xFFC2E7FF)  // Bright light blue container
+val md_theme_light_onPrimaryContainer = Color(0xFF001E2F)
+val md_theme_light_secondary = Color(0xFFF59E0B)  // Vibrant amber/orange - playful accent
+val md_theme_light_onSecondary = Color(0xFF000000)  // Dark text for better contrast on bright secondary
+val md_theme_light_secondaryContainer = Color(0xFFFFEFCC)  // Soft yellow-orange container
+val md_theme_light_onSecondaryContainer = Color(0xFF2D1B00)
+val md_theme_light_tertiary = Color(0xFFE91E63)  // Vibrant pink/magenta - expressive accent
 val md_theme_light_onTertiary = Color(0xFFFFFFFF)
-val md_theme_light_tertiaryContainer = Color(0xFFFFDAD8)
-val md_theme_light_onTertiaryContainer = Color(0xFF410007)
-val md_theme_light_error = Color(0xFFBA1A1A)
-val md_theme_light_errorContainer = Color(0xFFFFDAD6)
+val md_theme_light_tertiaryContainer = Color(0xFFFFD9E2)  // Soft pink container
+val md_theme_light_onTertiaryContainer = Color(0xFF3B0014)
+val md_theme_light_error = Color(0xFFDC2626)  // Bright red error - clear indication
+val md_theme_light_errorContainer = Color(0xFFFFEDED)
 val md_theme_light_onError = Color(0xFFFFFFFF)
-val md_theme_light_onErrorContainer = Color(0xFF410002)
-val md_theme_light_background = Color(0xFFFCFCFF)
+val md_theme_light_onErrorContainer = Color(0xFF5F0000)
+val md_theme_light_background = Color(0xFFFCFCFF)  // Clean white background
 val md_theme_light_onBackground = Color(0xFF1A1C1E)
-val md_theme_light_surface = Color(0xFFFCFCFF)
+val md_theme_light_surface = Color(0xFFFCFCFF)  // Primary surface
 val md_theme_light_onSurface = Color(0xFF1A1C1E)
-val md_theme_light_surfaceVariant = Color(0xFFDEE3EB)
-val md_theme_light_onSurfaceVariant = Color(0xFF42474E)
-val md_theme_light_outline = Color(0xFF72777F)
-val md_theme_light_inverseOnSurface = Color(0xFFF0F0F4)
+val md_theme_light_surfaceVariant = Color(0xFFE7E8F0)  // Subtle surface variation
+val md_theme_light_onSurfaceVariant = Color(0xFF44464F)
+val md_theme_light_outline = Color(0xFF76777F)
+val md_theme_light_inverseOnSurface = Color(0xFFF2F0F4)
 val md_theme_light_inverseSurface = Color(0xFF2F3033)
-val md_theme_light_inversePrimary = Color(0xFF95CCFF)
+val md_theme_light_inversePrimary = Color(0xFF80D1FF)  // Brighter inverse primary
 val md_theme_light_shadow = Color(0xFF000000)
-val md_theme_light_surfaceTint = Color(0xFF006399)
-val md_theme_light_outlineVariant = Color(0xFFC2C7CF)
+val md_theme_light_surfaceTint = Color(0xFF0077C2)  // Matches primary
+val md_theme_light_outlineVariant = Color(0xFFC5C6CF)
 val md_theme_light_scrim = Color(0xFF000000)
 
-val md_theme_dark_primary = Color(0xFF95CCFF)
-val md_theme_dark_onPrimary = Color(0xFF003352)
-val md_theme_dark_primaryContainer = Color(0xFF004A75)
-val md_theme_dark_onPrimaryContainer = Color(0xFFCDE5FF)
-val md_theme_dark_secondary = Color(0xFFF3BF2F)
-val md_theme_dark_onSecondary = Color(0xFF3E2E00)
-val md_theme_dark_secondaryContainer = Color(0xFF5A4300)
-val md_theme_dark_onSecondaryContainer = Color(0xFFFFDF98)
-val md_theme_dark_tertiary = Color(0xFFFFB3B0)
-val md_theme_dark_onTertiary = Color(0xFF680010)
-val md_theme_dark_tertiaryContainer = Color(0xFF92001B)
-val md_theme_dark_onTertiaryContainer = Color(0xFFFFDAD8)
-val md_theme_dark_error = Color(0xFFFFB4AB)
-val md_theme_dark_errorContainer = Color(0xFF93000A)
-val md_theme_dark_onError = Color(0xFF690005)
-val md_theme_dark_onErrorContainer = Color(0xFFFFDAD6)
-val md_theme_dark_background = Color(0xFF1A1C1E)
-val md_theme_dark_onBackground = Color(0xFFE2E2E5)
-val md_theme_dark_surface = Color(0xFF1A1C1E)
-val md_theme_dark_onSurface = Color(0xFFE2E2E5)
-val md_theme_dark_surfaceVariant = Color(0xFF42474E)
-val md_theme_dark_onSurfaceVariant = Color(0xFFC2C7CF)
-val md_theme_dark_outline = Color(0xFF8C9198)
-val md_theme_dark_inverseOnSurface = Color(0xFF1A1C1E)
-val md_theme_dark_inverseSurface = Color(0xFFE2E2E5)
-val md_theme_dark_inversePrimary = Color(0xFF006399)
-val md_theme_dark_shadow = Color(0xFF000000)
-val md_theme_dark_surfaceTint = Color(0xFF95CCFF)
-val md_theme_dark_outlineVariant = Color(0xFF42474E)
-val md_theme_dark_scrim = Color(0xFF000000)
-
-
-val seed = Color(0xFF1982C4)
+// Seed color for theme generation
+val seed = Color(0xFF1982C4)  // Vibrant blue - basis for dynamic color generation
 val CustomColor1 = Color(0xFF8AC926)
 val CustomColor2 = Color(0xFF6A4C93)
+// Custom colors for specific use cases (light theme only)
 val light_CustomColor1 = Color(0xFF436900)
 val light_onCustomColor1 = Color(0xFFFFFFFF)
 val light_CustomColor1Container = Color(0xFFB3F652)
 val light_onCustomColor1Container = Color(0xFF111F00)
-val dark_CustomColor1 = Color(0xFF99D937)
-val dark_onCustomColor1 = Color(0xFF213600)
-val dark_CustomColor1Container = Color(0xFF314F00)
-val dark_onCustomColor1Container = Color(0xFFB3F652)
 val light_CustomColor2 = Color(0xFF704DA0)
 val light_onCustomColor2 = Color(0xFFFFFFFF)
 val light_CustomColor2Container = Color(0xFFEDDCFF)
 val light_onCustomColor2Container = Color(0xFF290055)
-val dark_CustomColor2 = Color(0xFFD8B9FF)
-val dark_onCustomColor2 = Color(0xFF401B6E)
-val dark_CustomColor2Container = Color(0xFF573486)
-val dark_onCustomColor2Container = Color(0xFFEDDCFF)
 
 
 //Basic palette colors

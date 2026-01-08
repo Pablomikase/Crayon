@@ -19,6 +19,7 @@ import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.common.utils.AspectRatioConstants
+import com.pdaa.crayon.common.utils.ColorPalettes
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
@@ -546,18 +547,10 @@ class EditorViewModel(
     }
 
     companion object {
+        // Uses ColorPalettes.basicColors for consistency with the color picker
+        // This ensures the initial brush color matches one of the selectable colors
         private fun getRandomBasicColor(): androidx.compose.ui.graphics.Color {
-            val basicColors = listOf(
-                androidx.compose.ui.graphics.Color(0xFFE74C3C),  // Rojo vibrante
-                androidx.compose.ui.graphics.Color(0xFF3498DB),  // Azul cielo
-                androidx.compose.ui.graphics.Color(0xFF2ECC71),  // Verde esmeralda
-                androidx.compose.ui.graphics.Color(0xFFF39C12),  // Naranja cálido
-                androidx.compose.ui.graphics.Color(0xFF9B59B6),  // Morado amethyst
-                androidx.compose.ui.graphics.Color(0xFFE91E63),  // Rosa magenta
-                androidx.compose.ui.graphics.Color(0xFFFFEB3B),  // Amarillo brillante
-                androidx.compose.ui.graphics.Color(0xFF00BCD4),  // Cyan turquesa
-            )
-            return basicColors.random()
+            return ColorPalettes.basicColors.random()
         }
     }
 

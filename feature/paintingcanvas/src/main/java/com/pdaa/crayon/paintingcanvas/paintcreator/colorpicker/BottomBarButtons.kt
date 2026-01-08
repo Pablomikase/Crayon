@@ -92,11 +92,12 @@ fun SavePaintButton(
         label = "save_button_rotation"
     )
 
-    // Color animation: Gray → Orange (saving) → Green (success) → Gray
+    // Color animation: Gray → Secondary (saving) → Tertiary (success) → Gray
+    // Uses Material 3 Expressive theme colors for consistency and dynamic color support
     val iconColor by animateColorAsState(
         targetValue = when {
-            showSuccessAnimation -> Color(0xFF4CAF50) // Green
-            isSaving -> Color(0xFFFF9800) // Orange
+            showSuccessAnimation -> MaterialTheme.colorScheme.tertiary // Vibrant pink/magenta - expressive success
+            isSaving -> MaterialTheme.colorScheme.secondary // Vibrant orange/amber - processing state
             else -> MaterialTheme.colorScheme.onSurfaceVariant
         },
         animationSpec = CrayonAnimations.colorTween,
