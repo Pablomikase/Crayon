@@ -13,15 +13,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.carousel.CarouselItemScope
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,7 +35,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +53,7 @@ import com.pdaa.crayon.entity.DrawingUI
 /**
  * Carousel displaying suggested drawings with Material 3 Expressive animations.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SuggestedDrawingsCarousel(
     drawings: List<DrawingUI>,
@@ -61,25 +71,34 @@ fun SuggestedDrawingsCarousel(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Horizontal scrollable carousel
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(drawings) { drawing ->
-                SuggestedDrawingCard(
-                    drawing = drawing,
-                    onClick = { onDrawingClick(drawing) }
-                )
-            }
+        // Material 3 Multi-Browse Carousel
+        HorizontalMultiBrowseCarousel(
+            state = rememberCarouselState { drawings.count() },
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .padding(vertical = 4.dp),
+            preferredItemWidth = 140.dp,
+            itemSpacing = 12.dp,
+            contentPadding = PaddingValues(horizontal = 16.dp)
+        ) { index ->
+            DrawingCarouselCard(
+                drawing = drawings[index],
+                onClick = { onDrawingClick(drawings[index]) },
+                showBadge = false,
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer
+            )
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SuggestedDrawingCard(
+private fun CarouselItemScope.DrawingCarouselCard(
     drawing: DrawingUI,
     onClick: () -> Unit,
+    showBadge: Boolean = false,
+    containerColor: Color,
     modifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -92,57 +111,100 @@ private fun SuggestedDrawingCard(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessLow
         ),
-        label = "suggested_drawing_card_scale"
+        label = "drawing_card_scale"
     )
+
+    val cardShape = RoundedCornerShape(16.dp)
 
     Card(
         modifier = modifier
-            .size(width = 140.dp, height = 180.dp)
+            .fillMaxWidth()
+            .aspectRatio(0.78f)
             .scale(scale)
+            .border(
+                width = 2.dp,
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                shape = cardShape
+            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick
             ),
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer
-        )
+        shape = cardShape,
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        colors = CardDefaults.cardColors(containerColor = containerColor)
     ) {
-        Column(
-            modifier = Modifier.padding(12.dp)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(cardShape)
         ) {
-            // Drawing preview
+            // Drawing thumbnail as full background
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(100.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .fillMaxSize()
                     .background(MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
                 DrawingThumbnail(
                     drawing = drawing,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(cardShape)
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            // Text at bottom with stroke for readability
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
+                    .padding(12.dp)
+            ) {
+                // Drawing name with localized app translation
+                val context = LocalContext.current
+                val drawingName = remember(drawing.id) {
+                    LocalizationUtils.getLocalizedDrawingName(context, drawing)
+                }
 
-            // Drawing name with localized app translation
-            val context = LocalContext.current
-            val drawingName = remember(drawing.id) {
-                LocalizationUtils.getLocalizedDrawingName(context, drawing)
+                // Text with stroke effect (shadow in multiple directions)
+                Text(
+                    text = drawingName,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        shadow = Shadow(
+                            color = Color.Black,
+                            offset = Offset(0f, 0f),
+                            blurRadius = 8f
+                        ),
+                        fontWeight = FontWeight.Medium
+                    ),
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
 
-            Text(
-                text = drawingName,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            // NEW badge (conditional)
+            if (showBadge) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.primary,
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = "NEW",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
         }
     }
 }
