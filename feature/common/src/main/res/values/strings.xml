@@ -40,6 +40,14 @@
     <string name="category_objects">Objects</string>
     <string name="category_local">My Drawings</string>
 
+    <!-- Carousel Headers -->
+    <string name="carousel_header_new_drawings">🎨 New Drawings</string>
+    <string name="carousel_header_recent_paintings">Recent Paintings</string>
+    <string name="carousel_header_suggested_drawings">Suggested for You</string>
+
+    <!-- Badges -->
+    <string name="badge_new">NEW</string>
+
     <!-- Local Drawing Names (legacy) -->
     <string name="drawing_name_ardilla">Squirrel</string>
     <string name="drawing_name_buho">Owl</string>

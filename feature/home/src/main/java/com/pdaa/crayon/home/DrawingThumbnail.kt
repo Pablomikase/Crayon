@@ -63,7 +63,7 @@ fun DrawingThumbnail(
                     modifier = Modifier.fillMaxSize(),
                     painter = painterResource(id = sourceId),
                     contentDescription = localizedName,
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Crop
                 )
             }
 
@@ -105,7 +105,7 @@ fun DrawingThumbnail(
                             .build(),
                         contentDescription = localizedName,
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Fit
+                        contentScale = ContentScale.Crop
                     )
                 }
             }
@@ -140,7 +140,7 @@ fun DrawingThumbnail(
                             .build(),
                         contentDescription = localizedName,
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Fit
+                        contentScale = ContentScale.Crop
                     )
                 }
             }

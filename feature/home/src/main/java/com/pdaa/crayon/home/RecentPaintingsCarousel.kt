@@ -1,14 +1,8 @@
 package com.pdaa.crayon.home
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -16,35 +10,33 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.border
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.pdaa.crayon.ui.common.R
+import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
@@ -63,7 +55,7 @@ fun RecentPaintingsCarousel(
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
-            text = "Recent Paintings",
+            text = stringResource(R.string.carousel_header_recent_paintings),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
@@ -77,7 +69,7 @@ fun RecentPaintingsCarousel(
                 .fillMaxWidth()
                 .wrapContentHeight()
                 .padding(vertical = 4.dp),
-            preferredItemWidth = 160.dp,
+            preferredItemWidth = 280.dp,
             itemSpacing = 12.dp,
             contentPadding = PaddingValues(horizontal = 16.dp)
         ) { index ->
@@ -98,51 +90,22 @@ private fun CarouselItemScope.PaintingCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val isPressed by interactionSource.collectIsPressedAsState()
-
-    // Material 3 Expressive spring animation
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.95f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "painting_card_scale"
-    )
-
-    val cardShape = RoundedCornerShape(20.dp)
-
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(0.8f)
-            .scale(scale)
-            .border(
-                width = 2.dp,
-                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                shape = cardShape
-            )
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onClick
-            ),
-        shape = cardShape,
+            .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
+            .maskClip(MaterialTheme.shapes.extraLarge)
+            .clickable(onClick = onClick),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(cardShape)
+            modifier = Modifier.fillMaxSize()
         ) {
             // Painting image as full background
             AsyncImage(
                 model = painting.path,
                 contentDescription = "Painting: ${painting.displayName}",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(cardShape),
+                modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
             )
 
