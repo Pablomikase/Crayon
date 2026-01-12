@@ -28,10 +28,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.ui.common.R
 import com.pdaa.crayon.common.utils.AspectRatioConstants.PORTRAIT_4_5
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
@@ -51,8 +53,8 @@ fun NewDrawingsCarousel(
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
-            text = "🎨 New Drawings",
-            style = MaterialTheme.typography.titleLarge,
+            text = stringResource(R.string.carousel_header_new_drawings),
+            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
             modifier = Modifier.padding(horizontal = 16.dp)
         )
 

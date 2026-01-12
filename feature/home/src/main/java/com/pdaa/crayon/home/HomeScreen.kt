@@ -34,9 +34,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.TextEffects
+import com.pdaa.crayon.common.theme.withGradient
+import com.pdaa.crayon.ui.common.R
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 
@@ -137,7 +142,7 @@ fun HomeScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(vertical = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(24.dp)
+                    verticalArrangement = Arrangement.spacedBy(32.dp)  // Increased for more "air"
                 ) {
                     // Welcome header
                     item {
@@ -154,17 +159,27 @@ fun HomeScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp)
+                                    .padding(start = 16.dp, top = 8.dp, bottom = 16.dp, end = 16.dp)
                             ) {
                                 Text(
-                                    text = "Welcome!",
-                                    style = MaterialTheme.typography.headlineLarge
+                                    text = stringResource(R.string.home_welcome_title),
+                                    style = MaterialTheme.typography.displayMedium.withGradient(
+                                        TextEffects.playfulGradient(
+                                            primary = MaterialTheme.colorScheme.primary,
+                                            secondary = MaterialTheme.colorScheme.tertiary
+                                        )
+                                    ),
+                                    modifier = Modifier.graphicsLayer {
+                                        // Slight rotation for playful effect
+                                        rotationZ = -2f
+                                    }
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "What would you like to create today?",
+                                    text = stringResource(R.string.home_welcome_subtitle),
                                     style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(end = 32.dp)
                                 )
                             }
                         }
@@ -308,13 +323,13 @@ private fun HomeErrorState(
             style = MaterialTheme.typography.displayLarge
         )
         Text(
-            text = "Oops!",
+            text = stringResource(R.string.error_oops),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.error
         )
         Text(
-            text = "No pudimos cargar la pantalla",
+            text = stringResource(R.string.error_home_load_failed),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center

@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.pdaa.crayon.ui.common.R
 
-// Nunito Font Family - Rounded, friendly font perfect for kids
+// Nunito Font Family - Rounded, friendly font perfect for kids (used for body text)
 val NunitoFontFamily = FontFamily(
     Font(R.font.nunito_regular, FontWeight.Normal),
     Font(R.font.nunito_medium, FontWeight.Medium),
@@ -16,52 +16,59 @@ val NunitoFontFamily = FontFamily(
     Font(R.font.nunito_extrabold, FontWeight.ExtraBold)
 )
 
+// Fredoka Font Family - Playful, expressive font for display text (headlines, titles)
+val FredokaFontFamily = FontFamily(
+    Font(R.font.fredoka_medium, FontWeight.Medium),
+    Font(R.font.fredoka_semibold, FontWeight.SemiBold),
+    Font(R.font.fredoka_bold, FontWeight.Bold)
+)
+
 // Material 3 Expressive Typography Scale
 // Optimized for expressive, delightful experiences - perfect for kids
 val Typography = Typography(
-    // Display styles - Grandes titulares expresivos
+    // Display styles - Hero text with Fredoka for maximum expressiveness
     displayLarge = TextStyle(
-        fontFamily = NunitoFontFamily,
+        fontFamily = FredokaFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 57.sp,
+        fontSize = 72.sp,
+        lineHeight = 80.sp,
+        letterSpacing = (-0.5).sp
+    ),
+    displayMedium = TextStyle(
+        fontFamily = FredokaFontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 56.sp,
         lineHeight = 64.sp,
         letterSpacing = (-0.25).sp
     ),
-    displayMedium = TextStyle(
-        fontFamily = NunitoFontFamily,
+    displaySmall = TextStyle(
+        fontFamily = FredokaFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 45.sp,
+        fontSize = 44.sp,
         lineHeight = 52.sp,
         letterSpacing = 0.sp
     ),
-    displaySmall = TextStyle(
-        fontFamily = NunitoFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 36.sp,
-        lineHeight = 44.sp,
+
+    // Headline styles - Section headers with Fredoka for visual impact
+    headlineLarge = TextStyle(
+        fontFamily = FredokaFontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 40.sp,
+        lineHeight = 48.sp,
         letterSpacing = 0.sp
     ),
-
-    // Headline styles - Encabezados de secciones
-    headlineLarge = TextStyle(
-        fontFamily = NunitoFontFamily,
-        fontWeight = FontWeight.Bold,
+    headlineMedium = TextStyle(
+        fontFamily = FredokaFontFamily,
+        fontWeight = FontWeight.SemiBold,
         fontSize = 32.sp,
         lineHeight = 40.sp,
         letterSpacing = 0.sp
     ),
-    headlineMedium = TextStyle(
-        fontFamily = NunitoFontFamily,
+    headlineSmall = TextStyle(
+        fontFamily = FredokaFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 28.sp,
         lineHeight = 36.sp,
-        letterSpacing = 0.sp
-    ),
-    headlineSmall = TextStyle(
-        fontFamily = NunitoFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 24.sp,
-        lineHeight = 32.sp,
         letterSpacing = 0.sp
     ),
 
@@ -88,12 +95,12 @@ val Typography = Typography(
         letterSpacing = 0.1.sp
     ),
 
-    // Body styles - Texto de contenido
+    // Body styles - Texto de contenido (Nunito for readability)
     bodyLarge = TextStyle(
         fontFamily = NunitoFontFamily,
         fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
+        fontSize = 18.sp,  // Increased from 16sp for better readability for kids
+        lineHeight = 26.sp,
         letterSpacing = 0.5.sp
     ),
     bodyMedium = TextStyle(

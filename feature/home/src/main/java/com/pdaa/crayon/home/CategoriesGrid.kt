@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.LocalizationUtils
+import com.pdaa.crayon.ui.common.R
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 
 /**
@@ -53,8 +55,8 @@ fun CategoriesGrid(
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
-            text = "Browse Categories",
-            style = MaterialTheme.typography.titleLarge,
+            text = stringResource(R.string.home_section_categories),
+            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
             modifier = Modifier.padding(horizontal = 16.dp)
         )
 

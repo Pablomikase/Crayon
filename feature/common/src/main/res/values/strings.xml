@@ -42,8 +42,8 @@
 
     <!-- Carousel Headers -->
     <string name="carousel_header_new_drawings">🎨 New Drawings</string>
-    <string name="carousel_header_recent_paintings">Recent Paintings</string>
-    <string name="carousel_header_suggested_drawings">Suggested for You</string>
+    <string name="carousel_header_recent_paintings">🖼️ Recent Paintings</string>
+    <string name="carousel_header_suggested_drawings">✨ Suggested for You</string>
 
     <!-- Badges -->
     <string name="badge_new">NEW</string>
@@ -125,4 +125,13 @@
     <string name="drawing_shapes_trapecio">Trapezoid</string>
     <string name="drawing_shapes_triangulo">Triangle</string>
     <string name="drawing_shapes_ovalo">Oval</string>
+
+    <!-- Home Screen -->
+    <string name="home_welcome_title">Welcome!</string>
+    <string name="home_welcome_subtitle">What would you like to create today?</string>
+    <string name="home_section_categories">🌈 Categories</string>
+
+    <!-- Error States -->
+    <string name="error_oops">Oops!</string>
+    <string name="error_home_load_failed">We couldn\'t load the screen</string>
 </resources>

@@ -1,7 +1,6 @@
 package com.pdaa.crayon.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
@@ -35,10 +33,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.ui.common.R
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
+import com.pdaa.crayon.ui.common.R
 
 /**
  * Carousel displaying suggested drawings with Material 3 Expressive animations.
@@ -55,7 +53,7 @@ fun SuggestedDrawingsCarousel(
         // Section header
         Text(
             text = stringResource(R.string.carousel_header_suggested_drawings),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
             modifier = Modifier.padding(horizontal = 16.dp)
         )
 
