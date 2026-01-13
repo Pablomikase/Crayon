@@ -114,7 +114,6 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.systemBars)
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
@@ -140,8 +139,15 @@ fun HomeScreen(
 
             else -> {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(vertical = 16.dp),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .windowInsetsPadding(WindowInsets.systemBars),
+                    contentPadding = PaddingValues(
+                        start = 0.dp,
+                        top = 16.dp,
+                        end = 0.dp,
+                        bottom = 16.dp
+                    ),
                     verticalArrangement = Arrangement.spacedBy(32.dp)  // Increased for more "air"
                 ) {
                     // Welcome header

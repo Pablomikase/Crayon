@@ -70,10 +70,10 @@ fun Dashboard(
 
                 )
             },
-            contentWindowInsets  = WindowInsets.navigationBars
+            contentWindowInsets  = WindowInsets(0, 0, 0, 0)
             ) { paddingValues ->
             Surface(
-                modifier = modifier.padding(paddingValues),
+                modifier = modifier,
             ) {
 
                 when (selectedScreen.name) {
