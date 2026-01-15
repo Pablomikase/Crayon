@@ -107,7 +107,10 @@ fun Dashboard(
                             onCategoryFilterToggle = { categoryId ->
                                 dashboardViewModel.toggleCategoryFilter(categoryId)
                             },
-                            selectedDrawingId = selectedDrawingId.value
+                            selectedDrawingId = selectedDrawingId.value,
+                            onFabPressedWithoutSelection = {
+                                analyticsManager.logFabPressedWithoutDrawingSelected()
+                            }
                         )
                     }
 

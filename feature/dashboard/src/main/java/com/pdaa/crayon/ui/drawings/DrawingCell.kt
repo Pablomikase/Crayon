@@ -80,7 +80,8 @@ fun DrawingsCatalog(
     onDrawingClicked: (DrawingUI) -> Unit,
     onCategoryToggle: (String) -> Unit,
     onCategoryFilterToggle: ((String) -> Unit)? = null,
-    selectedDrawingId: String
+    selectedDrawingId: String,
+    onFabPressedWithoutSelection: (() -> Unit)? = null
 ) {
     // Bottom bar height (custom app navigation) + system navigation bar
     // The app's bottom navigation is ~70dp, plus we add system nav bar padding
@@ -91,7 +92,12 @@ fun DrawingsCatalog(
         floatingActionButton = {
             FloatingActBut(
                 modifier = Modifier.padding(bottom = navBarPadding.calculateBottomPadding() + bottomBarHeight),
-                onClick = { onNavigateToDrawingDesk() }
+                onClick = {
+                    if (selectedDrawingId.isEmpty()) {
+                        onFabPressedWithoutSelection?.invoke()
+                    }
+                    onNavigateToDrawingDesk()
+                }
             )
         },
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)

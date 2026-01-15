@@ -192,6 +192,15 @@ class AnalyticsManager(context: Context) {
         }
     }
 
+    /**
+     * Logs when user taps FAB without selecting a drawing first
+     */
+    fun logFabPressedWithoutDrawingSelected() {
+        logEvent("fab_pressed_without_drawing") {
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
     // =========================================================================
     // CANVAS/EDITOR EVENTS (12 events)
     // =========================================================================
