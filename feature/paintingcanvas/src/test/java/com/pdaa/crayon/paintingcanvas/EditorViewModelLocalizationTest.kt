@@ -1,6 +1,7 @@
 package com.pdaa.crayon.paintingcanvas
 
 import android.content.Context
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
@@ -36,6 +37,7 @@ class EditorViewModelLocalizationTest {
     private lateinit var mockContext: Context
     private lateinit var mockPaintingDataSource: PaintingDataSource
     private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
+    private lateinit var mockAnalyticsManager: AnalyticsManager
     private lateinit var testDrawing: Drawing
 
     @Before
@@ -45,6 +47,7 @@ class EditorViewModelLocalizationTest {
         mockContext = mockk(relaxed = true)
         mockPaintingDataSource = mockk(relaxed = true)
         mockCalculateAspectRatioUseCase = mockk(relaxed = true)
+        mockAnalyticsManager = mockk(relaxed = true)
 
         // Setup test drawing with both Spanish and English names
         testDrawing = Drawing(
@@ -78,7 +81,8 @@ class EditorViewModelLocalizationTest {
             mockContext,
             mockPaintingDataSource,
             testDrawing,
-            mockCalculateAspectRatioUseCase
+            mockCalculateAspectRatioUseCase,
+            mockAnalyticsManager
         )
 
         // Capture the saved painting
@@ -108,7 +112,8 @@ class EditorViewModelLocalizationTest {
             mockContext,
             mockPaintingDataSource,
             testDrawing,
-            mockCalculateAspectRatioUseCase
+            mockCalculateAspectRatioUseCase,
+            mockAnalyticsManager
         )
 
         // When
@@ -130,7 +135,8 @@ class EditorViewModelLocalizationTest {
             mockContext,
             mockPaintingDataSource,
             testDrawing,
-            mockCalculateAspectRatioUseCase
+            mockCalculateAspectRatioUseCase,
+            mockAnalyticsManager
         )
 
         // When

@@ -7,4 +7,7 @@
     <string name="bottom_navigation_options_description">Options</string>
     <string name="fab_button_description">Draw</string>
     <string name="empty_box_state">Empty</string>
+    <string name="drawings_empty_filter_title">No drawings found</string>
+    <string name="drawings_empty_filter_description">Try selecting different categories</string>
+    <string name="drawings_screen_title">Choose a Drawing</string>
 </resources>

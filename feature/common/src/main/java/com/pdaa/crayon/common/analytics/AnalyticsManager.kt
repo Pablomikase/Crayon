@@ -144,6 +144,20 @@ class AnalyticsManager(context: Context) {
         }
     }
 
+    fun logDrawingCategoryFilterAdded(categoryId: String) {
+        logEvent("drawing_category_filter_added") {
+            param("category_id", categoryId)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logDrawingCategoryFilterRemoved(categoryId: String) {
+        logEvent("drawing_category_filter_removed") {
+            param("category_id", categoryId)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
     fun logDrawingSelected(drawingName: String, drawingId: String, source: String, screenContext: String) {
         logEvent("drawing_selected") {
             param(KEY_DRAWING_NAME, drawingName)

@@ -32,9 +32,9 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CategoryAnimations
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonShapes
-import com.pdaa.crayon.paintings.CategoryAnimations
 import com.pdaa.crayon.paintings.VisualCounter
 import com.pdaa.crayon.ui.drawings.data.DrawingCategory
 

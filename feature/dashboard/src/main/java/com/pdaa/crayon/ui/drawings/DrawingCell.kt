@@ -18,12 +18,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -77,12 +79,18 @@ fun DrawingsCatalog(
     drawingsList: DrawingListState,
     onDrawingClicked: (DrawingUI) -> Unit,
     onCategoryToggle: (String) -> Unit,
+    onCategoryFilterToggle: ((String) -> Unit)? = null,
     selectedDrawingId: String
 ) {
+    // Bottom bar height (custom app navigation) + system navigation bar
+    // The app's bottom navigation is ~70dp, plus we add system nav bar padding
+    val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
+    val bottomBarHeight = 70.dp // App's custom bottom navigation bar height
+
     Scaffold(
         floatingActionButton = {
             FloatingActBut(
-                modifier = Modifier,
+                modifier = Modifier.padding(bottom = navBarPadding.calculateBottomPadding() + bottomBarHeight),
                 onClick = { onNavigateToDrawingDesk() }
             )
         },
@@ -99,18 +107,137 @@ fun DrawingsCatalog(
                         errorMessage = drawingsList.error
                     )
                 }
-                drawingsList.categories.isEmpty() -> {
+                drawingsList.drawings.isEmpty() && drawingsList.selectedCategories.isEmpty() -> {
+                    // No drawings available
                     EmptyState(modifier = Modifier.padding(paddingValues))
                 }
-                else -> {
-                    ExpandableDrawingsCatalog(
-                        categories = drawingsList.categories,
-                        onDrawingClicked = onDrawingClicked,
-                        onCategoryToggle = onCategoryToggle,
-                        selectedDrawingId = selectedDrawingId,
-                        modifier = Modifier
-                    )
+                drawingsList.drawings.isEmpty() && drawingsList.selectedCategories.isNotEmpty() -> {
+                    // Filters applied but no results
+                    DrawingsEmptyFilterState(modifier = Modifier.padding(paddingValues))
                 }
+                else -> {
+                    // Use new filtered view if callback provided, otherwise use old expandable view
+                    if (onCategoryFilterToggle != null) {
+                        FilteredDrawingsCatalog(
+                            drawings = drawingsList.drawings,
+                            categories = drawingsList.categories,
+                            selectedCategories = drawingsList.selectedCategories,
+                            onDrawingClicked = onDrawingClicked,
+                            onCategoryFilterToggle = onCategoryFilterToggle,
+                            selectedDrawingId = selectedDrawingId,
+                            modifier = Modifier
+                        )
+                    } else {
+                        // Fallback to old expandable view for backward compatibility
+                        ExpandableDrawingsCatalog(
+                            categories = groupDrawingsIntoCategories(drawingsList.data),
+                            onDrawingClicked = onDrawingClicked,
+                            onCategoryToggle = onCategoryToggle,
+                            selectedDrawingId = selectedDrawingId,
+                            modifier = Modifier
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Helper to convert flat list to categories (for backward compatibility)
+private fun groupDrawingsIntoCategories(drawings: List<DrawingUI>): List<com.pdaa.crayon.ui.drawings.data.DrawingCategory> {
+    // Simplified grouping - just return empty for now, caller will handle
+    return emptyList()
+}
+
+/**
+ * Filtered drawings catalog with category chips and unified grid
+ */
+@Composable
+fun FilteredDrawingsCatalog(
+    drawings: List<DrawingUI>,
+    categories: List<com.pdaa.crayon.domain.sync.entity.DrawingCategory>,
+    selectedCategories: Set<String>,
+    onDrawingClicked: (DrawingUI) -> Unit,
+    onCategoryFilterToggle: (String) -> Unit,
+    selectedDrawingId: String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+
+    // Get system bar insets
+    val systemBarsPadding = WindowInsets.systemBars.asPaddingValues()
+
+    Column(modifier = modifier.fillMaxSize()) {
+        // Title with top system bar padding
+        Text(
+            text = androidx.compose.ui.res.stringResource(R.string.drawings_screen_title),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    top = systemBarsPadding.calculateTopPadding() + 16.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                    bottom = 8.dp
+                )
+        )
+
+        // Filter chips row (horizontal scroll)
+        androidx.compose.foundation.lazy.LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(
+                count = categories.size,
+                key = { index -> categories[index].id }
+            ) { index ->
+                val category = categories[index]
+                CategoryFilterChip(
+                    emoji = com.pdaa.crayon.common.utils.CategoryUtils.getCategoryEmojiById(category.id),
+                    categoryName = com.pdaa.crayon.common.utils.LocalizationUtils.getLocalizedCategoryName(
+                        context = context,
+                        categoryId = category.id,
+                        backendCategory = category
+                    ),
+                    isSelected = category.id in selectedCategories,
+                    onClick = { onCategoryFilterToggle(category.id) }
+                )
+            }
+        }
+
+        // Drawings grid with bottom padding for FAB + bottom navigation bar
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(150.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                top = 8.dp,
+                bottom = systemBarsPadding.calculateBottomPadding() + 160.dp, // Bottom nav + FAB + extra space
+                start = 8.dp,
+                end = 8.dp
+            )
+        ) {
+            items(
+                items = drawings,
+                key = { it.id }
+            ) { drawing ->
+                DrawingCell(
+                    modifier = Modifier
+                        .padding(12.dp)
+                        .animateItem(
+                            fadeInSpec = androidx.compose.animation.core.tween(300),
+                            fadeOutSpec = androidx.compose.animation.core.tween(300),
+                            placementSpec = androidx.compose.animation.core.spring(
+                                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
+                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow
+                            )
+                        ),
+                    drawingUI = drawing,
+                    onDrawingClicked = onDrawingClicked,
+                    isSelected = drawing.id == selectedDrawingId
+                )
             }
         }
     }

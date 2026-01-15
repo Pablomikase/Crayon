@@ -60,6 +60,9 @@ class DashboardViewModel(
     private val _drawingList = MutableStateFlow(DrawingListState())
     val drawingList: StateFlow<DrawingListState> = _drawingList.asStateFlow()
 
+    // Separate flow for selected categories to enable reactive filtering
+    private val _selectedCategoriesFlow = MutableStateFlow<Set<String>>(emptySet())
+
 
     init {
         initializeLocalDrawingsIfNeeded()
@@ -93,7 +96,13 @@ class DashboardViewModel(
 
     private fun requestDrawingsList() {
         viewModelScope.launch {
-            drawingDataSource.getAllDrawings()
+            kotlinx.coroutines.flow.combine(
+                drawingDataSource.getAllDrawings(),
+                drawingDataSource.getCategories(),
+                _selectedCategoriesFlow
+            ) { drawings, categories, selectedCategories ->
+                Triple(drawings, categories, selectedCategories)
+            }
                 .onStart {
                     _drawingList.value = DrawingListState(isLoading = true)
                     Timber.d("DashboardViewModel: Loading drawings...")
@@ -101,20 +110,42 @@ class DashboardViewModel(
                     Timber.e(it, "DashboardViewModel: Error loading drawings")
                     _drawingList.value =
                         DrawingListState(error = it.localizedMessage ?: "undefined error")
-                }.collect { drawings ->
-                    val localCount = drawings.count { it.isLocal }
-                    val remoteCount = drawings.count { !it.isLocal }
-                    Timber.d("DashboardViewModel: Received ${drawings.size} drawings (local: $localCount, remote: $remoteCount)")
+                }.collect { (allDrawings, allCategories, selectedCategories) ->
+                    val localCount = allDrawings.count { it.isLocal }
+                    val remoteCount = allDrawings.count { !it.isLocal }
+                    Timber.d("DashboardViewModel: Received ${allDrawings.size} drawings (local: $localCount, remote: $remoteCount)")
+                    Timber.d("DashboardViewModel: Selected categories: $selectedCategories")
 
                     // Log remote drawings for debugging
-                    drawings.filter { !it.isLocal }.take(5).forEach { drawing ->
+                    allDrawings.filter { !it.isLocal }.take(5).forEach { drawing ->
                         Timber.d("Remote drawing: ${drawing.id}, thumbnailUrl: ${drawing.thumbnailUrl}")
                     }
 
-                    val categories = groupDrawingsByCategory(drawings)
+                    // Filter drawings based on selected categories
+                    val filteredDrawings = if (selectedCategories.isEmpty()) {
+                        // No filters: show all drawings
+                        allDrawings
+                    } else {
+                        // Filter drawings by selected categories
+                        allDrawings.filter { it.category in selectedCategories }
+                    }
+
+                    Timber.d("DashboardViewModel: Filtered ${filteredDrawings.size} drawings from ${allDrawings.size}")
+
+                    // Sort by addedDate descending (most recent first)
+                    val sortedDrawings = filteredDrawings.sortedByDescending { drawing ->
+                        try {
+                            drawing.addedDate
+                        } catch (e: Exception) {
+                            "" // Fallback for parse errors
+                        }
+                    }
+
                     _drawingList.value = DrawingListState(
-                        data = drawings,
-                        categories = categories
+                        drawings = sortedDrawings,
+                        categories = allCategories,
+                        selectedCategories = selectedCategories,
+                        data = allDrawings // Keep for backward compatibility
                     )
                 }
         }
@@ -234,31 +265,34 @@ class DashboardViewModel(
 
     /**
      * Toggles the expanded/collapsed state of a category
-     *
+     * @Deprecated Use toggleCategoryFilter for new filtered view
      * @param categoryKey The key of the category to toggle (e.g., "animals")
      */
+    @Deprecated("Use toggleCategoryFilter instead", ReplaceWith("toggleCategoryFilter(categoryKey)"))
     fun toggleDrawingCategory(categoryKey: String) {
-        val currentCategories = _drawingList.value.categories
-        val updatedCategories = currentCategories.map { category ->
-            if (category.categoryKey == categoryKey) {
-                val newExpanded = !category.isExpanded
+        // Legacy method - no longer used with new filtered view
+        // Kept for backward compatibility only
+    }
 
-                // Track toggle event
-                if (newExpanded) {
-                    analyticsManager.logDrawingCategoryExpanded(
-                        category.categoryName,
-                        category.drawings.size
-                    )
-                } else {
-                    analyticsManager.logDrawingCategoryCollapsed(category.categoryName)
-                }
-
-                category.copy(isExpanded = newExpanded)
-            } else {
-                category
-            }
+    /**
+     * Toggles a category filter for multi-select filtering
+     *
+     * @param categoryId The ID of the category to toggle (e.g., "animals")
+     */
+    fun toggleCategoryFilter(categoryId: String) {
+        val currentSelected = _selectedCategoriesFlow.value
+        val newSelected = if (categoryId in currentSelected) {
+            // Deselect
+            analyticsManager.logDrawingCategoryFilterRemoved(categoryId)
+            currentSelected - categoryId
+        } else {
+            // Select
+            analyticsManager.logDrawingCategoryFilterAdded(categoryId)
+            currentSelected + categoryId
         }
-        _drawingList.value = _drawingList.value.copy(categories = updatedCategories)
+
+        // Update the flow - this will trigger re-filtering via combine
+        _selectedCategoriesFlow.value = newSelected
     }
 
     /**

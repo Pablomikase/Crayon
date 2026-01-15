@@ -5,21 +5,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.theme.CategoryAnimations
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -29,11 +34,10 @@ fun PaintingsScreen(
     onPaintingClick: (String) -> Unit = {}
 ) {
     val state by viewModel.paintingList.collectAsState()
+    val systemBarsPadding = WindowInsets.systemBars.asPaddingValues()
 
     Box(
-        modifier = modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.systemBars)  // Fix system bar padding
+        modifier = modifier.fillMaxSize()
     ) {
         when {
             state.isLoading -> {
@@ -45,13 +49,17 @@ fun PaintingsScreen(
 
             state.error.isNotEmpty() -> {
                 PaintingsEmptyState(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = systemBarsPadding.calculateTopPadding() + 56.dp)
                 )
             }
 
             state.data.isEmpty() -> {
                 PaintingsEmptyState(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = systemBarsPadding.calculateTopPadding() + 56.dp)
                 )
             }
 
@@ -59,7 +67,12 @@ fun PaintingsScreen(
                 LazyVerticalStaggeredGrid(
                     columns = StaggeredGridCells.Fixed(2),
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = systemBarsPadding.calculateTopPadding() + 56.dp,
+                        bottom = systemBarsPadding.calculateBottomPadding() + 80.dp
+                    ),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalItemSpacing = 8.dp
                 ) {
@@ -101,5 +114,19 @@ fun PaintingsScreen(
                 }
             }
         }
+
+        // Title at top - positioned above content
+        Text(
+            text = stringResource(R.string.paintings_screen_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    top = systemBarsPadding.calculateTopPadding() + 16.dp,
+                    start = 16.dp,
+                    end = 16.dp
+                )
+        )
     }
 }

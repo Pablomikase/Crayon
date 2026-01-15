@@ -7,4 +7,5 @@
         <item quantity="one">%d painting</item>
         <item quantity="other">%d paintings</item>
     </plurals>
+    <string name="paintings_screen_title">My Paintings</string>
 </resources>

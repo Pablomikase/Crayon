@@ -104,6 +104,9 @@ fun Dashboard(
                             onCategoryToggle = { categoryKey ->
                                 dashboardViewModel.toggleDrawingCategory(categoryKey)
                             },
+                            onCategoryFilterToggle = { categoryId ->
+                                dashboardViewModel.toggleCategoryFilter(categoryId)
+                            },
                             selectedDrawingId = selectedDrawingId.value
                         )
                     }

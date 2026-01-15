@@ -11,6 +11,7 @@ import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -42,6 +43,7 @@ class EditorViewModelTest {
     private lateinit var mockRepository: PaintingDataSource
     private lateinit var mockMotionEvent: MotionEvent
     private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
+    private lateinit var mockAnalyticsManager: AnalyticsManager
     private val testDrawing = Drawing(
         id = "test_drawing",
         name = "Test Drawing",
@@ -57,6 +59,7 @@ class EditorViewModelTest {
         mockRepository = mockk(relaxed = true)
         mockMotionEvent = mockk(relaxed = true)
         mockCalculateAspectRatioUseCase = mockk(relaxed = true)
+        mockAnalyticsManager = mockk(relaxed = true)
 
         // Mock the use case to return a default aspect ratio
         every { mockCalculateAspectRatioUseCase.calculate(any(), any(), any()) } returns 0.8f
@@ -65,7 +68,8 @@ class EditorViewModelTest {
             mockContext,
             mockRepository,
             testDrawing,
-            mockCalculateAspectRatioUseCase
+            mockCalculateAspectRatioUseCase,
+            mockAnalyticsManager
         )
     }
 
@@ -159,7 +163,8 @@ class EditorViewModelTest {
             mockContext,
             mockRepository,
             testDrawing,
-            mockCalculateAspectRatioUseCase
+            mockCalculateAspectRatioUseCase,
+            mockAnalyticsManager
         )
 
         // Then

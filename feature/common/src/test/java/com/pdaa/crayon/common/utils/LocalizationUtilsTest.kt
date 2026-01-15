@@ -6,9 +6,13 @@ import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.entity.DrawingUI
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
+import java.util.Locale
 
 class LocalizationUtilsTest {
 
@@ -22,6 +26,15 @@ class LocalizationUtilsTest {
 
         every { mockContext.resources } returns mockResources
         every { mockContext.packageName } returns "com.pdaa.crayon"
+
+        // Mock Locale.getDefault() to return English for consistent test results
+        mockkStatic(Locale::class)
+        every { Locale.getDefault() } returns Locale.ENGLISH
+    }
+
+    @After
+    fun tearDown() {
+        unmockkStatic(Locale::class)
     }
 
     // ==================== getLocalizedDrawingName Tests ====================
