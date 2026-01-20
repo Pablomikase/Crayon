@@ -17,13 +17,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.TopBarSaveButton
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -34,6 +41,12 @@ fun CanvasScreen(
     onNavigateBack: () -> Unit,
     editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }
 ) {
+    // Track canvas bounds for save functionality
+    var canvasBounds by remember { mutableStateOf<Rect?>(null) }
+
+    // Observe save-related states
+    val isSaving by editorViewModel.isSaving.collectAsState()
+    val showSuccessAnimation by editorViewModel.showSuccessAnimation.collectAsState()
 
     CrayonTheme {
         Scaffold(
@@ -64,6 +77,20 @@ fun CanvasScreen(
                             }
                         }
                     },
+                    actions = {
+                        TopBarSaveButton(
+                            onClick = {
+                                canvasBounds?.let { bounds ->
+                                    editorViewModel.savePaint(
+                                        canvasWidth = bounds.width.toInt(),
+                                        canvasHeight = bounds.height.toInt()
+                                    )
+                                }
+                            },
+                            isSaving = isSaving,
+                            showSuccessAnimation = showSuccessAnimation
+                        )
+                    },
                     colors = TopAppBarDefaults.topAppBarColors().copy(
                         containerColor = Color.Transparent,
                         scrolledContainerColor = Color.Transparent
@@ -76,7 +103,12 @@ fun CanvasScreen(
                     .fillMaxSize(),
                 color = MaterialTheme.colorScheme.background
             ) {
-                DrawingDesk(Modifier.padding(paddingValues))
+                DrawingDesk(
+                    modifier = Modifier.padding(paddingValues),
+                    onCanvasBoundsChanged = { bounds ->
+                        canvasBounds = bounds
+                    }
+                )
             }
         }
     }

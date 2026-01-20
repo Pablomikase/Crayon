@@ -59,7 +59,8 @@
       "Bash(wc:*)",
       "WebFetch(domain:cs.android.com)",
       "WebFetch(domain:androidx.dev)",
-      "WebFetch(domain:material-foundation.github.io)"
+      "WebFetch(domain:material-foundation.github.io)",
+      "WebFetch(domain:play.google.com)"
     ],
     "deny": [],
     "ask": []

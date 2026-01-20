@@ -38,6 +38,24 @@ object CrayonAnimations {
     const val PRESSED_SCALE = 0.9f
     const val SUCCESS_SCALE = 1.3f
     const val DEFAULT_SCALE = 1.0f
+
+    /** Toolbar-specific scale values */
+    const val TOOLBAR_PRESSED_SCALE = 0.85f
+    const val TOOLBAR_SELECTED_SCALE = 1.15f
+
+    /** Spring specs for toolbar interactions */
+    val toolbarPressSpring: AnimationSpec<Float> = spring(
+        dampingRatio = 0.5f,
+        stiffness = 200f
+    )
+
+    val toolbarSelectionSpring: AnimationSpec<Float> = spring(
+        dampingRatio = 0.5f,
+        stiffness = 400f
+    )
+
+    /** Wavy line animation duration in milliseconds */
+    const val WAVY_LINE_DURATION_MS = 2000
 }
 
 /**

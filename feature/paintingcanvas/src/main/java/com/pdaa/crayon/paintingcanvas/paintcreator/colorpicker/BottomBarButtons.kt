@@ -6,23 +6,30 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.Backspace
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.LineWeight
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonAnimations
 
 
@@ -164,9 +171,83 @@ fun EraserButton(
         onClick = onClick
     ) {
         Icon(
-            imageVector = Icons.Default.Backspace,
+            imageVector = Icons.AutoMirrored.Filled.Backspace,
             contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.eraser_description_button),
             tint = iconColor
         )
+    }
+}
+
+/**
+ * Top bar save button with the same circular style as the back button.
+ * Includes scale, rotation and color animations for save states.
+ */
+@Composable
+fun TopBarSaveButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    isSaving: Boolean = false,
+    showSuccessAnimation: Boolean = false
+) {
+    // Scale animation: 1.0 → 0.9 (saving) → 1.3 (success) → 1.0
+    val targetScale = when {
+        showSuccessAnimation -> CrayonAnimations.SUCCESS_SCALE
+        isSaving -> CrayonAnimations.PRESSED_SCALE
+        else -> CrayonAnimations.DEFAULT_SCALE
+    }
+
+    val scale by animateFloatAsState(
+        targetValue = targetScale,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "top_bar_save_scale"
+    )
+
+    // Rotation animation: 360° spin on success
+    val rotation by animateFloatAsState(
+        targetValue = if (showSuccessAnimation) 360f else 0f,
+        animationSpec = tween(
+            durationMillis = 600,
+            easing = FastOutSlowInEasing
+        ),
+        label = "top_bar_save_rotation"
+    )
+
+    // Color animation for icon
+    val iconColor by animateColorAsState(
+        targetValue = when {
+            showSuccessAnimation -> MaterialTheme.colorScheme.tertiary
+            isSaving -> MaterialTheme.colorScheme.secondary
+            else -> MaterialTheme.colorScheme.onSurface
+        },
+        animationSpec = CrayonAnimations.colorTween,
+        label = "top_bar_save_color"
+    )
+
+    Surface(
+        modifier = modifier
+            .padding(horizontal = 8.dp)
+            .size(48.dp)
+            .scale(scale)
+            .rotate(rotation),
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+        onClick = { if (!isSaving) onClick() }
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(48.dp)
+        ) {
+            Icon(
+                imageVector = if (showSuccessAnimation)
+                    Icons.Default.Check
+                else
+                    Icons.Default.Save,
+                contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.save_description_button),
+                tint = iconColor
+            )
+        }
     }
 }

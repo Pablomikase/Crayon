@@ -57,14 +57,9 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
-import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ColorPickerFAB
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurationOption
-import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.EraserButton
-import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.RedoButton
-import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SavePaintButton
-import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.SelectThicknessButton
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
-import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.UndoButton
+import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveBottomToolbar
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 
@@ -72,7 +67,8 @@ import org.koin.androidx.compose.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DrawingDesk(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCanvasBoundsChanged: (Rect) -> Unit = {}
 ) {
 
     val viewModel: EditorViewModel = koinViewModel()
@@ -88,41 +84,51 @@ fun DrawingDesk(
     var showMagnifier by remember { mutableStateOf(false) }
 
 
+    var composableBounds by remember { mutableStateOf<Rect?>(null) }
+    val uiState = viewModel.uiState.collectAsState().value
+    val isToolbarVisible = viewModel.bottomBarState.collectAsState().value
+
+    // Magnifier animations
+    val magnifierAlpha by animateFloatAsState(
+        targetValue = if (showMagnifier) 1f else 0f,
+        animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
+        label = "magnifierAlpha"
+    )
+    val magnifierScale by animateFloatAsState(
+        targetValue = if (showMagnifier) 1f else 0.8f,
+        animationSpec = if (showMagnifier) {
+            spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMedium
+            )
+        } else {
+            tween(durationMillis = 200)
+        },
+        label = "magnifierScale"
+    )
+
+    // Auto-hide magnifier after 1.5s when drawing stops
+    LaunchedEffect(isActivelyDrawing) {
+        if (!isActivelyDrawing && showMagnifier) {
+            delay(1500)
+            showMagnifier = false
+        }
+    }
+
     Column(
-        modifier = modifier
-            .fillMaxSize()
+        modifier = modifier.fillMaxSize()
     ) {
-        var composableBounds by remember { mutableStateOf<Rect?>(null) }
-        val uiState = viewModel.uiState.collectAsState().value
-
-        // Magnifier - space always reserved, appears on touch with animation
-        // Shows for both local (sourceId) and remote (svgPath) drawings
-        composableBounds?.let { bounds ->
-            val magnifierAlpha by animateFloatAsState(
-                targetValue = if (showMagnifier) 1f else 0f,
-                animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
-                label = "magnifierAlpha"
-            )
-            val magnifierScale by animateFloatAsState(
-                targetValue = if (showMagnifier) 1f else 0.8f,
-                animationSpec = if (showMagnifier) {
-                    spring(
-                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                        stiffness = Spring.StiffnessMedium
-                    )
-                } else {
-                    tween(durationMillis = 200)
-                },
-                label = "magnifierScale"
-            )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(140.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
+        // ============================================
+        // 1. MAGNIFIER - Fixed height
+        // ============================================
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(140.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            composableBounds?.let { bounds ->
                 com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
                     modifier = Modifier
                         .fillMaxSize()
@@ -146,57 +152,48 @@ fun DrawingDesk(
             }
         }
 
-        // Auto-hide magnifier after 1.5s when drawing stops
-        LaunchedEffect(isActivelyDrawing) {
-            if (!isActivelyDrawing && showMagnifier) {
-                delay(1500)
-                showMagnifier = false
-            }
-        }
-
-        // Canvas area
+        // ============================================
+        // 2. CANVAS - Centered with controlled size
+        // ============================================
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .weight(1f),
+            contentAlignment = Alignment.Center
         ) {
             PaintCreator(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-                .padding(WindowInsets.safeGestures.asPaddingValues())
-                .padding(horizontal = 16.dp, vertical = 16.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .border(
-                    width = 4.dp,
-                    color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(16.dp)
-                )
-                .onGloballyPositioned {
-                    composableBounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        it.boundsInWindow()
-                    } else {
-                        it.boundsInRoot()
-                    }
+                modifier = Modifier
+                    .fillMaxWidth(0.85f) // Limit width to control overall size
+                    .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
+                    .clip(RoundedCornerShape(16.dp))
+                    .border(
+                        width = 4.dp,
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = RoundedCornerShape(16.dp)
+                    )
+                    .onGloballyPositioned {
+                        val bounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            it.boundsInWindow()
+                        } else {
+                            it.boundsInRoot()
+                        }
+                        composableBounds = bounds
+                        onCanvasBoundsChanged(bounds)
+                    },
+                state = uiState,
+                handleEvent = viewModel::handleEvent,
+                onDrawingStart = { position ->
+                    currentTouchPosition = position
+                    isActivelyDrawing = true
+                    showMagnifier = true
                 },
-            state = viewModel.uiState.collectAsState().value,
-            handleEvent = viewModel::handleEvent,
-            onDrawingStart = { position ->
-                currentTouchPosition = position
-                isActivelyDrawing = true
-                showMagnifier = true
-            },
-            onDrawingMove = { position ->
-                currentTouchPosition = position
-            },
-            onDrawingEnd = {
-                isActivelyDrawing = false
-                // Keep currentTouchPosition to maintain magnifier at last position
-            }
-        )
-
-            val isToolbarVisible = viewModel.bottomBarState.collectAsState().value
+                onDrawingMove = { position ->
+                    currentTouchPosition = position
+                },
+                onDrawingEnd = {
+                    isActivelyDrawing = false
+                }
+            )
 
             // Success animation overlay
             if (viewModel.showSuccessAnimation.collectAsState().value) {
@@ -207,80 +204,37 @@ fun DrawingDesk(
             viewModel.saveError.collectAsState().value?.let { errorMessage ->
                 ErrorOverlay(message = errorMessage)
             }
+        }
 
-            // Bottom toolbar
-            if (isToolbarVisible) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding())
-                        .padding(horizontal = 16.dp, vertical = 16.dp)
-                ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Toolbar with tools
-                    Surface(
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(24.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        shadowElevation = 3.dp
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .padding(horizontal = 8.dp, vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            UndoButton(onClick = { viewModel.handleEvent(EditorEvent.Undo) })
-
-                            RedoButton(
-                                onClick = { viewModel.handleEvent(EditorEvent.Redo) },
-                                enabled = uiState.redoStack.isNotEmpty()
-                            )
-
-                            EraserButton(
-                                onClick = { viewModel.handleEvent(EditorEvent.ToggleEraser(!uiState.isEraserMode)) },
-                                isActive = uiState.isEraserMode
-                            )
-
-                            SelectThicknessButton {
-                                toolConfigurationParameter = DrawingConfigurationOption.THICKNESS
-                                showBottomSheet = true
-                            }
-
-                            SavePaintButton(
-                                modifier = Modifier,
-                                onClick = {
-                                    composableBounds?.let { bounds ->
-                                        viewModel.savePaint(
-                                            canvasWidth = bounds.width.toInt(),
-                                            canvasHeight = bounds.height.toInt()
-                                        )
-                                    }
-                                },
-                                isSaving = viewModel.isSaving.collectAsState().value,
-                                showSuccessAnimation = viewModel.showSuccessAnimation.collectAsState().value
-                            )
-                        }
-                    }
-
-                    // Color Picker FAB
-                    ColorPickerFAB(
-                        modifier = Modifier.padding(start = 8.dp),
-                        currentColor = uiState.brushConfiguration.color,
-                        onClick = {
-                            toolConfigurationParameter = DrawingConfigurationOption.COLOR
-                            showBottomSheet = true
-                        }
-                    )
+        // ============================================
+        // 3. TOOLBAR - Fixed height based on content
+        // ============================================
+        if (isToolbarVisible) {
+            ExpressiveBottomToolbar(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .padding(top = 16.dp, bottom = 20.dp)
+                    .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
+                // Thickness
+                thickness = uiState.brushConfiguration.thickness,
+                brushColor = uiState.brushConfiguration.color,
+                onThicknessClick = {
+                    toolConfigurationParameter = DrawingConfigurationOption.THICKNESS
+                    showBottomSheet = true
+                },
+                // Tools
+                onUndoClick = { viewModel.handleEvent(EditorEvent.Undo) },
+                onRedoClick = { viewModel.handleEvent(EditorEvent.Redo) },
+                redoEnabled = uiState.redoStack.isNotEmpty(),
+                onEraserClick = { viewModel.handleEvent(EditorEvent.ToggleEraser(!uiState.isEraserMode)) },
+                isEraserActive = uiState.isEraserMode,
+                // Color
+                onColorClick = {
+                    toolConfigurationParameter = DrawingConfigurationOption.COLOR
+                    showBottomSheet = true
                 }
-            }
-            }
+            )
         }
     }
 

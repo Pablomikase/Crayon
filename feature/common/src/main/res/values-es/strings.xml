@@ -12,6 +12,9 @@
     <string name="undo_description_button">Deshacer</string>
     <string name="redo_description_button">Rehacer</string>
     <string name="save">Guardar</string>
+    <string name="save_description_button">Guardar dibujo</string>
+    <string name="thickness_label">Grosor del trazo</string>
+    <string name="color_picker_description">Abrir selector de color</string>
 
     <!-- Color Picker -->
     <string name="show_hide_color_palette">Mostrar y ocultar paleta de colores</string>

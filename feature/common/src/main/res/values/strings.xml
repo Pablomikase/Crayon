@@ -11,6 +11,9 @@
     <string name="undo_description_button">Undo</string>
     <string name="redo_description_button">Redo</string>
     <string name="save">Save</string>
+    <string name="save_description_button">Save drawing</string>
+    <string name="thickness_label">Stroke thickness</string>
+    <string name="color_picker_description">Open color picker</string>
 
     <!-- Color Picker -->
     <string name="show_hide_color_palette">Show and hide color palette</string>

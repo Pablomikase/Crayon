@@ -46,4 +46,9 @@ object CrayonShapes {
         bottomStart = 0.dp,
         bottomEnd = 0.dp
     )
+
+    // Expressive Toolbar shapes
+    val toolbarPill = RoundedCornerShape(28.dp)          // Pill for thickness preview
+    val toolGroupContainer = RoundedCornerShape(20.dp)    // Container for grouped tools
+    // Note: For expressiveCircle, use androidx.compose.foundation.shape.CircleShape directly
 }
