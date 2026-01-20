@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
  * Expressive Material 3 bottom toolbar for the canvas.
  *
  * Layout:
- * - Row 1: ThicknessPreviewPill (full width) - shows thickness button + wavy line preview
+ * - Row 1: ThicknessPreviewPill (full width) - interactive slider with wavy line preview
  * - Row 2: ToolGroupContainer (Undo/Redo/Eraser) + Spacer + ExpressiveColorButton
  */
 @Composable
@@ -25,7 +25,7 @@ fun ExpressiveBottomToolbar(
     // Thickness
     thickness: Float,
     brushColor: Color,
-    onThicknessClick: () -> Unit,
+    onThicknessChange: (Float) -> Unit,
     // Tools
     onUndoClick: () -> Unit,
     onRedoClick: () -> Unit,
@@ -39,12 +39,12 @@ fun ExpressiveBottomToolbar(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Row 1: Thickness preview pill (full width)
+        // Row 1: Thickness slider pill (full width)
         ThicknessPreviewPill(
             modifier = Modifier.fillMaxWidth(),
             thickness = thickness,
             brushColor = brushColor,
-            onThicknessClick = onThicknessClick
+            onThicknessChange = onThicknessChange
         )
 
         // Row 2: Tool group + Color button

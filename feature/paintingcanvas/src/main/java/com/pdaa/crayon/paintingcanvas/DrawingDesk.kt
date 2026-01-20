@@ -219,9 +219,8 @@ fun DrawingDesk(
                 // Thickness
                 thickness = uiState.brushConfiguration.thickness,
                 brushColor = uiState.brushConfiguration.color,
-                onThicknessClick = {
-                    toolConfigurationParameter = DrawingConfigurationOption.THICKNESS
-                    showBottomSheet = true
+                onThicknessChange = { newThickness ->
+                    viewModel.handleEvent(EditorEvent.UpdateToolThickness(newThickness))
                 },
                 // Tools
                 onUndoClick = { viewModel.handleEvent(EditorEvent.Undo) },
