@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
  *
  * Layout:
  * - Row 1: ThicknessPreviewPill (full width) - interactive slider with wavy line preview
- * - Row 2: ToolGroupContainer (Undo/Redo/Eraser) + Spacer + ExpressiveColorButton
+ * - Row 2: ExpressiveColorButton (~50% width) + ToolGroupContainer (~50% width)
  */
 @Composable
 fun ExpressiveBottomToolbar(
@@ -49,27 +49,27 @@ fun ExpressiveBottomToolbar(
             onThicknessChangeEnd = onThicknessChangeEnd
         )
 
-        // Row 2: Tool group + Color button
+        // Row 2: Color button (left) + Tool group (right)
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Grouped tools: Undo, Redo, Eraser
+            // Color picker button (left, ~50% width)
+            ExpressiveColorButton(
+                modifier = Modifier.weight(0.5f),
+                currentColor = brushColor,
+                onClick = onColorClick
+            )
+
+            // Grouped tools: Undo, Redo, Eraser (right, ~50% width)
             ToolGroupContainer(
+                modifier = Modifier.weight(0.5f),
                 onUndoClick = onUndoClick,
                 onRedoClick = onRedoClick,
                 redoEnabled = redoEnabled,
                 onEraserClick = onEraserClick,
                 isEraserActive = isEraserActive
-            )
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            // Color picker button
-            ExpressiveColorButton(
-                currentColor = brushColor,
-                onClick = onColorClick
             )
         }
     }

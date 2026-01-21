@@ -51,4 +51,8 @@ object CrayonShapes {
     val toolbarPill = RoundedCornerShape(28.dp)          // Pill for thickness preview
     val toolGroupContainer = RoundedCornerShape(20.dp)    // Container for grouped tools
     // Note: For expressiveCircle, use androidx.compose.foundation.shape.CircleShape directly
+
+    // Expressive Color Button shapes (morphing animation)
+    val colorButtonRest = RoundedCornerShape(28.dp)      // Pill shape at rest
+    val colorButtonPressed = RoundedCornerShape(20.dp)   // More circular when pressed
 }

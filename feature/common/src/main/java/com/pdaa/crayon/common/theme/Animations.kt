@@ -56,6 +56,15 @@ object CrayonAnimations {
 
     /** Wavy line animation duration in milliseconds */
     const val WAVY_LINE_DURATION_MS = 2000
+
+    /** Color splash effect duration in milliseconds */
+    const val COLOR_SPLASH_DURATION_MS = 400
+
+    /** Spring spec for color button press animation with morphing */
+    val colorButtonPressSpring: AnimationSpec<Float> = spring(
+        dampingRatio = Spring.DampingRatioMediumBouncy,
+        stiffness = Spring.StiffnessMedium
+    )
 }
 
 /**
