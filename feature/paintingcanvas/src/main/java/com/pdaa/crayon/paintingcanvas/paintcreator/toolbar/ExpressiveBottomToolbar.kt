@@ -26,6 +26,7 @@ fun ExpressiveBottomToolbar(
     thickness: Float,
     brushColor: Color,
     onThicknessChange: (Float) -> Unit,
+    onThicknessChangeEnd: (Float) -> Unit = {},
     // Tools
     onUndoClick: () -> Unit,
     onRedoClick: () -> Unit,
@@ -44,7 +45,8 @@ fun ExpressiveBottomToolbar(
             modifier = Modifier.fillMaxWidth(),
             thickness = thickness,
             brushColor = brushColor,
-            onThicknessChange = onThicknessChange
+            onThicknessChange = onThicknessChange,
+            onThicknessChangeEnd = onThicknessChangeEnd
         )
 
         // Row 2: Tool group + Color button

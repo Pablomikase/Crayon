@@ -2,9 +2,12 @@ package com.pdaa.crayon.paintingcanvas.paintcreator.toolbar
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -18,18 +21,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonAnimations
@@ -39,12 +44,16 @@ import kotlin.math.sin
 private const val MIN_THICKNESS = 10f
 private const val MAX_THICKNESS = 75f
 private const val THUMB_WIDTH_DP = 12f
-private const val THUMB_HEIGHT_DP = 40f
 private const val HORIZONTAL_PADDING_DP = 16f
 
 // Visual thickness range for the wavy line preview (scaled to fit within track)
 private const val VISUAL_MIN_THICKNESS = 3f
 private const val VISUAL_MAX_THICKNESS = 18f
+
+// Wave animation parameters
+private const val WAVE_COUNT = 3f
+private const val BASE_AMPLITUDE_MULTIPLIER = 1.0f
+private const val PULSE_AMPLITUDE_MULTIPLIER = 1.8f
 
 /**
  * A pill-shaped slider component for adjusting brush thickness.
@@ -55,15 +64,35 @@ private const val VISUAL_MAX_THICKNESS = 18f
  *
  * @param thickness Current thickness value (10f..75f)
  * @param brushColor Color used for the wavy line preview
- * @param onThicknessChange Callback when thickness value changes
+ * @param onThicknessChange Callback when thickness value changes (called during drag for UI updates)
+ * @param onThicknessChangeEnd Callback when interaction ends with final value (for analytics)
  */
 @Composable
 fun ThicknessPreviewPill(
     modifier: Modifier = Modifier,
     thickness: Float,
     brushColor: Color,
-    onThicknessChange: (Float) -> Unit
+    onThicknessChange: (Float) -> Unit,
+    onThicknessChangeEnd: (Float) -> Unit = {}
 ) {
+    // Track if we should trigger the post-interaction pulse
+    var shouldPulse by remember { mutableStateOf(false) }
+
+    // Animated amplitude multiplier - pulses after interaction ends
+    // Uses low damping for expressive bounce effect (Material 3 Expressive spring physics)
+    val amplitudeMultiplier by animateFloatAsState(
+        targetValue = if (shouldPulse) PULSE_AMPLITUDE_MULTIPLIER else BASE_AMPLITUDE_MULTIPLIER,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        finishedListener = {
+            // Reset pulse state after animation completes
+            if (shouldPulse) shouldPulse = false
+        },
+        label = "amplitude_pulse"
+    )
+
     // Infinite animation for the wavy line phase offset
     val infiniteTransition = rememberInfiniteTransition(label = "wavy_line_transition")
     val phaseOffset by infiniteTransition.animateFloat(
@@ -82,7 +111,6 @@ fun ThicknessPreviewPill(
     // Colors from theme
     val pillBackgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    val thumbColor = MaterialTheme.colorScheme.primary
     val activeBackgroundColor = brushColor.copy(alpha = 0.3f)
 
     // Track current drag position for smooth updates during drag
@@ -110,6 +138,9 @@ fun ThicknessPreviewPill(
                         val newThickness = MIN_THICKNESS + normalizedX * (MAX_THICKNESS - MIN_THICKNESS)
                         currentThickness = newThickness
                         onThicknessChange(newThickness)
+                        onThicknessChangeEnd(newThickness)
+                        // Trigger post-interaction pulse animation
+                        shouldPulse = true
                     }
                 }
                 .pointerInput(Unit) {
@@ -136,6 +167,15 @@ fun ThicknessPreviewPill(
                             val newThickness = MIN_THICKNESS + normalizedX * (MAX_THICKNESS - MIN_THICKNESS)
                             currentThickness = newThickness
                             onThicknessChange(newThickness)
+                        },
+                        onDragEnd = {
+                            onThicknessChangeEnd(currentThickness)
+                            // Trigger post-interaction pulse animation
+                            shouldPulse = true
+                        },
+                        onDragCancel = {
+                            // Also pulse on cancel for feedback
+                            shouldPulse = true
                         }
                     )
                 }
@@ -146,7 +186,6 @@ fun ThicknessPreviewPill(
 
             val paddingPx = HORIZONTAL_PADDING_DP * density
             val thumbWidthPx = THUMB_WIDTH_DP * density
-            val thumbHeightPx = THUMB_HEIGHT_DP * density
 
             // Calculate track dimensions
             val trackLeft = paddingPx
@@ -168,13 +207,20 @@ fun ThicknessPreviewPill(
                 cornerRadius = trackCornerRadius
             )
 
-            // 2. Draw active track with wavy line (clipped to thumb position)
-            clipRect(
-                left = trackLeft,
-                top = 0f,
-                right = thumbX + thumbWidthPx / 2,
-                bottom = height
-            ) {
+            // 2. Draw active track with wavy line (clipped with rounded edge)
+            val activeClipPath = Path().apply {
+                addRoundRect(
+                    RoundRect(
+                        left = trackLeft,
+                        top = trackTop,
+                        right = thumbX + thumbWidthPx / 2 + trackCornerRadius.x,
+                        bottom = trackTop + trackHeight,
+                        cornerRadius = trackCornerRadius
+                    )
+                )
+            }
+
+            clipPath(activeClipPath) {
                 // Active background
                 drawRoundRect(
                     color = activeBackgroundColor,
@@ -183,13 +229,14 @@ fun ThicknessPreviewPill(
                     cornerRadius = trackCornerRadius
                 )
 
-                // Wavy line
+                // Wavy line with animated amplitude (pulses after interaction)
                 val wavyPath = Path()
                 val wavyLeft = trackLeft + 12.dp.toPx()
                 val wavyRight = trackRight - thumbWidthPx - 12.dp.toPx()
                 val wavyWidth = wavyRight - wavyLeft
-                val amplitude = trackHeight * 0.2f
-                val wavelength = wavyWidth / 3f
+                val baseAmplitude = trackHeight * 0.2f
+                val amplitude = baseAmplitude * amplitudeMultiplier  // Animated amplitude
+                val wavelength = wavyWidth / WAVE_COUNT
                 val steps = 100
 
                 wavyPath.moveTo(wavyLeft, centerY + amplitude * sin(phaseOffset))
@@ -217,14 +264,6 @@ fun ThicknessPreviewPill(
                 )
             }
 
-            // 3. Draw thumb
-            val thumbTop = (height - thumbHeightPx) / 2f
-            drawRoundRect(
-                color = thumbColor,
-                topLeft = Offset(thumbX, thumbTop),
-                size = Size(thumbWidthPx, thumbHeightPx),
-                cornerRadius = CornerRadius(6.dp.toPx())
-            )
         }
     }
 }

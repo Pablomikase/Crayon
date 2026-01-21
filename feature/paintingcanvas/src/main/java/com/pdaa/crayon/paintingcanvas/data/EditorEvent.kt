@@ -32,6 +32,13 @@ sealed class EditorEvent {
     ): EditorEvent()
 
     /**
+     * Log thickness change to analytics (called only when interaction ends)
+     */
+    class LogThicknessChange(
+        val thickness: Float
+    ): EditorEvent()
+
+    /**
      * Toggle expansion state of a color category
      * @param categoryIndex Index of the category in the colorPalettes list
      */

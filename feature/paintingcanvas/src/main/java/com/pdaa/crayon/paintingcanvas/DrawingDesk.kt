@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
+import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
@@ -165,11 +166,11 @@ fun DrawingDesk(
                 modifier = Modifier
                     .fillMaxWidth(0.85f) // Limit width to control overall size
                     .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(CrayonShapes.canvasContainer)
                     .border(
                         width = 4.dp,
                         color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(16.dp)
+                        shape = CrayonShapes.canvasContainer
                     )
                     .onGloballyPositioned {
                         val bounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -221,6 +222,9 @@ fun DrawingDesk(
                 brushColor = uiState.brushConfiguration.color,
                 onThicknessChange = { newThickness ->
                     viewModel.handleEvent(EditorEvent.UpdateToolThickness(newThickness))
+                },
+                onThicknessChangeEnd = { finalThickness ->
+                    viewModel.handleEvent(EditorEvent.LogThicknessChange(finalThickness))
                 },
                 // Tools
                 onUndoClick = { viewModel.handleEvent(EditorEvent.Undo) },

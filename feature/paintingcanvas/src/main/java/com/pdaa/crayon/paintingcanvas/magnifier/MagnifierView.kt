@@ -27,6 +27,7 @@ import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import java.io.File
@@ -110,7 +111,6 @@ fun MagnifierView(
 
     // Constants for magnifier appearance
     val zoomLevel = remember { 2f }
-    val cornerRadius = remember { 16.dp }
     val context = LocalContext.current
 
     // State to trigger Canvas recomposition when async image loads
@@ -155,19 +155,19 @@ fun MagnifierView(
             .fillMaxWidth()
             .background(
                 color = CanvasConstants.CANVAS_BACKGROUND_COLOR,
-                shape = RoundedCornerShape(cornerRadius)
+                shape = CrayonShapes.canvasContainer
             )
             .shadow(
                 elevation = 8.dp,
-                shape = RoundedCornerShape(cornerRadius),
+                shape = CrayonShapes.canvasContainer,
                 spotColor = Color.Black.copy(alpha = 0.3f),
                 ambientColor = Color.Black.copy(alpha = 0.15f)
             )
-            .clip(RoundedCornerShape(cornerRadius))
+            .clip(CrayonShapes.canvasContainer)
             .border(
                 width = 4.dp,
                 color = brushColor,  // Border with current brush color
-                shape = RoundedCornerShape(cornerRadius)
+                shape = CrayonShapes.canvasContainer
             )
     ) {
         // Force recomposition key when async image loads or paths change

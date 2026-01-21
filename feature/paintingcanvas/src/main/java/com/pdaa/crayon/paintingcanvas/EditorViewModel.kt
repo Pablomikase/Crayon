@@ -188,13 +188,15 @@ class EditorViewModel(
             }
 
             is EditorEvent.UpdateToolThickness -> {
-                analyticsManager.logBrushThicknessChanged(contentEvent.thickness)
-
                 uiState.value = uiState.value.copy(
                     brushConfiguration = uiState.value.brushConfiguration.copy(
                         thickness = contentEvent.thickness
                     )
                 )
+            }
+
+            is EditorEvent.LogThicknessChange -> {
+                analyticsManager.logBrushThicknessChanged(contentEvent.thickness)
             }
 
             is EditorEvent.ToggleColorCategory -> {

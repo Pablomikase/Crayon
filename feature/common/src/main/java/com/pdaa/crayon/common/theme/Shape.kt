@@ -27,7 +27,7 @@ val Shapes = Shapes(
 // Shapes adicionales para casos específicos de Crayon
 object CrayonShapes {
     // Canvas y elementos de dibujo
-    val canvasContainer = RoundedCornerShape(16.dp)
+    val canvasContainer = RoundedCornerShape(32.dp)
     val toolButton = RoundedCornerShape(12.dp)
     val colorPicker = RoundedCornerShape(24.dp)
 
