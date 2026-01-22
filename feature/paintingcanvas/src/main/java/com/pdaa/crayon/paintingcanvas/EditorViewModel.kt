@@ -59,7 +59,6 @@ class EditorViewModel(
             )
         )
     )
-    val bottomBarState = MutableStateFlow(true)
     val isSaving = MutableStateFlow(false)
 
     // Animation trigger states

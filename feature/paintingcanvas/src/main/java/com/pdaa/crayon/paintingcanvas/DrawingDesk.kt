@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.size
@@ -57,6 +56,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
+import com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurationOption
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
@@ -87,7 +87,7 @@ fun DrawingDesk(
 
     var composableBounds by remember { mutableStateOf<Rect?>(null) }
     val uiState = viewModel.uiState.collectAsState().value
-    val isToolbarVisible = viewModel.bottomBarState.collectAsState().value
+
 
     // Magnifier animations
     val magnifierAlpha by animateFloatAsState(
@@ -120,17 +120,17 @@ fun DrawingDesk(
         modifier = modifier.fillMaxSize()
     ) {
         // ============================================
-        // 1. MAGNIFIER - Fixed height
+        // 1. MAGNIFIER - 20% of available space
         // ============================================
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(140.dp)
+                .weight(0.2f)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             contentAlignment = Alignment.Center
         ) {
             composableBounds?.let { bounds ->
-                com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView(
+                MagnifierView(
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer {
@@ -154,12 +154,12 @@ fun DrawingDesk(
         }
 
         // ============================================
-        // 2. CANVAS - Centered with controlled size
+        // 2. CANVAS - 60% of available space
         // ============================================
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
+                .weight(0.6f),
             contentAlignment = Alignment.Center
         ) {
             PaintCreator(
@@ -208,15 +208,18 @@ fun DrawingDesk(
         }
 
         // ============================================
-        // 3. TOOLBAR - Fixed height based on content
+        // 3. TOOLBAR - 20% of available space
         // ============================================
-        if (isToolbarVisible) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(0.2f)
+                .padding(horizontal = 16.dp)
+                .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
+            contentAlignment = Alignment.Center
+        ) {
             ExpressiveBottomToolbar(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 16.dp, bottom = 20.dp)
-                    .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
+                modifier = Modifier.fillMaxWidth(),
                 // Thickness
                 thickness = uiState.brushConfiguration.thickness,
                 brushColor = uiState.brushConfiguration.color,
@@ -239,6 +242,7 @@ fun DrawingDesk(
                 }
             )
         }
+
     }
 
 
