@@ -20,12 +20,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
@@ -47,10 +48,24 @@ import kotlinx.coroutines.launch
 fun ExpressiveColorButton(
     modifier: Modifier = Modifier,
     currentColor: Color,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    isDisabled: Boolean = false
 ) {
+    val currentOnClick by rememberUpdatedState(onClick)
     val scope = rememberCoroutineScope()
     val scale = remember { Animatable(1f) }
+
+    // Disabled state animations
+    val disabledAlpha by animateFloatAsState(
+        targetValue = if (isDisabled) CrayonAnimations.DISABLED_ALPHA else 1f,
+        animationSpec = CrayonAnimations.colorButtonPressSpring,
+        label = "disabled_alpha"
+    )
+    val disabledScale by animateFloatAsState(
+        targetValue = if (isDisabled) CrayonAnimations.DISABLED_SCALE else 1f,
+        animationSpec = CrayonAnimations.colorButtonPressSpring,
+        label = "disabled_scale"
+    )
 
     // Track press state for shape morphing
     var isPressed by remember { mutableStateOf(false) }
@@ -93,7 +108,11 @@ fun ExpressiveColorButton(
     Surface(
         modifier = modifier
             .height(56.dp)
-            .scale(scale.value)
+            .graphicsLayer {
+                alpha = disabledAlpha
+                scaleX = disabledScale * scale.value
+                scaleY = disabledScale * scale.value
+            }
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
@@ -112,7 +131,7 @@ fun ExpressiveColorButton(
                                 CrayonAnimations.colorButtonPressSpring
                             )
                         }
-                        if (released) onClick()
+                        if (released) currentOnClick()
                     }
                 )
             },

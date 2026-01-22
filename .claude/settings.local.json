@@ -60,7 +60,10 @@
       "WebFetch(domain:cs.android.com)",
       "WebFetch(domain:androidx.dev)",
       "WebFetch(domain:material-foundation.github.io)",
-      "WebFetch(domain:play.google.com)"
+      "WebFetch(domain:play.google.com)",
+      "Bash(git stash:*)",
+      "Bash(git stash pop:*)",
+      "WebFetch(domain:proandroiddev.com)"
     ],
     "deny": [],
     "ask": []

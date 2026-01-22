@@ -232,6 +232,7 @@ fun DrawingDesk(
                 // Tools
                 onUndoClick = { viewModel.handleEvent(EditorEvent.Undo) },
                 onRedoClick = { viewModel.handleEvent(EditorEvent.Redo) },
+                undoEnabled = uiState.drawingObjects.isNotEmpty(),
                 redoEnabled = uiState.redoStack.isNotEmpty(),
                 onEraserClick = { viewModel.handleEvent(EditorEvent.ToggleEraser(!uiState.isEraserMode)) },
                 isEraserActive = uiState.isEraserMode,

@@ -1,5 +1,6 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.toolbar
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
@@ -72,6 +73,7 @@ fun ThicknessPreviewPill(
     modifier: Modifier = Modifier,
     thickness: Float,
     brushColor: Color,
+    isEraserActive: Boolean = false,
     onThicknessChange: (Float) -> Unit,
     onThicknessChangeEnd: (Float) -> Unit = {}
 ) {
@@ -108,10 +110,24 @@ fun ThicknessPreviewPill(
         label = "wavy_phase"
     )
 
-    // Colors from theme
+    // Colors from theme - use neutral tones when eraser is active
     val pillBackgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    val activeBackgroundColor = brushColor.copy(alpha = 0.3f)
+    val eraserLineColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+    val effectiveLineColor by animateColorAsState(
+        targetValue = if (isEraserActive) eraserLineColor else brushColor,
+        animationSpec = tween(300),
+        label = "line_color"
+    )
+    val activeBackgroundColor by animateColorAsState(
+        targetValue = if (isEraserActive) {
+            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f)
+        } else {
+            brushColor.copy(alpha = 0.3f)
+        },
+        animationSpec = tween(300),
+        label = "active_bg_color"
+    )
 
     // Track current drag position for smooth updates during drag
     var currentThickness by remember(thickness) { mutableFloatStateOf(thickness) }
@@ -255,7 +271,7 @@ fun ThicknessPreviewPill(
 
                 drawPath(
                     path = wavyPath,
-                    color = brushColor,
+                    color = effectiveLineColor,
                     style = Stroke(
                         width = visualThickness,
                         cap = StrokeCap.Round,

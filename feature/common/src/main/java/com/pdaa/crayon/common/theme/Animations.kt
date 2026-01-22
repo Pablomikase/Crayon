@@ -65,6 +65,10 @@ object CrayonAnimations {
         dampingRatio = Spring.DampingRatioMediumBouncy,
         stiffness = Spring.StiffnessMedium
     )
+
+    /** Disabled state visual values */
+    const val DISABLED_SCALE = 0.9f
+    const val DISABLED_ALPHA = 0.4f
 }
 
 /**

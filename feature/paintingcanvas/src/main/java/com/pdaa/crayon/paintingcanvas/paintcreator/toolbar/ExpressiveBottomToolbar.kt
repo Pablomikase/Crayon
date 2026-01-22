@@ -1,6 +1,5 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.toolbar
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,6 +28,7 @@ fun ExpressiveBottomToolbar(
     // Tools
     onUndoClick: () -> Unit,
     onRedoClick: () -> Unit,
+    undoEnabled: Boolean,
     redoEnabled: Boolean,
     onEraserClick: () -> Unit,
     isEraserActive: Boolean,
@@ -44,6 +44,7 @@ fun ExpressiveBottomToolbar(
             modifier = Modifier.fillMaxWidth(),
             thickness = thickness,
             brushColor = brushColor,
+            isEraserActive = isEraserActive,
             onThicknessChange = onThicknessChange,
             onThicknessChangeEnd = onThicknessChangeEnd
         )
@@ -55,10 +56,12 @@ fun ExpressiveBottomToolbar(
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Color picker button (left, ~50% width)
+            // When eraser is active, pressing deactivates it (returns to painting)
             ExpressiveColorButton(
                 modifier = Modifier.weight(0.5f),
                 currentColor = brushColor,
-                onClick = onColorClick
+                onClick = if (isEraserActive) onEraserClick else onColorClick,
+                isDisabled = isEraserActive
             )
 
             // Grouped tools: Undo, Redo, Eraser (right, ~50% width)
@@ -66,6 +69,7 @@ fun ExpressiveBottomToolbar(
                 modifier = Modifier.weight(0.5f),
                 onUndoClick = onUndoClick,
                 onRedoClick = onRedoClick,
+                undoEnabled = undoEnabled,
                 redoEnabled = redoEnabled,
                 onEraserClick = onEraserClick,
                 isEraserActive = isEraserActive
