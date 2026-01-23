@@ -63,7 +63,10 @@
       "WebFetch(domain:play.google.com)",
       "Bash(git stash:*)",
       "Bash(git stash pop:*)",
-      "WebFetch(domain:proandroiddev.com)"
+      "WebFetch(domain:proandroiddev.com)",
+      "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon tag --sort=-v:refname)",
+      "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon log v1.4.2..HEAD --pretty=format:\"%h - %s \\(%ar\\)\" --no-merges)",
+      "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon log:*)"
     ],
     "deny": [],
     "ask": []
