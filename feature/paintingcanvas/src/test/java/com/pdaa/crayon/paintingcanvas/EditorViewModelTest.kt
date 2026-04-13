@@ -1,20 +1,19 @@
 package com.pdaa.crayon.paintingcanvas
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.view.MotionEvent
 import androidx.compose.ui.graphics.Color
+import com.pdaa.crayon.common.analytics.AnalyticsManager
+import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.data.UserPreferencesDataSource
+import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.entity.UserPreferences
+import com.pdaa.crayon.notifications.NotificationPermissionManager
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
-import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
-import com.pdaa.crayon.data.PaintingDataSource
-import com.pdaa.crayon.entity.Drawing
-import com.pdaa.crayon.entity.PaintingUI
-import com.pdaa.crayon.common.analytics.AnalyticsManager
 import io.mockk.Runs
 import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -41,9 +40,11 @@ class EditorViewModelTest {
     private lateinit var viewModel: EditorViewModel
     private lateinit var mockContext: Context
     private lateinit var mockRepository: PaintingDataSource
+    private lateinit var mockUserPreferencesDataSource: UserPreferencesDataSource
     private lateinit var mockMotionEvent: MotionEvent
     private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
     private lateinit var mockAnalyticsManager: AnalyticsManager
+    private lateinit var mockNotificationPermissionManager: NotificationPermissionManager
     private val testDrawing = Drawing(
         id = "test_drawing",
         name = "Test Drawing",
@@ -57,19 +58,26 @@ class EditorViewModelTest {
 
         mockContext = mockk(relaxed = true)
         mockRepository = mockk(relaxed = true)
+        mockUserPreferencesDataSource = mockk(relaxed = true)
         mockMotionEvent = mockk(relaxed = true)
         mockCalculateAspectRatioUseCase = mockk(relaxed = true)
         mockAnalyticsManager = mockk(relaxed = true)
+        mockNotificationPermissionManager = mockk(relaxed = true)
 
         // Mock the use case to return a default aspect ratio
         every { mockCalculateAspectRatioUseCase.calculate(any(), any(), any()) } returns 0.8f
+        coEvery { mockUserPreferencesDataSource.getUserPreferences() } returns UserPreferences()
+        coEvery { mockUserPreferencesDataSource.incrementDrawingSaveCount() } returns 1
+        coEvery { mockNotificationPermissionManager.shouldShowSaveReminderDialog() } returns false
 
         viewModel = EditorViewModel(
             mockContext,
             mockRepository,
+            mockUserPreferencesDataSource,
             testDrawing,
             mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager
+            mockAnalyticsManager,
+            mockNotificationPermissionManager
         )
     }
 
@@ -151,20 +159,16 @@ class EditorViewModelTest {
     }
 
     @Test
-    fun `bottomBarState initial value is true`() {
-        // Then
-        assertTrue(viewModel.bottomBarState.value)
-    }
-
-    @Test
     fun `uiState initial values are correct`() {
         // Given - Fresh viewModel
         val freshViewModel = EditorViewModel(
             mockContext,
             mockRepository,
+            mockUserPreferencesDataSource,
             testDrawing,
             mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager
+            mockAnalyticsManager,
+            mockNotificationPermissionManager
         )
 
         // Then

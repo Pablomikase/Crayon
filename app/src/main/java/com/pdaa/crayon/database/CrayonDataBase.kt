@@ -9,8 +9,9 @@ import com.pdaa.crayon.database.models.CategoryDB
 import com.pdaa.crayon.database.models.DrawingDB
 import com.pdaa.crayon.database.models.ManifestMetadataDB
 import com.pdaa.crayon.database.models.PaintingDB
+import com.pdaa.crayon.database.models.UserPreferencesDB
 
-@Database(version = 9, entities = [PaintingDB::class, DrawingDB::class, ManifestMetadataDB::class, CategoryDB::class], exportSchema = false)
+@Database(version = 10, entities = [PaintingDB::class, DrawingDB::class, ManifestMetadataDB::class, CategoryDB::class, UserPreferencesDB::class], exportSchema = false)
 abstract class CrayonDataBase : RoomDatabase(){
 
     abstract fun crayonDAO(): CrayonDAO
@@ -34,7 +35,8 @@ fun getDataBase(context: Context): CrayonDataBase{
                     DatabaseMigrations.MIGRATION_5_6,
                     DatabaseMigrations.MIGRATION_6_7,
                     DatabaseMigrations.MIGRATION_7_8,
-                    DatabaseMigrations.MIGRATION_8_9
+                    DatabaseMigrations.MIGRATION_8_9,
+                    DatabaseMigrations.MIGRATION_9_10
                 )
                 // ✅ REMOVED: .fallbackToDestructiveMigration(dropAllTables = true)
                 // User data is now preserved across updates!

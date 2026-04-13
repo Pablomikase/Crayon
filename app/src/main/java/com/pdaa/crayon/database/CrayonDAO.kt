@@ -9,6 +9,7 @@ import com.pdaa.crayon.database.models.CategoryDB
 import com.pdaa.crayon.database.models.DrawingDB
 import com.pdaa.crayon.database.models.ManifestMetadataDB
 import com.pdaa.crayon.database.models.PaintingDB
+import com.pdaa.crayon.database.models.UserPreferencesDB
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -76,5 +77,21 @@ interface CrayonDAO {
 
     @Query("DELETE FROM category")
     suspend fun deleteAllCategories()
+
+    // User Preferences queries
+    @Query("SELECT * FROM user_preferences WHERE id = 1 LIMIT 1")
+    suspend fun getUserPreferences(): UserPreferencesDB?
+
+    @Upsert
+    suspend fun upsertUserPreferences(preferences: UserPreferencesDB)
+
+    @Query("UPDATE user_preferences SET drawingSaveCount = drawingSaveCount + 1 WHERE id = 1")
+    suspend fun incrementDrawingSaveCount()
+
+    @Query("UPDATE user_preferences SET lastNotificationPromptSaveCount = :saveCount WHERE id = 1")
+    suspend fun updateLastNotificationPromptSaveCount(saveCount: Int)
+
+    @Query("UPDATE user_preferences SET firstLaunchCompleted = 1 WHERE id = 1")
+    suspend fun markFirstLaunchCompleted()
 
 }

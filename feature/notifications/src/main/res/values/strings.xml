@@ -1,0 +1,4 @@
+<resources>
+    <string name="channel_new_drawings">Nuevos dibujos</string>
+    <string name="channel_new_drawings_description">Notificaciones de nuevos dibujos disponibles</string>
+</resources>

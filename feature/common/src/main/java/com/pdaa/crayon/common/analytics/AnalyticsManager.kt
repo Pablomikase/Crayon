@@ -1,5 +1,6 @@
 package com.pdaa.crayon.common.analytics
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -12,9 +13,13 @@ import timber.log.Timber
  *
  * All events are logged to Firebase Analytics in production.
  * In DEBUG builds, events are also logged to Logcat via Timber.
+ *
+ * Note: Required permissions (INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK) are declared
+ * in the app module's AndroidManifest.xml
  */
 class AnalyticsManager(context: Context) {
 
+    @SuppressLint("MissingPermission")
     private val analytics = FirebaseAnalytics.getInstance(context)
 
     // =========================================================================
@@ -61,6 +66,10 @@ class AnalyticsManager(context: Context) {
 
         // Save parameters
         private const val KEY_SAVE_DURATION_MS = "save_duration_ms"
+
+        // Notification permission parameters
+        private const val KEY_TRIGGER = "trigger"
+        private const val KEY_SAVE_COUNT = "save_count"
     }
 
     // =========================================================================
@@ -355,6 +364,23 @@ class AnalyticsManager(context: Context) {
         logEvent("painting_delete_error") {
             param(KEY_ERROR_MESSAGE, errorMessage)
             param(KEY_PAINTING_ID, paintingId)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    // =========================================================================
+    // NOTIFICATION PERMISSION EVENTS
+    // =========================================================================
+
+    /**
+     * Logs when the notification permission dialog is shown.
+     * @param trigger "first_launch" or "save_reminder"
+     * @param saveCount The current save count when dialog is shown
+     */
+    fun logNotificationPermissionShown(trigger: String, saveCount: Int) {
+        logEvent("notification_permission_shown") {
+            param(KEY_TRIGGER, trigger)
+            param(KEY_SAVE_COUNT, saveCount)
             param(KEY_TIMESTAMP, System.currentTimeMillis())
         }
     }

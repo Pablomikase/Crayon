@@ -1,5 +1,6 @@
 package com.pdaa.crayon.common.utils
 
+import android.annotation.SuppressLint
 import android.content.Context
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.entity.DrawingUI
@@ -22,6 +23,7 @@ object LocalizationUtils {
      * @param drawing DrawingUI with id, name (Spanish), nameEn (English)
      * @return Localized drawing name
      */
+    @SuppressLint("DiscouragedApi")
     fun getLocalizedDrawingName(
         context: Context,
         drawing: DrawingUI
@@ -61,6 +63,7 @@ object LocalizationUtils {
      * @param backendCategory Optional backend category entity with name/nameEn
      * @return Localized category name
      */
+    @SuppressLint("DiscouragedApi")
     fun getLocalizedCategoryName(
         context: Context,
         categoryId: String,

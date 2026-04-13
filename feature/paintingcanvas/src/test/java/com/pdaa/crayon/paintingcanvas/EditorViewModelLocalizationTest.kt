@@ -3,8 +3,11 @@ package com.pdaa.crayon.paintingcanvas
 import android.content.Context
 import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.data.UserPreferencesDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.entity.UserPreferences
+import com.pdaa.crayon.notifications.NotificationPermissionManager
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import io.mockk.coEvery
 import io.mockk.every
@@ -36,8 +39,10 @@ class EditorViewModelLocalizationTest {
 
     private lateinit var mockContext: Context
     private lateinit var mockPaintingDataSource: PaintingDataSource
+    private lateinit var mockUserPreferencesDataSource: UserPreferencesDataSource
     private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
     private lateinit var mockAnalyticsManager: AnalyticsManager
+    private lateinit var mockNotificationPermissionManager: NotificationPermissionManager
     private lateinit var testDrawing: Drawing
 
     @Before
@@ -46,8 +51,10 @@ class EditorViewModelLocalizationTest {
 
         mockContext = mockk(relaxed = true)
         mockPaintingDataSource = mockk(relaxed = true)
+        mockUserPreferencesDataSource = mockk(relaxed = true)
         mockCalculateAspectRatioUseCase = mockk(relaxed = true)
         mockAnalyticsManager = mockk(relaxed = true)
+        mockNotificationPermissionManager = mockk(relaxed = true)
 
         // Setup test drawing with both Spanish and English names
         testDrawing = Drawing(
@@ -63,6 +70,9 @@ class EditorViewModelLocalizationTest {
         every { mockContext.filesDir } returns mockk(relaxed = true)
         coEvery { mockPaintingDataSource.savePainting(any()) } just runs
         every { mockCalculateAspectRatioUseCase.calculate(any(), any(), any()) } returns 0.8f
+        coEvery { mockUserPreferencesDataSource.getUserPreferences() } returns UserPreferences()
+        coEvery { mockUserPreferencesDataSource.incrementDrawingSaveCount() } returns 1
+        coEvery { mockNotificationPermissionManager.shouldShowSaveReminderDialog() } returns false
     }
 
     @After
@@ -80,9 +90,11 @@ class EditorViewModelLocalizationTest {
         val viewModel = EditorViewModel(
             mockContext,
             mockPaintingDataSource,
+            mockUserPreferencesDataSource,
             testDrawing,
             mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager
+            mockAnalyticsManager,
+            mockNotificationPermissionManager
         )
 
         // Capture the saved painting
@@ -111,9 +123,11 @@ class EditorViewModelLocalizationTest {
         val viewModel = EditorViewModel(
             mockContext,
             mockPaintingDataSource,
+            mockUserPreferencesDataSource,
             testDrawing,
             mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager
+            mockAnalyticsManager,
+            mockNotificationPermissionManager
         )
 
         // When
@@ -134,9 +148,11 @@ class EditorViewModelLocalizationTest {
         val viewModel = EditorViewModel(
             mockContext,
             mockPaintingDataSource,
+            mockUserPreferencesDataSource,
             testDrawing,
             mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager
+            mockAnalyticsManager,
+            mockNotificationPermissionManager
         )
 
         // When

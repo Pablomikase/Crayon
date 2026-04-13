@@ -135,4 +135,7 @@
     <string name="carousel_header_new_drawings">🎨 Nuevos Dibujos</string>
     <string name="carousel_header_recent_paintings">🖼️ Pinturas Recientes</string>
     <string name="carousel_header_suggested_drawings">✨ Sugeridos para Ti</string>
+
+    <!-- Badges -->
+    <string name="badge_new">NUEVO</string>
 </resources>

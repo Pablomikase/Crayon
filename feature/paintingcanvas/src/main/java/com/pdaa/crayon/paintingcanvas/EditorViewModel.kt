@@ -21,6 +21,7 @@ import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.common.utils.ColorPalettes
 import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.data.UserPreferencesDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
@@ -29,6 +30,7 @@ import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorState
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import com.pdaa.crayon.common.analytics.AnalyticsManager
+import com.pdaa.crayon.notifications.NotificationPermissionManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,9 +45,11 @@ import java.util.UUID
 class EditorViewModel(
     private val applicationContext: Context,
     private val crayonDataSource: PaintingDataSource,
+    private val userPreferencesDataSource: UserPreferencesDataSource,
     val drawing: Drawing,
     private val calculateAspectRatioUseCase: CalculateAspectRatioUseCase,
-    private val analyticsManager: AnalyticsManager
+    private val analyticsManager: AnalyticsManager,
+    private val notificationPermissionManager: NotificationPermissionManager
 ) : ViewModel() {
 
     // Track session duration for analytics
@@ -64,6 +68,19 @@ class EditorViewModel(
     // Animation trigger states
     val showSuccessAnimation = MutableStateFlow(false)
     val saveError = MutableStateFlow<String?>(null)
+
+    // Notification permission dialog trigger
+    val showNotificationPermissionDialog = MutableStateFlow(false)
+
+    /**
+     * Dismisses the notification permission dialog and updates the last prompt save count.
+     */
+    fun dismissNotificationPermissionDialog() {
+        showNotificationPermissionDialog.value = false
+        viewModelScope.launch {
+            notificationPermissionManager.markNotificationPromptShown()
+        }
+    }
 
     init {
         // Track canvas opened
@@ -457,10 +474,22 @@ class EditorViewModel(
                             strokeCount = strokeCount
                         )
 
+                        // Increment drawing save counter
+                        val newSaveCount = userPreferencesDataSource.incrementDrawingSaveCount()
+
                         showSuccessAnimation.value = true
                         viewModelScope.launch {
                             delay(2500) // Animation duration
                             showSuccessAnimation.value = false
+                            delay(500) // Brief pause before showing dialog
+                            // Check if we should show save reminder (every 10 saves)
+                            if (notificationPermissionManager.shouldShowSaveReminderDialog()) {
+                                analyticsManager.logNotificationPermissionShown(
+                                    trigger = "save_reminder",
+                                    saveCount = newSaveCount
+                                )
+                                showNotificationPermissionDialog.value = true
+                            }
                         }
                     }
 

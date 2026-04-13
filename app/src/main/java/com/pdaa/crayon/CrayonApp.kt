@@ -6,11 +6,16 @@ import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingDownloadManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.data.UserPreferencesDataSource
 import com.pdaa.crayon.database.repository.DrawingCatalogRepositoryImpl
 import com.pdaa.crayon.database.repository.DrawingDownloadManagerImpl
 import com.pdaa.crayon.database.repository.PaintingLocalRepository
 import com.pdaa.crayon.database.getDataBase
 import com.pdaa.crayon.database.repository.DrawingLocalRepositoryImpl
+import com.pdaa.crayon.database.repository.UserPreferencesRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.pdaa.crayon.di.analyticsModule
 import com.pdaa.crayon.di.networkModule
 import com.pdaa.crayon.di.syncModule
@@ -20,6 +25,8 @@ import com.pdaa.crayon.paintings.PaintingsViewModel
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import com.pdaa.crayon.paintingdetail.PaintingDetailViewModel
 import com.pdaa.crayon.home.HomeViewModel
+import com.pdaa.crayon.notifications.NotificationHelper
+import com.pdaa.crayon.notifications.NotificationPermissionManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
@@ -35,6 +42,9 @@ class CrayonApp : Application() {
             Timber.plant(Timber.DebugTree())
         }
 
+        // Initialize notification channel
+        NotificationHelper.createNotificationChannel(this)
+
         val appModule = module {
             // Data Layer
             single { getDataBase(this@CrayonApp).crayonDAO() }
@@ -48,6 +58,13 @@ class CrayonApp : Application() {
                 ) as DrawingDownloadManager
             }
 
+            // User Preferences Repository
+            single { UserPreferencesRepository(get(), androidContext()) }
+            single<UserPreferencesDataSource> { get<UserPreferencesRepository>() }
+
+            // Notification Permission Manager (now uses database via UserPreferencesDataSource)
+            single { NotificationPermissionManager(androidContext(), get()) }
+
             // Use Cases
             factory { CalculateAspectRatioUseCase() }
 
@@ -55,10 +72,12 @@ class CrayonApp : Application() {
             viewModel { params ->
                 EditorViewModel(
                     androidContext(),
-                    get(),
-                    params.get(),
-                    get(),
-                    get() // AnalyticsManager
+                    get(),                         // PaintingDataSource
+                    get(),                         // UserPreferencesDataSource
+                    params.get(),                  // Drawing
+                    get(),                         // CalculateAspectRatioUseCase
+                    get(),                         // AnalyticsManager
+                    get()                          // NotificationPermissionManager
                 )
             }
 
@@ -106,6 +125,12 @@ class CrayonApp : Application() {
                 syncModule,
                 analyticsModule
             )
+        }
+
+        // Migrate legacy SharedPreferences to database
+        CoroutineScope(Dispatchers.IO).launch {
+            val repo = org.koin.core.context.GlobalContext.get().get<UserPreferencesRepository>()
+            repo.migrateFromSharedPreferences()
         }
 
         // Schedule initial sync (runs once on first app open or when network available)

@@ -1,15 +1,19 @@
 package com.pdaa.crayon
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -19,14 +23,19 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.pdaa.crayon.common.analytics.AnalyticsManager
+import com.pdaa.crayon.data.UserPreferencesDataSource
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.asDrawing
+import com.pdaa.crayon.notifications.NotificationPermissionManager
 import com.pdaa.crayon.paintingcanvas.CanvasScreen
 import com.pdaa.crayon.paintingdetail.PaintingDetailScreen
 import com.pdaa.crayon.ui.Dashboard
 import com.pdaa.crayon.ui.DashboardViewModel
 import com.pdaa.crayon.ui.drawings.DrawingLoadingScreen
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 
 class MainActivity : ComponentActivity() {
@@ -37,6 +46,43 @@ class MainActivity : ComponentActivity() {
             val navController: NavHostController = rememberNavController()
             val dashboardViewModel: DashboardViewModel = koinViewModel()
             val startDestination = "dashboard"
+
+            // Notification permission handling for first launch
+            val notificationPermissionManager: NotificationPermissionManager = koinInject()
+            val userPreferencesDataSource: UserPreferencesDataSource = koinInject()
+            val analyticsManager: AnalyticsManager = koinInject()
+            val coroutineScope = rememberCoroutineScope()
+            var showFirstLaunchPermission by remember { mutableStateOf(false) }
+
+            // Permission launcher
+            val permissionLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission()
+            ) { _ ->
+                // Regardless of result, mark first launch as completed
+                coroutineScope.launch {
+                    notificationPermissionManager.markFirstLaunchCompleted()
+                }
+            }
+
+            // Check on first composition if we should show first launch dialog
+            LaunchedEffect(Unit) {
+                if (notificationPermissionManager.shouldShowFirstLaunchDialog()) {
+                    val prefs = userPreferencesDataSource.getUserPreferences()
+                    analyticsManager.logNotificationPermissionShown(
+                        trigger = "first_launch",
+                        saveCount = prefs.drawingSaveCount
+                    )
+                    showFirstLaunchPermission = true
+                }
+            }
+
+            // Launch native dialog when flag is set
+            LaunchedEffect(showFirstLaunchPermission) {
+                if (showFirstLaunchPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    showFirstLaunchPermission = false
+                }
+            }
 
             NavHost(
                 modifier = Modifier,

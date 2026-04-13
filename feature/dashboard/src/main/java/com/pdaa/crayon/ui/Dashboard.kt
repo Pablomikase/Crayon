@@ -1,5 +1,6 @@
 package com.pdaa.crayon.ui
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -24,6 +25,7 @@ import com.pdaa.crayon.paintings.PaintingsViewModel
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun Dashboard(
     modifier: Modifier = Modifier,
@@ -71,7 +73,7 @@ fun Dashboard(
                 )
             },
             contentWindowInsets  = WindowInsets(0, 0, 0, 0)
-            ) { paddingValues ->
+            ) {
             Surface(
                 modifier = modifier,
             ) {

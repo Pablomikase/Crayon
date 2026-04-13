@@ -400,4 +400,30 @@ object DatabaseMigrations {
             db.execSQL("ALTER TABLE drawing_new RENAME TO drawing")
         }
     }
+
+    /**
+     * Migration from version 9 to 10
+     * Adds user_preferences table for managing:
+     * - First launch notification prompt tracking
+     * - Drawing save count (for save reminder every 10 saves)
+     * - Last notification prompt save count (to calculate when to show next reminder)
+     */
+    val MIGRATION_9_10 = object : Migration(9, 10) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Create user_preferences table
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS user_preferences (
+                    id INTEGER PRIMARY KEY NOT NULL,
+                    firstLaunchCompleted INTEGER NOT NULL DEFAULT 0,
+                    drawingSaveCount INTEGER NOT NULL DEFAULT 0,
+                    lastNotificationPromptSaveCount INTEGER NOT NULL DEFAULT 0
+                )
+                """.trimIndent()
+            )
+
+            // Insert initial row with defaults
+            db.execSQL("INSERT INTO user_preferences (id) VALUES (1)")
+        }
+    }
 }
