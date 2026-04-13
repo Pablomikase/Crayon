@@ -9,6 +9,7 @@ android {
 dependencies {
     implementation(project(":domain:painting"))
     implementation(project(":domain:drawing"))
+    implementation(project(":feature:notifications"))
 
     // Lottie for animations
     implementation(libs.lottie.compose)
@@ -16,6 +17,12 @@ dependencies {
     // Coil for image loading (including SVG support)
     implementation(libs.coil.compose)
     implementation(libs.coil.svg)
+
+    // Timber for logging
+    implementation(libs.timber)
+
+    // Activity Compose (for permission launcher)
+    implementation(libs.androidx.activity.compose)
 
     // Testing dependencies
     testImplementation(libs.junit)

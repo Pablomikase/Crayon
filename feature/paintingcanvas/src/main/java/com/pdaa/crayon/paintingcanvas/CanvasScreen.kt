@@ -1,5 +1,9 @@
 package com.pdaa.crayon.paintingcanvas
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +38,7 @@ import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.TopBarSaveButton
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import timber.log.Timber
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,6 +53,25 @@ fun CanvasScreen(
     // Observe save-related states
     val isSaving by editorViewModel.isSaving.collectAsState()
     val showSuccessAnimation by editorViewModel.showSuccessAnimation.collectAsState()
+
+    // Observe notification permission dialog state
+    val showNotificationDialog by editorViewModel.showNotificationPermissionDialog.collectAsState()
+
+    // Permission launcher for notifications (Android 13+)
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        Timber.d("POST_NOTIFICATIONS permission granted: $granted")
+        editorViewModel.dismissNotificationPermissionDialog()
+    }
+
+    // Launch native permission dialog directly when triggered (Android 13+)
+    LaunchedEffect(showNotificationDialog) {
+        if (showNotificationDialog && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            editorViewModel.dismissNotificationPermissionDialog()
+        }
+    }
 
     CrayonTheme {
         Scaffold(
