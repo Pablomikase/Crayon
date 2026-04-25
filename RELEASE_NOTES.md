@@ -1,32 +1,32 @@
-# Release Notes - v1.5.0 (Build 15)
-**Fecha**: Enero 2026
+# Release Notes - v1.5.1 (Build 16)
+**Fecha**: Abril 2026
 
 ---
 
 <es-419>
-🖌️ ¡Barra de herramientas completamente rediseñada!
+🔔 ¡Recordatorios mágicos para seguir creando!
 
-✨ Botones expresivos: Animaciones de forma al pulsar cada herramienta
-🎨 Selector de color: Efecto splash y transformación al tocar
-📏 Grosor interactivo: Desliza para ajustar con vista previa animada
-🧹 Borrador mejorado: Icono nuevo y color que cambia al activarse
-🌈 Vuelta al color: Pulsa el color para desactivar el borrador
-🔄 Deshacer/Rehacer: Aparecen solo cuando se necesitan
-⚡ Diseño adaptable: La barra se ajusta según las herramientas disponibles
+🎨 Notificaciones amigables: Recordatorios para que tu peque vuelva a dibujar
+🧒 Permiso respetuoso: Solo se solicita una vez al inicio, sin interrupciones
+✨ Diálogo con emojis: Sin texto complicado para los más pequeños
+💾 Inteligente: Sugiere activar avisos tras varios dibujos guardados
+🔒 Privacidad primero: Tú decides si activar o no las notificaciones
+🛡️ Más estable: Mejoras internas para una experiencia sin sobresaltos
+🎉 Optimizaciones: Pequeños ajustes que hacen la app más fluida
 
 Diseñado para niños que aún no leen. ¡Pura diversión visual! 🌈
 </es-419>
 
 <en-US>
-🖌️ Completely redesigned toolbar!
+🔔 Magical reminders to keep creating!
 
-✨ Expressive buttons: Shape morphing animations on every press
-🎨 Color picker: Splash effect and shape transformation on tap
-📏 Interactive thickness: Slide to adjust with animated wavy preview
-🧹 Improved eraser: New icon with color feedback when active
-🌈 Back to color: Tap the color button to deactivate eraser
-🔄 Undo/Redo: Appear only when needed
-⚡ Adaptive design: Toolbar adjusts based on available tools
+🎨 Friendly notifications: Reminders so your little one comes back to draw
+🧒 Respectful permission: Only asked once at startup, no interruptions
+✨ Emoji dialog: No complex text for the youngest artists
+💾 Smart timing: Suggests enabling alerts after several saved drawings
+🔒 Privacy first: You decide whether to enable notifications
+🛡️ More stable: Internal improvements for a smoother experience
+🎉 Optimizations: Small tweaks that make the app feel better
 
 Designed for kids who can't read yet. Pure visual fun! 🌈
 </en-US>
