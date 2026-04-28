@@ -67,7 +67,8 @@
       "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon tag --sort=-v:refname)",
       "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon log v1.4.2..HEAD --pretty=format:\"%h - %s \\(%ar\\)\" --no-merges)",
       "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon log:*)",
-      "Bash(xargs cat:*)"
+      "Bash(xargs cat:*)",
+      "Bash(git config:*)"
     ],
     "deny": [],
     "ask": []

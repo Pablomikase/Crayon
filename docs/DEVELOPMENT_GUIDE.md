@@ -8,6 +8,7 @@ This document provides guidelines and best practices for developing features in 
 2. [Firebase Analytics](#firebase-analytics)
 3. [Code Quality Guidelines](#code-quality-guidelines)
 4. [Common Pitfalls](#common-pitfalls-to-avoid)
+5. [Git Workflow (Git-Flow)](#git-workflow-git-flow)
 
 ---
 
@@ -403,14 +404,112 @@ val painter = rememberAsyncImagePainter(
 
 ---
 
-## Git Workflow (Future)
+## Git Workflow (Git-Flow)
 
-### Branch Naming
+Crayon uses a **Git-Flow** branching strategy to ensure stable releases and organized development.
+
+### Branch Structure
+
+| Branch | Purpose | Base | Merges To |
+|--------|---------|------|-----------|
+| `main` | Production-ready code | - | - |
+| `devel` | Integration branch for development | `main` | `main` (releases) |
+| `feature/*` | New features | `devel` | `devel` |
+| `bugfix/*` | Bug fixes during development | `devel` | `devel` |
+| `hotfix/*` | Critical production fixes | `main` | `main` + `devel` |
+| `release/*` | Release preparation | `devel` | `main` + `devel` |
+
+### Branch Naming Conventions
 
 ```
-feature/short-description
-bugfix/issue-number-description
-refactor/component-name
+feature/short-description      # e.g., feature/dark-mode
+feature/issue-123-description  # e.g., feature/issue-45-add-eraser
+bugfix/issue-number-desc       # e.g., bugfix/issue-78-canvas-crash
+hotfix/critical-fix            # e.g., hotfix/save-corruption
+release/version                # e.g., release/1.6.0
+```
+
+### Creating a Feature Branch
+
+```bash
+# Start from devel (always pull latest)
+git checkout devel
+git pull origin devel
+
+# Create feature branch
+git checkout -b feature/my-new-feature
+
+# Work on your feature...
+# Commit changes regularly
+
+# Push feature branch
+git push -u origin feature/my-new-feature
+
+# Create PR to devel (not main!)
+```
+
+### Creating a Bugfix Branch
+
+```bash
+# For bugs found during development (not in production)
+git checkout devel
+git pull origin devel
+git checkout -b bugfix/issue-123-fix-description
+
+# Fix the bug, then push and create PR to devel
+```
+
+### Release Process (devel → main)
+
+```bash
+# 1. Create release branch from devel
+git checkout devel
+git pull origin devel
+git checkout -b release/1.6.0
+
+# 2. Prepare release
+# - Update version in build.gradle.kts
+# - Update CHANGELOG.md
+# - Final testing and fixes
+
+# 3. Merge to main
+git checkout main
+git merge --no-ff release/1.6.0
+git tag -a v1.6.0 -m "Release 1.6.0"
+git push origin main --tags
+
+# 4. Merge back to devel
+git checkout devel
+git merge --no-ff release/1.6.0
+git push origin devel
+
+# 5. Delete release branch
+git branch -d release/1.6.0
+```
+
+### Hotfix Process (Production Emergencies)
+
+```bash
+# 1. Create hotfix from main
+git checkout main
+git pull origin main
+git checkout -b hotfix/critical-save-bug
+
+# 2. Fix the issue and commit
+
+# 3. Merge to main
+git checkout main
+git merge --no-ff hotfix/critical-save-bug
+git tag -a v1.5.1 -m "Hotfix 1.5.1"
+git push origin main --tags
+
+# 4. Merge to devel (important!)
+git checkout devel
+git merge --no-ff hotfix/critical-save-bug
+git push origin devel
+
+# 5. Delete hotfix branch
+git branch -d hotfix/critical-save-bug
 ```
 
 ### Commit Messages
@@ -423,15 +522,20 @@ fix: Resolve crash when saving empty drawing
 refactor: Extract color palette to shared component
 docs: Update Firebase Analytics guide
 test: Add unit tests for EditorViewModel
+chore: Update dependencies
 ```
 
-### Pull Request Checklist
+### Pull Request Guidelines
 
-Before creating a PR:
+**Target Branch**:
+- Features and bugfixes → `devel`
+- Hotfixes → `main` (then also merge to `devel`)
+
+**PR Checklist**:
 - [ ] All tests pass (`./gradlew test`)
 - [ ] Code coverage meets targets
 - [ ] Unused imports removed
-- [ ] Firebase Analytics events added
+- [ ] Firebase Analytics events added (if new feature)
 - [ ] README.md updated (if new module)
 - [ ] CHANGELOG.md updated
 

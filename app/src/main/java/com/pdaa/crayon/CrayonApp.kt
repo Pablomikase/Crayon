@@ -45,6 +45,9 @@ class CrayonApp : Application() {
         // Initialize notification channel
         NotificationHelper.createNotificationChannel(this)
 
+        // Subscribe device to FCM topic for new drawings push notifications
+        NotificationHelper.subscribeToNewDrawingsTopic()
+
         val appModule = module {
             // Data Layer
             single { getDataBase(this@CrayonApp).crayonDAO() }

@@ -11,12 +11,26 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.google.firebase.messaging.FirebaseMessaging
 import timber.log.Timber
 
 object NotificationHelper {
 
     const val CHANNEL_ID = "new_drawings"
+    const val NEW_DRAWINGS_TOPIC = "new_drawings"
     private const val NOTIFICATION_ID = 1001
+
+    fun subscribeToNewDrawingsTopic() {
+        FirebaseMessaging.getInstance()
+            .subscribeToTopic(NEW_DRAWINGS_TOPIC)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Timber.d("Subscribed to FCM topic: $NEW_DRAWINGS_TOPIC")
+                } else {
+                    Timber.w(task.exception, "Failed to subscribe to FCM topic")
+                }
+            }
+    }
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
