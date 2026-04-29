@@ -300,6 +300,32 @@ class AnalyticsManager(context: Context) {
     // Note: logBrushIndicatorToggled removed - not in current EditorEvent structure
 
     // =========================================================================
+    // BLANK CANVAS / FREE DRAWING MODE EVENTS (3 events)
+    // =========================================================================
+
+    fun logBlankCanvasOpened() {
+        logEvent("blank_canvas_opened") {
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logBlankCanvasSaved(strokeCount: Int, saveDurationMs: Long) {
+        logEvent("blank_canvas_saved") {
+            param(KEY_STROKE_COUNT, strokeCount)
+            param(KEY_SAVE_DURATION_MS, saveDurationMs)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logBlankCanvasClosed(sessionDurationMs: Long, strokesCount: Int) {
+        logEvent("blank_canvas_closed") {
+            param(KEY_SESSION_DURATION_MS, sessionDurationMs)
+            param(KEY_STROKE_COUNT, strokesCount)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    // =========================================================================
     // PAINTINGS GALLERY EVENTS (4 events)
     // =========================================================================
 

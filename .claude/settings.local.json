@@ -68,7 +68,11 @@
       "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon log v1.4.2..HEAD --pretty=format:\"%h - %s \\(%ar\\)\" --no-merges)",
       "Bash(git -C /Users/pabloa/AndroidStudioProjects/Crayon log:*)",
       "Bash(xargs cat:*)",
-      "Bash(git config:*)"
+      "Bash(git config:*)",
+      "Bash(JAVA_HOME=/Users/pabloa/Library/Java/JavaVirtualMachines/corretto-17.0.8/Contents/Home ./gradlew :app:compileDebugKotlin)",
+      "Read(//Users/pabloa/AndroidStudioProjects/Crayon/**)",
+      "Read(//Users/pabloa/Library/Android/**)",
+      "Bash(JAVA_HOME=/Users/pabloa/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home ./gradlew :app:compileDebugKotlin)"
     ],
     "deny": [],
     "ask": []

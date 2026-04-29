@@ -134,6 +134,11 @@
     <string name="home_welcome_subtitle">What would you like to create today?</string>
     <string name="home_section_categories">🌈 Categories</string>
 
+    <!-- Blank Canvas (Free Drawing Mode) -->
+    <string name="blank_canvas_label">Blank canvas</string>
+    <string name="blank_canvas_default_save_name">My creation</string>
+    <string name="category_blank">My creations</string>
+
     <!-- Error States -->
     <string name="error_oops">Oops!</string>
     <string name="error_home_load_failed">We couldn\'t load the screen</string>

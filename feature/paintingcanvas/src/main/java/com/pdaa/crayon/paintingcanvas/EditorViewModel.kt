@@ -22,6 +22,7 @@ import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.common.utils.ColorPalettes
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.data.UserPreferencesDataSource
+import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
@@ -83,11 +84,15 @@ class EditorViewModel(
     }
 
     init {
-        // Track canvas opened
-        analyticsManager.logCanvasScreenOpened(
-            drawingName = drawing.name,
-            drawingId = drawing.id
-        )
+        // Track canvas opened — distinguish blank canvas from template-based drawings
+        if (drawing.id == BlankDrawing.ID) {
+            analyticsManager.logBlankCanvasOpened()
+        } else {
+            analyticsManager.logCanvasScreenOpened(
+                drawingName = drawing.name,
+                drawingId = drawing.id
+            )
+        }
     }
 
     fun handleEvent(contentEvent: EditorEvent) {
@@ -441,8 +446,14 @@ class EditorViewModel(
                         val paintingId = result.relativePath.substringBeforeLast(".png")
                         val timestamp = System.currentTimeMillis()
 
-                        // Use localized drawing name for display
-                        val localizedDrawingName = if (Locale.getDefault().language == "en") {
+                        // Use localized drawing name for display.
+                        // Blank canvas uses a fallback string from resources since the
+                        // synthetic Drawing carries no name.
+                        val localizedDrawingName = if (drawing.id == BlankDrawing.ID) {
+                            applicationContext.getString(
+                                com.pdaa.crayon.ui.common.R.string.blank_canvas_default_save_name
+                            )
+                        } else if (Locale.getDefault().language == "en") {
                             drawing.nameEn
                         } else {
                             drawing.name
@@ -468,11 +479,18 @@ class EditorViewModel(
                         // Track successful save
                         val saveDuration = System.currentTimeMillis() - saveStartTime
                         val strokeCount = uiState.value.drawingObjects.size
-                        analyticsManager.logPaintingSaved(
-                            drawingName = drawing.name,
-                            saveDurationMs = saveDuration,
-                            strokeCount = strokeCount
-                        )
+                        if (drawing.id == BlankDrawing.ID) {
+                            analyticsManager.logBlankCanvasSaved(
+                                strokeCount = strokeCount,
+                                saveDurationMs = saveDuration
+                            )
+                        } else {
+                            analyticsManager.logPaintingSaved(
+                                drawingName = drawing.name,
+                                saveDurationMs = saveDuration,
+                                strokeCount = strokeCount
+                            )
+                        }
 
                         // Increment drawing save counter
                         val newSaveCount = userPreferencesDataSource.incrementDrawingSaveCount()
@@ -536,11 +554,18 @@ class EditorViewModel(
         // Track session end
         val sessionDuration = System.currentTimeMillis() - sessionStartTime
         val strokesCount = uiState.value.drawingObjects.size
-        analyticsManager.logCanvasScreenClosed(
-            drawingName = drawing.name,
-            sessionDurationMs = sessionDuration,
-            strokesCount = strokesCount
-        )
+        if (drawing.id == BlankDrawing.ID) {
+            analyticsManager.logBlankCanvasClosed(
+                sessionDurationMs = sessionDuration,
+                strokesCount = strokesCount
+            )
+        } else {
+            analyticsManager.logCanvasScreenClosed(
+                drawingName = drawing.name,
+                sessionDurationMs = sessionDuration,
+                strokesCount = strokesCount
+            )
+        }
     }
 
 

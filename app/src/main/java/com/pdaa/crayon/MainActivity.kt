@@ -25,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.data.UserPreferencesDataSource
+import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.asDrawing
 import com.pdaa.crayon.notifications.NotificationPermissionManager
@@ -106,6 +107,13 @@ class MainActivity : ComponentActivity() {
                         },
                         selectedDrawingId = selectedDrawingId,
                         dashboardViewModel = dashboardViewModel
+                    )
+                }
+
+                composable("canvas/blank") {
+                    CanvasScreen(
+                        drawing = BlankDrawing.create(),
+                        onNavigateBack = { navController.popBackStack() }
                     )
                 }
 
