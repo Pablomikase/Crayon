@@ -31,6 +31,8 @@ fun Dashboard(
     modifier: Modifier = Modifier,
     onNavigateToDrawingDesk: () -> Unit,
     onNavigateToPaintingDetail: (String) -> Unit = {},
+    onNavigateToBlankCanvas: () -> Unit = {},
+    onNavigateToAdventure: () -> Unit = {},
     selectedDrawingId: MutableState<String>,
     dashboardViewModel : DashboardViewModel
 ) {
@@ -90,7 +92,9 @@ fun Dashboard(
                             onNavigateToPaintingDetail = onNavigateToPaintingDetail,
                             onNavigateToDrawings = {
                                 selectedScreenName = DestinationNames.DRAWINGS
-                            }
+                            },
+                            onNavigateToBlankCanvas = onNavigateToBlankCanvas,
+                            onNavigateToAdventure = onNavigateToAdventure
                         )
                     }
 

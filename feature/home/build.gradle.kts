@@ -11,4 +11,7 @@ dependencies {
     implementation(project(":domain:drawing"))
     implementation(project(":domain:sync"))
     implementation(libs.androidx.compose.foundation)
+
+    // Lottie for hero mode picker animations
+    implementation(libs.lottie.compose)
 }

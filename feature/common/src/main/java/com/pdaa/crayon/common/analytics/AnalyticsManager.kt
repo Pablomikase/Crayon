@@ -300,6 +300,24 @@ class AnalyticsManager(context: Context) {
     // Note: logBrushIndicatorToggled removed - not in current EditorEvent structure
 
     // =========================================================================
+    // PLAY MODE HERO EVENTS (2 events)
+    // =========================================================================
+
+    fun logPlayModeSelected(modeId: String) {
+        logEvent("play_mode_selected") {
+            param("mode_id", modeId)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logPlayModeUnavailableTapped(modeId: String) {
+        logEvent("play_mode_unavailable_tapped") {
+            param("mode_id", modeId)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    // =========================================================================
     // BLANK CANVAS / FREE DRAWING MODE EVENTS (3 events)
     // =========================================================================
 

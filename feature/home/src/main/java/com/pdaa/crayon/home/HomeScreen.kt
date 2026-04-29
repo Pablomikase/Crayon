@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,13 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.common.theme.TextEffects
-import com.pdaa.crayon.common.theme.withGradient
+import com.pdaa.crayon.home.modes.PlayMode
+import com.pdaa.crayon.home.modes.PlayModeHero
 import com.pdaa.crayon.ui.common.R
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
@@ -54,6 +52,8 @@ fun HomeScreen(
     onNavigateToCanvas: (Int) -> Unit,
     onNavigateToPaintingDetail: (String) -> Unit,
     onNavigateToDrawings: () -> Unit = {},
+    onNavigateToBlankCanvas: () -> Unit = {},
+    onNavigateToAdventure: () -> Unit = {},
     viewModel: HomeViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsState()
@@ -150,7 +150,7 @@ fun HomeScreen(
                     ),
                     verticalArrangement = Arrangement.spacedBy(32.dp)  // Increased for more "air"
                 ) {
-                    // Welcome header
+                    // Play Mode Hero — primary discovery surface for non-readers
                     item {
                         AnimatedVisibility(
                             visible = showHeader,
@@ -162,32 +162,21 @@ fun HomeScreen(
                                 )
                             ) + fadeIn(animationSpec = tween(300))
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(start = 16.dp, top = 8.dp, bottom = 16.dp, end = 16.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.home_welcome_title),
-                                    style = MaterialTheme.typography.displayMedium.withGradient(
-                                        TextEffects.playfulGradient(
-                                            primary = MaterialTheme.colorScheme.primary,
-                                            secondary = MaterialTheme.colorScheme.tertiary
-                                        )
-                                    ),
-                                    modifier = Modifier.graphicsLayer {
-                                        // Slight rotation for playful effect
-                                        rotationZ = -2f
+                            PlayModeHero(
+                                onSelectMode = { mode ->
+                                    if (mode.isAvailable) {
+                                        viewModel.onPlayModeSelected(mode.id)
+                                        when (mode) {
+                                            PlayMode.BlankCanvas -> onNavigateToBlankCanvas()
+                                            PlayMode.Templates -> onNavigateToDrawings()
+                                            PlayMode.Adventure -> onNavigateToAdventure()
+                                        }
+                                    } else {
+                                        viewModel.onPlayModeUnavailableTapped(mode.id)
                                     }
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = stringResource(R.string.home_welcome_subtitle),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(end = 32.dp)
-                                )
-                            }
+                                },
+                                modifier = Modifier.padding(top = 8.dp, bottom = 8.dp)
+                            )
                         }
                     }
 

@@ -218,4 +218,12 @@ class HomeViewModel(
         // Track context-specific event
         analyticsManager.logSuggestedDrawingSelected(drawing.name, drawing.id)
     }
+
+    fun onPlayModeSelected(modeId: String) {
+        analyticsManager.logPlayModeSelected(modeId)
+    }
+
+    fun onPlayModeUnavailableTapped(modeId: String) {
+        analyticsManager.logPlayModeUnavailableTapped(modeId)
+    }
 }

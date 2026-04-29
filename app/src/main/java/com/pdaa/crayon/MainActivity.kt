@@ -105,6 +105,11 @@ class MainActivity : ComponentActivity() {
                         onNavigateToPaintingDetail = { paintingId ->
                             navController.navigate("painting/$paintingId")
                         },
+                        onNavigateToBlankCanvas = {
+                            navController.navigate("canvas/blank")
+                        },
+                        // Adventure mode placeholder — wired in a future phase
+                        onNavigateToAdventure = { },
                         selectedDrawingId = selectedDrawingId,
                         dashboardViewModel = dashboardViewModel
                     )

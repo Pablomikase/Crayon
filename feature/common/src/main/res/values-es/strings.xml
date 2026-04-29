@@ -132,6 +132,14 @@
     <string name="blank_canvas_default_save_name">Mi creación</string>
     <string name="category_blank">Mis creaciones</string>
 
+    <!-- Play Mode Hero (Home discovery) -->
+    <string name="play_mode_hero_title">¿Cómo quieres jugar hoy?</string>
+    <string name="play_mode_blank_label">Lienzo libre</string>
+    <string name="play_mode_templates_label">Dibujos</string>
+    <string name="play_mode_adventure_label">Aventura</string>
+    <string name="play_mode_coming_soon">✨ pronto</string>
+    <string name="play_mode_card_description">Abrir modo</string>
+
     <!-- Error States -->
     <string name="error_oops">¡Ups!</string>
     <string name="error_home_load_failed">No pudimos cargar la pantalla</string>
