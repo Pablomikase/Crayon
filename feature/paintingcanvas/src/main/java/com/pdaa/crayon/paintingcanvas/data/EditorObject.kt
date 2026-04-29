@@ -11,6 +11,17 @@ sealed class EditorObject {
         val brushConfiguration: BrushConfiguration
     ) : EditorObject()
 
+    /**
+     * A brush stroke that is rendered both as drawn and mirrored across the
+     * vertical axis at canvas-center. Stored as a single object so that undo
+     * removes both halves as one unit, avoiding the confusing "half-erase"
+     * that two separate BrushPath entries would produce.
+     */
+    data class MirroredBrushPath(
+        val path: Path,
+        val brushConfiguration: BrushConfiguration
+    ) : EditorObject()
+
 }
 
 data class BrushConfiguration(

@@ -211,7 +211,7 @@ fun MagnifierView(
             drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
             drawContext.transform.translate(-viewportLeft, -viewportTop)
 
-            // Render all drawing paths in canvas coordinate space
+            // Render all BrushPath strokes
             (drawingObjects + currentPath)
                 .filterIsInstance<EditorObject.BrushPath>()
                 .forEach { drawingObject ->
@@ -224,6 +224,39 @@ fun MagnifierView(
                             join = StrokeJoin.Round
                         )
                     )
+                }
+
+            // Render MirroredBrushPath strokes — original half then mirrored half.
+            // The mirror axis is the canvas-space centre, NOT the magnifier viewport.
+            drawingObjects
+                .filterIsInstance<EditorObject.MirroredBrushPath>()
+                .forEach { drawingObject ->
+                    val stroke = Stroke(
+                        width = drawingObject.brushConfiguration.thickness,
+                        cap = StrokeCap.Round,
+                        join = StrokeJoin.Round
+                    )
+
+                    // Original
+                    drawPath(
+                        path = drawingObject.path,
+                        color = drawingObject.brushConfiguration.color,
+                        style = stroke
+                    )
+
+                    // Mirrored across canvas centre
+                    drawContext.canvas.save()
+                    drawContext.transform.scale(
+                        scaleX = -1f,
+                        scaleY = 1f,
+                        pivot = Offset(canvasBounds.width / 2f, 0f)
+                    )
+                    drawPath(
+                        path = drawingObject.path,
+                        color = drawingObject.brushConfiguration.color,
+                        style = stroke
+                    )
+                    drawContext.canvas.restore()
                 }
 
             drawContext.canvas.restore()

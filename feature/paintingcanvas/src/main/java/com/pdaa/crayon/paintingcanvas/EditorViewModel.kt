@@ -182,10 +182,25 @@ class EditorViewModel(
 
                     MotionEvent.ACTION_UP -> {
                         uiState.value.currentDrawingPath?.let { path ->
+                            // Promote to MirroredBrushPath when mirror mode is active so that
+                            // undo removes both halves as a single unit. Mirror does not
+                            // apply to the eraser (erasing only the right half would feel
+                            // arbitrary).
+                            val finalized: EditorObject = if (
+                                uiState.value.isMirrorMode && !uiState.value.isEraserMode
+                            ) {
+                                EditorObject.MirroredBrushPath(
+                                    path = path.path,
+                                    brushConfiguration = path.brushConfiguration
+                                )
+                            } else {
+                                path
+                            }
+
                             uiState.value = uiState.value.copy(
                                 drawingObjects = uiState.value.drawingObjects.toMutableList()
                                     .apply {
-                                        add(path)
+                                        add(finalized)
                                     }.toList(),
                                 currentDrawingPath = null
                             )
@@ -257,6 +272,12 @@ class EditorViewModel(
                 analyticsManager.logEraserToggled(contentEvent.isEnabled)
 
                 uiState.value = uiState.value.copy(isEraserMode = contentEvent.isEnabled)
+            }
+
+            is EditorEvent.ToggleMirror -> {
+                analyticsManager.logMirrorToggled(contentEvent.isEnabled)
+
+                uiState.value = uiState.value.copy(isMirrorMode = contentEvent.isEnabled)
             }
         }
     }
@@ -359,6 +380,33 @@ class EditorViewModel(
                     canvas.save()
                     canvas.scale(scaleX, scaleY)
                     val androidPath = obj.path.asAndroidPath()
+                    canvas.drawPath(androidPath, paint)
+                    canvas.restore()
+                }
+
+                is EditorObject.MirroredBrushPath -> {
+                    val paint = Paint().apply {
+                        color = obj.brushConfiguration.color.toArgb()
+                        strokeWidth = obj.brushConfiguration.thickness * scaleX
+                        style = Paint.Style.STROKE
+                        strokeCap = Paint.Cap.ROUND
+                        strokeJoin = Paint.Join.ROUND
+                        isAntiAlias = true
+                    }
+
+                    val androidPath = obj.path.asAndroidPath()
+
+                    // Original half
+                    canvas.save()
+                    canvas.scale(scaleX, scaleY)
+                    canvas.drawPath(androidPath, paint)
+                    canvas.restore()
+
+                    // Mirrored half — pivot on the UI canvas centre, then scale to bitmap
+                    val pivotX = uiCanvasWidth / 2f
+                    canvas.save()
+                    canvas.scale(scaleX, scaleY)
+                    canvas.scale(-1f, 1f, pivotX, 0f)
                     canvas.drawPath(androidPath, paint)
                     canvas.restore()
                 }

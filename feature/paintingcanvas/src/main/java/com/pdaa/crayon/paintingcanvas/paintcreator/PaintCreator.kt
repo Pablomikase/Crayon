@@ -16,6 +16,7 @@ import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.CanvasConstants
 import java.io.File
 import com.pdaa.crayon.paintingcanvas.EditorViewModel
+import com.pdaa.crayon.paintingcanvas.MirrorAxisIndicator
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorState
 import org.koin.androidx.compose.koinViewModel
@@ -43,6 +44,8 @@ fun PaintCreator(
             drawingObjects = state.drawingObjects,
             currentPath = state.currentDrawingPath,
             pathVersion = state.pathVersion,
+            isMirrorMode = state.isMirrorMode,
+            isEraserMode = state.isEraserMode,
             handleEvent = handleEvent,
             onDrawingStart = onDrawingStart,
             onDrawingMove = onDrawingMove,
@@ -83,6 +86,10 @@ fun PaintCreator(
                 // Draw nothing - user paints on blank canvas
             }
         }
+
+        // Mirror axis indicator — sits on top of the template image so it
+        // remains visible regardless of whether a template is loaded.
+        MirrorAxisIndicator(visible = state.isMirrorMode)
     }
 }
 

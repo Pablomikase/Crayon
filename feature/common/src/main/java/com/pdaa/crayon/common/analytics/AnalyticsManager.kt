@@ -297,6 +297,13 @@ class AnalyticsManager(context: Context) {
         }
     }
 
+    fun logMirrorToggled(isEnabled: Boolean) {
+        logEvent("mirror_toggled") {
+            param("is_enabled", isEnabled)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
     // Note: logBrushIndicatorToggled removed - not in current EditorEvent structure
 
     // =========================================================================

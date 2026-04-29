@@ -10,6 +10,8 @@
     <string name="eraser_description_button">Toggle eraser</string>
     <string name="undo_description_button">Undo</string>
     <string name="redo_description_button">Redo</string>
+    <string name="mirror_label">Mirror mode</string>
+    <string name="mirror_description_button">Toggle mirror mode</string>
     <string name="save">Save</string>
     <string name="save_description_button">Save drawing</string>
     <string name="thickness_label">Stroke thickness</string>

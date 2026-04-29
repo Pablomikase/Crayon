@@ -12,5 +12,6 @@ data class EditorState(
     val pathVersion: Long = 0L,  // Used to trigger recomposition
     val colorPalettes: List<ColorPaletteCategory> = ColorPalettes.getAllCategories(),
     val redoStack: List<EditorObject> = listOf(),
-    val isEraserMode: Boolean = false
+    val isEraserMode: Boolean = false,
+    val isMirrorMode: Boolean = false
 )

@@ -11,6 +11,8 @@
     <string name="eraser_description_button">Activar/desactivar borrador</string>
     <string name="undo_description_button">Deshacer</string>
     <string name="redo_description_button">Rehacer</string>
+    <string name="mirror_label">Modo espejo</string>
+    <string name="mirror_description_button">Activar/desactivar modo espejo</string>
     <string name="save">Guardar</string>
     <string name="save_description_button">Guardar dibujo</string>
     <string name="thickness_label">Grosor del trazo</string>

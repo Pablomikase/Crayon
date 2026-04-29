@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.TopBarSaveButton
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -53,6 +54,7 @@ fun CanvasScreen(
     // Observe save-related states
     val isSaving by editorViewModel.isSaving.collectAsState()
     val showSuccessAnimation by editorViewModel.showSuccessAnimation.collectAsState()
+    val uiState by editorViewModel.uiState.collectAsState()
 
     // Observe notification permission dialog state
     val showNotificationDialog by editorViewModel.showNotificationPermissionDialog.collectAsState()
@@ -103,6 +105,14 @@ fun CanvasScreen(
                         }
                     },
                     actions = {
+                        MirrorToggleButton(
+                            isActive = uiState.isMirrorMode,
+                            onClick = {
+                                editorViewModel.handleEvent(
+                                    EditorEvent.ToggleMirror(!uiState.isMirrorMode)
+                                )
+                            }
+                        )
                         TopBarSaveButton(
                             onClick = {
                                 canvasBounds?.let { bounds ->

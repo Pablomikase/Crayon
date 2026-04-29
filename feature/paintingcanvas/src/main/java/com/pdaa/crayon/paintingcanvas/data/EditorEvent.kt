@@ -51,4 +51,8 @@ sealed class EditorEvent {
     class ToggleEraser(
         val isEnabled: Boolean
     ) : EditorEvent()
+
+    class ToggleMirror(
+        val isEnabled: Boolean
+    ) : EditorEvent()
 }
