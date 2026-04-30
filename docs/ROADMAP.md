@@ -1,288 +1,231 @@
-# Roadmap de Desarrollo - Crayon
+# Roadmap de Crayon
 
-> Documento de planificación para aumentar usuarios, engagement y monetización.
-> Incluye preparación para el programa [Level Up de Google Play Games](https://play.google.com/console/about/levelup/).
+> Plan de evolución de la app fiel a su filosofía: **un refugio creativo para niños no-lectores, sin texto, sin presión, sin comparación**.
 
 **Última actualización**: Abril 2026
 
 ---
 
-## Estado Actual de la App
+## Filosofía como Brújula
+
+Toda decisión en este roadmap se valida contra estos principios. Si una feature no los cumple, no entra — sin importar su atractivo comercial.
+
+1. **Audiencia no-lectora** — la comunicación es visual, animada y sonora. El texto, cuando es inevitable, es para padres.
+2. **Sin ranking ni comparación social** — ningún niño debe sentir que "va perdiendo".
+3. **Sin gamification tóxico** — nada de streaks que castigan al fallar, nada de FOMO, nada de notificaciones culpabilizadoras.
+4. **Process over result** — celebramos el cómo dibuja, no qué tan "bien" queda.
+5. **Refuerzo positivo emergente** — la recompensa aparece como un detalle vivo en el mundo del niño, no como un trofeo acumulable.
+6. **Mental health first** — la app es un espacio de calma. Promueve el flujo, no la ansiedad.
+7. **Parental control real, no teatro** — los límites de tiempo y la privacidad de los datos del niño son sagrados.
+
+> **Lo que explícitamente NO entra en este roadmap**: Play Games / Level Up, achievements externos, sign-in con cuentas, cloud sync, monetización con paywall, ads (incluso rewarded), streaks que castigan al fallar, sharing social que invite a comparar.
+
+---
+
+## Estado Actual
 
 ### Fortalezas
-- Arquitectura Clean Architecture multi-módulo bien implementada
-- Material 3 Expressive con feedback visual excelente
-- Localización en 2 idiomas (EN, ES)
-- Analytics comprensivo (34 eventos Firebase)
-- Sincronización de contenido remoto funcional (templates SVG)
+- Clean Architecture multi-módulo
+- Material 3 Expressive con feedback visual rico
+- Localización (EN, ES)
+- Pipeline de SVG remoto funcional
 - Sistema de notificaciones implementado
 - Sistema de preferencias de usuario implementado
+- Lottie integrado (assets: astronauta, fantasma, etc.)
 
-### Debilidades / Oportunidades
-- Sin monetización
-- Engagement básico (sin gamificación local, sin daily loop)
-- Sin características de retención (streaks, achievements, mascota)
-- Sin parental controls (críticos para audiencia infantil)
-- Canvas dependiente de plantillas (sin modo libre)
-- Toolbar limitado (lápiz + borrador, sin bucket fill, sin pinceles variados)
-
----
-
-## Bugs Críticos (Resolver Primero)
-
-| Problema | Impacto | Ubicación |
-|----------|---------|-----------|
-| Memory leak en screenshot | Crashes, OOM, malas reviews | `EditorViewModel.kt` |
-| `fallbackToDestructiveMigration()` | Pérdida de pinturas al actualizar | `AppDatabase.kt` |
-| Sin auto-save del canvas | Se pierde el trabajo si la app muere | `EditorViewModel.kt` |
-
-**IMPORTANTE**: Estos bugs destruirán la retención si no se arreglan antes de implementar nuevas features.
+### Brechas vs. la Filosofía
+- Canvas dependiente de plantillas — el niño no puede crear desde cero
+- Toolbar limitado — sin bucket fill, sin pinceles, sin sellos
+- Sin parental controls — los padres no tienen agencia
+- Sin daily loop — no hay razón para abrir la app cada día
+- Sin recuperación si la app muere a mitad de un dibujo (riesgo emocional alto en niños)
+- Mascota Lottie infrautilizada — no hay identidad de marca con personaje
 
 ---
 
-## Análisis de Funcionalidades Propuestas
+## Pre-requisito: Estabilidad
 
-Priorización por ratio **valor / esfuerzo** (similar a WSJF). Valor pondera retención, engagement, satisfacción de la audiencia infantil y mental health. Esfuerzo pondera complejidad técnica e infraestructura existente.
+No se construye sobre cimientos rotos. Estos bugs amplifican el daño con cada feature nueva.
 
-### Matriz Maestra
+- [ ] Fix memory leak en screenshot (`EditorViewModel.kt`)
+- [ ] Migraciones explícitas de Room DB (eliminar `fallbackToDestructiveMigration`)
+- [ ] Auto-save del canvas — perder un dibujo en progreso no es "molestia técnica", es romperle el corazón a un niño
+- [ ] Test coverage > 60% en módulos de canvas y persistencia
+
+---
+
+## Análisis de Funcionalidades
+
+Priorización por **valor / esfuerzo**, valorando especialmente:
+- Reutilización de infraestructura existente (SVG remoto, notificaciones, Lottie)
+- Alineación con la filosofía
+- Impacto en mental health de la audiencia
+
+### Las 18 Funcionalidades Propuestas
 
 | # | Funcionalidad | Valor | Esfuerzo | Ratio | Fase |
 |---|---------------|-------|----------|-------|------|
 | 11 | Más categorías de plantillas | 8 | 1 | **8.0** | 1 |
 | 10 | Colores recientes | 5 | 1 | **5.0** | 1 |
 | 1  | Modo Lienzo Libre | 9 | 2 | **4.5** | 1 |
-| 17 | Modo Sin Distracciones | 4 | 1 | **4.0** | 1 |
+| 17 | Modo Sin Distracciones | 6 | 1 | **6.0** | 1 |
 | 9  | Sonidos de feedback | 7 | 2 | **3.5** | 1 |
 | 7  | Fondos / Escenas | 8 | 3 | **2.7** | 2 |
 | 13 | Favoritos en galería | 5 | 2 | **2.5** | 1 |
-| 14 | Mascota reactiva | 7 | 3 | **2.3** | 1 |
+| 14 | Mascota reactiva | 8 | 3 | **2.7** | 1 |
 | 6  | Reto visual diario | 8 | 4 | **2.0** | 2 |
 | 3  | Sellos / Stickers | 8 | 4 | **2.0** | 2 |
 | 2  | Bucket Fill | 9 | 5 | **1.8** | 2 |
 | 15 | Marco decorativo al guardar | 5 | 3 | **1.7** | 2 |
 | 12 | Insignias visuales (local) | 6 | 4 | **1.5** | 2 |
-| 5  | Parent Zone (PIN) | 9 | 6 | **1.5** | 3 |
+| 5  | Parent Zone (PIN visual) | 9 | 6 | **1.5** | 3 |
 | 18 | Temas estacionales UI | 5 | 4 | **1.25** | 4 |
 | 16 | Widget de Android | 6 | 5 | **1.2** | 4 |
 | 4  | Estilos de pincel | 7 | 7 | **1.0** | 4 |
 | 8  | Modo guiado | 7 | 9 | **0.78** | 4 |
 
-### Funcionalidades Adicionales Sugeridas
+### Sugerencias Adicionales Alineadas con la Filosofía
 
-| # | Funcionalidad | Valor | Esfuerzo | Ratio | Justificación |
-|---|---------------|-------|----------|-------|---------------|
-| A | Auto-save / recuperación de dibujo | 8 | 2 | **4.0** | Bug crítico de UX disfrazado. Si la app muere, se pierde el trabajo. |
-| B | Onboarding Lottie sin texto | 7 | 2 | **3.5** | Crítico para audiencia no-lectora. Lottie ya está integrado. |
-| C | Print intent | 6 | 2 | **3.0** | Los padres adoran imprimir lo que crean los niños. Intent estándar. |
-| D | Color mixing (arrastrar colores) | 7 | 4 | **1.75** | Educativo + creativo. Diferenciador único. |
-| E | Simetría / espejo | 7 | 4 | **1.75** | Wow factor con poco esfuerzo. Trazos espejados en eje. |
-| F | Time-lapse del dibujo | 8 | 6 | **1.3** | Replay animado del proceso. Súper compartible. |
-| G | Multi-perfil familiar | 6 | 6 | **1.0** | Una tablet, varios niños. Diferenciador familiar. |
-| H | Shape stamps (círculo, estrella) | 6 | 3 | **2.0** | Para los más pequeños que aún no dibujan formas. |
+| # | Funcionalidad | Valor | Esfuerzo | Por qué encaja |
+|---|---------------|-------|----------|----------------|
+| A | **Auto-save / recuperación** | 9 | 2 | Perder un dibujo es trauma, no fricción técnica |
+| B | **Onboarding Lottie sin texto** | 7 | 2 | Audiencia no-lectora; misión crítica |
+| C | **Print intent** | 6 | 2 | Reconecta lo digital con lo físico — los padres aman colgar dibujos |
+| D | **Color mixing** (arrastrar colores) | 7 | 4 | Descubrimiento educativo, no instrucción |
+| E | **Simetría / espejo** | 7 | 4 | Wow factor con esfuerzo medio; resultados que sorprenden al niño |
+| F | **Time-lapse del dibujo** | 8 | 6 | Celebra el proceso, no el resultado |
+| G | **Shape stamps** (círculo, estrella) | 6 | 3 | Accesibilidad para los más pequeños que aún no dibujan formas |
+| H | **Sonidos ambientales de fondo** | 7 | 2 | Lluvia, océano, bosque. Flow state. Mental health directo. |
+| I | **Modo "antes de dormir"** | 7 | 3 | Paleta cálida, mascota bostezando, fondo oscuro suave. Calma activa. |
+| J | **Pantalla de respiración** | 6 | 2 | Animación corta inflar/desinflar antes del canvas. Pausa consciente. |
+| K | **Recompensas vivas emergentes** | 8 | 5 | Mariposas Lottie aparecen sobre el dibujo si usa muchos colores. Recompensa **no acumulable**, no comparable. |
+| L | **Modo Cuento Visual** | 7 | 6 | Varias páginas como libro animado. Narrativa sin texto. |
+| M | **Cápsula del tiempo visual** | 6 | 3 | "Mira lo que dibujaste hace 3 meses" — reflexión sin presión, sin streaks. |
+| N | **Modo Co-creación multi-touch** | 7 | 7 | Dos niños dibujan juntos en la misma tablet. Cooperativo, no competitivo. |
+| O | **Diario visual del ánimo** | 7 | 5 | El niño elige una carita antes de dibujar. El padre ve tendencias en Parent Zone. Insight emocional consentido. |
 
 ---
 
 ## Roadmap por Fases
 
-### FASE 0 — Estabilidad (2-3 semanas)
-
-Pre-requisito de cualquier feature nueva. Sin esto, las nuevas funcionalidades amplifican los bugs.
-
-- [ ] Fix memory leak en screenshot (`EditorViewModel.kt`)
-- [ ] Implementar migraciones explícitas de Room DB (eliminar `fallbackToDestructiveMigration`)
-- [ ] **Auto-save del canvas (#A)** — guardar estado parcial cada N trazos
-- [ ] Aumentar test coverage (objetivo: 60%+)
-- [ ] Revisar y optimizar rendimiento del canvas (especialmente con muchos paths)
-
----
-
 ### FASE 1 — Quick Wins (3-4 semanas)
 
-Features de alto ratio que reutilizan infraestructura existente. Bajo riesgo, impacto inmediato.
+Features de alto ratio que reutilizan infraestructura. Bajo riesgo, beneficio inmediato.
 
-- [ ] **#11 Más categorías de plantillas** — solo content delivery (vehículos, dinosaurios, comida, espacio, cuentos). Cero código cliente.
-- [ ] **#10 Colores recientes** — fila de los últimos 8 colores usados sobre el selector actual.
-- [ ] **#1 Modo Lienzo Libre** — añadir entry point desde dashboard que abre canvas sin SVG inicial.
-- [ ] **#9 Sonidos de feedback** — trazo, selección de color, guardado. Asset audio + integración con `EditorEvent`.
-- [ ] **#17 Modo Sin Distracciones** — activar DnD durante el canvas (`NotificationManager.setInterruptionFilter`).
-- [ ] **#13 Favoritos en galería** — campo `isFavorite` en Room + UI de corazón.
-- [ ] **#14 Mascota reactiva** — usar `astronauta.json` / `fantasma.json` en triggers (primer launch, save, inactividad).
-- [ ] **#B Onboarding Lottie sin texto** — primer launch animado para niños no lectores.
+- [ ] **#11** Más categorías de plantillas (vehículos, dinosaurios, comida, espacio, cuentos) — solo content delivery
+- [ ] **#10** Colores recientes (últimos 8 colores)
+- [ ] **#1** Modo Lienzo Libre — entry point al canvas sin SVG inicial
+- [ ] **#17** Modo Sin Distracciones — DnD activo durante el canvas
+- [ ] **#9** Sonidos de feedback (trazo, color pop, save chime)
+- [ ] **#13** Favoritos en galería (corazón animado)
+- [ ] **#14** Mascota reactiva — usa los Lottie existentes en triggers clave
+- [ ] **#A** Auto-save (movido desde estabilidad si no se hizo allí)
+- [ ] **#B** Onboarding Lottie sin texto
 
-**Métricas a observar tras la fase**: tiempo de sesión promedio, retención D1, número de dibujos guardados por usuario.
-
----
-
-### FASE 2 — Engagement Core (6-8 semanas)
-
-Las features que **mueven la aguja** en retención y engagement. Reutilizan la infraestructura de SVG remoto y notificaciones.
-
-- [ ] **#2 Bucket Fill** — flood fill sobre bitmap del canvas. Tolerancia de color para SVG con anti-aliasing.
-- [ ] **#3 Sellos / Stickers** — biblioteca remota (animales, comida, vehículos, espacio, dinosaurios). Reutiliza pipeline SVG.
-- [ ] **#7 Fondos / Escenas** — selector pre-canvas (cielo nocturno, océano, selva, espacio). Mismo pipeline SVG.
-- [ ] **#6 Reto visual diario** — notificación + animación Lottie + plantilla del día. Sin texto, sin ranking.
-- [ ] **#12 Insignias visuales (local)** — primer dibujo, todos los colores, X dibujos guardados. Sin comparación social, refuerzo positivo puro.
-- [ ] **#15 Marco decorativo al guardar** — selector de marco antes del save (estrellas, flores, arcoíris).
-- [ ] **#H Shape stamps** — círculo, cuadrado, estrella, corazón. Para los más pequeños.
-
-**Métricas a observar**: DAU/MAU, retención D7 y D30, número de notificaciones de reto aceptadas, distribución de uso de herramientas.
+**Foco filosófico de la fase**: ampliar la libertad creativa (lienzo libre), respetar los gustos del niño (favoritos, colores recientes), y dar identidad de marca con la mascota.
 
 ---
 
-### FASE 3 — Parent Zone & Monetización (5-7 semanas)
+### FASE 2 — El Corazón Creativo (6-8 semanas)
 
-La fase estratégica. **Parent Zone es el multiplicador de recomendaciones**: los padres son quienes instalan y recomiendan apps infantiles. Sin Parent Zone, el techo de adopción es bajo.
+Las features que el niño percibe como "magia". Reutilizan SVG remoto y notificaciones.
 
-- [ ] **#5 Parent Zone (PIN gate)**
-  - [ ] Acceso protegido por PIN visual (no texto)
+- [ ] **#2** Bucket Fill (flood fill con tolerancia de color para SVG anti-aliased)
+- [ ] **#3** Sellos / Stickers (biblioteca remota: animales, comida, vehículos, dinosaurios, espacio)
+- [ ] **#7** Fondos / Escenas (selector pre-canvas: cielo nocturno, océano, selva)
+- [ ] **#6** Reto Visual Diario — notificación + Lottie + plantilla del día. **Sin penalización por no aceptar**.
+- [ ] **#15** Marco decorativo al guardar
+- [ ] **#12** Insignias visuales locales — primer dibujo, todos los colores, X dibujos guardados. **Solas en el dispositivo, sin comparación**.
+- [ ] **#G** Shape stamps
+- [ ] **#H** Sonidos ambientales de fondo
+
+**Foco filosófico**: el niño tiene más herramientas para expresarse, recibe invitaciones (no obligaciones), y se le celebra de forma local sin compararlo con nadie.
+
+---
+
+### FASE 3 — Parent Zone & Bienestar (5-6 semanas)
+
+La fase del adulto en la sombra. Los padres son los guardianes; merecen agencia real.
+
+- [ ] **#5 Parent Zone** (gate por PIN **visual**, no texto)
   - [ ] Exportar dibujo a galería del dispositivo
   - [ ] Compartir creación (Share sheet nativo)
-  - [ ] **#C Print intent**
+  - [ ] **#C** Print intent
   - [ ] Estadísticas de tiempo de uso
-  - [ ] Configurar límite de tiempo de pantalla
+  - [ ] Configurar límite de tiempo de pantalla (con respeto real, no avisos ignorables)
   - [ ] Activar/desactivar notificaciones por categoría
-- [ ] **Google Play Billing** integración base
-- [ ] **Paywall freemium no intrusivo**:
-  - GRATIS: 5 paletas, plantillas básicas, lienzo libre, save local
-  - PREMIUM ($2.99/mes o $19.99/año): paletas ilimitadas, sellos, cloud sync, sin watermark, insignias exclusivas
-- [ ] **Cloud sync** (requisito Level Up)
-- [ ] Restore purchases
-- [ ] Analytics de conversión
+  - [ ] Acceso al **#O** Diario visual del ánimo del niño (con consentimiento explícito en setup)
+- [ ] **#I** Modo "antes de dormir" (activación manual + opcional automática por hora)
+- [ ] **#J** Pantalla de respiración (opcional, una vez al día como apertura calmada)
 
-**Métricas a observar**: tasa de activación de Parent Zone, conversión free→premium, ARPU, churn.
+**Foco filosófico**: el padre tiene control sin invadir; el niño tiene rituales que lo calman. Mental health es producto, no lema.
 
 ---
 
-### FASE 4 — Diferenciación y Riqueza Creativa (8-10 semanas)
+### FASE 4 — Riqueza Creativa Profunda (8-12 semanas)
 
-Features que distinguen a Crayon de competidores. Inversión más alta, payoff a largo plazo.
+Inversión más alta, payoff a largo plazo. Diferenciadores reales frente a apps similares.
 
-- [ ] **#4 Estilos de pincel** — crayón texturizado, marcador, acuarela, spray. Requiere cambios en rendering pipeline.
-- [ ] **#D Color mixing** — arrastrar un color sobre otro los mezcla. Diferenciador educativo único.
-- [ ] **#E Simetría / espejo** — espejo del trazo en eje configurable.
-- [ ] **#F Time-lapse del dibujo** — almacenar stroke history como animación replay. Compartible.
-- [ ] **#16 Widget de Android** — Glance API + último dibujo en home screen.
-- [ ] **#18 Temas estacionales** — el home cambia con la época del año.
-- [ ] **#8 Modo guiado** — instrucciones paso a paso animadas. Content-heavy: cada tutorial necesita assets dedicados.
-- [ ] **#G Multi-perfil familiar** — varios niños en una sola tablet.
+- [ ] **#4** Estilos de pincel (crayón texturizado, marcador, acuarela, spray)
+- [ ] **#D** Color mixing (arrastrar un color sobre otro)
+- [ ] **#E** Simetría / espejo
+- [ ] **#F** Time-lapse del dibujo
+- [ ] **#K** Recompensas vivas emergentes (mariposas, peces, estrellas que aparecen sobre el dibujo según comportamiento — **nunca acumulables, nunca comparables**)
+- [ ] **#16** Widget de Android (último dibujo en home screen — orgullo del niño visible para los padres)
+- [ ] **#18** Temas estacionales UI
+- [ ] **#L** Modo Cuento Visual
+- [ ] **#M** Cápsula del tiempo visual
+- [ ] **#N** Modo Co-creación multi-touch
+- [ ] **#8** Modo Guiado (paso a paso animado, **process over result**)
 
----
-
-### FASE 5 — Level Up Integration (6-8 semanas)
-
-Migrar el sistema de logros local al de Play Games Services para calificar al programa Level Up.
-
-- [ ] Integrar Play Games Services SDK
-- [ ] Migrar insignias locales a Achievements API
-- [ ] Implementar Cloud Save con Play Games (encima de cloud sync de Fase 3)
-- [ ] Sign-in con cuenta de Google Play Games
-- [ ] Sidekick overlay integration
-- [ ] Seamless restore (deadline noviembre 2026)
-
-#### Requisitos del Programa Level Up
-
-| Requisito | Deadline | Cubierto en |
-|-----------|----------|-------------|
-| Play Games sign-in | Julio 2026 | Fase 5 |
-| Cloud Save | Julio 2026 | Fase 3 + 5 |
-| Achievements API | Julio 2026 | Fase 5 (migración de Fase 2) |
-| Sidekick overlay | Julio 2026 | Fase 5 |
-| Seamless restore | Noviembre 2026 | Fase 5 |
-
-#### Beneficios de Level Up
-- Acceso a la pestaña "You" en Play Store
-- Mayor probabilidad de featured placement
-- Reportes avanzados de rendimiento
-- Visibilidad editorial mejorada
-
-> **Nota**: Level Up está diseñado para juegos. Crayon puede posicionarse como **"creative game"** combinando insignias + retos diarios + mascota reactiva.
+**Foco filosófico**: profundidad creativa sin perder la calma. Cada herramienta abre un nuevo mundo, ninguna empuja a competir.
 
 ---
 
-## Modelo de Monetización (Ampliado)
+## Métricas de Éxito (alineadas con la filosofía)
 
-### Modelos Evaluados
+No medimos "más es mejor". Medimos "saludable es mejor".
 
-| Modelo | Pros | Contras | Recomendación |
-|--------|------|---------|---------------|
-| **Freemium** | No intrusivo, kid-friendly | Menor conversión | **Recomendado** |
-| **Subscripción familiar** | Ingresos recurrentes | Complejo | Considerar fase 6 |
-| **Ads (rewarded)** | Fácil implementar | Hostil para audiencia infantil | **Evitar** |
-| **One-time purchase** | Simple | Limita ingresos | Como fallback |
+### Engagement Saludable
+- Sesión promedio entre **8 y 30 min** (rango sano para audiencia infantil)
+- % sesiones que activan **Modo Sin Distracciones** > 30%
+- % sesiones que terminan con dibujo guardado > 50% (señal de cierre satisfactorio)
 
-### Plan de Contenido Premium
+### Audiencia y Recomendación
+- Activación de **Parent Zone** > 40% (señal de adultos involucrados)
+- Reviews positivas que mencionan "sin presión", "tranquilo", "creativo" > 30%
+- Rating en Play Store > 4.5
 
-```
-GRATIS:
-- Lienzo libre y plantillas básicas
-- 5 paletas de colores
-- Sellos básicos (cada categoría: 5 sellos)
-- Fondos básicos (3)
-- Sonidos de feedback
-- Insignias core (7)
-- Save local + 1GB cloud sync
+### Mental Health
+- % sesiones largas (>45 min) con activación de **Pantalla de respiración** o **Modo antes de dormir** > 20%
+- Sin streaks visibles al niño que generen ansiedad
+- Tasa de aceptación de Reto Diario sin penalización por ignorarlo
 
-PREMIUM ($2.99/mes o $19.99/año):
-- Paletas ilimitadas
-- Stickers premium (todas las colecciones, incluyendo estacionales)
-- Fondos premium (todos)
-- Estilos de pincel avanzados (acuarela, spray)
-- Modo guiado completo
-- Marco decorativo premium
-- Cloud sync ilimitado
-- Time-lapse en HD
-- Sin watermark al compartir
-- Insignias exclusivas
-- Acceso anticipado a temas estacionales
-```
+### Lo que NO medimos
+- DAU/MAU como métrica de éxito (queremos uso intencional, no compulsivo)
+- ARPU / conversión (no hay paywall)
+- Streaks ni días consecutivos
+- Comparación entre usuarios
 
 ---
 
-## Métricas de Éxito
+## Principios Operacionales
 
-### Engagement
-- DAU/MAU ratio > 20%
-- Sesión promedio > 5 minutos
-- Retención D7 > 30%
-- Retención D30 > 15%
-
-### Monetización
-- Conversión free→premium > 3%
-- ARPU > $0.50
-- Churn mensual < 10%
-
-### Adquisición
-- Organic installs growth > 10% mensual
-- Rating > 4.5 estrellas
-- Reviews positivas > 80%
-
-### Mental Health (audiencia infantil)
-- Sesiones < 60min (límite saludable de uso)
-- Activación de Modo Sin Distracciones > 30% de las sesiones largas
-- Tasa de aceptación de Reto Diario sin presión > 25%
-
----
-
-## Principios de Diseño Transversales
-
-Estos principios deben respetarse en TODA feature implementada:
-
-1. **Sin texto innecesario** — la audiencia puede no leer. Iconos, animaciones, sonidos.
-2. **Sin ranking ni comparación social** — refuerzo positivo, nunca presión.
-3. **Sin gamification tóxico** — no streaks que castigan al fallar, no FOMO.
-4. **Parental control real, no teatro** — el PIN debe funcionar, los límites de tiempo deben respetarse.
-5. **Visual feedback siempre** — cada acción del niño debe tener una respuesta animada/sonora inmediata.
-6. **Mental health first** — la app es un refugio creativo, no un canal de ingresos a costa del bienestar del niño.
+1. **Cada feature pasa por el filtro filosófico** antes de entrar al backlog. Si no se alinea, se descarta — aunque sea técnicamente trivial.
+2. **El texto es el último recurso**. Antes hay icono, animación, sonido.
+3. **Las notificaciones invitan, nunca presionan**. Sin "¡Te perdiste el dibujo de hoy!".
+4. **Los logros viven en el dispositivo del niño**. No hay servidor, no hay cuenta, no hay sincronización con identidad.
+5. **Los datos del niño son privados**. Lo que ve el padre en Parent Zone es agregado y respetuoso.
+6. **El refuerzo positivo es emergente**, no acumulable. Mariposas que aparecen y se van, no medallas que se cuentan.
 
 ---
 
 ## Recursos Útiles
 
-- [Play Games Services Documentation](https://developers.google.com/games/services)
-- [Google Play Billing](https://developer.android.com/google/play/billing)
-- [Level Up Program](https://play.google.com/console/about/levelup/)
-- [Designing for Children](https://developer.android.com/docs/quality-guidelines/build-for-billions/device-capacity)
+- [Designing for Children (Android)](https://developer.android.com/docs/quality-guidelines/build-for-billions/device-capacity)
+- [Material 3 Expressive](https://m3.material.io/)
 - [Glance API (Widgets)](https://developer.android.com/jetpack/androidx/releases/glance)
+- [Lottie for Android](https://airbnb.io/lottie/)
 
 ---
 
@@ -290,5 +233,5 @@ Estos principios deben respetarse en TODA feature implementada:
 
 | Fecha | Cambio |
 |-------|--------|
-| Enero 2026 | Documento inicial creado |
-| Abril 2026 | Integración de 18 funcionalidades propuestas + 8 sugerencias adicionales. Reorganización en 6 fases (0-5) con priorización por ratio valor/esfuerzo. Añadida sección de principios de diseño transversales. |
+| Enero 2026 | Documento inicial |
+| Abril 2026 | Reescritura completa: alineamiento estricto con la filosofía de Crayon. Eliminadas secciones de Level Up, monetización y métricas comerciales. Integradas las 18 funcionalidades propuestas + 15 sugerencias adicionales (A-O) seleccionadas por encaje filosófico. |

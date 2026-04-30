@@ -72,7 +72,9 @@
       "Bash(JAVA_HOME=/Users/pabloa/Library/Java/JavaVirtualMachines/corretto-17.0.8/Contents/Home ./gradlew :app:compileDebugKotlin)",
       "Read(//Users/pabloa/AndroidStudioProjects/Crayon/**)",
       "Read(//Users/pabloa/Library/Android/**)",
-      "Bash(JAVA_HOME=/Users/pabloa/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home ./gradlew :app:compileDebugKotlin)"
+      "Bash(JAVA_HOME=/Users/pabloa/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home ./gradlew :app:compileDebugKotlin)",
+      "Bash(git mv *)",
+      "Bash(git rm *)"
     ],
     "deny": [],
     "ask": []

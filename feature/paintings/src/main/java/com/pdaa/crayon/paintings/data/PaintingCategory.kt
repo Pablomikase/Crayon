@@ -12,6 +12,7 @@ import com.pdaa.crayon.entity.PaintingUI
  * @property drawingThumbnailUrl Remote URL for drawing thumbnail (null for local)
  * @property drawingThumbnailPath Local file path for downloaded thumbnail (null if not downloaded)
  * @property isLocalDrawing Whether this is a local or remote drawing
+ * @property isBlankCanvas True for the special "Blank canvas" category (drawingName empty)
  */
 data class PaintingCategory(
     val name: String,
@@ -20,5 +21,6 @@ data class PaintingCategory(
     val drawingSourceId: Int? = null,
     val drawingThumbnailUrl: String? = null,
     val drawingThumbnailPath: String? = null,
-    val isLocalDrawing: Boolean = true
+    val isLocalDrawing: Boolean = true,
+    val isBlankCanvas: Boolean = false
 )

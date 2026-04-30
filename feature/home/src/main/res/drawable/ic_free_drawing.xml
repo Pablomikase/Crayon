@@ -1,0 +1,54 @@
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+  <path
+      android:pathData="M18,72Q28,55 38,62Q48,70 55,50Q62,30 72,38Q80,46 82,30"
+      android:strokeLineJoin="round"
+      android:strokeWidth="7"
+      android:fillColor="#00000000"
+      android:strokeColor="#FF6B6B"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M62.94,63.85L69.07,58.7A3,3 100.66,0 1,73.29 59.07L88.72,77.46A3,3 112.96,0 1,88.35 81.69L82.22,86.83A3,3 94.34,0 1,77.99 86.46L62.57,68.07A3,3 95.48,0 1,62.94 63.85z"
+      android:fillColor="#FFD93D"/>
+  <path
+      android:pathData="M60.64,65.77l10.72,-9l-13.08,-4.69z"
+      android:fillColor="#FF9F1C"/>
+  <path
+      android:pathData="M69.64,76.5l10.72,-9l3.86,4.6l-10.72,9z"
+      android:fillColor="#F4A261"/>
+  <path
+      android:pathData="M62.17,64.49l1.53,-1.29l12.86,15.32l-1.53,1.29z"
+      android:strokeAlpha="0.6"
+      android:fillColor="#FFE27A"
+      android:fillAlpha="0.6"/>
+  <path
+      android:pathData="M22,30m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"
+      android:fillColor="#FFD93D"/>
+  <path
+      android:pathData="M35,20m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0"
+      android:fillColor="#FF6B6B"/>
+  <path
+      android:pathData="M15,45m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0"
+      android:fillColor="#6BCB77"/>
+  <path
+      android:pathData="M42,18L44,14L46,18L50,20L46,22L44,26L42,22L38,20Z"
+      android:fillColor="#FFD93D"/>
+</vector>

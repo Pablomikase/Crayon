@@ -1,0 +1,67 @@
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+  <path
+      android:pathData="M15,25Q15,20 20,20L48,20L48,78Q35,73 20,78Q15,78 15,73Z"
+      android:strokeWidth="2.5"
+      android:fillColor="#FFF9E6"
+      android:strokeColor="#E8A000"/>
+  <path
+      android:pathData="M85,25Q85,20 80,20L52,20L52,78Q65,73 80,78Q85,78 85,73Z"
+      android:strokeWidth="2.5"
+      android:fillColor="#FFF9E6"
+      android:strokeColor="#E8A000"/>
+  <path
+      android:pathData="M49,18L51,18A2,2 0,0 1,53 20L53,78A2,2 0,0 1,51 80L49,80A2,2 0,0 1,47 78L47,20A2,2 0,0 1,49 18z"
+      android:fillColor="#FFD93D"/>
+  <path
+      android:pathData="M31,38m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0"
+      android:strokeAlpha="0.8"
+      android:fillColor="#FF6B6B"
+      android:fillAlpha="0.8"/>
+  <path
+      android:pathData="M23.5,50L38.5,50A1.5,1.5 0,0 1,40 51.5L40,51.5A1.5,1.5 0,0 1,38.5 53L23.5,53A1.5,1.5 0,0 1,22 51.5L22,51.5A1.5,1.5 0,0 1,23.5 50z"
+      android:strokeAlpha="0.5"
+      android:fillColor="#FF6B6B"
+      android:fillAlpha="0.5"/>
+  <path
+      android:pathData="M25.5,56L36.5,56A1.5,1.5 0,0 1,38 57.5L38,57.5A1.5,1.5 0,0 1,36.5 59L25.5,59A1.5,1.5 0,0 1,24 57.5L24,57.5A1.5,1.5 0,0 1,25.5 56z"
+      android:strokeAlpha="0.4"
+      android:fillColor="#FF6B6B"
+      android:fillAlpha="0.4"/>
+  <path
+      android:pathData="M60,35L65,45L70,35Z"
+      android:strokeAlpha="0.8"
+      android:fillColor="#4ECDC4"
+      android:fillAlpha="0.8"/>
+  <path
+      android:pathData="M59.5,50L74.5,50A1.5,1.5 0,0 1,76 51.5L76,51.5A1.5,1.5 0,0 1,74.5 53L59.5,53A1.5,1.5 0,0 1,58 51.5L58,51.5A1.5,1.5 0,0 1,59.5 50z"
+      android:strokeAlpha="0.5"
+      android:fillColor="#4ECDC4"
+      android:fillAlpha="0.5"/>
+  <path
+      android:pathData="M61.5,56L72.5,56A1.5,1.5 0,0 1,74 57.5L74,57.5A1.5,1.5 0,0 1,72.5 59L61.5,59A1.5,1.5 0,0 1,60 57.5L60,57.5A1.5,1.5 0,0 1,61.5 56z"
+      android:strokeAlpha="0.4"
+      android:fillColor="#4ECDC4"
+      android:fillAlpha="0.4"/>
+  <path
+      android:pathData="M50,10L51.5,7L53,10L56,10L53.5,12L54.5,15L52,13L49.5,15L50.5,12L48,10Z"
+      android:fillColor="#FFD93D"/>
+</vector>

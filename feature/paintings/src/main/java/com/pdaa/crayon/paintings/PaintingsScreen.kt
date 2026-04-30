@@ -88,7 +88,8 @@ fun PaintingsScreen(
                                 drawingSourceId = category.drawingSourceId,
                                 drawingThumbnailUrl = category.drawingThumbnailUrl,
                                 drawingThumbnailPath = category.drawingThumbnailPath,
-                                isLocalDrawing = category.isLocalDrawing
+                                isLocalDrawing = category.isLocalDrawing,
+                                isBlankCanvas = category.isBlankCanvas
                             )
                         }
 

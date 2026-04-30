@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.paintings.data.PaintingCategory
 import com.pdaa.crayon.common.analytics.AnalyticsManager
@@ -42,24 +43,46 @@ class PaintingsViewModel(
                     _paintingList.value =
                         PaintingsListState(error = it.localizedMessage ?: "undefined error")
                 }.collect { (paintingsInDB, allDrawings) ->
-                    val categories = mutableListOf<PaintingCategory>()
-                    allDrawings.forEachIndexed { index, drawing ->
-                        val drawingPaintings = paintingsInDB.filter { it.drawingName == drawing.name }
+                    val blankPaintings = paintingsInDB.filter { it.drawingName.isEmpty() }
+                    val templateCategories = mutableListOf<PaintingCategory>()
+
+                    allDrawings.forEach { drawing ->
+                        if (drawing.id == BlankDrawing.ID) return@forEach
+                        val drawingPaintings =
+                            paintingsInDB.filter { it.drawingName == drawing.name }
                         if (drawingPaintings.isNotEmpty()) {
-                            categories.add(
-                                PaintingCategory(
-                                    name = drawing.name,
-                                    paintings = drawingPaintings,
-                                    isExpanded = index == 0,  // Only first category expanded
-                                    drawingSourceId = drawing.sourceId,
-                                    drawingThumbnailUrl = drawing.thumbnailUrl,
-                                    drawingThumbnailPath = drawing.thumbnailPath,
-                                    isLocalDrawing = drawing.isLocal
-                                )
+                            templateCategories += PaintingCategory(
+                                name = drawing.name,
+                                paintings = drawingPaintings,
+                                isExpanded = false,
+                                drawingSourceId = drawing.sourceId,
+                                drawingThumbnailUrl = drawing.thumbnailUrl,
+                                drawingThumbnailPath = drawing.thumbnailPath,
+                                isLocalDrawing = drawing.isLocal
                             )
                         }
                     }
-                    _paintingList.value = PaintingsListState(data = categories)
+
+                    val ordered = buildList {
+                        if (blankPaintings.isNotEmpty()) {
+                            add(
+                                PaintingCategory(
+                                    name = BlankDrawing.ID,
+                                    paintings = blankPaintings,
+                                    isExpanded = true,
+                                    isBlankCanvas = true
+                                )
+                            )
+                        }
+                        templateCategories.forEachIndexed { idx, c ->
+                            add(
+                                if (idx == 0 && blankPaintings.isEmpty()) {
+                                    c.copy(isExpanded = true)
+                                } else c
+                            )
+                        }
+                    }
+                    _paintingList.value = PaintingsListState(data = ordered)
                 }
         }
     }
