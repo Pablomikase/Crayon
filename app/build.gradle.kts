@@ -1,4 +1,5 @@
-
+import com.github.triplet.gradle.androidpublisher.ReleaseStatus
+import java.util.Properties
 
 plugins {
     id("pdaa.android.application")
@@ -8,7 +9,15 @@ plugins {
     id("pdaa.android.jacoco")
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlinxSerialization)
+    alias(libs.plugins.gradle.play.publisher)
 }
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
+fun secret(key: String): String? = System.getenv(key) ?: localProps.getProperty(key)
 
 android {
     namespace = "com.pdaa.crayon"
@@ -22,8 +31,18 @@ android {
     // - pdaa.android.application.compose: Compose setup
     // - pdaa.android.jacoco: Test coverage, test options
 
+    signingConfigs {
+        create("release") {
+            secret("KEYSTORE_FILE")?.let { storeFile = file(it) }
+            storePassword = secret("KEYSTORE_PASSWORD")
+            keyAlias = secret("KEY_ALIAS")
+            keyPassword = secret("KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -31,6 +50,15 @@ android {
             )
         }
     }
+}
+
+play {
+    serviceAccountCredentials.set(
+        file(secret("PLAY_CREDENTIALS_PATH") ?: "play-key.json")
+    )
+    track.set("internal")
+    defaultToAppBundles.set(true)
+    releaseStatus.set(ReleaseStatus.DRAFT)
 }
 
 // Jacoco configuration is now handled by pdaa.android.jacoco convention plugin
