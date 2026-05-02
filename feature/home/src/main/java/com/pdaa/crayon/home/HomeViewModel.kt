@@ -9,12 +9,14 @@ import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.common.analytics.AnalyticsManager
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * ViewModel for the Home screen.
@@ -32,9 +34,18 @@ class HomeViewModel(
 
     init {
         observeSyncStatus()
-        triggerDailySyncIfNeeded()
-        loadHomeData()
-        loadCategories()
+        val syncJob = triggerDailySyncIfNeeded()
+        viewModelScope.launch {
+            // Wait for the daily sync to finish before observing data so the
+            // home Flow emits once with the synced content instead of twice
+            // (empty DB then post-sync). The timeout guard prevents the UI
+            // from being blocked if the network hangs; the sync coroutine
+            // keeps running in viewModelScope and its eventual write will
+            // still update the UI without re-triggering the entry animation.
+            withTimeoutOrNull(SYNC_GUARD_MS) { syncJob.join() }
+            loadHomeData()
+            loadCategories()
+        }
     }
 
     private fun loadHomeData() {
@@ -78,8 +89,8 @@ class HomeViewModel(
      * Executes sync if it hasn't been performed today.
      * Shows loading state while syncing.
      */
-    private fun triggerDailySyncIfNeeded() {
-        viewModelScope.launch {
+    private fun triggerDailySyncIfNeeded(): Job {
+        return viewModelScope.launch {
             try {
                 // Check if we've already synced today
                 val hasSyncedToday = syncManager.hasSyncedToday()
@@ -225,5 +236,9 @@ class HomeViewModel(
 
     fun onPlayModeUnavailableTapped(modeId: String) {
         analyticsManager.logPlayModeUnavailableTapped(modeId)
+    }
+
+    private companion object {
+        const val SYNC_GUARD_MS = 30_000L
     }
 }

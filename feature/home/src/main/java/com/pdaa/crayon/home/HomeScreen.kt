@@ -28,7 +28,7 @@ import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,57 +58,41 @@ fun HomeScreen(
 ) {
     val state by viewModel.state.collectAsState()
 
-    // Animation visibility states for staggered appearance
-    var showHeader by remember { mutableStateOf(false) }
-    var showRecentPaintings by remember { mutableStateOf(false) }
-    var showNewDrawings by remember { mutableStateOf(false) }
-    var showSuggestedDrawings by remember { mutableStateOf(false) }
-    var showCategories by remember { mutableStateOf(false) }
+    // One-shot guard: the staggered entry animation runs once per Composable
+    // session. rememberSaveable preserves the flag across configuration
+    // changes so a rotation does not replay the animation.
+    var hasAnimated by rememberSaveable { mutableStateOf(false) }
 
-    // Trigger staggered animations only for sections with content
-    LaunchedEffect(
-        state.isLoading,
-        state.error,
-        state.recentPaintings.size,
-        state.newDrawings.size,
-        state.suggestedDrawings.size,
-        state.categories.size
-    ) {
-        if (!state.isLoading && state.error == null) {
-            // Reset all visibility states
-            showHeader = false
-            showRecentPaintings = false
-            showNewDrawings = false
-            showSuggestedDrawings = false
-            showCategories = false
+    // Visibility flags for the staggered appearance. Initialised from
+    // hasAnimated so that after a configuration change the sections remain
+    // visible instead of disappearing while the LaunchedEffect short-circuits.
+    var showHeader by rememberSaveable { mutableStateOf(hasAnimated) }
+    var showRecentPaintings by rememberSaveable { mutableStateOf(hasAnimated) }
+    var showNewDrawings by rememberSaveable { mutableStateOf(hasAnimated) }
+    var showSuggestedDrawings by rememberSaveable { mutableStateOf(hasAnimated) }
+    var showCategories by rememberSaveable { mutableStateOf(hasAnimated) }
 
-            val delayBetweenSections = 100L
+    LaunchedEffect(state.isLoading, state.error) {
+        if (state.isLoading || state.error != null || hasAnimated) return@LaunchedEffect
 
-            // Header always shows first
-            delay(50)
-            showHeader = true
+        val delayBetweenSections = 100L
 
-            // Show sections only if they have content, with staggered delays
-            if (state.recentPaintings.isNotEmpty()) {
-                delay(delayBetweenSections)
-                showRecentPaintings = true
-            }
+        delay(50)
+        showHeader = true
 
-            if (state.newDrawings.isNotEmpty()) {
-                delay(delayBetweenSections)
-                showNewDrawings = true
-            }
+        delay(delayBetweenSections)
+        showRecentPaintings = true
 
-            if (state.suggestedDrawings.isNotEmpty()) {
-                delay(delayBetweenSections)
-                showSuggestedDrawings = true
-            }
+        delay(delayBetweenSections)
+        showNewDrawings = true
 
-            if (state.categories.isNotEmpty()) {
-                delay(delayBetweenSections)
-                showCategories = true
-            }
-        }
+        delay(delayBetweenSections)
+        showSuggestedDrawings = true
+
+        delay(delayBetweenSections)
+        showCategories = true
+
+        hasAnimated = true
     }
 
     Box(
