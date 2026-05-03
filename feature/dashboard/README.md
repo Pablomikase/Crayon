@@ -1,42 +1,35 @@
 # Feature: Dashboard
 
-This module provides the main dashboard with bottom navigation.
-
-## Purpose
-
-Main entry point after app launch:
-- Bottom navigation bar (Drawings, Paintings, Settings tabs)
-- Scaffold structure for feature screens
-- State coordination between tabs
-- Navigation to canvas and painting detail
+Main entry point after launch. Hosts the bottom navigation, the in-tab
+content for HOME / DRAWINGS / PAINTINGS, and the FAB used to enter the
+canvas.
 
 ## Key Files
 
-| File | Purpose |
-|------|---------|
-| `ui/Dashboard.kt` | Main dashboard with Scaffold |
-| `ui/DashboardViewModel.kt` | Drawing list state management |
-| `ui/bottomBarNavigation/DashboardBottomNavigation.kt` | Bottom navigation component |
-| `ui/drawings/DrawingsCatalog.kt` | Drawings tab content |
-| `ui/stateEntities/DrawingListState.kt` | UI state models |
+| Area | Files |
+|------|-------|
+| Screen / VM | `ui/Dashboard.kt`, `ui/DashboardViewModel.kt` |
+| Bottom nav | `ui/bottomBarNavigation/DashboardBottomNavigation.kt` |
+| Drawings tab | `ui/drawings/DrawingsCatalog.kt`, `DrawingCell.kt`, `DrawingCategoryHeader.kt`, `CategoryFilterChip.kt`, `ExpandableDrawingsCatalog.kt`, `DrawingsEmptyFilterState.kt`, `DrawingLoadingScreen.kt` |
+| Paintings tab | `ui/paintings/PaintingsScreen.kt`, `PaintingSection.kt` |
+| FAB | `ui/fab/FloatingActionButton.kt`, `ui/fab/ScrollAwareFAB.kt` |
+| State | `ui/stateEntities/DrawingListState.kt`, `PaintingsListState.kt` |
+| Categories | `ui/drawings/data/DrawingCategory.kt` |
 
 ## Bottom Navigation
 
-### Destinations
+`SCREENS` currently registers HOME (default), DRAWINGS, and PAINTINGS.
+The `SETTINGS` value exists in `DestinationNames` but is **not yet wired**.
 
-| Destination | Icon | Content |
-|-------------|------|---------|
-| DRAWINGS | ✏️ | Drawing templates catalog |
-| PAINTINGS | 🎨 | Completed paintings gallery |
-| SETTINGS | ⚙️ | (Future) App settings |
+| Destination | Default? | Content |
+|-------------|----------|---------|
+| HOME | ✅ | Carousels (delegated to `:feature:home`) |
+| DRAWINGS | | Templates catalog with filters and categories |
+| PAINTINGS | | Completed paintings gallery |
+| SETTINGS | not wired | Reserved for future use |
 
-**Enum**:
 ```kotlin
-enum class DestinationNames {
-    DRAWINGS,
-    PAINTINGS,
-    SETTINGS
-}
+enum class DestinationNames { HOME, DRAWINGS, PAINTINGS, SETTINGS }
 ```
 
 ### State Management with rememberSaveable
@@ -45,7 +38,7 @@ enum class DestinationNames {
 
 ```kotlin
 // ✅ CORRECT - Save enum (serializable)
-var selectedScreenName by rememberSaveable { mutableStateOf(DestinationNames.DRAWINGS) }
+var selectedScreenName by rememberSaveable { mutableStateOf(DestinationNames.HOME) }
 val selectedScreen = DashboardViewModel.SCREENS.first { it.name == selectedScreenName }
 
 // ❌ WRONG - Cannot save complex object
@@ -79,39 +72,38 @@ data class DrawingListState(
 
 **Route**: `dashboard` (start destination)
 
-**Navigate to Canvas**:
-```kotlin
-Dashboard(
-    onNavigateToDrawingDesk = {
-        navController.navigate("canvas/${selectedDrawingIndex.intValue}")
-    }
-)
-```
+The Dashboard exposes four navigation callbacks. Selection of a template is
+**by drawing ID** — `MainActivity` is responsible for resolving the ID into
+the index used by `canvas/{drawingIndex}`.
 
-**Navigate to Painting Detail**:
 ```kotlin
-Dashboard(
-    onNavigateToPaintingDetail = { paintingId ->
-        navController.navigate("painting/$paintingId")
-    }
+@Composable
+fun Dashboard(
+    modifier: Modifier = Modifier,
+    onNavigateToDrawingDesk: () -> Unit,
+    onNavigateToPaintingDetail: (String) -> Unit = {},
+    onNavigateToBlankCanvas: () -> Unit = {},
+    onNavigateToAdventure: () -> Unit = {},          // future phase
+    selectedDrawingId: MutableState<String>,
+    dashboardViewModel: DashboardViewModel,
 )
 ```
 
 ## Architecture
 
 ```
-Dashboard (Scaffold)
-├── TopBar (if needed)
-├── BottomNavigation
-│   ├── Drawings Tab → DrawingsCatalog
-│   ├── Paintings Tab → PaintingsScreen (from :feature:paintings)
-│   └── Settings Tab → (Future)
+Dashboard (Scaffold + ScrollAwareFAB)
+├── BottomNavigation (HOME / DRAWINGS / PAINTINGS)
+│   ├── Home Tab      → HomeScreen      (from :feature:home)
+│   ├── Drawings Tab  → DrawingsCatalog / ExpandableDrawingsCatalog
+│   └── Paintings Tab → PaintingsScreen (from :feature:paintings)
 ```
 
 ## Dependencies
 
 **Project Modules**:
-- `:feature:common` - Theme
+- `:feature:common` - Theme, AnalyticsManager
+- `:feature:home` - HomeScreen for the HOME tab
 - `:feature:paintings` - Paintings screen
 - `:domain:drawing` - DrawingUI, DrawingLocalDataSource
 - `:domain:painting` - PaintingUI
@@ -120,37 +112,6 @@ Dashboard (Scaffold)
 - Jetpack Compose
 - Compose Navigation
 - Koin (DI)
-
-## Usage Example
-
-```kotlin
-@Composable
-fun Dashboard(
-    onNavigateToDrawingDesk: () -> Unit,
-    onNavigateToPaintingDetail: (String) -> Unit,
-    selectedDrawingIndex: MutableIntState,
-    dashboardViewModel: DashboardViewModel = koinViewModel()
-) {
-    var selectedScreenName by rememberSaveable {
-        mutableStateOf(DestinationNames.DRAWINGS)
-    }
-
-    Scaffold(
-        bottomBar = {
-            DashboardBottomNavigation(
-                selected = selectedScreenName,
-                onSelected = { selectedScreenName = it }
-            )
-        }
-    ) { paddingValues ->
-        when (selectedScreenName) {
-            DestinationNames.DRAWINGS -> DrawingsCatalog(...)
-            DestinationNames.PAINTINGS -> PaintingsScreen(...)
-            DestinationNames.SETTINGS -> SettingsPlaceholder()
-        }
-    }
-}
-```
 
 ## Testing
 

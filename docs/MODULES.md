@@ -9,19 +9,20 @@ The project follows a **multi-module architecture** organized by layers and feat
 | Module | Type | Purpose | Convention Plugin |
 |--------|------|---------|-------------------|
 | `:app` | Application | Orchestration, navigation, database, DI | `pdaa.android.application.compose` |
-| `:feature:common` | Feature (Shared) | Shared UI components, theme, utilities | `pdaa.android.feature` |
+| `:feature:common` | Feature (Shared) | Shared UI components, theme, utilities | `pdaa.android.library.compose` |
 | `:feature:dashboard` | Feature | Main screen with bottom navigation | `pdaa.android.feature` |
 | `:feature:home` | Feature | Home screen with carousels | `pdaa.android.feature` |
 | `:feature:paintingcanvas` | Feature | Drawing canvas for creating artwork | `pdaa.android.feature` |
 | `:feature:paintingdetail` | Feature | Full-screen painting detail view | `pdaa.android.feature` |
 | `:feature:paintings` | Feature | Paintings gallery | `pdaa.android.feature` |
-| `:domain:painting` | Domain | Painting entities and contracts | `pdaa.jvm.library` |
+| `:feature:notifications` | Feature | FCM messaging + notification permission flow | `pdaa.android.library.compose` |
+| `:domain:painting` | Domain | Painting + UserPreferences entities and contracts | `pdaa.jvm.library` |
 | `:domain:drawing` | Domain | Drawing entities and contracts | `pdaa.jvm.library` |
 | `:domain:sync` | Domain | Sync entities and contracts | `pdaa.jvm.library` |
 | `:data:network` | Data | Remote API, DTOs, network layer | `pdaa.jvm.retrofit` |
 | `:build-logic:convention` | Build | Gradle convention plugins | N/A (build module) |
 
-**Total**: 12 modules (1 app + 6 features + 3 domain + 1 data + 1 build-logic)
+**Total**: 13 modules (1 app + 7 features + 3 domain + 1 data + 1 build-logic)
 
 ---
 
@@ -200,17 +201,41 @@ The project follows a **multi-module architecture** organized by layers and feat
 
 ---
 
+### `:feature:notifications`
+
+**Purpose**: Firebase Cloud Messaging service and runtime notification permission flow
+
+**Location**: `feature/notifications/`
+
+**Key Files**:
+- `CrayonMessagingService.kt` - `FirebaseMessagingService` for push messages
+- `NotificationHelper.kt` - Channel creation, FCM topic subscription, posting notifications
+- `NotificationPermissionManager.kt` - Decides when to ask for `POST_NOTIFICATIONS` (first-launch vs save-reminder, persisted via `UserPreferencesDataSource`)
+- `NotificationPermissionRequest.kt` - Compose-based rationale dialog (legacy SharedPreferences flow)
+
+**Dependencies**:
+- `:domain:painting` (for `UserPreferencesDataSource`)
+- Firebase BOM + Firebase Messaging
+- Activity Compose (permission launcher)
+- Timber
+
+**See**: [feature/notifications/README.md](../feature/notifications/README.md)
+
+---
+
 ## Domain Modules (Pure Kotlin)
 
 ### `:domain:painting`
 
-**Purpose**: Painting entities and repository contracts
+**Purpose**: Painting + user-preferences entities and repository contracts
 
 **Location**: `domain/painting/`
 
 **Key Files**:
-- `entity/PaintingUI.kt` - Painting entity
-- `data/PaintingDataSource.kt` - Repository interface
+- `entity/PintingUI.kt` - `PaintingUI` entity (id, name, dimensions, aspect ratio, paths, version, createdAt)
+- `entity/UserPreferences.kt` - `firstLaunchCompleted`, `drawingSaveCount`, `lastNotificationPromptSaveCount`
+- `data/PaintingDataSource.kt` - CRUD + soft-delete + cleanup contract
+- `data/UserPreferencesDataSource.kt` - Reads/updates user preferences
 
 **Dependencies**: None (pure Kotlin)
 
@@ -227,6 +252,7 @@ The project follows a **multi-module architecture** organized by layers and feat
 **Key Files**:
 - `entity/Drawing.kt` - Drawing entity
 - `entity/DrawingUI.kt` - UI-friendly drawing model
+- `entity/BlankDrawing.kt` - Factory for the no-template canvas
 - `entity/DrawingDownloadState.kt` - Download state
 - `data/DrawingLocalDataSource.kt` - Local storage contract
 - `data/DrawingCatalogRepository.kt` - Catalog contract
@@ -245,8 +271,14 @@ The project follows a **multi-module architecture** organized by layers and feat
 **Location**: `domain/sync/`
 
 **Key Files**:
-- `entity/SyncResult.kt` - Sync result model
-- `entity/DrawingCategory.kt` - Category model
+- `entity/SyncResult.kt` - Sync result (success / partial / failure)
+- `entity/SyncStatus.kt` - Per-drawing sync status
+- `entity/DrawingCategory.kt` - Category grouping
+- `entity/DrawingManifest.kt` - Top-level manifest model
+- `entity/RemoteDrawing.kt` - Remote drawing metadata
+- `data/DrawingSyncManager.kt` - Sync orchestration contract
+- `data/ManifestDataSource.kt` - Manifest fetch contract
+- `data/RemoteDrawingDataSource.kt` - Remote download contract
 
 **Dependencies**: None (pure Kotlin)
 
@@ -263,7 +295,7 @@ The project follows a **multi-module architecture** organized by layers and feat
 **Location**: `data/network/`
 
 **Key Files**:
-- `api/CrayonBackendApi.kt` - Retrofit interface
+- `api/CrayonBackendApi.kt` - Retrofit interface (`getManifest`, `downloadDrawing(@Url)`, `downloadThumbnail(@Url)`)
 - `dto/ManifestDTO.kt` - Manifest data transfer object
 - `dto/DrawingDTO.kt` - Drawing DTO
 - `dto/CategoryDTO.kt` - Category DTO
@@ -272,8 +304,8 @@ The project follows a **multi-module architecture** organized by layers and feat
 **Dependencies**:
 - `:domain:drawing`
 - `:domain:sync`
-- Retrofit
-- Moshi
+- Retrofit + OkHttp
+- kotlinx.serialization (JSON)
 
 **See**: [data/network/README.md](../data/network/README.md)
 
@@ -310,29 +342,17 @@ The project follows a **multi-module architecture** organized by layers and feat
 
 ```
 :app
-├─> :feature:dashboard
-│   ├─> :feature:common
-│   ├─> :domain:drawing
-│   └─> :domain:painting
-├─> :feature:home
-│   ├─> :feature:common
-│   └─> :domain:drawing
-├─> :feature:paintingcanvas
-│   ├─> :feature:common
-│   ├─> :domain:drawing
-│   └─> :domain:painting
-├─> :feature:paintingdetail
-│   ├─> :feature:common
-│   └─> :domain:painting
-├─> :feature:paintings
-│   ├─> :feature:common
-│   └─> :domain:painting
+├─> :feature:dashboard      ──> :feature:common, :domain:drawing, :domain:painting
+├─> :feature:home           ──> :feature:common, :domain:drawing
+├─> :feature:paintingcanvas ──> :feature:common, :domain:drawing, :domain:painting
+├─> :feature:paintingdetail ──> :feature:common, :domain:painting
+├─> :feature:paintings      ──> :feature:common, :domain:painting
+├─> :feature:notifications  ──> :domain:painting (UserPreferencesDataSource)
+├─> :feature:common
 ├─> :domain:painting
 ├─> :domain:drawing
 ├─> :domain:sync
-└─> :data:network
-    ├─> :domain:drawing
-    └─> :domain:sync
+└─> :data:network           ──> :domain:drawing, :domain:sync
 ```
 
 ---
@@ -352,7 +372,8 @@ Crayon/
 │   ├── home/                         # Home screen
 │   ├── paintingcanvas/               # Drawing canvas
 │   ├── paintingdetail/               # Painting detail
-│   └── paintings/                    # Paintings gallery
+│   ├── paintings/                    # Paintings gallery
+│   └── notifications/                # FCM + permission flow
 │
 ├── domain/                           # Domain modules (pure Kotlin)
 │   ├── painting/                     # Painting domain

@@ -14,13 +14,12 @@ Crayon uses **Single Activity Architecture** with **Jetpack Compose Navigation**
 
 ### Routes
 
-The app uses three main routes:
-
-| Route | Type | Parameters | Description |
-|-------|------|------------|-------------|
-| `dashboard` | Screen | None | Main screen with bottom navigation (Drawings/Paintings tabs) |
-| `canvas/{drawingIndex}` | Screen | `drawingIndex: Int` | Drawing canvas for creating/editing artwork |
-| `painting/{paintingId}` | Screen | `paintingId: String` | Full-screen view of a completed painting |
+| Route | Parameters | Description |
+|-------|------------|-------------|
+| `dashboard` | — | Start: bottom nav (HOME / DRAWINGS / PAINTINGS) |
+| `canvas/blank` | — | Drawing canvas with no template (free-draw) |
+| `canvas/{drawingIndex}` | `drawingIndex: Int` | Drawing canvas for a template; if the template is remote and not yet downloaded, `DrawingLoadingScreen` is shown first |
+| `painting/{paintingId}` | `paintingId: String` | Full-screen painting detail |
 
 ### Navigation Flow
 
@@ -37,60 +36,61 @@ Dashboard (Bottom Nav)
 
 ## NavHost Implementation
 
+The real implementation lives in `app/MainActivity.kt`. Sketch:
+
 ```kotlin
 NavHost(navController, startDestination = "dashboard") {
-    // Main dashboard with bottom navigation
-    composable("dashboard") {
-        val selectedDrawingIndex = rememberSaveable { mutableIntStateOf(0) }
 
+    composable("dashboard") {
+        // Selection is keyed by drawing ID (String), not by index — so the
+        // dashboard can scroll/filter without breaking navigation.
+        val selectedDrawingId = rememberSaveable { mutableStateOf("") }
         Dashboard(
             onNavigateToDrawingDesk = {
-                navController.navigate("canvas/${selectedDrawingIndex.intValue}")
+                val idx = dashboardViewModel.drawingList.value.data
+                    .indexOfFirst { it.id == selectedDrawingId.value }
+                if (idx != -1) navController.navigate("canvas/$idx")
             },
-            onNavigateToPaintingDetail = { paintingId ->
-                navController.navigate("painting/$paintingId")
-            },
-            selectedDrawingIndex = selectedDrawingIndex,
-            dashboardViewModel = dashboardViewModel
+            onNavigateToPaintingDetail = { id -> navController.navigate("painting/$id") },
+            onNavigateToBlankCanvas = { navController.navigate("canvas/blank") },
+            onNavigateToAdventure = { /* future phase */ },
+            selectedDrawingId = selectedDrawingId,
+            dashboardViewModel = dashboardViewModel,
         )
     }
 
-    // Drawing canvas screen
+    composable("canvas/blank") {
+        CanvasScreen(
+            drawing = BlankDrawing.create(),
+            onNavigateBack = { navController.popBackStack() },
+        )
+    }
+
     composable(
         route = "canvas/{drawingIndex}",
         arguments = listOf(navArgument("drawingIndex") {
-            type = NavType.IntType
-            defaultValue = 0
-        })
-    ) { backStackEntry ->
-        val drawingIndex = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
-        val drawings = dashboardViewModel.drawingList.collectAsState().value.data
-        val drawing = drawings.getOrNull(drawingIndex)
-
-        drawing?.let {
-            CanvasScreen(
-                drawing = it.asDrawing(),
-                onNavigateBack = { navController.popBackStack() }
-            )
-        }
+            type = NavType.IntType; defaultValue = 0
+        }),
+    ) { entry ->
+        // For a remote template, MainActivity inserts a `DrawingLoadingScreen`
+        // between the dashboard and the canvas to handle the download flow.
+        // Local templates go straight to CanvasScreen.
     }
 
-    // Painting detail screen
     composable(
         route = "painting/{paintingId}",
-        arguments = listOf(navArgument("paintingId") {
-            type = NavType.StringType
-        })
-    ) { backStackEntry ->
-        val paintingId = backStackEntry.arguments?.getString("paintingId") ?: ""
-
+        arguments = listOf(navArgument("paintingId") { type = NavType.StringType }),
+    ) { entry ->
         PaintingDetailScreen(
-            paintingId = paintingId,
-            onNavigateBack = { navController.popBackStack() }
+            paintingId = entry.arguments?.getString("paintingId").orEmpty(),
+            onNavigateBack = { navController.popBackStack() },
         )
     }
 }
 ```
+
+`MainActivity.onCreate` also drives the **first-launch notification permission
+flow** via `NotificationPermissionManager` + `AnalyticsManager`.
 
 ---
 
@@ -290,11 +290,12 @@ The Dashboard uses a bottom navigation bar to switch between views.
 
 ### Destinations
 
-| Destination | Icon | Content |
-|-------------|------|---------|
-| DRAWINGS | ✏️ | Drawing templates catalog |
-| PAINTINGS | 🎨 | Completed paintings gallery |
-| SETTINGS | ⚙️ | (Future) App settings |
+| Destination | Default? | Content |
+|-------------|----------|---------|
+| HOME | ✅ default tab | Carousels (new + suggestions) |
+| DRAWINGS | | Drawing templates catalog |
+| PAINTINGS | | Completed paintings gallery |
+| SETTINGS | | Defined in the enum, **not yet wired** in `SCREENS` |
 
 **Implementation**: [feature/dashboard/README.md](../feature/dashboard/README.md)
 

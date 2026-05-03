@@ -34,28 +34,37 @@ Room Database (app/database/CrayonDatabase.kt)
 
 ## Room Database
 
-**Location**: `app/database/CrayonDatabase.kt`
+**Location**: `app/database/CrayonDataBase.kt`
 
 ```kotlin
 @Database(
+    version = 10,
     entities = [
-        PaintingEntity::class,
-        DrawingEntity::class,
-        CategoryEntity::class
+        PaintingDB::class,
+        DrawingDB::class,
+        ManifestMetadataDB::class,
+        CategoryDB::class,
+        UserPreferencesDB::class
     ],
-    version = 4  // Updated with migrations
+    exportSchema = false
 )
-abstract class CrayonDatabase : RoomDatabase() {
+abstract class CrayonDataBase : RoomDatabase() {
     abstract fun crayonDAO(): CrayonDAO
 }
 ```
+
+The instance is built via `getDataBase(context)` which registers all
+migrations from `1→2` through `9→10`. Destructive fallback is **disabled** —
+user data must always survive an upgrade.
 
 ### Key Characteristics
 
 - ✅ All DAO methods are `suspend` or return `Flow`
 - ✅ **NO** `.allowMainThreadQueries()` - all operations are async
-- ✅ Migrations handle schema changes
+- ✅ Migrations handle every schema change (no destructive fallback)
 - ✅ Supports reactive queries with Flow
+- ✅ **Soft-delete** for paintings (`isDeleted` + `deletedAt`) so we can
+  reconcile remote vs local without losing the user's work
 
 ---
 
@@ -66,24 +75,43 @@ abstract class CrayonDatabase : RoomDatabase() {
 ```kotlin
 @Dao
 interface CrayonDAO {
-    // Paintings
-    @Query("SELECT * FROM paintings")
-    fun getPaintings(): Flow<List<PaintingEntity>>
+    // Paintings — soft-delete aware
+    @Query("SELECT * FROM painting WHERE isDeleted = 0 ORDER BY createdAt DESC")
+    fun getPaintings(): Flow<List<PaintingDB>>
+
+    @Query("SELECT * FROM painting WHERE id = :paintingId LIMIT 1")
+    suspend fun getPaintingById(paintingId: String): PaintingDB?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertPainting(painting: PaintingEntity)
+    suspend fun savePainting(painting: PaintingDB)
 
-    @Delete
-    suspend fun deletePainting(painting: PaintingEntity)
+    @Query("UPDATE painting SET isDeleted = 1, deletedAt = :timestamp WHERE id = :paintingId")
+    suspend fun softDeletePainting(paintingId: String, timestamp: Long)
 
-    // Drawings
-    @Query("SELECT * FROM drawings")
-    fun getDrawings(): Flow<List<DrawingEntity>>
+    @Query("DELETE FROM painting WHERE isDeleted = 1 AND deletedAt < :cutoffTime")
+    suspend fun cleanupDeletedPaintings(cutoffTime: Long): Int
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertDrawing(drawing: DrawingEntity)
+    // Drawings (templates) — `upsert` is used by sync
+    @Query("SELECT * FROM drawing ORDER BY id ASC")
+    fun getDrawings(): Flow<List<DrawingDB>>
+
+    @Upsert
+    suspend fun upsertDrawings(drawings: List<DrawingDB>)
+
+    // Manifest, categories, user preferences
+    @Upsert suspend fun upsertManifestMetadata(metadata: ManifestMetadataDB)
+    @Upsert suspend fun upsertCategories(categories: List<CategoryDB>)
+    @Upsert suspend fun upsertUserPreferences(preferences: UserPreferencesDB)
+
+    @Query("UPDATE user_preferences SET drawingSaveCount = drawingSaveCount + 1 WHERE id = 1")
+    suspend fun incrementDrawingSaveCount()
+
+    @Query("UPDATE user_preferences SET firstLaunchCompleted = 1 WHERE id = 1")
+    suspend fun markFirstLaunchCompleted()
 }
 ```
+
+(Truncated — see `app/src/main/java/.../database/CrayonDAO.kt` for the full DAO.)
 
 ### Best Practices
 
@@ -121,11 +149,17 @@ fun insertPainting(painting: PaintingEntity)
 
 ```kotlin
 interface PaintingDataSource {
-    suspend fun getAllPaintings(): Flow<List<PaintingUI>>
+    fun getAllPaintings(): Flow<List<PaintingUI>>
+    suspend fun getPaintingById(paintingId: String): PaintingUI?
     suspend fun savePainting(painting: PaintingUI)
     suspend fun deletePainting(paintingId: String)
+    suspend fun deletePaintings(paintingIds: List<String>)
+    suspend fun cleanupOldDeletedPaintings(olderThanDays: Int = 30): Int
 }
 ```
+
+A sibling `UserPreferencesDataSource` lives in the same domain module and is
+implemented by `app/database/repository/UserPreferencesRepository.kt`.
 
 **Why in domain?**
 - Pure Kotlin module (no Android dependencies)
@@ -167,84 +201,60 @@ class PaintingLocalRepository(
 
 ### Database Entities
 
-**Location**: `app/database/models/PaintingEntity.kt`
+**Location**: `app/database/models/`
 
-```kotlin
-@Entity(tableName = "paintings")
-data class PaintingEntity(
-    @PrimaryKey val id: String,
-    @ColumnInfo(name = "image_path") val imagePath: String,
-    @ColumnInfo(name = "drawing_type") val drawingType: String,
-    @ColumnInfo(name = "created_at") val createdAt: Long,
-    @ColumnInfo(name = "thumbnail_path") val thumbnailPath: String?
-)
-```
+| File | Table | Purpose |
+|------|-------|---------|
+| `PaintingDB.kt` | `painting` | User-created paintings (soft-delete) |
+| `DrawingDB.kt` | `drawing` | Drawing templates (local + remote) |
+| `CategoryDB.kt` | `category` | Drawing categories |
+| `ManifestMetadataDB.kt` | `manifest_metadata` | Last manifest version + sync time |
+| `UserPreferencesDB.kt` | `user_preferences` | Single-row user prefs |
 
-### UI Models
+### UI Model
 
-**Location**: `domain/painting/entity/PaintingUI.kt`
+**Location**: `domain/painting/entity/PintingUI.kt`
 
 ```kotlin
 data class PaintingUI(
     val id: String,
-    val imagePath: String,
-    val drawingType: String,
-    val createdAt: LocalDateTime,  // Different from Entity (Long)
-    val thumbnailPath: String?
+    val name: String,
+    val displayName: String = "",
+    val thumbnailPath: String = "",
+    val width: Int,
+    val height: Int,
+    val isLandscape: Boolean,
+    val drawingName: String,
+    val path: String,
+    val version: Int = 1,
+    val createdAt: Long = System.currentTimeMillis(),
+    val aspectRatio: Float = 0.8f
 )
 ```
 
-### Mappers
-
-```kotlin
-// Entity → UI Model
-fun PaintingEntity.asUIModel(): PaintingUI {
-    return PaintingUI(
-        id = id,
-        imagePath = imagePath,
-        drawingType = drawingType,
-        createdAt = Instant.ofEpochMilli(createdAt)
-            .atZone(ZoneId.systemDefault())
-            .toLocalDateTime(),
-        thumbnailPath = thumbnailPath
-    )
-}
-
-// UI Model → Entity
-fun PaintingUI.asEntity(): PaintingEntity {
-    return PaintingEntity(
-        id = id,
-        imagePath = imagePath,
-        drawingType = drawingType,
-        createdAt = createdAt
-            .atZone(ZoneId.systemDefault())
-            .toInstant()
-            .toEpochMilli(),
-        thumbnailPath = thumbnailPath
-    )
-}
-```
+Mappers between `PaintingDB` ↔ `PaintingUI` live next to the entity in
+`app/database/models/`.
 
 ---
 
 ## Database Migrations
 
-When changing database schema, always provide a migration:
+The DB is currently at **version 10**. All migrations from 1→10 are registered
+in `getDataBase(context)` in `app/database/CrayonDataBase.kt`. Destructive
+fallback is **off** — every schema change must ship with a migration.
 
 ```kotlin
-val MIGRATION_3_4 = object : Migration(3, 4) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-        // Remove default values from columns
-        database.execSQL("ALTER TABLE drawings ...")
-    }
-}
-
-Room.databaseBuilder(context, CrayonDatabase::class.java, "crayon-db")
-    .addMigrations(MIGRATION_3_4)
+Room.databaseBuilder(context, CrayonDataBase::class.java, "crayon.db")
+    .addMigrations(
+        DatabaseMigrations.MIGRATION_1_2,
+        // ...
+        DatabaseMigrations.MIGRATION_9_10,
+    )
     .build()
 ```
 
-**Critical**: Test migrations to prevent data loss!
+**Critical**: test migrations on real data — losing user paintings is a
+trust-breaking event for the audience.
 
 ---
 
@@ -326,18 +336,20 @@ Repositories are provided via Koin:
 ```kotlin
 // In CrayonApp.kt
 module {
-    // Database
-    single {
-        Room.databaseBuilder(androidContext(), CrayonDatabase::class.java, "crayon-db")
-            .build()
-    }
-    single { get<CrayonDatabase>().crayonDAO() }
+    single { getDataBase(this@CrayonApp).crayonDAO() }
 
-    // Repositories
-    single<PaintingDataSource> { PaintingLocalRepository(get()) }
-    single<DrawingLocalDataSource> { DrawingLocalRepositoryImpl(get()) }
+    single { PaintingLocalRepository(get(), androidContext()) as PaintingDataSource }
+    single { DrawingLocalRepositoryImpl(get(), get()) as DrawingLocalDataSource }
+    single { DrawingCatalogRepositoryImpl() as DrawingCatalogRepository }
+    single { DrawingDownloadManagerImpl(get(), get()) as DrawingDownloadManager }
+
+    single { UserPreferencesRepository(get(), androidContext()) }
+    single<UserPreferencesDataSource> { get<UserPreferencesRepository>() }
 }
 ```
+
+`UserPreferencesRepository.migrateFromSharedPreferences()` runs once at
+app startup so legacy SharedPreferences values land in Room.
 
 ---
 

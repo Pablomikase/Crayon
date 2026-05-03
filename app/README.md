@@ -1,311 +1,114 @@
 # App Module
 
-This is the main application module that orchestrates all features, navigation, and data persistence.
+Single-Activity orchestration: navigation, DI, Room database,
+sync, FCM bootstrap.
 
-## Purpose
+## Responsibilities
 
-Responsible for:
-- Single Activity with Compose Navigation
-- Dependency Injection setup (Koin)
-- Room database implementation
-- Repository implementations
-- Sync management
-- Firebase configuration
+- Hosts the `NavHost` and the first-launch notification permission flow
+- Initializes Koin with all repository implementations and ViewModels
+- Owns the Room database (`CrayonDataBase`, `CrayonDAO`, migrations)
+- Runs background sync via WorkManager
+- Bootstraps Firebase Cloud Messaging (channel + topic subscription)
 
-## Key Files
+## Source Layout
 
-### Application & Activity
-
-| File | Purpose |
-|------|---------|
-| `CrayonApp.kt` | Application class with Koin DI setup |
-| `MainActivity.kt` | Single Activity with NavHost |
-
-### Database
-
-| Directory/File | Purpose |
-|---------------|---------|
-| `database/CrayonDatabase.kt` | Room database definition |
-| `database/CrayonDAO.kt` | Data Access Object |
-| `database/models/` | Room entities (PaintingEntity, DrawingEntity) |
-| `database/repository/` | Repository implementations |
-
-### Dependency Injection
-
-| Directory | Purpose |
-|-----------|---------|
-| `di/` | Koin module definitions |
-
-### Sync
-
-| Directory | Purpose |
-|-----------|---------|
-| `sync/` | Sync manager, workers, downloaders |
-
-## Navigation Graph
-
-**Implementation**: `MainActivity.kt`
-
-### Routes
-
-| Route | Type | Parameters | Destination |
-|-------|------|------------|-------------|
-| `dashboard` | Screen | None | Main dashboard (start destination) |
-| `canvas/{drawingIndex}` | Screen | `drawingIndex: Int` | Drawing canvas |
-| `painting/{paintingId}` | Screen | `paintingId: String` | Painting detail view |
-
-### NavHost Setup
-
-```kotlin
-NavHost(navController, startDestination = "dashboard") {
-    composable("dashboard") {
-        val selectedDrawingIndex = rememberSaveable { mutableIntStateOf(0) }
-
-        Dashboard(
-            onNavigateToDrawingDesk = {
-                navController.navigate("canvas/${selectedDrawingIndex.intValue}")
-            },
-            onNavigateToPaintingDetail = { paintingId ->
-                navController.navigate("painting/$paintingId")
-            },
-            selectedDrawingIndex = selectedDrawingIndex,
-            dashboardViewModel = dashboardViewModel
-        )
-    }
-
-    composable(
-        route = "canvas/{drawingIndex}",
-        arguments = listOf(navArgument("drawingIndex") {
-            type = NavType.IntType
-            defaultValue = 0
-        })
-    ) { backStackEntry ->
-        val drawingIndex = backStackEntry.arguments?.getInt("drawingIndex") ?: 0
-        val drawings = dashboardViewModel.drawingList.collectAsState().value.data
-        val drawing = drawings.getOrNull(drawingIndex)
-
-        drawing?.let {
-            CanvasScreen(
-                drawing = it.asDrawing(),
-                onNavigateBack = { navController.popBackStack() }
-            )
-        }
-    }
-
-    composable(
-        route = "painting/{paintingId}",
-        arguments = listOf(navArgument("paintingId") {
-            type = NavType.StringType
-        })
-    ) { backStackEntry ->
-        val paintingId = backStackEntry.arguments?.getString("paintingId") ?: ""
-
-        PaintingDetailScreen(
-            paintingId = paintingId,
-            onNavigateBack = { navController.popBackStack() }
-        )
-    }
-}
+```
+app/src/main/java/com/pdaa/crayon/
+├── CrayonApp.kt          # Application: Koin, Timber, FCM, WorkManager bootstrap
+├── MainActivity.kt       # Single Activity + NavHost + notification permission UI
+├── database/
+│   ├── CrayonDataBase.kt        # @Database(version = 10), all migrations registered
+│   ├── CrayonDAO.kt             # All DAO queries (paintings, drawings, manifest, prefs)
+│   ├── migrations/              # 9 migrations (1→2 ... 9→10)
+│   ├── models/                  # Room entities + DB↔UI mappers
+│   └── repository/              # PaintingLocal, DrawingLocal, DrawingCatalog,
+│                                # DrawingDownloadManager, UserPreferences
+├── di/                          # NetworkModule, SyncModule, AnalyticsModule
+├── sync/                        # SyncManager, downloaders, storage, validation, worker
+└── utils/                       # Constants, etc.
 ```
 
-## Database Architecture
+For data-layer details (DAO, soft-delete, migrations) see
+[/docs/DATA_PERSISTENCE.md](../docs/DATA_PERSISTENCE.md).
 
-### Room Database
+## Navigation
 
-**Location**: `database/CrayonDatabase.kt`
+Routes are documented in
+[/docs/NAVIGATION_AND_STATE.md](../docs/NAVIGATION_AND_STATE.md):
+`dashboard`, `canvas/blank`, `canvas/{drawingIndex}` and `painting/{paintingId}`.
 
-```kotlin
-@Database(
-    entities = [
-        PaintingEntity::class,
-        DrawingEntity::class,
-        CategoryEntity::class
-    ],
-    version = 4
-)
-abstract class CrayonDatabase : RoomDatabase() {
-    abstract fun crayonDAO(): CrayonDAO
-}
-```
-
-**Key Characteristics**:
-- ✅ All operations are `suspend` or return `Flow`
-- ✅ **NO** `.allowMainThreadQueries()`
-- ✅ Migrations for schema changes
-- ✅ Reactive queries with Flow
-
-### DAO
-
-**Location**: `database/CrayonDAO.kt`
-
-```kotlin
-@Dao
-interface CrayonDAO {
-    @Query("SELECT * FROM paintings")
-    fun getPaintings(): Flow<List<PaintingEntity>>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertPainting(painting: PaintingEntity)
-
-    @Query("SELECT * FROM drawings")
-    fun getDrawings(): Flow<List<DrawingEntity>>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertDrawing(drawing: DrawingEntity)
-}
-```
-
-### Repository Implementations
-
-**Location**: `database/repository/`
-
-| Repository | Implements | Purpose |
-|------------|-----------|---------|
-| `PaintingLocalRepository.kt` | `PaintingDataSource` (domain) | Paintings CRUD |
-| `DrawingLocalRepositoryImpl.kt` | `DrawingLocalDataSource` (domain) | Drawings CRUD |
-
-**Example**:
-```kotlin
-class PaintingLocalRepository(
-    private val crayonDAO: CrayonDAO
-): PaintingDataSource {
-    override suspend fun getAllPaintings(): Flow<List<PaintingUI>> {
-        return crayonDAO.getPaintings().map { entities ->
-            entities.map { it.asUIModel() }
-        }
-    }
-
-    override suspend fun savePainting(painting: PaintingUI) {
-        crayonDAO.insertPainting(painting.asEntity())
-    }
-}
-```
+The `canvas/{drawingIndex}` route does extra work: when the chosen template is
+remote and not yet on disk, `MainActivity` inserts `DrawingLoadingScreen`
+(driven by `DrawingDownloadManager`) before the actual `CanvasScreen`.
 
 ## Dependency Injection (Koin)
 
-**Location**: `CrayonApp.kt`
-
-### Koin Modules
+`CrayonApp` registers a single `appModule` plus three feature modules:
+`networkModule`, `syncModule`, `analyticsModule`.
 
 ```kotlin
 val appModule = module {
     // Database
-    single {
-        Room.databaseBuilder(androidContext(), CrayonDatabase::class.java, "crayon-db")
-            .addMigrations(MIGRATION_3_4)
-            .build()
-    }
-    single { get<CrayonDatabase>().crayonDAO() }
+    single { getDataBase(this@CrayonApp).crayonDAO() }
 
-    // Repositories
-    single<PaintingDataSource> { PaintingLocalRepository(get()) }
-    single<DrawingLocalDataSource> { DrawingLocalRepositoryImpl(get()) }
+    // Repositories (interfaces from :domain:*)
+    single { PaintingLocalRepository(get(), androidContext()) as PaintingDataSource }
+    single { DrawingLocalRepositoryImpl(get(), get()) as DrawingLocalDataSource }
+    single { DrawingCatalogRepositoryImpl() as DrawingCatalogRepository }
+    single { DrawingDownloadManagerImpl(get(), get()) as DrawingDownloadManager }
 
-    // ViewModels
-    viewModel { DashboardViewModel(get()) }
-    viewModel { (drawing: Drawing) -> EditorViewModel(drawing, get(), get()) }
-    viewModel { (paintingId: String) -> PaintingDetailViewModel(paintingId, get()) }
+    // User preferences (also exposed as the domain interface)
+    single { UserPreferencesRepository(get(), androidContext()) }
+    single<UserPreferencesDataSource> { get<UserPreferencesRepository>() }
+
+    // Notification permission helper (uses UserPreferencesDataSource)
+    single { NotificationPermissionManager(androidContext(), get()) }
+
+    // Use cases
+    factory { CalculateAspectRatioUseCase() }
+
+    // ViewModels (Dashboard, Editor, Paintings, PaintingDetail, Home)
+    viewModel { /* ... */ }
+}
+
+startKoin {
+    androidContext(this@CrayonApp)
+    modules(appModule, networkModule, syncModule, analyticsModule)
 }
 ```
 
-### Initialization
+## Startup Sequence
 
-```kotlin
-class CrayonApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
+`CrayonApp.onCreate()`:
 
-        // Initialize Koin
-        startKoin {
-            androidContext(this@CrayonApp)
-            modules(appModule, syncModule, analyticsModule)
-        }
+1. Plant Timber (debug only).
+2. Create FCM notification channel and subscribe the device to the
+   `new_drawings` topic.
+3. Build `appModule` and start Koin.
+4. **Migrate legacy SharedPreferences → Room** via
+   `UserPreferencesRepository.migrateFromSharedPreferences()`.
+5. Schedule the **initial** and **weekly** background sync with
+   `WorkManagerInitializer`.
 
-        // Initialize Timber
-        if (BuildConfig.DEBUG) {
-            Timber.plant(Timber.DebugTree())
-        }
-    }
-}
-```
+## Sync
 
-## Sync Management
-
-**Location**: `sync/`
-
-Handles synchronization of drawings from remote backend:
-
-### Components
-
-| Component | Purpose |
-|-----------|---------|
-| `SyncManager.kt` | Orchestrates sync operations |
-| `download/ThumbnailDownloader.kt` | Downloads drawing thumbnails |
-| `worker/SyncWorker.kt` | Background sync with WorkManager |
-| `storage/` | Local file storage management |
-| `validation/` | Validates downloaded content |
-
-### Sync Flow
-
-```
-1. Fetch manifest from backend
-    │
-    ▼
-2. Compare with local cache
-    │
-    ▼
-3. Download missing/updated drawings
-    │
-    ▼
-4. Save to Room database
-    │
-    ▼
-5. Notify UI via Flow
-```
+`sync/` contains the WorkManager worker, downloaders (`FileDownloader`,
+`ThumbnailDownloader`), storage helpers, checksum validation, and the
+`DrawingSyncManagerImpl` / `ManifestRepositoryImpl` / `RemoteDrawingRepositoryImpl`
+implementations of the `:domain:sync` contracts.
 
 ## Dependencies
 
-**Project Modules**:
-- All `:feature:*` modules
+- All `:feature:*` modules (including `:feature:notifications`)
 - All `:domain:*` modules
 - `:data:network`
-
-**External Libraries**:
-- Jetpack Compose
-- Compose Navigation
-- Room
-- Koin
-- Firebase (Analytics, Crashlytics)
-- WorkManager (for background sync)
-- Coil
-- Lottie
-- Timber
-
-## Testing
-
-### Instrumented Tests
-
-**Location**: `src/androidTest/`
-
-Example: `DashboardInstrumentedTest.kt`
-
-```kotlin
-@Test
-fun dashboard_displaysBottomNavigation() {
-    composeTestRule.setContent {
-        CrayonTheme {
-            Dashboard(...)
-        }
-    }
-
-    composeTestRule.onNodeWithText("Drawings").assertIsDisplayed()
-    composeTestRule.onNodeWithText("Paintings").assertIsDisplayed()
-}
-```
+- Compose, Compose Navigation, Room, Koin, Firebase, WorkManager, Lottie, Glide,
+  Retrofit + OkHttp + kotlinx.serialization, Timber, DataStore (preferences)
 
 ## See Also
 
-- [/docs/NAVIGATION_AND_STATE.md](../docs/NAVIGATION_AND_STATE.md) - Navigation implementation
-- [/docs/DATA_PERSISTENCE.md](../docs/DATA_PERSISTENCE.md) - Room database
-- [/docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) - App module in architecture
-- [/docs/MODULES.md](../docs/MODULES.md) - All modules overview
+- [/docs/NAVIGATION_AND_STATE.md](../docs/NAVIGATION_AND_STATE.md)
+- [/docs/DATA_PERSISTENCE.md](../docs/DATA_PERSISTENCE.md)
+- [/docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+- [/feature/notifications/README.md](../feature/notifications/README.md)

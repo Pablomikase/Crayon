@@ -42,15 +42,23 @@ This module is part of the **Data Layer**:
 
 ## API Example
 
+Base URL: `https://crayon-3a0e7.web.app`.
+
 ```kotlin
 interface CrayonBackendApi {
     @GET("manifest.json")
-    suspend fun fetchManifest(): ManifestDTO
+    suspend fun getManifest(): ManifestDTO
 
-    @GET("drawings/{id}.svg")
-    suspend fun downloadDrawing(@Path("id") drawingId: String): ResponseBody
+    @Streaming @GET
+    suspend fun downloadDrawing(@Url url: String): ResponseBody
+
+    @Streaming @GET
+    suspend fun downloadThumbnail(@Url url: String): ResponseBody
 }
 ```
+
+The two download endpoints take a full URL because the manifest provides
+absolute URLs per drawing/thumbnail.
 
 ## DTO Structure
 
@@ -93,9 +101,9 @@ fun CategoryDTO.toDomain(): DrawingCategory {
 - `:domain:sync` - Sync entities (DrawingCategory, etc.)
 
 **External Libraries**:
-- Retrofit - HTTP client
-- Moshi - JSON parsing
-- OkHttp - Network layer
+- Retrofit — HTTP client
+- OkHttp — networking + logging interceptor
+- kotlinx.serialization (JSON) — DTO parsing
 
 ## Usage
 

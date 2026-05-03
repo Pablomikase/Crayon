@@ -130,6 +130,7 @@ class PaintingLocalRepository(
 - `:feature:paintings` - Gallery view of completed paintings organized by categories
 - `:feature:paintingdetail` - Full-screen detail view of individual paintings
 - `:feature:common` - Shared UI components, theme, and utilities
+- `:feature:notifications` - Firebase Cloud Messaging service + runtime permission flow
 
 **Key Characteristics**:
 - Uses convention plugin: `pdaa.android.feature`
