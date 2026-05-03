@@ -1,226 +1,143 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code working in this repository. Keep this file lean —
+load detailed docs on demand from `/docs/` and module READMEs.
 
 ## About Crayon
 
-**Crayon** is an Android drawing/painting application built with **Jetpack Compose** following **Clean Architecture** principles. The app allows users to create drawings using various tools (pencil, eraser, etc.) and manage their artwork through a gallery interface.
+**Crayon** is an Android drawing/painting app built with **Jetpack Compose**
+and **Clean Architecture**. Children (often pre-readers) create drawings from
+SVG templates or a blank canvas, and browse their gallery.
 
-**Tech Stack**: Jetpack Compose • Material 3 Expressive • Room • Koin • Firebase Analytics • Gradle Kotlin DSL
+**Tech**: Jetpack Compose · Material 3 Expressive · Room · Koin · Retrofit ·
+Firebase (Analytics, Crashlytics, Messaging) · WorkManager · Lottie ·
+Gradle Kotlin DSL with convention plugins.
 
-### Target Audience
+### Audience-driven UX
 
-**Crayon is designed for children** who may not yet be able to read. The app prioritizes:
-- **Visual feedback** over text-based messages
-- **Intuitive interactions** that don't require reading instructions
-- **Playful animations** that provide clear cause-and-effect feedback
-- **Emoji-first communication** for universal understanding
-
-All UX decisions should consider this audience and avoid relying on text comprehension.
+Designed for **non-readers**. Always prefer visual feedback, emoji, and
+playful animation over text. UI must work without reading.
 
 ---
 
 ## Quick Start
 
-### Common Build Commands
-
 ```bash
-# Build the project
-./gradlew build
-
-# Run unit tests
-./gradlew test
-
-# Run instrumented tests (requires connected device/emulator)
-./gradlew connectedAndroidTest
-
-# Generate code coverage report
-./gradlew jacocoTestReport
-
-# Clean build
-./gradlew clean
-
-# Install debug APK
-./gradlew installDebug
+./gradlew build                  # Build
+./gradlew test                   # Unit tests
+./gradlew connectedAndroidTest   # Instrumented tests (needs device)
+./gradlew jacocoTestReport       # Coverage report
+./gradlew installDebug           # Install debug APK
 ```
 
-**See**: [docs/BUILD_SYSTEM.md](docs/BUILD_SYSTEM.md) for more commands and troubleshooting
+More commands and troubleshooting → [docs/BUILD_SYSTEM.md](docs/BUILD_SYSTEM.md)
 
 ---
 
-## Documentation
+## Documentation Index (load on demand)
 
-Documentation is organized in two levels: **thematic docs** in `/docs/` and **module-specific docs** as README.md files.
+Pick the doc that matches the task — do **not** read everything up front.
 
-### Thematic Documentation (/docs/)
+| Topic | Doc |
+|-------|-----|
+| Architectural layers, data flow, decisions | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Module list, dependencies, graph | [docs/MODULES.md](docs/MODULES.md) |
+| Gradle commands, convention plugins | [docs/BUILD_SYSTEM.md](docs/BUILD_SYSTEM.md) |
+| Material 3 theme, visual feedback patterns | [docs/UI_DESIGN_SYSTEM.md](docs/UI_DESIGN_SYSTEM.md) |
+| Compose Navigation, state patterns | [docs/NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md) |
+| Room DB, repositories, sync, soft-delete | [docs/DATA_PERSISTENCE.md](docs/DATA_PERSISTENCE.md) |
+| Tests, coverage, strategy | [docs/TESTING.md](docs/TESTING.md) |
+| Adding features, analytics, Git-Flow | [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) |
+| Product roadmap & philosophy | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
-| Document | Description |
-|----------|-------------|
-| **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** | Clean Architecture, layers, data flow, architectural decisions |
-| **[MODULES.md](docs/MODULES.md)** | Detailed description of all 12 modules with dependencies |
-| **[BUILD_SYSTEM.md](docs/BUILD_SYSTEM.md)** | Gradle commands, convention plugins, troubleshooting |
-| **[UI_DESIGN_SYSTEM.md](docs/UI_DESIGN_SYSTEM.md)** | Material 3 Expressive, theming, visual feedback patterns |
-| **[NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md)** | Compose Navigation, state management patterns |
-| **[DATA_PERSISTENCE.md](docs/DATA_PERSISTENCE.md)** | Room database, repositories, sync strategy |
-| **[TESTING.md](docs/TESTING.md)** | Unit tests, UI tests, code coverage, testing strategy |
-| **[DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md)** | Adding features, Firebase Analytics, code quality guidelines |
-
-### Module-Specific Documentation (README.md)
-
-Each module has its own README.md with implementation details:
-
-#### App & Build
-- **[app/README.md](app/README.md)** - MainActivity, NavHost, Room database, DI setup
-- **[build-logic/README.md](build-logic/README.md)** - Convention plugins implementation
-
-#### Feature Modules (UI)
-- **[feature/common/README.md](feature/common/README.md)** - Shared UI components, Material 3 theme
-- **[feature/dashboard/README.md](feature/dashboard/README.md)** - Main dashboard with bottom navigation
-- **[feature/home/README.md](feature/home/README.md)** - Home screen with carousels
-- **[feature/paintingcanvas/README.md](feature/paintingcanvas/README.md)** - Drawing canvas, MagnifierView, feedback
-- **[feature/paintingdetail/README.md](feature/paintingdetail/README.md)** - Painting detail full-screen view
-- **[feature/paintings/README.md](feature/paintings/README.md)** - Paintings gallery with categories
-
-#### Domain Modules (Business Logic)
-- **[domain/drawing/README.md](domain/drawing/README.md)** - Drawing entities and contracts
-- **[domain/painting/README.md](domain/painting/README.md)** - Painting entities and contracts
-- **[domain/sync/README.md](domain/sync/README.md)** - Sync entities and contracts
-
-#### Data Modules
-- **[data/network/README.md](data/network/README.md)** - Retrofit API, DTOs, mappers
+**Per-module READMEs** (open only when working in that module):
+- App: [app/README.md](app/README.md)
+- Build: [build-logic/README.md](build-logic/README.md)
+- Features: [common](feature/common/README.md) ·
+  [dashboard](feature/dashboard/README.md) ·
+  [home](feature/home/README.md) ·
+  [paintingcanvas](feature/paintingcanvas/README.md) ·
+  [paintingdetail](feature/paintingdetail/README.md) ·
+  [paintings](feature/paintings/README.md) ·
+  [notifications](feature/notifications/README.md)
+- Domain: [drawing](domain/drawing/README.md) ·
+  [painting](domain/painting/README.md) ·
+  [sync](domain/sync/README.md)
+- Data: [data/network/README.md](data/network/README.md)
 
 ---
 
-## Technology Stack
-
-| Category | Technology |
-|----------|-----------|
-| **UI** | Jetpack Compose, Material 3 Expressive |
-| **Architecture** | MVVM, Clean Architecture, Multi-module |
-| **Navigation** | Compose Navigation (Single Activity) |
-| **DI** | Koin |
-| **Database** | Room (with Flow, suspend) |
-| **Async** | Kotlin Coroutines, Flow |
-| **Image Loading** | Coil (AsyncImage, SVG support), Glide |
-| **Analytics** | Firebase Analytics, Crashlytics |
-| **Animations** | Lottie, Compose Animations |
-| **Build** | Gradle Kotlin DSL, Convention Plugins |
-| **Testing** | JUnit, MockK, Turbine, Compose UI Testing, Jacoco |
-
----
-
-## Module Structure
-
-The project has **12 modules** organized by architectural layers:
+## Module Map (13 modules)
 
 ```
-Crayon/
-├── app/                              # Application module (orchestration)
-├── feature/                          # Feature modules (6)
-│   ├── common/                       # Shared UI components, theme
-│   ├── dashboard/                    # Main dashboard with bottom nav
-│   ├── home/                         # Home screen
-│   ├── paintingcanvas/               # Drawing canvas
-│   ├── paintingdetail/               # Painting detail view
-│   └── paintings/                    # Paintings gallery
-├── domain/                           # Domain modules (3)
-│   ├── drawing/                      # Drawing entities & contracts
-│   ├── painting/                     # Painting entities & contracts
-│   └── sync/                         # Sync entities & contracts
-├── data/                             # Data modules (1)
-│   └── network/                      # Remote API, DTOs
-└── build-logic/                      # Build configuration (1)
-    └── convention/                   # Gradle convention plugins
+app/                  # Single Activity, NavHost, DI, Room DB, sync
+feature/              # 7 UI modules
+  common              # theme, components, AnalyticsManager, utils
+  dashboard           # bottom nav (HOME / DRAWINGS / PAINTINGS)
+  home                # carousels (new + suggestions)
+  paintingcanvas      # drawing canvas + tools + magnifier
+  paintingdetail      # full-screen painting view
+  paintings           # gallery grouped by category
+  notifications       # FCM messaging + permission flow
+domain/               # 3 pure-Kotlin modules (no Android)
+  drawing             # Drawing/DrawingUI/BlankDrawing + repo contracts
+  painting            # PaintingUI + UserPreferences + repo contracts
+  sync                # SyncResult/Status, Manifest, RemoteDrawing + contracts
+data/network          # Retrofit API, DTOs, mappers
+build-logic/convention# Gradle convention plugins
 ```
 
-**See**: [docs/MODULES.md](docs/MODULES.md) for detailed module descriptions
+Detail and dependency graph → [docs/MODULES.md](docs/MODULES.md)
 
 ---
 
 ## Module Dependency Rules
 
-**ALLOWED** ✅:
 ```
-feature -> domain
-feature -> feature:common
-app -> feature
-app -> domain
-data -> domain
+✅  feature → domain        feature → feature:common
+    app → feature           app → domain
+    data → domain
+❌  domain → anything       feature → app    feature → data
 ```
 
-**FORBIDDEN** ❌:
-```
-domain -> feature
-domain -> app
-domain -> data
-feature -> app
-feature -> data (use domain interfaces instead)
-```
-
-**Why?**
-- **Domain independence**: Pure Kotlin, no Android/UI dependencies
-- **Testability**: Domain logic testable without Android framework
-- **Flexibility**: Can swap data sources without touching domain
-- **Scalability**: Features are independent modules
-
-**See**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for architectural principles
+Domain stays pure Kotlin → testable, swappable, no Android coupling.
+Rationale → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ---
 
-## Common Pitfalls to Avoid
+## Common Pitfalls
 
-1. ❌ Don't use `var` in data classes - use `val` and `copy()`
-2. ❌ Don't depend on concrete implementations - use interfaces
-3. ❌ Don't put business logic in Composables - use ViewModels
-4. ❌ Don't access Room database on main thread - use `suspend` or `Flow`
-5. ❌ Don't create circular module dependencies
-6. ❌ Don't mix Spanish and English in code/comments
-7. ❌ Don't leave unused imports in files - use "Optimize Imports"
-8. ❌ Don't use `rememberSaveable` with non-serializable objects
-9. ❌ Don't skip Firebase Analytics events when adding new features
-10. ❌ Don't use fully qualified names - always use `import` statements
+1. ❌ `var` in data classes — use `val` + `copy()`
+2. ❌ Depending on concrete repos — depend on interfaces
+3. ❌ Business logic in Composables — push to ViewModels
+4. ❌ Room on the main thread — `suspend` or `Flow` only
+5. ❌ Circular module deps
+6. ❌ Mixing Spanish and English in code/comments
+7. ❌ Unused imports / fully qualified names — always `import`
+8. ❌ `rememberSaveable` with non-serializable objects
+9. ❌ Skipping Firebase Analytics events for new features
 
-**See**: [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md#common-pitfalls-to-avoid)
+More → [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md#common-pitfalls-to-avoid)
 
 ---
 
-## Quick Reference
+## Navigation Routes (quick ref)
 
-### Navigation Routes
+| Route | Param | Destination |
+|-------|-------|-------------|
+| `dashboard` | — | Start: bottom nav (HOME / DRAWINGS / PAINTINGS) |
+| `canvas/blank` | — | Drawing canvas with no template |
+| `canvas/{drawingIndex}` | `Int` | Canvas with selected template (handles remote download) |
+| `painting/{paintingId}` | `String` | Painting detail |
 
-| Route | Parameters | Destination |
-|-------|------------|-------------|
-| `dashboard` | None | Main screen (start destination) |
-| `canvas/{drawingIndex}` | `drawingIndex: Int` | Drawing canvas |
-| `painting/{paintingId}` | `paintingId: String` | Painting detail |
+Implementation → [docs/NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md)
 
-**See**: [docs/NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md)
+---
 
-### State Management Patterns
+## Firebase Analytics
 
-**Sealed Classes** (mutually exclusive states):
-```kotlin
-sealed class PaintingDetailState {
-    data object Loading : PaintingDetailState()
-    data class Success(val painting: PaintingUI) : PaintingDetailState()
-    data class Error(val message: String) : PaintingDetailState()
-}
-```
-
-**Data Classes** (combinable states):
-```kotlin
-data class DrawingListState(
-    val data: List<DrawingUI> = listOf(),
-    val error: String = "",
-    val isLoading: Boolean = false
-)
-```
-
-**See**: [docs/NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md#state-management-patterns)
-
-### Firebase Analytics
-
-**IMPORTANT**: Always add analytics events when adding new features.
+**Always** add events for new user-facing features. Naming: `snake_case`,
+prefixed by feature, ≤ 40 chars.
 
 ```kotlin
 analytics.logEvent("drawing_saved") {
@@ -229,18 +146,4 @@ analytics.logEvent("drawing_saved") {
 }
 ```
 
-**See**: [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md#firebase-analytics)
-
----
-
-## Resources
-
-- **Architecture Guide**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- **Material 3 Design**: https://m3.material.io/
-- **Compose Guidelines**: https://developer.android.com/jetpack/compose
-- **Koin Documentation**: https://insert-koin.io/
-- **Room Documentation**: https://developer.android.com/training/data-storage/room
-
----
-
-**Last Updated**: January 2026 - Documentation reorganized into modular structure
+Catalog and conventions → [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md#firebase-analytics)

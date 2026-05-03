@@ -1,12 +1,13 @@
 # Domain: Painting
 
-This module contains painting domain entities and repository contracts.
+Pure Kotlin module with painting + user-preferences entities and the
+contracts that feature/data layers must implement.
 
 ## Purpose
 
-This is a **pure Kotlin module** (no Android dependencies) that defines:
-- Painting entities (PaintingUI)
-- Repository interface contract (PaintingDataSource)
+- Painting entity (`PaintingUI`) and its repository contract (`PaintingDataSource`)
+- User-preferences entity and contract used by the notification flow and
+  the editor (save count, first-launch flag, last prompt counter)
 
 ## Architecture
 
@@ -22,38 +23,62 @@ This module is part of the **Domain Layer** in Clean Architecture:
 
 | File | Purpose |
 |------|---------|
-| `entity/PaintingUI.kt` | Painting entity with metadata |
+| `entity/PintingUI.kt` | `PaintingUI` — single painting row |
+| `entity/UserPreferences.kt` | App-wide user preferences (single row) |
 
 ### Repository Interfaces
 
 | File | Purpose |
 |------|---------|
-| `data/PaintingDataSource.kt` | Repository contract for painting persistence |
+| `data/PaintingDataSource.kt` | CRUD + soft-delete + cleanup contract |
+| `data/UserPreferencesDataSource.kt` | Read/update user preferences |
 
-## Interface Example
-
-### PaintingDataSource
+## Contracts
 
 ```kotlin
 interface PaintingDataSource {
-    suspend fun getAllPaintings(): Flow<List<PaintingUI>>
-    suspend fun getPaintingById(id: String): PaintingUI?
+    fun getAllPaintings(): Flow<List<PaintingUI>>
+    suspend fun getPaintingById(paintingId: String): PaintingUI?
     suspend fun savePainting(painting: PaintingUI)
     suspend fun deletePainting(paintingId: String)
+    suspend fun deletePaintings(paintingIds: List<String>)
+    suspend fun cleanupOldDeletedPaintings(olderThanDays: Int = 30): Int
+}
+
+interface UserPreferencesDataSource {
+    suspend fun getUserPreferences(): UserPreferences
+    suspend fun markFirstLaunchCompleted()
+    suspend fun incrementDrawingSaveCount(): Int
+    suspend fun updateLastNotificationPromptSaveCount(saveCount: Int)
 }
 ```
 
-**Implemented by**: `app/database/repository/PaintingLocalRepository.kt`
+**Implemented by**:
+- `app/database/repository/PaintingLocalRepository.kt`
+- `app/database/repository/UserPreferencesRepository.kt`
 
-## Entity Structure
+## Entities
 
 ```kotlin
 data class PaintingUI(
-    val id: String,
-    val imagePath: String,
-    val drawingType: String,
-    val createdAt: LocalDateTime,
-    val thumbnailPath: String?
+    val id: String,                    // UUID
+    val name: String,                  // Filename base
+    val displayName: String = "",      // User-visible name
+    val thumbnailPath: String = "",
+    val width: Int,
+    val height: Int,
+    val isLandscape: Boolean,
+    val drawingName: String,
+    val path: String,                  // Full image path
+    val version: Int = 1,
+    val createdAt: Long = System.currentTimeMillis(),
+    val aspectRatio: Float = 0.8f,     // Default 4:5 portrait
+)
+
+data class UserPreferences(
+    val firstLaunchCompleted: Boolean = false,
+    val drawingSaveCount: Int = 0,
+    val lastNotificationPromptSaveCount: Int = 0,
 )
 ```
 

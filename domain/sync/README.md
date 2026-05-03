@@ -22,30 +22,21 @@ This module is part of the **Domain Layer** in Clean Architecture:
 
 | File | Purpose |
 |------|---------|
-| `entity/SyncResult.kt` | Result of sync operation |
-| `entity/DrawingCategory.kt` | Category model for organizing drawings |
+| `entity/SyncResult.kt` | Result of a sync operation |
+| `entity/SyncStatus.kt` | Per-drawing sync status |
+| `entity/DrawingCategory.kt` | Category grouping for drawings |
+| `entity/DrawingManifest.kt` | Top-level manifest with versioning |
+| `entity/RemoteDrawing.kt` | Remote-drawing metadata used during sync |
 
-## Entity Examples
+### Contracts
 
-### SyncResult
+| File | Purpose |
+|------|---------|
+| `data/DrawingSyncManager.kt` | Orchestrates the sync pipeline |
+| `data/ManifestDataSource.kt` | Fetches the manifest from a backend |
+| `data/RemoteDrawingDataSource.kt` | Downloads SVGs / thumbnails |
 
-```kotlin
-sealed class SyncResult {
-    data class Success(val itemsUpdated: Int) : SyncResult()
-    data class Failure(val error: Throwable) : SyncResult()
-    data object InProgress : SyncResult()
-}
-```
-
-### DrawingCategory
-
-```kotlin
-data class DrawingCategory(
-    val id: String,
-    val name: String,
-    val drawingIds: List<String>
-)
-```
+Implementations live in `:app/sync/` and `:data:network`.
 
 ## Dependencies
 

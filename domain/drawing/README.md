@@ -24,6 +24,7 @@ This module is part of the **Domain Layer** in Clean Architecture:
 |------|---------|
 | `entity/Drawing.kt` | Core drawing entity |
 | `entity/DrawingUI.kt` | UI-friendly drawing model |
+| `entity/BlankDrawing.kt` | Factory for the no-template (free-draw) canvas |
 | `entity/DrawingDownloadState.kt` | Download state tracking |
 
 ### Repository Interfaces
