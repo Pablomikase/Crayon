@@ -1,0 +1,21 @@
+{
+  "name": "crayon-play-screenshots",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generador de screenshots para Google Play Listing — Crayon",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:es": "node build.mjs --locale=es-419",
+    "build:en": "node build.mjs --locale=en-US",
+    "build:all": "node build.mjs --locale=es-419 && node build.mjs --locale=en-US",
+    "deploy": "node deploy.mjs",
+    "build-and-deploy": "npm run build:all && npm run deploy"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "screens": [
+    { "id": 1, "source": "1-hero.png",     "describes": "Hero Play Mode picker (dibujar/pintar/cuentos)" },
+    { "id": 2, "source": "2-lienzo.png",   "describes": "Lienzo Libre en uso" },
+    { "id": 3, "source": "3-mirror.png",   "describes": "Modo Espejo (mariposa simétrica)" },
+    { "id": 4, "source": "4-library.png",  "describes": "Biblioteca de animales para colorear" },
+    { "id": 5, "source": "5-painting.png", "describes": "Pintura a medio terminar" },
+    { "id": 6, "source": "6-gallery.png",  "describes": "Galería personal" }
+  ]
+}

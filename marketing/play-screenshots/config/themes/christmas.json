@@ -1,0 +1,14 @@
+{
+  "name": "christmas",
+  "extends": "default",
+  "tokens": {
+    "background": "#F4EAD8",
+    "backgroundAccent": "#E8DAC0",
+    "captionBg": "#0F4C3A",
+    "captionColor": "#FFFFFF"
+  },
+  "decorations": {
+    "top": "<svg viewBox='0 0 1080 280' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g fill='#FFFFFF' opacity='0.85'><circle cx='90' cy='80' r='6'/><circle cx='220' cy='150' r='4'/><circle cx='320' cy='60' r='5'/><circle cx='500' cy='110' r='4'/><circle cx='720' cy='70' r='6'/><circle cx='870' cy='140' r='5'/><circle cx='980' cy='80' r='4'/></g><g stroke='#FFFFFF' stroke-width='2' stroke-linecap='round' opacity='0.7'><path d='M150 200 l0 -40 M130 180 l40 0 M138 168 l24 24 M138 192 l24 -24'/><path d='M850 220 l0 -36 M832 202 l36 0 M838 190 l24 24 M838 214 l24 -24'/></g><path d='M-20 240 Q 260 215, 540 240 T 1100 240' fill='none' stroke='#C8102E' stroke-width='10' stroke-linecap='round' opacity='0.55'/></svg>",
+    "bottom": "<svg viewBox='0 0 1080 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g fill='#0F4C3A' opacity='0.55'><path d='M120 150 l-30 50 l60 0 z'/><path d='M120 110 l-26 50 l52 0 z'/><path d='M120 75 l-22 50 l44 0 z'/><rect x='112' y='200' width='16' height='12' fill='#6B3D1A'/></g><g fill='#0F4C3A' opacity='0.55'><path d='M960 150 l-30 50 l60 0 z'/><path d='M960 110 l-26 50 l52 0 z'/><path d='M960 75 l-22 50 l44 0 z'/><rect x='952' y='200' width='16' height='12' fill='#6B3D1A'/></g><g fill='#C8102E' opacity='0.85'><circle cx='100' cy='130' r='5'/><circle cx='140' cy='100' r='4'/><circle cx='980' cy='130' r='5'/><circle cx='940' cy='95' r='4'/></g></svg>"
+  }
+}
