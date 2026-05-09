@@ -16,9 +16,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
@@ -27,6 +29,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +64,8 @@ import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurationOption
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
 import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveBottomToolbar
+import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveSideToolbar
+import androidx.window.core.layout.WindowSizeClass
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 
@@ -116,111 +121,107 @@ fun DrawingDesk(
         }
     }
 
-    Column(
-        modifier = modifier.fillMaxSize()
-    ) {
-        // ============================================
-        // 1. MAGNIFIER - 20% of available space
-        // ============================================
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(0.2f)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            composableBounds?.let { bounds ->
-                MagnifierView(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .graphicsLayer {
-                            alpha = magnifierAlpha
-                            scaleX = magnifierScale
-                            scaleY = magnifierScale
-                        },
-                    touchPosition = currentTouchPosition,
-                    canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
-                    drawingObjects = uiState.drawingObjects,
-                    currentPath = uiState.currentDrawingPath,
-                    brushThickness = uiState.brushConfiguration.thickness,
-                    brushColor = uiState.brushConfiguration.color,
-                    pathVersion = uiState.pathVersion,
-                    drawingSourceId = viewModel.drawing.sourceId,
-                    drawingSvgPath = viewModel.drawing.svgPath,
-                    drawingName = viewModel.drawing.name,
-                    isActivelyDrawing = isActivelyDrawing
-                )
-            }
-        }
+    val isWide = currentWindowAdaptiveInfo()
+        .windowSizeClass
+        .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
 
-        // ============================================
-        // 2. CANVAS - 60% of available space
-        // ============================================
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(0.6f),
-            contentAlignment = Alignment.Center
-        ) {
-            PaintCreator(
-                modifier = Modifier
-                    .fillMaxWidth(0.85f) // Limit width to control overall size
+    val canvasContent: @Composable () -> Unit = {
+        PaintCreator(
+            modifier = (if (isWide) {
+                Modifier
+                    .fillMaxHeight(0.9f)
                     .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-                    .clip(CrayonShapes.canvasContainer)
-                    .border(
-                        width = 4.dp,
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = CrayonShapes.canvasContainer
-                    )
-                    .onGloballyPositioned {
-                        val bounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            it.boundsInWindow()
-                        } else {
-                            it.boundsInRoot()
-                        }
-                        composableBounds = bounds
-                        onCanvasBoundsChanged(bounds)
-                    },
-                state = uiState,
-                handleEvent = viewModel::handleEvent,
-                onDrawingStart = { position ->
-                    currentTouchPosition = position
-                    isActivelyDrawing = true
-                    showMagnifier = true
+            } else {
+                Modifier
+                    .fillMaxWidth(0.85f)
+                    .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
+            })
+                .clip(CrayonShapes.canvasContainer)
+                .border(
+                    width = 4.dp,
+                    color = MaterialTheme.colorScheme.primary,
+                    shape = CrayonShapes.canvasContainer
+                )
+                .onGloballyPositioned {
+                    val bounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        it.boundsInWindow()
+                    } else {
+                        it.boundsInRoot()
+                    }
+                    composableBounds = bounds
+                    onCanvasBoundsChanged(bounds)
                 },
-                onDrawingMove = { position ->
-                    currentTouchPosition = position
-                },
-                onDrawingEnd = {
-                    isActivelyDrawing = false
-                }
-            )
-
-            // Success animation overlay
-            if (viewModel.showSuccessAnimation.collectAsState().value) {
-                SuccessAnimationOverlay()
+            state = uiState,
+            handleEvent = viewModel::handleEvent,
+            onDrawingStart = { position ->
+                currentTouchPosition = position
+                isActivelyDrawing = true
+                showMagnifier = true
+            },
+            onDrawingMove = { position ->
+                currentTouchPosition = position
+            },
+            onDrawingEnd = {
+                isActivelyDrawing = false
             }
+        )
 
-            // Error overlay
-            viewModel.saveError.collectAsState().value?.let { errorMessage ->
-                ErrorOverlay(message = errorMessage)
-            }
+        if (viewModel.showSuccessAnimation.collectAsState().value) {
+            SuccessAnimationOverlay()
         }
+        viewModel.saveError.collectAsState().value?.let { errorMessage ->
+            ErrorOverlay(message = errorMessage)
+        }
+    }
 
-        // ============================================
-        // 3. TOOLBAR - 20% of available space
-        // ============================================
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(0.2f)
-                .padding(horizontal = 16.dp)
-                .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
-            contentAlignment = Alignment.Center
-        ) {
-            ExpressiveBottomToolbar(
-                modifier = Modifier.fillMaxWidth(),
-                // Thickness
+    val magnifierContent: @Composable (Modifier) -> Unit = { magnifierModifier ->
+        composableBounds?.let { bounds ->
+            MagnifierView(
+                modifier = magnifierModifier.graphicsLayer {
+                    alpha = magnifierAlpha
+                    scaleX = magnifierScale
+                    scaleY = magnifierScale
+                },
+                touchPosition = currentTouchPosition,
+                canvasBounds = Rect(0f, 0f, bounds.width, bounds.height),
+                drawingObjects = uiState.drawingObjects,
+                currentPath = uiState.currentDrawingPath,
+                brushThickness = uiState.brushConfiguration.thickness,
+                brushColor = uiState.brushConfiguration.color,
+                pathVersion = uiState.pathVersion,
+                drawingSourceId = viewModel.drawing.sourceId,
+                drawingSvgPath = viewModel.drawing.svgPath,
+                drawingName = viewModel.drawing.name,
+                isActivelyDrawing = isActivelyDrawing
+            )
+        }
+    }
+
+    if (isWide) {
+        Row(modifier = modifier.fillMaxSize()) {
+            // Canvas + magnifier as floating overlay
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                canvasContent()
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .size(width = 200.dp, height = 140.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    magnifierContent(Modifier.fillMaxSize())
+                }
+            }
+            ExpressiveSideToolbar(
+                modifier = Modifier
+                    .width(220.dp)
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
                 thickness = uiState.brushConfiguration.thickness,
                 brushColor = uiState.brushConfiguration.color,
                 onThicknessChange = { newThickness ->
@@ -229,21 +230,70 @@ fun DrawingDesk(
                 onThicknessChangeEnd = { finalThickness ->
                     viewModel.handleEvent(EditorEvent.LogThicknessChange(finalThickness))
                 },
-                // Tools
                 onUndoClick = { viewModel.handleEvent(EditorEvent.Undo) },
                 onRedoClick = { viewModel.handleEvent(EditorEvent.Redo) },
                 undoEnabled = uiState.drawingObjects.isNotEmpty(),
                 redoEnabled = uiState.redoStack.isNotEmpty(),
                 onEraserClick = { viewModel.handleEvent(EditorEvent.ToggleEraser(!uiState.isEraserMode)) },
                 isEraserActive = uiState.isEraserMode,
-                // Color
                 onColorClick = {
                     toolConfigurationParameter = DrawingConfigurationOption.COLOR
                     showBottomSheet = true
                 }
             )
         }
+    } else {
+        Column(modifier = modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(0.2f)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                magnifierContent(Modifier.fillMaxSize())
+            }
 
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(0.6f),
+                contentAlignment = Alignment.Center
+            ) {
+                canvasContent()
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(0.2f)
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
+                contentAlignment = Alignment.Center
+            ) {
+                ExpressiveBottomToolbar(
+                    modifier = Modifier.fillMaxWidth(),
+                    thickness = uiState.brushConfiguration.thickness,
+                    brushColor = uiState.brushConfiguration.color,
+                    onThicknessChange = { newThickness ->
+                        viewModel.handleEvent(EditorEvent.UpdateToolThickness(newThickness))
+                    },
+                    onThicknessChangeEnd = { finalThickness ->
+                        viewModel.handleEvent(EditorEvent.LogThicknessChange(finalThickness))
+                    },
+                    onUndoClick = { viewModel.handleEvent(EditorEvent.Undo) },
+                    onRedoClick = { viewModel.handleEvent(EditorEvent.Redo) },
+                    undoEnabled = uiState.drawingObjects.isNotEmpty(),
+                    redoEnabled = uiState.redoStack.isNotEmpty(),
+                    onEraserClick = { viewModel.handleEvent(EditorEvent.ToggleEraser(!uiState.isEraserMode)) },
+                    isEraserActive = uiState.isEraserMode,
+                    onColorClick = {
+                        toolConfigurationParameter = DrawingConfigurationOption.COLOR
+                        showBottomSheet = true
+                    }
+                )
+            }
+        }
     }
 
 

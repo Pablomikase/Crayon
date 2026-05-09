@@ -8,4 +8,5 @@
         <item quantity="other">%d paintings</item>
     </plurals>
     <string name="paintings_screen_title">My Paintings</string>
+    <string name="painting_detail_empty_state_title">Pick a painting</string>
 </resources>

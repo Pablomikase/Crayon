@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.window.core.layout.WindowSizeClass
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -65,13 +67,24 @@ fun CategoriesGrid(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Grid of categories
+        // Adaptive column count: 2 in compact, 3 in medium, 4 in expanded.
+        val widthClass = currentWindowAdaptiveInfo().windowSizeClass
+        val columns = when {
+            widthClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) -> 4
+            widthClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) -> 3
+            else -> 2
+        }
+        val rows = (categories.size + columns - 1) / columns
+        val cardHeight = 180.dp
+        val verticalSpacing = 16.dp
+        val gridHeight = (cardHeight * rows) + (verticalSpacing * (rows - 1).coerceAtLeast(0))
+
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
+            columns = GridCells.Fixed(columns),
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.height(420.dp) // Fixed height for 2 rows with larger cards
+            verticalArrangement = Arrangement.spacedBy(verticalSpacing),
+            modifier = Modifier.height(gridHeight)
         ) {
             items(categories) { category ->
                 CategoryCard(

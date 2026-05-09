@@ -66,7 +66,7 @@ fun SuggestedDrawingsCarousel(
                 .fillMaxWidth()
                 .wrapContentHeight()
                 .padding(vertical = 4.dp),
-            preferredItemWidth = 280.dp,
+            preferredItemWidth = adaptiveCarouselWidth(),
             itemSpacing = 12.dp,
             contentPadding = PaddingValues(horizontal = 16.dp)
         ) { index ->

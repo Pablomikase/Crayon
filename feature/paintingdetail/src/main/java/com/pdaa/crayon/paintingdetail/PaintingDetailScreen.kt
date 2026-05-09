@@ -55,12 +55,11 @@ import java.io.File
 
 /**
  * Painting detail screen showing a single painting in full view.
- * Displays the painting image with a top app bar for navigation.
  *
- * @param paintingId ID of the painting to display
- * @param onNavigateBack Callback when the back button is clicked
- * @param modifier Modifier for this composable
- * @param viewModel ViewModel for managing painting detail state
+ * Renders with its own [TopAppBar] when [showTopBar] is `true` (default,
+ * standalone fullscreen mode). When embedded as the detail pane of a
+ * list-detail scaffold, pass `showTopBar = false` so the parent scaffold
+ * provides framing — a delete-action FAB is shown in that mode instead.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,6 +67,7 @@ fun PaintingDetailScreen(
     paintingId: String,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    showTopBar: Boolean = true,
     viewModel: PaintingDetailViewModel = koinViewModel { parametersOf(paintingId) }
 ) {
     val state by viewModel.paintingState.collectAsState()
@@ -78,30 +78,45 @@ fun PaintingDetailScreen(
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.systemBars),
         topBar = {
-            TopAppBar(
-                title = { },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.navigate_back_description)
-                        )
-                    }
-                },
-                actions = {
-                    // Delete button
-                    IconButton(onClick = { viewModel.showDeleteConfirmation() }) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = stringResource(R.string.delete_painting_description),
-                            tint = MaterialTheme.colorScheme.error
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent
+            if (showTopBar) {
+                TopAppBar(
+                    title = { },
+                    navigationIcon = {
+                        IconButton(onClick = onNavigateBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.navigate_back_description)
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.showDeleteConfirmation() }) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = stringResource(R.string.delete_painting_description),
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent
+                    )
                 )
-            )
+            }
+        },
+        floatingActionButton = {
+            if (!showTopBar) {
+                androidx.compose.material3.FloatingActionButton(
+                    onClick = { viewModel.showDeleteConfirmation() },
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.delete_painting_description)
+                    )
+                }
+            }
         }
     ) { paddingValues ->
         Box(

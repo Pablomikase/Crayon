@@ -49,7 +49,7 @@ import org.koin.androidx.compose.koinViewModel
  */
 @Composable
 fun HomeScreen(
-    onNavigateToCanvas: (Int) -> Unit,
+    onNavigateToCanvas: (String) -> Unit,
     onNavigateToPaintingDetail: (String) -> Unit,
     onNavigateToDrawings: () -> Unit = {},
     onNavigateToBlankCanvas: () -> Unit = {},
@@ -203,14 +203,8 @@ fun HomeScreen(
                                     drawings = state.newDrawings,
                                     allDrawings = state.allDrawings,
                                     onDrawingClick = { drawing ->
-                                        // Track selection
                                         viewModel.onNewDrawingExplored(drawing)
-
-                                        // Find drawing index in complete list
-                                        val index = state.allDrawings.indexOfFirst { it.id == drawing.id }
-                                        if (index != -1) {
-                                            onNavigateToCanvas(index)
-                                        }
+                                        onNavigateToCanvas(drawing.id)
                                     }
                                 )
                             }
@@ -234,14 +228,8 @@ fun HomeScreen(
                                     drawings = state.suggestedDrawings,
                                     allDrawings = state.allDrawings,
                                     onDrawingClick = { drawing ->
-                                        // Track selection
                                         viewModel.onSuggestedDrawingSelected(drawing)
-
-                                        // Find drawing index in complete list
-                                        val index = state.allDrawings.indexOfFirst { it.id == drawing.id }
-                                        if (index != -1) {
-                                            onNavigateToCanvas(index)
-                                        }
+                                        onNavigateToCanvas(drawing.id)
                                     }
                                 )
                             }

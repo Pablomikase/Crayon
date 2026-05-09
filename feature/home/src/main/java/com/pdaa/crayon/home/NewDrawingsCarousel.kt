@@ -67,7 +67,7 @@ fun NewDrawingsCarousel(
                 .fillMaxWidth()
                 .wrapContentHeight()
                 .padding(vertical = 4.dp),
-            preferredItemWidth = baseWidth,
+            preferredItemWidth = adaptiveCarouselWidth(),
             itemSpacing = 12.dp,
             contentPadding = PaddingValues(horizontal = 16.dp)
         ) { index ->
@@ -237,4 +237,3 @@ private fun NewDrawingsCarouselPreview() {
     }
 }
 
-private val baseWidth = 280.dp

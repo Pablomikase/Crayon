@@ -1,5 +1,6 @@
 plugins {
     id("pdaa.android.library.compose")
+    alias(libs.plugins.kotlinxSerialization)
 }
 
 android {
@@ -25,6 +26,10 @@ dependencies {
     implementation(project(":domain:drawing"))
     implementation(project(":domain:sync"))
     implementation(libs.material3)
+
+    // Navigation 3 NavKey type + kotlinx.serialization for @Serializable
+    api(libs.androidx.navigation3.runtime)
+    api(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

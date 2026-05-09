@@ -83,15 +83,9 @@ fun DrawingsCatalog(
     selectedDrawingId: String,
     onFabPressedWithoutSelection: (() -> Unit)? = null
 ) {
-    // Bottom bar height (custom app navigation) + system navigation bar
-    // The app's bottom navigation is ~70dp, plus we add system nav bar padding
-    val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
-    val bottomBarHeight = 70.dp // App's custom bottom navigation bar height
-
     Scaffold(
         floatingActionButton = {
             FloatingActBut(
-                modifier = Modifier.padding(bottom = navBarPadding.calculateBottomPadding() + bottomBarHeight),
                 onClick = {
                     if (selectedDrawingId.isEmpty()) {
                         onFabPressedWithoutSelection?.invoke()

@@ -87,8 +87,16 @@ dependencies {
     // Activity Compose
     implementation(libs.androidx.activity.compose)
 
-    // Navigation - provided by features, but app needs it for NavHost
-    implementation(libs.androidx.navigation.compose)
+    // Navigation 3 — root NavDisplay lives here in MainActivity
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+
+    // Material 3 Adaptive — list-detail scaffold + navigation suite
+    implementation(libs.androidx.material3.adaptive)
+    implementation(libs.androidx.material3.adaptive.layout)
+    implementation(libs.androidx.material3.adaptive.navigation)
+    implementation(libs.androidx.material3.adaptive.navigation.suite)
 
     // Room - Database implementation
     implementation(libs.androidx.room.runtime)
