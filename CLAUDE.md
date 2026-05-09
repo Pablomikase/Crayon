@@ -45,6 +45,7 @@ Pick the doc that matches the task — do **not** read everything up front.
 | Gradle commands, convention plugins | [docs/BUILD_SYSTEM.md](docs/BUILD_SYSTEM.md) |
 | Material 3 theme, visual feedback patterns | [docs/UI_DESIGN_SYSTEM.md](docs/UI_DESIGN_SYSTEM.md) |
 | Brand identity, voice/tone, palette canon | [docs/BRANDING.md](docs/BRANDING.md) |
+| Design tokens (color/type/shape) reference | [docs/DESIGN_TOKENS.md](docs/DESIGN_TOKENS.md) |
 | Compose Navigation, state patterns | [docs/NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md) |
 | Room DB, repositories, sync, soft-delete | [docs/DATA_PERSISTENCE.md](docs/DATA_PERSISTENCE.md) |
 | Tests, coverage, strategy | [docs/TESTING.md](docs/TESTING.md) |
