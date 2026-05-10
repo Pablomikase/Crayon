@@ -423,13 +423,21 @@ fun DrawingCell(
     ) {
         // Display image with fallback chain:
         // 1. Local sourceId (R.drawable) for local drawings
-        // 2. Remote thumbnailUrl (immediate display)
-        // 3. Downloaded thumbnailPath (cached file)
+        // 2. Downloaded thumbnailPath when the file exists on disk
+        // 3. Remote thumbnailUrl (covers first launch + any missing cache)
         // 4. Placeholder if nothing available
 
         val sourceId = drawingUI.sourceId
         val thumbnailUrl = drawingUI.thumbnailUrl
         val thumbnailPath = drawingUI.thumbnailPath
+
+        // Only use the cached file if it actually exists. On first launch the DB
+        // may already carry a thumbnailPath while the file is still downloading;
+        // in that window AsyncImage(File(...)) fails silently and the cell goes
+        // blank. Falling through to thumbnailUrl keeps the cell rendering.
+        val localThumbnailFile = remember(thumbnailPath) {
+            thumbnailPath?.let { File(it).takeIf(File::exists) }
+        }
 
         when {
             sourceId != null -> {
@@ -440,18 +448,24 @@ fun DrawingCell(
                     contentDescription = drawingUI.name
                 )
             }
-            thumbnailPath != null -> {
-                // PRIORITY 1: Downloaded thumbnail file (local cache, instant load)
+            localThumbnailFile != null -> {
+                // Downloaded thumbnail file (local cache, instant load)
                 AsyncImage(
-                    model = File(thumbnailPath),
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(localThumbnailFile)
+                        .listener(
+                            onError = { _, _ -> imageLoadError = true },
+                            onSuccess = { _, _ -> imageLoadError = false }
+                        )
+                        .build(),
                     contentDescription = drawingUI.name,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit
                 )
             }
             thumbnailUrl != null -> {
-                // PRIORITY 2: Remote thumbnail URL (fallback if local download failed)
-                // Show emoji placeholder while loading
+                // Remote URL — first-launch path and fallback when the local
+                // file isn't ready yet. Emoji shows while Coil loads.
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
