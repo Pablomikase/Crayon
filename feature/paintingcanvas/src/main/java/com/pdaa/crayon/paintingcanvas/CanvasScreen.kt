@@ -140,6 +140,7 @@ fun CanvasScreen(
             ) {
                 DrawingDesk(
                     modifier = Modifier.padding(paddingValues),
+                    drawing = drawing,
                     onCanvasBoundsChanged = { bounds ->
                         canvasBounds = bounds
                     }

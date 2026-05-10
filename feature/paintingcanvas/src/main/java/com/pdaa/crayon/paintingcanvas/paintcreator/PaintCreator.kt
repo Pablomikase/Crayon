@@ -15,24 +15,23 @@ import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.CanvasConstants
 import java.io.File
-import com.pdaa.crayon.paintingcanvas.EditorViewModel
+import com.pdaa.crayon.entity.BlankDrawing
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.paintingcanvas.MirrorAxisIndicator
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorState
-import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
 fun PaintCreator(
     modifier: Modifier = Modifier,
+    drawing: Drawing,
     state: EditorState,
     handleEvent: (event: EditorEvent) -> Unit,
     onDrawingStart: (androidx.compose.ui.geometry.Offset) -> Unit = {},
     onDrawingMove: (androidx.compose.ui.geometry.Offset) -> Unit = {},
     onDrawingEnd: () -> Unit = {}
 ) {
-    val editorViewModel: EditorViewModel = koinViewModel()
-
     Box(
         modifier = modifier
             .background(CanvasConstants.CANVAS_BACKGROUND_COLOR)
@@ -52,9 +51,11 @@ fun PaintCreator(
             onDrawingEnd = onDrawingEnd
         )
 
-        // Template image overlay (supports both local R.drawable and remote SVG files)
-        val sourceId = editorViewModel.drawing.sourceId
-        val svgPath = editorViewModel.drawing.svgPath
+        // Template image overlay (supports both local R.drawable and remote SVG files).
+        // Read from the `drawing` param — not from the ViewModel — so the right
+        // template renders on every navigation, regardless of any VM reuse.
+        val sourceId = drawing.sourceId
+        val svgPath = drawing.svgPath
 
         when {
             // Local drawing with R.drawable resource
@@ -62,7 +63,7 @@ fun PaintCreator(
                 Image(
                     modifier = Modifier.fillMaxSize(),
                     painter = painterResource(id = sourceId),
-                    contentDescription = editorViewModel.drawing.name,
+                    contentDescription = drawing.name,
                     contentScale = ContentScale.Fit
                 )
             }
@@ -75,7 +76,7 @@ fun PaintCreator(
                         .decoderFactory(SvgDecoder.Factory())
                         .crossfade(true)
                         .build(),
-                    contentDescription = editorViewModel.drawing.name,
+                    contentDescription = drawing.name,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit
                 )
@@ -98,6 +99,7 @@ fun PaintCreator(
 fun PaintCreatorPreview() {
     PaintCreator(
         modifier = Modifier,
+        drawing = BlankDrawing.create(),
         state = EditorState(),
         handleEvent = {}
     )

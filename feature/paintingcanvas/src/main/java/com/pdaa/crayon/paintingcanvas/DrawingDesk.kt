@@ -59,6 +59,8 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.AspectRatioConstants
+import com.pdaa.crayon.entity.BlankDrawing
+import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.magnifier.MagnifierView
 import com.pdaa.crayon.paintingcanvas.paintcreator.PaintCreator
@@ -75,6 +77,7 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun DrawingDesk(
     modifier: Modifier = Modifier,
+    drawing: Drawing,
     onCanvasBoundsChanged: (Rect) -> Unit = {}
 ) {
 
@@ -152,6 +155,7 @@ fun DrawingDesk(
                     composableBounds = bounds
                     onCanvasBoundsChanged(bounds)
                 },
+            drawing = drawing,
             state = uiState,
             handleEvent = viewModel::handleEvent,
             onDrawingStart = { position ->
@@ -190,9 +194,9 @@ fun DrawingDesk(
                 brushThickness = uiState.brushConfiguration.thickness,
                 brushColor = uiState.brushConfiguration.color,
                 pathVersion = uiState.pathVersion,
-                drawingSourceId = viewModel.drawing.sourceId,
-                drawingSvgPath = viewModel.drawing.svgPath,
-                drawingName = viewModel.drawing.name,
+                drawingSourceId = drawing.sourceId,
+                drawingSvgPath = drawing.svgPath,
+                drawingName = drawing.name,
                 isActivelyDrawing = isActivelyDrawing
             )
         }
@@ -383,7 +387,7 @@ private fun ErrorOverlay(message: String) {
 @Preview
 @Composable
 fun DrawingDeskPreview() {
-    DrawingDesk()
+    DrawingDesk(drawing = BlankDrawing.create())
 }
 
 
