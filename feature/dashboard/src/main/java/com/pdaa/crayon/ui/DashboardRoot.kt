@@ -1,11 +1,11 @@
 package com.pdaa.crayon.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -188,19 +188,12 @@ private fun CrayonNavigationSuite(
                     NavigationBarItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = {
-                            Image(
-                                painter = painterResource(item.iconId),
-                                contentDescription = null,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        },
+                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
                         label = { Text(stringResource(item.descriptionId)) }
                     )
                 }
             }
         }
-
         NavigationSuiteType.NavigationRail -> {
             NavigationRail {
                 Spacer(Modifier.weight(1f))
@@ -208,20 +201,13 @@ private fun CrayonNavigationSuite(
                     NavigationRailItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = {
-                            Image(
-                                painter = painterResource(item.iconId),
-                                contentDescription = null,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        },
+                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
                         label = { Text(stringResource(item.descriptionId)) }
                     )
                 }
                 Spacer(Modifier.weight(1f))
             }
         }
-
         NavigationSuiteType.NavigationDrawer -> {
             PermanentDrawerSheet {
                 Spacer(Modifier.weight(1f))
@@ -229,20 +215,13 @@ private fun CrayonNavigationSuite(
                     NavigationDrawerItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = {
-                            Image(
-                                painter = painterResource(item.iconId),
-                                contentDescription = null,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        },
+                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
                         label = { Text(stringResource(item.descriptionId)) }
                     )
                 }
                 Spacer(Modifier.weight(1f))
             }
         }
-
         else -> Unit
     }
 }
