@@ -69,6 +69,13 @@ object CrayonAnimations {
     /** Disabled state visual values */
     const val DISABLED_SCALE = 0.9f
     const val DISABLED_ALPHA = 0.4f
+
+    /** Auto-dismiss timing for transient UI feedback (overlays, toasts). */
+    const val AUTO_DISMISS_SHORT_MS = 1_500L
+    const val AUTO_DISMISS_LONG_MS = 3_000L
+
+    /** Per-item delay used to stagger sequential enter transitions. */
+    const val STAGGER_STEP_MS = 50
 }
 
 /**

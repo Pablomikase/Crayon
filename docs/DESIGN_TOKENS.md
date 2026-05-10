@@ -282,24 +282,71 @@ Todos los valores extraídos literal de `Type.kt`:
 
 ---
 
-## 5. Motion tokens (informal)
+## 5. Motion tokens
 
-Crayon **no tiene aún tokens de motion formalizados** — se usan valores
-inline. Convenciones observadas en código:
+**Fuente**: [Animations.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Animations.kt)
+· Helpers de transición: [CategoryAnimations.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CategoryAnimations.kt)
 
-| Patrón | Spec |
-|--------|------|
-| Spring feedback | `dampingRatio = MediumBouncy`, `stiffness = StiffnessLow` |
-| Auto-dismiss overlay | `2_500ms` (success), `3_000ms` (error) |
-| Button state transition | `300–600ms` |
-| Lottie celebration | play once, no loops |
+### 5.1 Spring specs
 
-**Pendiente de tokenizar** (backlog):
-- `motion.feedback.spring` — la spec spring canónica.
-- `motion.overlay.success` — `2500ms`.
-- `motion.overlay.error` — `3000ms`.
+| Token | Spec | Uso |
+|-------|------|-----|
+| `CrayonAnimations.scaleSpring` | `MediumBouncy` + `StiffnessLow` | Press / scale en botones y cards |
+| `CrayonAnimations.rotationSpring` | `LowBouncy` + `StiffnessMedium` | Rotación de iconos (expand/collapse) |
+| `CrayonAnimations.colorButtonPressSpring` | `MediumBouncy` + `StiffnessMedium` | Morphing de botón de color |
+| `CrayonAnimations.toolbarPressSpring` | `dampingRatio = 0.5f`, `stiffness = 200f` | Press en toolbar |
+| `CrayonAnimations.toolbarSelectionSpring` | `dampingRatio = 0.5f`, `stiffness = 400f` | Selección en toolbar |
 
-Más detalle en [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md#use-expressive-animations).
+### 5.2 Tween specs
+
+| Token | Duración | Uso |
+|-------|----------|-----|
+| `CrayonAnimations.colorTween` | `300ms` | Transición de color (Color animation) |
+
+### 5.3 Scale constants
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `CrayonAnimations.DEFAULT_SCALE` | `1.0f` | Estado en reposo |
+| `CrayonAnimations.PRESSED_SCALE` | `0.9f` | Botón presionado |
+| `CrayonAnimations.SUCCESS_SCALE` | `1.3f` | Feedback de éxito |
+| `CrayonAnimations.TOOLBAR_PRESSED_SCALE` | `0.85f` | Press en toolbar |
+| `CrayonAnimations.TOOLBAR_SELECTED_SCALE` | `1.15f` | Selección en toolbar |
+| `CrayonAnimations.DISABLED_SCALE` | `0.9f` | Estado disabled |
+| `CrayonAnimations.DISABLED_ALPHA` | `0.4f` | Alpha en disabled |
+
+### 5.4 Duration constants
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `CrayonAnimations.AUTO_DISMISS_SHORT_MS` | `1500L` | Auto-hide de magnifier y overlays cortos |
+| `CrayonAnimations.AUTO_DISMISS_LONG_MS` | `3000L` | Auto-dismiss de error overlays |
+| `CrayonAnimations.STAGGER_STEP_MS` | `50` | Delay por item en stagger de enter transitions |
+| `CrayonAnimations.WAVY_LINE_DURATION_MS` | `2000` | Animación de línea wavy |
+| `CrayonAnimations.COLOR_SPLASH_DURATION_MS` | `400` | Color splash effect |
+
+### 5.5 Helpers de transición (CategoryAnimations)
+
+Para animaciones complejas que combinan varios specs, hay helpers
+agrupados en `CategoryAnimations`:
+
+| Helper | Devuelve | Uso |
+|--------|----------|-----|
+| `CategoryAnimations.animateIconRotation(isExpanded)` | `Float` | Rotación 0°↔180° con `LowBouncy` spring |
+| `CategoryAnimations.cardEnterTransition(index)` | `EnterTransition` | Fade+expand+scale staggered (200ms × index × `STAGGER_STEP_MS`) |
+| `CategoryAnimations.cardExitTransition` | `ExitTransition` | Fade+shrink rápido (150ms) |
+
+### 5.6 Modifier helper
+
+```kotlin
+Modifier.bounceClickable(enabled = true) { onClick() }
+```
+
+Wrapper sobre `scaleSpring` + `PRESSED_SCALE`. Definido en
+[Animations.kt:78](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Animations.kt).
+
+Más contexto y ejemplos visuales en
+[UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md#use-expressive-animations).
 
 ---
 
@@ -342,6 +389,8 @@ Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
 | Color primitives | [Color.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Color.kt) | `md_theme_light_*`, `light_Custom*`, `default_palette_*` |
 | Color scheme | [Theme.kt:16](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Theme.kt) | `LightColors` |
 | Custom semantic colors | [CrayonColors.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonColors.kt) | `CrayonColors.PlayMode.*`, `CrayonColors.CategoryContrast.*` |
+| Animations / motion | [Animations.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Animations.kt) | `CrayonAnimations`, `bounceClickable` modifier |
+| Composed transitions | [CategoryAnimations.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CategoryAnimations.kt) | `CategoryAnimations` |
 | Typography | [Type.kt:28](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt) | `Typography` |
 | Font families | [Type.kt:12](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt) | `NunitoFontFamily`, `FredokaFontFamily` |
 | Shapes standard | [Shape.kt:10](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Shape.kt) | `Shapes` |
@@ -379,7 +428,6 @@ Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
 | Prioridad | Item |
 |-----------|------|
 | 🟡 Media | Definir `CrayonSpacing` con escala xxs–xxl |
-| 🟡 Media | Definir `CrayonMotion` con springs y duraciones canónicas |
 | 🟡 Media | Renombrar `CustomColor1/2` a nombres semánticos de marca |
 | 🟢 Baja | Definir paleta dark theme (slots `md_theme_dark_*`) |
 | 🟢 Baja | Export a JSON / Style Dictionary para sincronizar Figma |

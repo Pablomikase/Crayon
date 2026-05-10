@@ -17,6 +17,7 @@ import androidx.lifecycle.viewModelScope
 import coil.ImageLoader
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.common.utils.ColorPalettes
@@ -568,7 +569,7 @@ class EditorViewModel(
 
                         saveError.value = "😢 Oops!"
                         viewModelScope.launch {
-                            delay(3000)
+                            delay(CrayonAnimations.AUTO_DISMISS_LONG_MS)
                             saveError.value = null
                         }
                     }
@@ -588,7 +589,7 @@ class EditorViewModel(
 
                 saveError.value = "😢 Oops!"
                 viewModelScope.launch {
-                    delay(3000)
+                    delay(CrayonAnimations.AUTO_DISMISS_LONG_MS)
                     saveError.value = null
                 }
             } finally {
