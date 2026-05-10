@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CrayonColors
 import com.pdaa.crayon.home.R as HomeR
 import com.pdaa.crayon.ui.common.R as CommonR
 
@@ -28,40 +29,40 @@ sealed class PlayMode(
         id = "blank",
         labelRes = CommonR.string.play_mode_blank_label,
         visual = PlayModeVisual.IconBadge(HomeR.drawable.ic_free_drawing),
-        gradientStart = Color(0xFFB388FF),
-        gradientEnd = Color(0xFF7C4DFF),
+        gradientStart = CrayonColors.PlayMode.blankCanvasGradientStart,
+        gradientEnd = CrayonColors.PlayMode.blankCanvasGradientEnd,
         containerShape = RoundedCornerShape(
             topStart = 40.dp,
             topEnd = 16.dp,
             bottomEnd = 40.dp,
             bottomStart = 16.dp
         ),
-        borderColor = Color(0xFF7C4DFF)
+        borderColor = CrayonColors.PlayMode.blankCanvasBorder
     )
 
     object Templates : PlayMode(
         id = "templates",
         labelRes = CommonR.string.play_mode_templates_label,
         visual = PlayModeVisual.IconBadge(HomeR.drawable.ic_painting_drawing),
-        gradientStart = Color(0xFF80D8FF),
-        gradientEnd = Color(0xFF40C4FF),
+        gradientStart = CrayonColors.PlayMode.templatesGradientStart,
+        gradientEnd = CrayonColors.PlayMode.templatesGradientEnd,
         containerShape = RoundedCornerShape(percent = 50),
-        borderColor = Color(0xFF40C4FF)
+        borderColor = CrayonColors.PlayMode.templatesBorder
     )
 
     object Adventure : PlayMode(
         id = "adventure",
         labelRes = CommonR.string.play_mode_adventure_label,
         visual = PlayModeVisual.IconBadge(HomeR.drawable.ic_painting_stories),
-        gradientStart = Color(0xFFFFD180),
-        gradientEnd = Color(0xFFFFAB40),
+        gradientStart = CrayonColors.PlayMode.adventureGradientStart,
+        gradientEnd = CrayonColors.PlayMode.adventureGradientEnd,
         containerShape = CutCornerShape(
             topStart = 36.dp,
             topEnd = 12.dp,
             bottomEnd = 36.dp,
             bottomStart = 12.dp
         ),
-        borderColor = Color(0xFFFFAB40),
+        borderColor = CrayonColors.PlayMode.adventureBorder,
         isAvailable = false
     )
 

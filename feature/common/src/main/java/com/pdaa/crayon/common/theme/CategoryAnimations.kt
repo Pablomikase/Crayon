@@ -47,7 +47,7 @@ object CategoryAnimations {
      * @return Combined enter transition
      */
     fun cardEnterTransition(index: Int): EnterTransition {
-        val delay = if (index < 10) index * 50 else 0
+        val delay = if (index < 10) index * CrayonAnimations.STAGGER_STEP_MS else 0
         return fadeIn(
             animationSpec = tween(durationMillis = 200, delayMillis = delay)
         ) + expandVertically(

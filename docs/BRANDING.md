@@ -101,6 +101,8 @@ Catálogo completo de captions y descripciones en
 La paleta canónica vive en
 [feature/common/.../theme/Color.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Color.kt).
 Cualquier asset de marketing debe usar **estos hex**, no aproximaciones.
+Tabla técnica completa de tokens (todos los slots Material + custom) en
+[DESIGN_TOKENS.md](DESIGN_TOKENS.md#2-color-tokens).
 
 #### Colores principales (Light theme — único activo)
 
@@ -230,17 +232,20 @@ Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
 
 ### 7.2 Al añadir colores en código
 
-1. Usar siempre `MaterialTheme.colorScheme.*`.
-2. Si necesitas un color que no existe, **agrégalo a `Color.kt`** con
-   nombre semántico, no lo hardcodees inline.
+1. Usar siempre `MaterialTheme.colorScheme.*` cuando exista un rol
+   Material que aplique.
+2. Si el color no encaja en un rol Material (ej: gradiente de marca,
+   contraste especial), **agrégalo a `CrayonColors`** con nombre
+   semántico. Nunca hardcodees `Color(0xFF...)` inline.
 3. Excepción tolerada: paletas de dibujo del niño
    (`feature/paintingcanvas/colorPalete/ColorPalette.kt`) — son contenido,
    no chrome.
 
 ### 7.3 Al diseñar assets de marketing
 
-1. Tomar hex desde [Color.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Color.kt)
-   o desde la paleta de marketing (`marketing/play-screenshots/`).
+1. Tomar hex desde [DESIGN_TOKENS.md](DESIGN_TOKENS.md#2-color-tokens)
+   (referencia técnica) o desde la paleta de marketing
+   (`marketing/play-screenshots/`).
 2. Usar Fredoka/Nunito, no fuentes genéricas.
 3. Captions: bold ~48-60pt, color verde-oliva o beige, sin emoji,
    barra superior 120-150px, dejar 50px libres abajo (ver
@@ -264,16 +269,16 @@ Filtro filosófico antes de empezar
 |-----------|------|--------|
 | 🔴 Alta | Rediseñar app icon | PLAY_LISTING_PROGRESS § Baja prioridad / aquí elevado |
 | 🔴 Alta | Definir mascota canónica (Lottie) | ROADMAP feature #14 |
-| 🟡 Media | Refactor de hardcoded colors en `feature/home/.../PlayMode.kt` (gradientes púrpura/cian/naranja) | Auditoría 2026-05-09 |
 | 🟡 Media | Feature graphic 1024×500 sin grid genérico | PLAY_LISTING_PROGRESS |
 | 🟢 Baja | Tema dark | UI_DESIGN_SYSTEM (no implementado) |
-| 🟢 Baja | Exportar design tokens (JSON) para sincronizar Figma↔código | Nuevo |
+| 🟢 Baja | Exportar design tokens (JSON) para sincronizar Figma↔código | DESIGN_TOKENS § 9 |
 
 ---
 
 ## 9. Referencias cruzadas
 
 - **Filosofía operativa del producto**: [docs/ROADMAP.md](ROADMAP.md)
+- **Tokens visuales (referencia técnica canónica)**: [docs/DESIGN_TOKENS.md](DESIGN_TOKENS.md)
 - **Sistema de diseño técnico**: [docs/UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md)
 - **Marketing y Play Store**: [docs/PLAY_LISTING_PROGRESS.md](PLAY_LISTING_PROGRESS.md)
 - **Implementación del tema**: [feature/common/README.md](../feature/common/README.md)

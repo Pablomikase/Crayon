@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.common.analytics.AnalyticsManager
+import com.pdaa.crayon.common.theme.CrayonAnimations
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -120,7 +121,7 @@ class PaintingDetailViewModel(
                 _deleteError.value = "😢 Error al borrar"
 
                 // Auto-dismiss error after 3 seconds
-                delay(3000)
+                delay(CrayonAnimations.AUTO_DISMISS_LONG_MS)
                 _deleteError.value = null
             }
         }

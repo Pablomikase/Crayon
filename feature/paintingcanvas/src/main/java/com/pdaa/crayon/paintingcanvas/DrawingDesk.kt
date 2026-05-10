@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
+import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
@@ -113,10 +114,10 @@ fun DrawingDesk(
         label = "magnifierScale"
     )
 
-    // Auto-hide magnifier after 1.5s when drawing stops
+    // Auto-hide magnifier after AUTO_DISMISS_SHORT_MS when drawing stops
     LaunchedEffect(isActivelyDrawing) {
         if (!isActivelyDrawing && showMagnifier) {
-            delay(1500)
+            delay(CrayonAnimations.AUTO_DISMISS_SHORT_MS)
             showMagnifier = false
         }
     }

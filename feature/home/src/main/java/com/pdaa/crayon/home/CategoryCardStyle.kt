@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CrayonColors
 import com.pdaa.crayon.common.theme.light_CustomColor1
 import com.pdaa.crayon.common.theme.light_CustomColor2
 
@@ -81,7 +82,7 @@ object CategoryStyles {
                         light_CustomColor1.copy(alpha = 0.15f)
                     )
                 ),
-                contentColor = Color(0xFF2D4A00)  // Dark green for contrast
+                contentColor = CrayonColors.CategoryContrast.natureDark
             )
             "food" -> CategoryStyle(
                 id = categoryId,
@@ -103,7 +104,7 @@ object CategoryStyles {
                         light_CustomColor2.copy(alpha = 0.15f)
                     )
                 ),
-                contentColor = Color(0xFF3D2256)  // Dark purple for contrast
+                contentColor = CrayonColors.CategoryContrast.vehiclesDark
             )
             "characters" -> CategoryStyle(
                 id = categoryId,
