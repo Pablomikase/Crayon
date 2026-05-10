@@ -232,9 +232,11 @@ Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
 
 ### 7.2 Al añadir colores en código
 
-1. Usar siempre `MaterialTheme.colorScheme.*`.
-2. Si necesitas un color que no existe, **agrégalo a `Color.kt`** con
-   nombre semántico, no lo hardcodees inline.
+1. Usar siempre `MaterialTheme.colorScheme.*` cuando exista un rol
+   Material que aplique.
+2. Si el color no encaja en un rol Material (ej: gradiente de marca,
+   contraste especial), **agrégalo a `CrayonColors`** con nombre
+   semántico. Nunca hardcodees `Color(0xFF...)` inline.
 3. Excepción tolerada: paletas de dibujo del niño
    (`feature/paintingcanvas/colorPalete/ColorPalette.kt`) — son contenido,
    no chrome.
@@ -267,7 +269,6 @@ Filtro filosófico antes de empezar
 |-----------|------|--------|
 | 🔴 Alta | Rediseñar app icon | PLAY_LISTING_PROGRESS § Baja prioridad / aquí elevado |
 | 🔴 Alta | Definir mascota canónica (Lottie) | ROADMAP feature #14 |
-| 🟡 Media | Refactor de hardcoded colors en `feature/home/.../PlayMode.kt` (gradientes púrpura/cian/naranja) | Auditoría 2026-05-09 |
 | 🟡 Media | Feature graphic 1024×500 sin grid genérico | PLAY_LISTING_PROGRESS |
 | 🟢 Baja | Tema dark | UI_DESIGN_SYSTEM (no implementado) |
 | 🟢 Baja | Exportar design tokens (JSON) para sincronizar Figma↔código | DESIGN_TOKENS § 9 |

@@ -166,18 +166,38 @@ Tabla de uso recomendado. Consume siempre por rol semántico, no por hex:
 | `colorScheme.surfaceVariant` | Surfaces sutiles, divisores suaves |
 | `colorScheme.outline` | Bordes y separadores |
 
-### 2.5 Tokens pendientes de tokenizar
+### 2.5 CrayonColors (custom semantic tokens)
 
-Detectados como hardcoded en código — deberían convertirse en tokens
-semánticos antes del próximo refactor:
+**Fuente**: [CrayonColors.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonColors.kt)
 
-| Origen | Hex | Propuesta de token |
-|--------|-----|--------------------|
-| `feature/home/.../PlayMode.kt:31` | `#B388FF`, `#7C4DFF` | `playModeBlankGradient` (start, end) |
-| `feature/home/.../PlayMode.kt:46` | `#80D8FF`, `#40C4FF` | `playModeTemplatesGradient` |
-| `feature/home/.../PlayMode.kt:56` | `#FFD180`, `#FFAB40` | `playModeAdventureGradient` |
-| `feature/home/.../CategoryCardStyle.kt` | `#2D4A00` | `categoryNatureContrast` |
-| `feature/home/.../CategoryCardStyle.kt` | `#3D2256` | `categoryVehiclesContrast` |
+Tokens semánticos que **no encajan en roles Material 3** pero pertenecen a
+la marca. Si un Composable necesita un color que no es un rol Material y
+tampoco existe aquí, **añádelo a `CrayonColors`** antes de hardcodearlo.
+
+#### Play Mode picker gradients
+
+| Token | Hex | Identidad |
+|-------|-----|-----------|
+| `CrayonColors.PlayMode.blankCanvasGradientStart` | `#B388FF` | Lienzo libre — púrpura creativo |
+| `CrayonColors.PlayMode.blankCanvasGradientEnd` | `#7C4DFF` | |
+| `CrayonColors.PlayMode.blankCanvasBorder` | `#7C4DFF` | (= gradientEnd) |
+| `CrayonColors.PlayMode.templatesGradientStart` | `#80D8FF` | Templates — cian estructurado |
+| `CrayonColors.PlayMode.templatesGradientEnd` | `#40C4FF` | |
+| `CrayonColors.PlayMode.templatesBorder` | `#40C4FF` | (= gradientEnd) |
+| `CrayonColors.PlayMode.adventureGradientStart` | `#FFD180` | Adventure — naranja cálido |
+| `CrayonColors.PlayMode.adventureGradientEnd` | `#FFAB40` | |
+| `CrayonColors.PlayMode.adventureBorder` | `#FFAB40` | (= gradientEnd) |
+
+#### Category contrast
+
+Texto/icono oscuro sobre gradientes muy soft derivados de `CustomColor1/2`
+(alpha 0.15–0.30) — los `onPrimaryContainer`/`onSecondaryContainer` de
+Material no dan contraste suficiente sobre estos fondos low-alpha.
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `CrayonColors.CategoryContrast.natureDark` | `#2D4A00` | Verde oscuro sobre fondo nature |
+| `CrayonColors.CategoryContrast.vehiclesDark` | `#3D2256` | Púrpura oscuro sobre fondo vehicles |
 
 ---
 
@@ -321,6 +341,7 @@ Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
 |-------|---------|---------|
 | Color primitives | [Color.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Color.kt) | `md_theme_light_*`, `light_Custom*`, `default_palette_*` |
 | Color scheme | [Theme.kt:16](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Theme.kt) | `LightColors` |
+| Custom semantic colors | [CrayonColors.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonColors.kt) | `CrayonColors.PlayMode.*`, `CrayonColors.CategoryContrast.*` |
 | Typography | [Type.kt:28](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt) | `Typography` |
 | Font families | [Type.kt:12](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt) | `NunitoFontFamily`, `FredokaFontFamily` |
 | Shapes standard | [Shape.kt:10](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Shape.kt) | `Shapes` |
@@ -357,8 +378,6 @@ Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
 
 | Prioridad | Item |
 |-----------|------|
-| 🔴 Alta | Tokenizar gradientes hardcoded de `PlayMode.kt` (3 gradientes) |
-| 🔴 Alta | Tokenizar contraste hardcoded de `CategoryCardStyle.kt` (2 colores) |
 | 🟡 Media | Definir `CrayonSpacing` con escala xxs–xxl |
 | 🟡 Media | Definir `CrayonMotion` con springs y duraciones canónicas |
 | 🟡 Media | Renombrar `CustomColor1/2` a nombres semánticos de marca |
