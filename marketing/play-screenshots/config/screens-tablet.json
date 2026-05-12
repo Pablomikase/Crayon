@@ -1,0 +1,10 @@
+{
+  "screens": [
+    { "id": 1, "source": "tablet/1-home.png",             "describes": "Home con Hero Play Mode (Blank/Drawings/Adventure) y Recent Paintings" },
+    { "id": 2, "source": "tablet/2-canvas-blanco.png",    "describes": "Canvas en blanco con dibujo libre" },
+    { "id": 3, "source": "tablet/3-paintings-detail.png", "describes": "Master-detail adaptativo: lista categorías + detail painting (tablet-only)" },
+    { "id": 4, "source": "tablet/4-drawings.png",         "describes": "Choose a Drawing — galería de outlines de animales" },
+    { "id": 5, "source": "tablet/5-canvas.png",           "describes": "Canvas con plantilla a medio pintar + magnifier preview" },
+    { "id": 6, "source": "tablet/6-paintings.png",        "describes": "My Paintings — galería personal agrupada por categoría" }
+  ]
+}

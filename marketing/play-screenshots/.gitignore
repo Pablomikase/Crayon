@@ -1,5 +1,6 @@
 node_modules/
 output/
 sources/*.png
+sources/tablet/*.png
 sources/.previous/
 .DS_Store

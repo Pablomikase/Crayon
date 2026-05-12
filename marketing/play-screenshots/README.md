@@ -15,24 +15,29 @@ combinando capturas reales del emulador con un layout HTML/CSS temable.
 
 ```
 marketing/play-screenshots/
-├── build.mjs                  # render HTML → PNG con Puppeteer
-├── deploy.mjs                 # copia output → app/src/main/play/listings/
+├── build.mjs                       # render HTML → PNG con Puppeteer
+├── deploy.mjs                      # copia output → app/src/main/play/listings/
 ├── package.json
 ├── config/
-│   ├── screens.json           # mapeo slot → archivo fuente
-│   ├── captions.json          # captions por locale (es-419, en-US)
+│   ├── screens.json                # mapeo slot → archivo fuente (phone)
+│   ├── screens-tablet.json         # mapeo slot → archivo fuente (tablet)
+│   ├── captions.json               # captions por locale (+ override tablet slot 3)
 │   └── themes/
-│       ├── default.json       # base — beige cálido + verde oliva
-│       ├── christmas.json     # nieve + abetos + rojo navideño
-│       ├── three-kings.json   # estrella + coronas en morado/oro
-│       └── spring.json        # flores + verde claro + rosa pastel
+│       ├── default.json            # base — beige cálido + verde oliva (incluye decorationsLandscape)
+│       ├── christmas.json          # nieve + abetos + rojo navideño
+│       ├── three-kings.json        # estrella + coronas en morado/oro
+│       └── spring.json             # flores + verde claro + rosa pastel
 ├── templates/
-│   ├── screenshot.html        # layout 1080×1920
-│   └── styles.css             # CSS con variables del tema
-├── sources/                   # capturas crudas del emulador (input)
-│   └── 1.png … 6.png          # tu drop de screenshots reales
-└── output/                    # PNGs generados (gitignored)
-    └── {locale}/{theme}/N.png
+│   ├── screenshot.html             # layout phone 1080×1920
+│   ├── styles.css
+│   ├── screenshot-tablet.html      # layout tablet landscape 2880×1800
+│   └── styles-tablet.css
+├── sources/                        # capturas crudas del emulador (input, gitignored)
+│   ├── 1.png … 6.png               # phone (1080×2424)
+│   └── tablet/
+│       └── 1-home.png … 6-paintings.png   # tablet (2560×1600 landscape)
+└── output/                         # PNGs generados (gitignored)
+    └── {format}/{locale}/{theme}/N.png    # format = phone | tablet
 ```
 
 ---
@@ -66,23 +71,43 @@ El orden corresponde al definido en `docs/PLAY_LISTING_PROGRESS.md`:
 
 ### 3. Generar
 
+**Phone** (output 1080×1920, portrait):
 ```bash
 npm run build:all                       # ES + EN, tema default
 npm run build -- --theme=christmas      # solo navidad
 npm run build -- --locale=es-419 --only=1,2   # solo screenshots 1 y 2
 ```
 
-Salida: `output/{locale}/{theme}/{1..6}.png`
+**Tablet** (output 2880×1800, landscape):
+```bash
+npm run build:tablet:all                # ES + EN, tema default
+npm run build -- --format=tablet --locale=es-419 --only=3
+```
+
+Salida: `output/{format}/{locale}/{theme}/{1..6}.png`
+
+> Las capturas tablet viven en `sources/tablet/` y mapean al **mismo set de
+> captions que phone**, excepto el slot 3 que tiene un caption tablet-only
+> ("Más espacio para crear" / "More room to create") definido como override
+> en `captions.json` bajo la clave `tablet`. Razón: las capturas tablet no
+> incluyen Modo Espejo, así que el slot se reaprovecha para destacar el
+> layout adaptativo master-detail (feature exclusivo de tablet).
 
 ### 4. Desplegar al listing de GPP
 
+**Phone** (copia a `phone-screenshots/`):
 ```bash
 npm run deploy                              # default a ambos locales
 npm run deploy -- --theme=christmas         # tema navideño
 npm run deploy -- --theme=spring --locale=en-US
 ```
 
-Esto copia los PNGs a `app/src/main/play/listings/{locale}/graphics/phone-screenshots/`.
+**Tablet** (copia el **mismo set** a `tablet-screenshots/` y `large-tablet-screenshots/`):
+```bash
+npm run deploy:tablet                       # ambos locales y ambos buckets
+npm run deploy -- --format=tablet --locale=en-US
+```
+
 Después: revisar `git diff`, commit, y publicar con `/release` o `./gradlew :app:publishReleaseListing`.
 
 ---

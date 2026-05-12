@@ -9,8 +9,13 @@
     "build:es": "node build.mjs --locale=es-419",
     "build:en": "node build.mjs --locale=en-US",
     "build:all": "node build.mjs --locale=es-419 && node build.mjs --locale=en-US",
+    "build:tablet:es": "node build.mjs --format=tablet --locale=es-419",
+    "build:tablet:en": "node build.mjs --format=tablet --locale=en-US",
+    "build:tablet:all": "node build.mjs --format=tablet --locale=es-419 && node build.mjs --format=tablet --locale=en-US",
     "deploy": "node deploy.mjs",
-    "build-and-deploy": "npm run build:all && npm run deploy"
+    "deploy:tablet": "node deploy.mjs --format=tablet",
+    "build-and-deploy": "npm run build:all && npm run deploy",
+    "build-and-deploy:tablet": "npm run build:tablet:all && npm run deploy:tablet"
   },
   "dependencies": {
     "puppeteer": "^23.0.0"

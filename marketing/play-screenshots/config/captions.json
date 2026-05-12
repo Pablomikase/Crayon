@@ -14,5 +14,13 @@
     "4": "Friends waiting to be colored",
     "5": "At their pace, no rush",
     "6": "A gallery just for them"
+  },
+  "tablet": {
+    "es-419": {
+      "3": "Más espacio para crear"
+    },
+    "en-US": {
+      "3": "More room to create"
+    }
   }
 }
