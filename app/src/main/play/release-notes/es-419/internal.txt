@@ -1,8 +1,9 @@
-✨ ¡Una nueva pantalla de inicio para tu peque!
+🎨 ¡Crayón estrena look! Nuevo icono hecho a mano y colores más cálidos en toda la app.
 
-🏠 Nuevo Inicio: acceso directo a dibujar, pintar y cuentos con un solo toque
-🎨 Lienzo Libre: ahora puede dibujar desde cero, sin guías ni plantillas
-🪞 Modo espejo: figuras simétricas como por arte de magia, perfecto para mariposas, caras y corazones
-💫 Pequeñas mejoras de fluidez para que pintar sea aún más placentero
+📱 Ahora funciona aún mejor en tabletas — la pantalla se adapta para aprovechar todo el espacio.
 
-Diseñado para niños que aún no leen. ¡Pura diversión visual! 🌈
+✨ Mejoramos la fluidez al cambiar entre secciones — los iconos del menú están más centrados y la transición se siente más suave.
+
+🐛 Arreglamos que algunas miniaturas de la galería aparecieran rotas.
+
+🐛 Corregimos un fallo que mostraba la plantilla equivocada al abrir un dibujo.

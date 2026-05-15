@@ -1,8 +1,9 @@
-✨ A brand-new home screen for your little one!
+🎨 Crayón has a brand new look! Hand-drawn icon and warmer colors all across the app.
 
-🏠 New Home: one-tap access to drawing, painting and stories
-🎨 Free Canvas: now they can draw from scratch, no guides or templates
-🪞 Mirror mode: symmetric shapes like magic — perfect for butterflies, faces and hearts
-💫 Small smoothness tweaks so painting feels even better
+📱 Now works even better on tablets — the screen adapts to make the most of the available space.
 
-Designed for kids who can't read yet. Pure visual fun! 🌈
+✨ Smoother navigation — menu icons are more centered and the transition feels softer.
+
+🐛 Fixed broken thumbnails that sometimes showed in the gallery.
+
+🐛 Fixed a glitch where drawings opened with the wrong template.
