@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<title>Crayon — Feature Graphic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style id="theme-vars">
+:root {
+  /* THEME_VARS */
+}
+</style>
+<style id="base-css">
+/* INLINE_CSS */
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg-blob"></div>
+
+    <div class="layer decoration-top">{{DECORATION_TOP}}</div>
+
+    <main class="content">
+      <div class="brand">
+        <img class="wordmark" src="{{WORDMARK_IMG}}" alt="Crayón"/>
+        <p class="tagline">{{TAGLINE}}</p>
+      </div>
+      <div class="illustration">
+        <!-- Hand-drawn crayon trio rendered by Gemini, matches the C-Stroke icon's texture -->
+        <img src="{{CRAYONS_IMG}}" alt="Crayolas"/>
+      </div>
+    </main>
+
+    <div class="layer decoration-bottom">{{DECORATION_BOTTOM}}</div>
+  </div>
+</body>
+</html>

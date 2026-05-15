@@ -1,11 +1,11 @@
 {
   "name": "default",
   "tokens": {
-    "background": "#F5EFE4",
-    "backgroundAccent": "#EBE2D1",
-    "captionBg": "#7A8B5C",
+    "background": "#FFFFFF",
+    "backgroundAccent": "#FFFFFF",
+    "captionBg": "#4F86D2",
     "captionColor": "#FFFFFF",
-    "phoneShadow": "0 24px 48px rgba(60, 50, 30, 0.18), 0 8px 16px rgba(60, 50, 30, 0.10)",
+    "phoneShadow": "0 24px 48px rgba(26, 26, 26, 0.18), 0 8px 16px rgba(26, 26, 26, 0.10)",
     "phoneRadius": "44px",
     "captionFontFamily": "'Nunito', system-ui, sans-serif",
     "captionFontWeight": "900",
@@ -13,11 +13,11 @@
     "captionTilt": "-1.2deg"
   },
   "decorations": {
-    "top": "<svg viewBox='0 0 1080 280' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-20 220 Q 200 180, 380 220 T 760 220 T 1100 220' fill='none' stroke='#D4C7A8' stroke-width='8' stroke-linecap='round' opacity='0.45'/><circle cx='80' cy='90' r='14' fill='#E5B97E' opacity='0.5'/><circle cx='960' cy='130' r='10' fill='#B89A7A' opacity='0.45'/></svg>",
-    "bottom": "<svg viewBox='0 0 1080 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-20 60 Q 280 30, 540 70 T 1100 60' fill='none' stroke='#D4C7A8' stroke-width='8' stroke-linecap='round' opacity='0.45'/><circle cx='160' cy='130' r='12' fill='#7A8B5C' opacity='0.4'/><circle cx='920' cy='110' r='16' fill='#E5B97E' opacity='0.45'/></svg>"
+    "top": "<svg viewBox='0 0 1080 280' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-20 220 Q 200 180, 380 220 T 760 220 T 1100 220' fill='none' stroke='#5BA869' stroke-width='12' stroke-linecap='round' opacity='0.55'/><circle cx='80' cy='90' r='16' fill='#F4C842' opacity='0.65'/><circle cx='960' cy='130' r='12' fill='#F46570' opacity='0.55'/><circle cx='520' cy='60' r='8' fill='#4F86D2' opacity='0.45'/></svg>",
+    "bottom": "<svg viewBox='0 0 1080 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-20 60 Q 280 30, 540 70 T 1100 60' fill='none' stroke='#F46570' stroke-width='12' stroke-linecap='round' opacity='0.55'/><circle cx='160' cy='130' r='14' fill='#5BA869' opacity='0.5'/><circle cx='920' cy='110' r='18' fill='#F4C842' opacity='0.6'/><circle cx='600' cy='150' r='9' fill='#4F86D2' opacity='0.45'/></svg>"
   },
   "decorationsLandscape": {
-    "top": "<svg viewBox='0 0 2880 320' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-40 250 Q 540 200, 1080 250 T 2160 250 T 2920 250' fill='none' stroke='#D4C7A8' stroke-width='10' stroke-linecap='round' opacity='0.45'/><circle cx='180' cy='110' r='18' fill='#E5B97E' opacity='0.5'/><circle cx='2540' cy='150' r='14' fill='#B89A7A' opacity='0.45'/><circle cx='1440' cy='80' r='10' fill='#7A8B5C' opacity='0.35'/></svg>",
-    "bottom": "<svg viewBox='0 0 2880 220' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-40 80 Q 720 40, 1440 90 T 2920 80' fill='none' stroke='#D4C7A8' stroke-width='10' stroke-linecap='round' opacity='0.45'/><circle cx='320' cy='150' r='14' fill='#7A8B5C' opacity='0.4'/><circle cx='2440' cy='130' r='20' fill='#E5B97E' opacity='0.45'/><circle cx='1640' cy='160' r='10' fill='#B89A7A' opacity='0.4'/></svg>"
+    "top": "<svg viewBox='0 0 2880 320' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-40 250 Q 540 200, 1080 250 T 2160 250 T 2920 250' fill='none' stroke='#5BA869' stroke-width='14' stroke-linecap='round' opacity='0.55'/><circle cx='180' cy='110' r='20' fill='#F4C842' opacity='0.65'/><circle cx='2540' cy='150' r='16' fill='#F46570' opacity='0.55'/><circle cx='1440' cy='80' r='12' fill='#4F86D2' opacity='0.45'/></svg>",
+    "bottom": "<svg viewBox='0 0 2880 220' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M-40 80 Q 720 40, 1440 90 T 2920 80' fill='none' stroke='#F46570' stroke-width='14' stroke-linecap='round' opacity='0.55'/><circle cx='320' cy='150' r='16' fill='#5BA869' opacity='0.5'/><circle cx='2440' cy='130' r='22' fill='#F4C842' opacity='0.6'/><circle cx='1640' cy='160' r='12' fill='#4F86D2' opacity='0.45'/></svg>"
   }
 }

@@ -32,6 +32,6 @@ object CrayonColors {
     // against those low-alpha custom-color backgrounds.
     object CategoryContrast {
         val natureDark = Color(0xFF2D4A00)
-        val vehiclesDark = Color(0xFF3D2256)
+        val vehiclesDark = Color(0xFF5C1F22)
     }
 }

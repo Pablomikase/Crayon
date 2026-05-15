@@ -26,7 +26,7 @@ estos — si no, **este gana** y el otro doc se actualiza.
 
 ### 1.1 Tipos de token
 
-- **Primitivo** (`primitive`): valor crudo sin contexto. Ej: `#0077C2`,
+- **Primitivo** (`primitive`): valor crudo sin contexto. Ej: `#4F86D2`,
   `16.dp`, `Fredoka Bold`.
 - **Semántico** (`semantic`): rol funcional que apunta a un primitivo.
   Ej: `colorScheme.primary`, `shapes.medium`, `typography.headlineLarge`.
@@ -71,56 +71,60 @@ Material You (dynamic color) puede sobrescribir estos en Android 12+. La
 paleta canónica de marca es siempre la light. **No existe dark theme
 implementado** — todos los slots `dark_*` están sin definir.
 
+Valores tras la cascada Fase 4 (mayo 2026) — alineados a la paleta
+canónica del icono C-Stroke.
+
 | Variable | Hex | Notas |
 |----------|-----|-------|
-| `md_theme_light_primary` | `#0077C2` | Azul vibrante, ancla de marca |
+| `md_theme_light_primary` | `#4F86D2` | `crayon_blue`. Ancla de marca |
 | `md_theme_light_onPrimary` | `#FFFFFF` | |
-| `md_theme_light_primaryContainer` | `#C2E7FF` | |
-| `md_theme_light_onPrimaryContainer` | `#001E2F` | |
-| `md_theme_light_secondary` | `#F59E0B` | Ámbar playful |
-| `md_theme_light_onSecondary` | `#000000` | Texto oscuro para contraste sobre ámbar |
-| `md_theme_light_secondaryContainer` | `#FFEFCC` | |
-| `md_theme_light_onSecondaryContainer` | `#2D1B00` | |
-| `md_theme_light_tertiary` | `#E91E63` | Rosa expresivo, momentos celebratorios |
+| `md_theme_light_primaryContainer` | `#DCE9F8` | Soft blue tint derivado |
+| `md_theme_light_onPrimaryContainer` | `#001E3D` | |
+| `md_theme_light_secondary` | `#F4C842` | `crayon_yellow`. Acentos juguetones |
+| `md_theme_light_onSecondary` | `#1A1A1A` | `crayon_ink` para AA sobre amarillo brillante |
+| `md_theme_light_secondaryContainer` | `#FFF4D1` | Soft yellow tint |
+| `md_theme_light_onSecondaryContainer` | `#2D2200` | |
+| `md_theme_light_tertiary` | `#F46570` | `crayon_red`. Momentos celebratorios |
 | `md_theme_light_onTertiary` | `#FFFFFF` | |
-| `md_theme_light_tertiaryContainer` | `#FFD9E2` | |
-| `md_theme_light_onTertiaryContainer` | `#3B0014` | |
+| `md_theme_light_tertiaryContainer` | `#FFE3E6` | Soft pink tint |
+| `md_theme_light_onTertiaryContainer` | `#3B0008` | |
 | `md_theme_light_error` | `#DC2626` | Solo errores reales |
 | `md_theme_light_errorContainer` | `#FFEDED` | |
 | `md_theme_light_onError` | `#FFFFFF` | |
 | `md_theme_light_onErrorContainer` | `#5F0000` | |
 | `md_theme_light_background` | `#FCFCFF` | |
-| `md_theme_light_onBackground` | `#1A1C1E` | |
+| `md_theme_light_onBackground` | `#1A1A1A` | `crayon_ink` |
 | `md_theme_light_surface` | `#FCFCFF` | |
-| `md_theme_light_onSurface` | `#1A1C1E` | |
+| `md_theme_light_onSurface` | `#1A1A1A` | `crayon_ink` |
 | `md_theme_light_surfaceVariant` | `#E7E8F0` | |
 | `md_theme_light_onSurfaceVariant` | `#44464F` | |
 | `md_theme_light_outline` | `#76777F` | |
 | `md_theme_light_inverseOnSurface` | `#F2F0F4` | |
 | `md_theme_light_inverseSurface` | `#2F3033` | |
-| `md_theme_light_inversePrimary` | `#80D1FF` | |
+| `md_theme_light_inversePrimary` | `#AFC9EE` | Lightened `crayon_blue` |
 | `md_theme_light_shadow` | `#000000` | |
-| `md_theme_light_surfaceTint` | `#0077C2` | Coincide con primary |
+| `md_theme_light_surfaceTint` | `#4F86D2` | Coincide con primary |
 | `md_theme_light_outlineVariant` | `#C5C6CF` | |
 | `md_theme_light_scrim` | `#000000` | |
-| `seed` | `#1982C4` | Base para Material You |
+| `seed` | `#4F86D2` | Coincide con primary |
 
 ### 2.2 Custom colors
 
-Acentos fuera del esquema Material, aún sin rol semántico claro asignado.
+Acentos fuera del esquema Material, alineados a la paleta canónica
+tras la cascada Fase 4.
 
 | Variable | Hex | Uso intencionado |
 |----------|-----|------------------|
-| `CustomColor1` | `#8AC926` | Verde brillante (acento naturaleza) |
-| `CustomColor2` | `#6A4C93` | Púrpura (acento creatividad) |
-| `light_CustomColor1` | `#436900` | Verde profundo |
+| `CustomColor1` | `#5BA869` | `crayon_green`. Categoría naturaleza |
+| `CustomColor2` | `#F46570` | `crayon_red`. Categoría vehículos (reemplazó púrpura) |
+| `light_CustomColor1` | `#5BA869` | Mismo que `crayon_green` |
 | `light_onCustomColor1` | `#FFFFFF` | |
-| `light_CustomColor1Container` | `#B3F652` | |
-| `light_onCustomColor1Container` | `#111F00` | |
-| `light_CustomColor2` | `#704DA0` | |
+| `light_CustomColor1Container` | `#DBEFD9` | Soft green tint |
+| `light_onCustomColor1Container` | `#0D2912` | |
+| `light_CustomColor2` | `#F46570` | Mismo que `crayon_red` |
 | `light_onCustomColor2` | `#FFFFFF` | |
-| `light_CustomColor2Container` | `#EDDCFF` | |
-| `light_onCustomColor2Container` | `#290055` | |
+| `light_CustomColor2Container` | `#FCDCE0` | Soft red tint |
+| `light_onCustomColor2Container` | `#3B0008` | |
 
 ### 2.3 Default palette — Contenido (no chrome)
 

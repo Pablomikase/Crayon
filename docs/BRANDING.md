@@ -4,7 +4,7 @@
 > identidad visual y la voz/tono. Toda decisión de marketing, UI, copy o
 > assets se valida contra este documento.
 >
-> **Última actualización**: 2026-05-09
+> **Última actualización**: 2026-05-14
 
 ---
 
@@ -100,44 +100,69 @@ Catálogo completo de captions y descripciones en
 
 La paleta canónica vive en
 [feature/common/.../theme/Color.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Color.kt).
-Cualquier asset de marketing debe usar **estos hex**, no aproximaciones.
-Tabla técnica completa de tokens (todos los slots Material + custom) en
+Cualquier asset de marketing o expresión de marca debe usar **estos
+hex**, no aproximaciones. Tabla técnica completa de tokens (todos los
+slots Material + custom) en
 [DESIGN_TOKENS.md](DESIGN_TOKENS.md#2-color-tokens).
 
-#### Colores principales (Light theme — único activo)
+#### Paleta canónica "Caja de Crayolas" (2026-05)
+
+Derivada del icono C-Stroke. **Fuente única de verdad** para identidad
+de marca. Cualquier color de marketing, accent expresivo, o feature
+nueva que necesite "sentirse Crayon" se construye con estos cinco hex.
+
+| Token (Color.kt) | Hex | Rol de marca |
+|------------------|-----|--------------|
+| `crayon_blue` | `#4F86D2` | Color ancla — primer trazo del icono, primary aspiracional. |
+| `crayon_red` | `#F46570` | Acento expresivo cálido — momentos celebratorios. |
+| `crayon_yellow` | `#F4C842` | Alegría, llamadas a la acción suaves. |
+| `crayon_green` | `#5BA869` | Naturaleza, refresco, contenido vivo. |
+| `crayon_ink` | `#1A1A1A` | Outlines, texto fuerte sobre fondos claros. |
+
+**Fondo de marca**: blanco puro `#FFFFFF`. No hay color cálido secundario
+en el set canónico — el contraste y la calidez vienen exclusivamente de
+los cuatro trazos + el ink.
+
+> Por qué cinco: son los colores presentes en el icono de marca
+> (cuatro trazos del crayón + outline). Cream y naranja deliberadamente
+> fuera del set — el icono no los usa, así que no son canónicos.
+
+#### Tema Material 3 en runtime (Light — único activo)
+
+Los tokens M3 que la app usa están **alineados a la paleta canónica**
+tras la cascada de mayo 2026.
 
 | Rol | Hex | Uso de marca |
 |-----|-----|--------------|
-| **Primary** | `#0077C2` | Acción principal, selección. Color "ancla" de Crayon. |
-| **Primary Container** | `#C2E7FF` | Fondos suaves, badges. |
-| **Secondary** | `#F59E0B` | Acentos juguetones, CTAs alternativos. |
-| **Secondary Container** | `#FFEFCC` | Surfaces cálidas, highlights. |
-| **Tertiary** | `#E91E63` | Acento expresivo, momentos celebratorios. |
-| **Tertiary Container** | `#FFD9E2` | Soft pink para overlays delicados. |
+| **Primary** | `#4F86D2` | `crayon_blue`. Acción principal, selección. Color ancla. |
+| **Primary Container** | `#DCE9F8` | Fondos suaves derivados de primary. |
+| **Secondary** | `#F4C842` | `crayon_yellow`. Acentos juguetones, CTAs alternativos. |
+| **Secondary Container** | `#FFF4D1` | Highlights cálidos. |
+| **Tertiary** | `#F46570` | `crayon_red`. Acento expresivo, momentos celebratorios. |
+| **Tertiary Container** | `#FFE3E6` | Soft pink para overlays delicados. |
 | **Error** | `#DC2626` | Solo errores reales. |
 | **Background / Surface** | `#FCFCFF` | Fondo limpio. |
-| **On Surface** | `#1A1C1E` | Texto primario. |
-| **Seed** | `#1982C4` | Base para Material You / dynamic color. |
+| **On Surface** | `#1A1A1A` | `crayon_ink`. Texto primario. |
+| **Seed** | `#4F86D2` | Coincide con primary. |
 
 #### Custom colors
 
 | Rol | Hex | Uso |
 |-----|-----|-----|
-| `CustomColor1` | `#8AC926` | Verde brillante (acento naturaleza). |
-| `CustomColor2` | `#6A4C93` | Púrpura (acento creatividad). |
+| `CustomColor1` | `#5BA869` | `crayon_green`. Categoría naturaleza. |
+| `CustomColor2` | `#F46570` | `crayon_red`. Categoría vehículos (reemplazó al púrpura off-brand). |
 
 #### Paleta de marketing (Play Store, screenshots)
 
-Documentada en `marketing/play-screenshots/`. **Tema "default"**:
+Tras la cascada de Fase 3, el tema `default` en
+`marketing/play-screenshots/` **usa la paleta canónica**:
 
-- **Beige cálido** (fondo de captions): coherente con `surface`.
-- **Verde-oliva** (texto de captions): no mapea 1:1 con la paleta de la
-  app — es **paleta de marketing exclusiva**, evocando crayolas y papel
-  artesano.
-
-> ⚠️ Esta divergencia entre paleta in-app y paleta de marketing es
-> intencional pero **frágil**. Si se rediseña, mantener coherencia
-> emocional (cálido, terroso, no-comercial).
+- **Fondo**: blanco puro `#FFFFFF` (sin cream ni beige).
+- **Captions**: fondo en `crayon_blue` `#4F86D2`, texto blanco.
+- **Decoraciones**: trazos crayón en `crayon_green` (arriba) y
+  `crayon_red` (abajo), con dots en los 4 colores de marca.
+- **Feature graphic 1024×500**: wordmark "Crayón" hand-drawn (PNG
+  generado por Gemini) + trío de crayones con textura de pigmento.
 
 #### Temas estacionales (marketing)
 
@@ -182,18 +207,19 @@ Patrones detallados en
 
 | Asset | Estado | Ruta |
 |-------|--------|------|
-| App icon (mipmap) | ⚠️ **Genérico, pendiente rediseño** | `app/src/main/res/mipmap-*/ic_launcher*.webp` |
-| Adaptive icon | ⚠️ Fondo `#3DDC84` (verde Android genérico) | `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` |
-| Icono de UI (crayolas) | ✅ | `app/src/main/res/drawable/main_icon.xml` |
+| App icon (mipmap, legacy) | ✅ **C-Stroke** (May 2026) | `app/src/main/res/mipmap-*/ic_launcher{,_round}.png` |
+| Adaptive icon (foreground + monochrome) | ✅ Bg blanco, foreground C de 4 colores | `app/src/main/res/mipmap-anydpi-v26/ic_launcher{,_round}.xml` + `mipmap-*/ic_launcher_{foreground,monochrome}.png` |
+| Play Store 512×512 | ✅ | `marketing/icons/crayon_playstore_512.png` |
+| Pipeline de regeneración | ✅ | `marketing/icons/*.mjs` + `sources/` |
 | Icono lápices | ✅ | `app/src/main/res/drawable/ic_pencils.xml` |
 | Mascota Lottie | ⚠️ Infrautilizada — no hay personaje canónico aún | `app/src/main/res/raw/` |
 
-**Backlog de marca** (de [PLAY_LISTING_PROGRESS.md](PLAY_LISTING_PROGRESS.md)):
+**Backlog de marca**:
 
-- Rediseñar app icon con identidad propia (no caja de crayolas genérica).
 - Definir y desplegar **mascota Lottie** como personaje de marca recurrente
   (referencia en ROADMAP feature #14).
-- Rediseñar feature graphic 1024×500 sin grid genérico.
+- Rediseñar feature graphic 1024×500 con la nueva paleta canónica
+  (cascada de marketing, ver §8).
 
 ---
 
@@ -247,8 +273,8 @@ Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
    (referencia técnica) o desde la paleta de marketing
    (`marketing/play-screenshots/`).
 2. Usar Fredoka/Nunito, no fuentes genéricas.
-3. Captions: bold ~48-60pt, color verde-oliva o beige, sin emoji,
-   barra superior 120-150px, dejar 50px libres abajo (ver
+3. Captions: bold ~48-60pt, fondo `crayon_blue` con texto blanco,
+   sin emoji, barra superior 120-150px, dejar 50px libres abajo (ver
    [PLAY_LISTING_PROGRESS.md](PLAY_LISTING_PROGRESS.md)).
 
 ### 7.4 Al añadir una feature nueva
@@ -267,9 +293,8 @@ Filtro filosófico antes de empezar
 
 | Prioridad | Item | Origen |
 |-----------|------|--------|
-| 🔴 Alta | Rediseñar app icon | PLAY_LISTING_PROGRESS § Baja prioridad / aquí elevado |
 | 🔴 Alta | Definir mascota canónica (Lottie) | ROADMAP feature #14 |
-| 🟡 Media | Feature graphic 1024×500 sin grid genérico | PLAY_LISTING_PROGRESS |
+| 🟡 Media | Alinear gradientes de `CrayonColors.PlayMode` con la paleta canónica (siguen siendo púrpura/cian/naranja off-brand pese a estar abstraídos) | Phase 4 fallout, May 2026 |
 | 🟢 Baja | Tema dark | UI_DESIGN_SYSTEM (no implementado) |
 | 🟢 Baja | Exportar design tokens (JSON) para sincronizar Figma↔código | DESIGN_TOKENS § 9 |
 

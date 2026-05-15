@@ -1,0 +1,8 @@
+# Local symlink to shared puppeteer install
+node_modules/
+
+# Device smoke-test screenshots — not canonical assets
+device-*.png
+
+# Visualization renders produced by verify-transparency.mjs
+*_verify.png

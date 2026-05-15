@@ -100,7 +100,7 @@ object CategoryStyles {
                 shape = pillShape,
                 gradientBrush = Brush.verticalGradient(
                     colors = listOf(
-                        light_CustomColor2.copy(alpha = 0.3f),  // Soft purple
+                        light_CustomColor2.copy(alpha = 0.3f),
                         light_CustomColor2.copy(alpha = 0.15f)
                     )
                 ),

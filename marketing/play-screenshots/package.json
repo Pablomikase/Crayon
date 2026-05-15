@@ -12,10 +12,15 @@
     "build:tablet:es": "node build.mjs --format=tablet --locale=es-419",
     "build:tablet:en": "node build.mjs --format=tablet --locale=en-US",
     "build:tablet:all": "node build.mjs --format=tablet --locale=es-419 && node build.mjs --format=tablet --locale=en-US",
+    "build:feature:es": "node build-feature-graphic.mjs --locale=es-419",
+    "build:feature:en": "node build-feature-graphic.mjs --locale=en-US",
+    "build:feature:all": "node build-feature-graphic.mjs --locale=es-419 && node build-feature-graphic.mjs --locale=en-US",
     "deploy": "node deploy.mjs",
     "deploy:tablet": "node deploy.mjs --format=tablet",
+    "deploy:feature": "node deploy-feature-graphic.mjs",
     "build-and-deploy": "npm run build:all && npm run deploy",
-    "build-and-deploy:tablet": "npm run build:tablet:all && npm run deploy:tablet"
+    "build-and-deploy:tablet": "npm run build:tablet:all && npm run deploy:tablet",
+    "build-and-deploy:feature": "npm run build:feature:all && npm run deploy:feature"
   },
   "dependencies": {
     "puppeteer": "^23.0.0"
