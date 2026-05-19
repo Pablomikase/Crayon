@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 
 /**
@@ -35,7 +37,15 @@ class DrawingSyncManagerImpl(
     private val _syncStatus = MutableStateFlow<SyncStatus>(SyncStatus.NOT_SYNCED)
     override fun observeSyncStatus(): Flow<SyncStatus> = _syncStatus.asStateFlow()
 
-    override suspend fun syncDrawings(forceSync: Boolean): SyncResult {
+    // In-process serialization for sync entries. DashboardViewModel and
+    // WorkManagerInitializer both trigger syncDrawings on app launch and used
+    // to race past the DB-backed isSyncInProgress flag because the read+set
+    // wasn't atomic — both runs saw `false` and both proceeded. Holding this
+    // mutex around the whole entry point makes concurrent callers queue up
+    // and observe `isSyncInProgress = true` from the in-flight one.
+    private val syncMutex = Mutex()
+
+    override suspend fun syncDrawings(forceSync: Boolean): SyncResult = syncMutex.withLock {
         try {
             Timber.d("DrawingSyncManager: ===== SYNC PROCESS STARTED =====")
             Timber.d("DrawingSyncManager: forceSync = $forceSync")
