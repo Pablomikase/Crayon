@@ -74,7 +74,17 @@
       "Read(//Users/pabloa/Library/Android/**)",
       "Bash(JAVA_HOME=/Users/pabloa/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home ./gradlew :app:compileDebugKotlin)",
       "Bash(git mv *)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Bash(git merge *)",
+      "Read(//Users/pabloa/AndroidStudioProjects/**)",
+      "Read(//Users/pabloa/**)",
+      "Bash(md5 *)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 *)",
+      "Bash(xargs -I {} ls -la {})",
+      "Bash(git *)",
+      "Bash(export GOOGLE_APPLICATION_CREDENTIALS=\"$\\(pwd\\)/firebase-service-account.json\")",
+      "Bash(venv/bin/python3 scripts/notify_announcement.py --announcement thanks)"
     ],
     "deny": [],
     "ask": []
