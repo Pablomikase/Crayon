@@ -7,8 +7,8 @@ jvmTarget = "11"
 
 # App versioning
 projectApplicationId = "com.pdaa.crayon"
-projectVersionCode = "18"
-projectVersionName = "1.6.0"
+projectVersionCode = "19"
+projectVersionName = "1.7.0"
 
 # Dependencies
 firebaseBom = "34.3.0"
