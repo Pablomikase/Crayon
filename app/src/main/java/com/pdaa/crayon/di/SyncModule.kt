@@ -9,6 +9,7 @@ import com.pdaa.crayon.sync.repository.DrawingSyncManagerImpl
 import com.pdaa.crayon.sync.repository.ManifestRepositoryImpl
 import com.pdaa.crayon.sync.repository.RemoteDrawingRepositoryImpl
 import com.pdaa.crayon.sync.storage.FileStorage
+import com.pdaa.crayon.sync.storage.ThumbnailCacheMigration
 import com.pdaa.crayon.sync.validation.ChecksumValidator
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -22,6 +23,13 @@ val syncModule = module {
     // Storage utilities
     single {
         FileStorage(androidContext())
+    }
+
+    single {
+        ThumbnailCacheMigration(
+            context = androidContext(),
+            fileStorage = get()
+        )
     }
 
     single {
@@ -62,7 +70,9 @@ val syncModule = module {
             manifestDataSource = get(),
             remoteDrawingDataSource = get(),
             localDrawingDataSource = get(),
-            thumbnailDownloader = get()
+            thumbnailDownloader = get(),
+            fileStorage = get(),
+            thumbnailCacheMigration = get()
         )
     }
 }

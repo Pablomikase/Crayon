@@ -38,6 +38,16 @@ interface DrawingLocalDataSource {
     suspend fun getAllRemoteDrawingIds(): Set<String>
 
     /**
+     * Gets the stored checksum for every remote drawing currently in the
+     * database. Used by sync to detect when the backend updates a drawing's
+     * content under the same id (URL stays, bytes change) and the local
+     * cached files need to be invalidated.
+     *
+     * @return Map of drawing id → stored checksum (may be null if not set)
+     */
+    suspend fun getRemoteDrawingChecksums(): Map<String, String?>
+
+    /**
      * Gets drawings filtered by category.
      *
      * @param category Category to filter by (e.g., "animals", "shapes")

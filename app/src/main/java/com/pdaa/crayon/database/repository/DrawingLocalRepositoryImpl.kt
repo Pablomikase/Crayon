@@ -51,6 +51,15 @@ class DrawingLocalRepositoryImpl(
         }
     }
 
+    override suspend fun getRemoteDrawingChecksums(): Map<String, String?> {
+        return try {
+            crayonDAO.getRemoteDrawingChecksums().associate { it.drawingId to it.checksum }
+        } catch (e: Exception) {
+            Timber.e(e, "Error fetching remote drawing checksums, returning empty map")
+            emptyMap()
+        }
+    }
+
     override fun getDrawingsByCategory(category: String): Flow<List<DrawingUI>> {
         return crayonDAO.getDrawings().map { drawingList ->
             drawingList

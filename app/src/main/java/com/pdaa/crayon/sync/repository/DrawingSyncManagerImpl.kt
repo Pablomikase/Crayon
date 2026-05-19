@@ -11,6 +11,8 @@ import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.domain.sync.entity.UpdateCheckResult
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.sync.download.ThumbnailDownloader
+import com.pdaa.crayon.sync.storage.FileStorage
+import com.pdaa.crayon.sync.storage.ThumbnailCacheMigration
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +27,9 @@ class DrawingSyncManagerImpl(
     private val manifestDataSource: ManifestDataSource,
     private val remoteDrawingDataSource: RemoteDrawingDataSource,
     private val localDrawingDataSource: DrawingLocalDataSource,
-    private val thumbnailDownloader: ThumbnailDownloader
+    private val thumbnailDownloader: ThumbnailDownloader,
+    private val fileStorage: FileStorage,
+    private val thumbnailCacheMigration: ThumbnailCacheMigration
 ) : DrawingSyncManager {
 
     private val _syncStatus = MutableStateFlow<SyncStatus>(SyncStatus.NOT_SYNCED)
@@ -35,6 +39,17 @@ class DrawingSyncManagerImpl(
         try {
             Timber.d("DrawingSyncManager: ===== SYNC PROCESS STARTED =====")
             Timber.d("DrawingSyncManager: forceSync = $forceSync")
+
+            // One-time migration: wipes thumbnail cache once per APK upgrade
+            // to recover users stuck with stale local files. The flag is
+            // committed only after a successful sync (below) so a failed
+            // attempt retries on the next launch instead of leaving an empty
+            // cache.
+            val migrationPending = thumbnailCacheMigration.isPending()
+            if (migrationPending) {
+                thumbnailCacheMigration.purge()
+            }
+            val effectiveForceSync = forceSync || migrationPending
 
             // Step 1: Check if sync is already in progress
             val syncInProgress = manifestDataSource.isSyncInProgress()
@@ -93,7 +108,7 @@ class DrawingSyncManagerImpl(
             Timber.d("DrawingSyncManager: Current local version = $currentVersion")
             Timber.d("DrawingSyncManager: Remote manifest version = ${manifest.version}")
 
-            if (!forceSync && manifest.version <= currentVersion) {
+            if (!effectiveForceSync && manifest.version <= currentVersion) {
                 Timber.i("DrawingSyncManager: No update needed (remote: ${manifest.version}, local: $currentVersion)")
                 manifestDataSource.setSyncInProgress(false)
                 _syncStatus.value = SyncStatus.SYNCED
@@ -118,6 +133,9 @@ class DrawingSyncManagerImpl(
                 Timber.i("DrawingSyncManager: Sync successful! Updating manifest version to ${manifest.version}")
                 manifestDataSource.updateManifestVersion(manifest.version)
                 manifestDataSource.updateLastSyncTimestamp(System.currentTimeMillis())
+                if (migrationPending) {
+                    thumbnailCacheMigration.markComplete()
+                }
                 _syncStatus.value = SyncStatus.SYNCED
                 Timber.d("DrawingSyncManager: Manifest version updated successfully")
             } else {
@@ -147,8 +165,26 @@ class DrawingSyncManagerImpl(
         try {
             Timber.d("DrawingSyncManager: Getting existing remote drawings from DB...")
             // Get existing remote drawings from database (non-blocking)
-            val existingDrawingIds = localDrawingDataSource.getAllRemoteDrawingIds()
+            val existingChecksums = localDrawingDataSource.getRemoteDrawingChecksums()
+            val existingDrawingIds = existingChecksums.keys
             Timber.d("DrawingSyncManager: Found ${existingDrawingIds.size} existing remote drawings")
+
+            // Detect drawings whose content changed under the same id (URL stays
+            // but checksum differs). The local SVG/thumbnail files are still
+            // the old bytes — invalidate them so ThumbnailDownloader re-fetches.
+            val changedDrawings = manifest.drawings.filter { remote ->
+                val previous = existingChecksums[remote.id]
+                previous != null && previous != remote.checksum
+            }
+            if (changedDrawings.isNotEmpty()) {
+                Timber.i(
+                    "DrawingSyncManager: ${changedDrawings.size} drawings changed content, " +
+                        "purging local cache: ${changedDrawings.map { it.id }}"
+                )
+                changedDrawings.forEach { drawing ->
+                    fileStorage.deleteDrawing(drawing.id, drawing.category)
+                }
+            }
 
             // Convert manifest drawings to Drawing entities with remote URLs
             Timber.d("DrawingSyncManager: Converting ${manifest.drawings.size} manifest drawings to Drawing entities...")

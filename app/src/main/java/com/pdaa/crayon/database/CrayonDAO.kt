@@ -12,6 +12,15 @@ import com.pdaa.crayon.database.models.PaintingDB
 import com.pdaa.crayon.database.models.UserPreferencesDB
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Lightweight projection used to detect remote drawing content changes during
+ * sync without fetching the full DrawingDB row.
+ */
+data class DrawingIdChecksum(
+    val drawingId: String,
+    val checksum: String?
+)
+
 @Dao
 interface CrayonDAO {
 
@@ -50,6 +59,14 @@ interface CrayonDAO {
      */
     @Query("SELECT drawingId FROM drawing WHERE isLocal = 0")
     suspend fun getRemoteDrawingIds(): List<String>
+
+    /**
+     * Gets id+checksum pairs for all remote drawings (non-blocking).
+     * Used by sync to detect content changes when the manifest publishes a
+     * new checksum for an existing drawing id.
+     */
+    @Query("SELECT drawingId, checksum FROM drawing WHERE isLocal = 0")
+    suspend fun getRemoteDrawingChecksums(): List<DrawingIdChecksum>
 
     /**
      * Batch upsert drawings using the UPSERT operation.

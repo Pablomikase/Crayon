@@ -121,4 +121,11 @@ class FileStorage(private val context: Context) {
     fun clearAllDownloads(): Boolean {
         return drawingsDir.deleteRecursively() && thumbnailsDir.deleteRecursively()
     }
+
+    /**
+     * Clears every cached thumbnail. Used by the one-time migration that
+     * recovers users stuck with stale thumbnail bytes after a backend
+     * content swap under the same drawing id.
+     */
+    fun clearAllThumbnails(): Boolean = thumbnailsDir.deleteRecursively()
 }
