@@ -1,9 +1,9 @@
-🎨 Crayón has a brand new look! Hand-drawn icon and warmer colors all across the app.
+🎨 What's new for you and your little artist
 
-📱 Now works even better on tablets — the screen adapts to make the most of the available space.
+✨ Notifications now arrive in your language and tap-open the exact drawing or category — easier to discover what's new.
 
-✨ Smoother navigation — menu icons are more centered and the transition feels softer.
+🐛 Fixed an issue where some drawings stayed visible after we retired or refreshed them; you'll always see the latest version now.
 
-🐛 Fixed broken thumbnails that sometimes showed in the gallery.
+🪄 The app starts up faster and picking a drawing feels smoother.
 
-🐛 Fixed a glitch where drawings opened with the wrong template.
+Thanks for drawing with Crayon! 🖍️

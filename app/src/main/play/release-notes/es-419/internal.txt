@@ -1,9 +1,9 @@
-🎨 ¡Crayón estrena look! Nuevo icono hecho a mano y colores más cálidos en toda la app.
+🎨 ¡Novedades para ti y tu peque!
 
-📱 Ahora funciona aún mejor en tabletas — la pantalla se adapta para aprovechar todo el espacio.
+✨ Las notificaciones llegan ahora en tu idioma y, al tocarlas, te abren directamente el dibujo o la categoría correspondientes.
 
-✨ Mejoramos la fluidez al cambiar entre secciones — los iconos del menú están más centrados y la transición se siente más suave.
+🐛 Arreglamos un fallo que hacía que algunos dibujos no se actualizaran o no desaparecieran al retirarlos del catálogo.
 
-🐛 Arreglamos que algunas miniaturas de la galería aparecieran rotas.
+🪄 La app entra más rápido y elegir dibujo se siente más fluido.
 
-🐛 Corregimos un fallo que mostraba la plantilla equivocada al abrir un dibujo.
+¡Gracias por dibujar con Crayon! 🖍️
