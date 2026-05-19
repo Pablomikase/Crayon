@@ -14,11 +14,14 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Lightweight projection used to detect remote drawing content changes during
- * sync without fetching the full DrawingDB row.
+ * sync without fetching the full DrawingDB row. Category is included so the
+ * orphan-cleanup path can also remove the on-disk files without an extra
+ * query.
  */
 data class DrawingIdChecksum(
     val drawingId: String,
-    val checksum: String?
+    val checksum: String?,
+    val category: String
 )
 
 @Dao
@@ -65,7 +68,7 @@ interface CrayonDAO {
      * Used by sync to detect content changes when the manifest publishes a
      * new checksum for an existing drawing id.
      */
-    @Query("SELECT drawingId, checksum FROM drawing WHERE isLocal = 0")
+    @Query("SELECT drawingId, checksum, category FROM drawing WHERE isLocal = 0")
     suspend fun getRemoteDrawingChecksums(): List<DrawingIdChecksum>
 
     /**
@@ -77,6 +80,14 @@ interface CrayonDAO {
      */
     @Upsert
     suspend fun upsertDrawings(drawings: List<DrawingDB>)
+
+    /**
+     * Removes remote drawings whose id no longer appears in the manifest.
+     * isLocal = 0 is guarded so a future sync bug can't accidentally wipe
+     * the bundled drawings shipped with the APK.
+     */
+    @Query("DELETE FROM drawing WHERE isLocal = 0 AND drawingId IN (:drawingIds)")
+    suspend fun deleteRemoteDrawingsByIds(drawingIds: List<String>): Int
 
     // Manifest Metadata queries
     @Query("SELECT * FROM manifest_metadata WHERE id = 1 LIMIT 1")

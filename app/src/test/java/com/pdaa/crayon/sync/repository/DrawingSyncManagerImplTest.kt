@@ -1,6 +1,7 @@
 package com.pdaa.crayon.sync.repository
 
 import com.pdaa.crayon.data.DrawingLocalDataSource
+import com.pdaa.crayon.data.RemoteDrawingChecksum
 import com.pdaa.crayon.domain.sync.data.ManifestDataSource
 import com.pdaa.crayon.domain.sync.data.RemoteDrawingDataSource
 import com.pdaa.crayon.domain.sync.entity.Dimensions
@@ -79,8 +80,8 @@ class DrawingSyncManagerImplTest {
         )
         coEvery { manifestDataSource.getCurrentManifestVersion() } returns 19
         coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns mapOf(
-            "animals_horse" to "AAAA",          // unchanged
-            "nature_sunflower" to "OLD_CHECKSUM" // checksum delta — must purge
+            "animals_horse" to RemoteDrawingChecksum(checksum = "AAAA", category = "animals"),
+            "nature_sunflower" to RemoteDrawingChecksum(checksum = "OLD_CHECKSUM", category = "nature")
             // shapes_circle is missing — brand new, never had local files
         )
 
@@ -93,6 +94,34 @@ class DrawingSyncManagerImplTest {
         coVerify(exactly = 0) { fileStorage.deleteDrawing("animals_horse", any()) }
         // Brand-new drawings have no cache to invalidate.
         coVerify(exactly = 0) { fileStorage.deleteDrawing("shapes_circle", any()) }
+    }
+
+    @Test
+    fun `drawings missing from the manifest are removed from DB and disk`() = runTest {
+        val survivor = remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA")
+        // nature_retired is in DB but NOT in the new manifest — it must be evicted.
+
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns DrawingManifest(
+            version = 21,
+            lastUpdated = "now",
+            minAppVersion = "1.0.0",
+            categories = emptyList(),
+            drawings = listOf(survivor)
+        )
+        coEvery { manifestDataSource.getCurrentManifestVersion() } returns 20
+        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns mapOf(
+            "animals_horse" to RemoteDrawingChecksum(checksum = "AAAA", category = "animals"),
+            "nature_retired" to RemoteDrawingChecksum(checksum = "RRRR", category = "nature")
+        )
+
+        manager.syncDrawings(forceSync = false)
+
+        // Both file types of the retired drawing get wiped from disk, and
+        // the row is removed from the DB so the cell stops appearing.
+        coVerify(exactly = 1) { fileStorage.deleteDrawing("nature_retired", "nature") }
+        coVerify(exactly = 1) { localDrawingDataSource.deleteRemoteDrawings(listOf("nature_retired")) }
+        // Survivor is untouched.
+        coVerify(exactly = 0) { fileStorage.deleteDrawing("animals_horse", any()) }
     }
 
     @Test

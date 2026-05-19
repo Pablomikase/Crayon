@@ -2,6 +2,7 @@ package com.pdaa.crayon.database.repository
 
 import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingLocalDataSource
+import com.pdaa.crayon.data.RemoteDrawingChecksum
 import com.pdaa.crayon.database.CrayonDAO
 import com.pdaa.crayon.database.models.asDBModel
 import com.pdaa.crayon.database.models.asDomainModel
@@ -51,12 +52,24 @@ class DrawingLocalRepositoryImpl(
         }
     }
 
-    override suspend fun getRemoteDrawingChecksums(): Map<String, String?> {
+    override suspend fun getRemoteDrawingChecksums(): Map<String, RemoteDrawingChecksum> {
         return try {
-            crayonDAO.getRemoteDrawingChecksums().associate { it.drawingId to it.checksum }
+            crayonDAO.getRemoteDrawingChecksums().associate {
+                it.drawingId to RemoteDrawingChecksum(checksum = it.checksum, category = it.category)
+            }
         } catch (e: Exception) {
             Timber.e(e, "Error fetching remote drawing checksums, returning empty map")
             emptyMap()
+        }
+    }
+
+    override suspend fun deleteRemoteDrawings(drawingIds: List<String>) {
+        if (drawingIds.isEmpty()) return
+        try {
+            val removed = crayonDAO.deleteRemoteDrawingsByIds(drawingIds)
+            Timber.d("Removed $removed orphan remote drawings: $drawingIds")
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to delete orphan remote drawings: $drawingIds")
         }
     }
 

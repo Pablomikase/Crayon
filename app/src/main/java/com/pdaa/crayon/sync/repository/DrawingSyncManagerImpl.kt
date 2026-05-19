@@ -173,7 +173,7 @@ class DrawingSyncManagerImpl(
             // but checksum differs). The local SVG/thumbnail files are still
             // the old bytes — invalidate them so ThumbnailDownloader re-fetches.
             val changedDrawings = manifest.drawings.filter { remote ->
-                val previous = existingChecksums[remote.id]
+                val previous = existingChecksums[remote.id]?.checksum
                 previous != null && previous != remote.checksum
             }
             if (changedDrawings.isNotEmpty()) {
@@ -184,6 +184,23 @@ class DrawingSyncManagerImpl(
                 changedDrawings.forEach { drawing ->
                     fileStorage.deleteDrawing(drawing.id, drawing.category)
                 }
+            }
+
+            // Detect drawings the backend retired from the manifest. Without
+            // this step, removed drawings linger in the DB and in the local
+            // file cache forever — users keep seeing dibujos the team meant
+            // to take down.
+            val manifestIds = manifest.drawings.mapTo(mutableSetOf()) { it.id }
+            val orphanIds = existingDrawingIds - manifestIds
+            if (orphanIds.isNotEmpty()) {
+                Timber.i(
+                    "DrawingSyncManager: ${orphanIds.size} orphan drawings to remove: $orphanIds"
+                )
+                orphanIds.forEach { id ->
+                    val category = existingChecksums[id]?.category ?: return@forEach
+                    fileStorage.deleteDrawing(id, category)
+                }
+                localDrawingDataSource.deleteRemoteDrawings(orphanIds.toList())
             }
 
             // Convert manifest drawings to Drawing entities with remote URLs
