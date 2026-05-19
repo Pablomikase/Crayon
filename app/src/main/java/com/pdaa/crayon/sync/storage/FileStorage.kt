@@ -103,6 +103,18 @@ class FileStorage(private val context: Context) {
     }
 
     /**
+     * Deletes only the SVG file for a drawing, leaving its thumbnail intact.
+     * Used when an SVG download fails validation: the on-disk thumbnail was
+     * downloaded by a separate, successful pipeline and may still be the
+     * correct asset for the dashboard, so removing it punishes the cell for
+     * a problem that only affects the painting screen.
+     */
+    fun deleteDrawingSvg(drawingId: String, category: String): Boolean {
+        val drawingFile = getDrawingFile(drawingId, category)
+        return !drawingFile.exists() || drawingFile.delete()
+    }
+
+    /**
      * Gets the total size of all downloaded drawings in bytes.
      *
      * @return Total size in bytes

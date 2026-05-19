@@ -109,8 +109,12 @@ class RemoteDrawingRepositoryImplTest {
         }
 
         // Corrupted bytes must not stay on disk — otherwise the next sync sees
-        // a phantom file and treats it as a valid cache hit.
-        coVerify(exactly = 1) { fileStorage.deleteDrawing("nature_sunflower", "nature") }
+        // a phantom file and treats it as a valid cache hit. But only the SVG
+        // gets deleted: a failed SVG download has no bearing on the
+        // separately-downloaded thumbnail, and wiping it would make the cell
+        // flicker for a problem the user can't fix.
+        coVerify(exactly = 1) { fileStorage.deleteDrawingSvg("nature_sunflower", "nature") }
+        coVerify(exactly = 0) { fileStorage.deleteDrawing(any(), any()) }
     }
 
     @Test

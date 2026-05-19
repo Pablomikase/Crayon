@@ -48,7 +48,7 @@ class RemoteDrawingRepositoryImpl(
                             downloadResult.bytesDownloaded,
                             drawing.svgUrl
                         )
-                        fileStorage.deleteDrawing(drawing.id, drawing.category)
+                        fileStorage.deleteDrawingSvg(drawing.id, drawing.category)
                         throw Exception(
                             "Checksum validation failed for ${drawing.id} " +
                                 "(expected=${validationResult.expected} actual=${validationResult.actual})"
@@ -61,7 +61,7 @@ class RemoteDrawingRepositoryImpl(
                             drawing.id,
                             validationResult.message
                         )
-                        fileStorage.deleteDrawing(drawing.id, drawing.category)
+                        fileStorage.deleteDrawingSvg(drawing.id, drawing.category)
                         throw Exception("Checksum validation error for ${drawing.id}: ${validationResult.message}")
                     }
                 }
