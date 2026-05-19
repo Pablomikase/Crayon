@@ -42,8 +42,9 @@ class CrayonApp : Application() {
             Timber.plant(Timber.DebugTree())
         }
 
-        // Initialize notification channel
+        // Initialize notification channels (one per importance / category)
         NotificationHelper.createNotificationChannel(this)
+        NotificationHelper.createAnnouncementsChannel(this)
 
         // Subscribe device to FCM topic for new drawings push notifications
         NotificationHelper.subscribeToNewDrawingsTopic()

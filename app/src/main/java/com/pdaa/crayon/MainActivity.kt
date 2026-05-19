@@ -1,6 +1,8 @@
 package com.pdaa.crayon
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -29,6 +31,8 @@ import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.asDrawing
 import com.pdaa.crayon.notifications.NotificationPermissionManager
+import com.pdaa.crayon.notifications.NotificationRouter
+import com.pdaa.crayon.notifications.ParsedRoute
 import com.pdaa.crayon.paintingcanvas.CanvasScreen
 import com.pdaa.crayon.paintings.PaintingsListDetailScreen
 import com.pdaa.crayon.ui.DashboardRoot
@@ -37,11 +41,21 @@ import com.pdaa.crayon.ui.drawings.DrawingLoadingScreen
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import timber.log.Timber
 
 class MainActivity : ComponentActivity() {
+
+    // Routes arriving from FCM deep-link taps. Set in onCreate (from the
+    // launch intent) and in onNewIntent (when the app was already running).
+    // The Compose side observes this and pushes the corresponding NavKey.
+    private val pendingRoute = mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        pendingRoute.value = intent?.getStringExtra(NotificationRouter.EXTRA_ROUTE)
+        Timber.d("MainActivity.onCreate pendingRoute=${pendingRoute.value}")
+
         setContent {
             val dashboardViewModel: DashboardViewModel = koinViewModel()
             val backStack = rememberNavBackStack(DashboardKey)
@@ -76,6 +90,28 @@ class MainActivity : ComponentActivity() {
                 if (showFirstLaunchPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     showFirstLaunchPermission = false
+                }
+            }
+
+            // Apply pending deep link route, if any.
+            val routeValue = pendingRoute.value
+            LaunchedEffect(routeValue) {
+                if (routeValue == null) return@LaunchedEffect
+                val parsed = NotificationRouter.parse(routeValue)
+                Timber.d("Deep link route='$routeValue' parsed=$parsed")
+                pendingRoute.value = null
+                when (parsed) {
+                    null, ParsedRoute.Home -> Unit // already at Dashboard
+                    ParsedRoute.PlayStore -> openPlayStore()
+                    is ParsedRoute.Drawing -> {
+                        val target = CanvasKey(parsed.drawingId)
+                        if (backStack.lastOrNull() != target) backStack.add(target)
+                    }
+                    is ParsedRoute.Category -> {
+                        // No dedicated CategoryKey yet — fall back to Dashboard.
+                        // When a CategoryKey is added, route directly here.
+                        Timber.d("category/${parsed.categoryId} → Dashboard (no category screen yet)")
+                    }
                 }
             }
 
@@ -118,6 +154,31 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
+            )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val route = intent.getStringExtra(NotificationRouter.EXTRA_ROUTE)
+        Timber.d("MainActivity.onNewIntent route=$route")
+        if (route != null) pendingRoute.value = route
+    }
+
+    private fun openPlayStore() {
+        val uri = Uri.parse("market://details?id=$packageName")
+        val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        try {
+            startActivity(intent)
+        } catch (_: Exception) {
+            startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=$packageName"),
+                ).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK }
             )
         }
     }

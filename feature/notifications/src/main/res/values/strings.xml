@@ -1,4 +1,60 @@
 <resources>
-    <string name="channel_new_drawings">Nuevos dibujos</string>
-    <string name="channel_new_drawings_description">Notificaciones de nuevos dibujos disponibles</string>
+    <!-- Channel names -->
+    <string name="channel_new_drawings">New content</string>
+    <string name="channel_new_drawings_description">New drawings and content available</string>
+    <string name="channel_announcements">Announcements</string>
+    <string name="channel_announcements_description">Important notices and updates</string>
+
+    <!-- new_drawing_single -->
+    <string name="notif_new_drawing_single_title">🎨 New drawing</string>
+    <string name="notif_new_drawing_single_body">🆕 A new drawing is waiting for you!</string>
+
+    <!-- new_drawings_multiple (plural by count) -->
+    <string name="notif_new_drawings_multiple_title">🎨 New drawings</string>
+    <plurals name="notif_new_drawings_multiple_body">
+        <item quantity="one">🆕 1 new drawing is waiting for you!</item>
+        <item quantity="other">🆕 %1$d new drawings are waiting for you!</item>
+    </plurals>
+
+    <!-- new_drawings_in_category (plural by count, with category arg) -->
+    <string name="notif_new_drawings_in_category_title">🎨 New in %1$s</string>
+    <plurals name="notif_new_drawings_in_category_body">
+        <item quantity="one">🆕 1 new drawing in %2$s</item>
+        <item quantity="other">🆕 %1$d new drawings in %2$s</item>
+    </plurals>
+
+    <!-- new_premium_drawing -->
+    <string name="notif_new_premium_drawing_title">✨ Premium drawing</string>
+    <string name="notif_new_premium_drawing_body">A new premium drawing is available — take a look!</string>
+
+    <!-- new_category -->
+    <string name="notif_new_category_title">📂 New category</string>
+    <string name="notif_new_category_body">A new category is available: %1$s</string>
+
+    <!-- drawing_updated -->
+    <string name="notif_drawing_updated_title">🔄 Updated</string>
+    <string name="notif_drawing_updated_body">One of your favorite drawings was refreshed.</string>
+
+    <!-- featured_drawing -->
+    <string name="notif_featured_drawing_title">⭐ Featured today</string>
+    <string name="notif_featured_drawing_body">Don\'t miss our featured drawing of the day!</string>
+
+    <!-- maintenance_window (plural by hours) -->
+    <string name="notif_maintenance_title">🛠️ Maintenance scheduled</string>
+    <plurals name="notif_maintenance_body">
+        <item quantity="one">Service may be intermittent for 1 hour.</item>
+        <item quantity="other">Service may be intermittent for %1$d hours.</item>
+    </plurals>
+
+    <!-- app_update_available -->
+    <string name="notif_app_update_title">🚀 Update available</string>
+    <string name="notif_app_update_body">A new version of Crayon is ready — update for fresh content.</string>
+
+    <!-- announcement_welcome_back -->
+    <string name="notif_announcement_welcome_back_title">👋 Welcome back</string>
+    <string name="notif_announcement_welcome_back_body">We\'ve missed you — there\'s new content waiting.</string>
+
+    <!-- announcement_thanks -->
+    <string name="notif_announcement_thanks_title">🙏 Thank you</string>
+    <string name="notif_announcement_thanks_body">Thanks for being part of Crayon.</string>
 </resources>
