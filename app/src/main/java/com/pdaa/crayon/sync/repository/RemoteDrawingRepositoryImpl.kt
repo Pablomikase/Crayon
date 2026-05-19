@@ -6,6 +6,7 @@ import com.pdaa.crayon.domain.sync.entity.RemoteDrawing
 import com.pdaa.crayon.sync.download.FileDownloader
 import com.pdaa.crayon.sync.storage.FileStorage
 import com.pdaa.crayon.sync.validation.ChecksumValidator
+import timber.log.Timber
 
 /**
  * Repository implementation for managing remote drawing downloads.
@@ -38,10 +39,30 @@ class RemoteDrawingRepositoryImpl(
                     is ChecksumValidator.ValidationResult.Valid -> {
                         svgFile.absolutePath
                     }
-                    else -> {
-                        // Delete corrupted file
+                    is ChecksumValidator.ValidationResult.Invalid -> {
+                        Timber.e(
+                            "Checksum mismatch for %s — expected=%s actual=%s sizeBytes=%d url=%s",
+                            drawing.id,
+                            validationResult.expected,
+                            validationResult.actual,
+                            downloadResult.bytesDownloaded,
+                            drawing.svgUrl
+                        )
                         fileStorage.deleteDrawing(drawing.id, drawing.category)
-                        throw Exception("Checksum validation failed for ${drawing.id}")
+                        throw Exception(
+                            "Checksum validation failed for ${drawing.id} " +
+                                "(expected=${validationResult.expected} actual=${validationResult.actual})"
+                        )
+                    }
+                    is ChecksumValidator.ValidationResult.Error -> {
+                        Timber.e(
+                            validationResult.exception,
+                            "Checksum validation error for %s: %s",
+                            drawing.id,
+                            validationResult.message
+                        )
+                        fileStorage.deleteDrawing(drawing.id, drawing.category)
+                        throw Exception("Checksum validation error for ${drawing.id}: ${validationResult.message}")
                     }
                 }
             }

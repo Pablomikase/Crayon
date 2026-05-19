@@ -4,6 +4,8 @@ import com.pdaa.crayon.network.api.CrayonBackendApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody
+import retrofit2.Response
+import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
@@ -41,7 +43,14 @@ class FileDownloader(
 
                 // Download with streaming
                 val response = api.downloadDrawing(url)
-                writeResponseBodyToDisk(response, destination)
+                logCdnHeaders("drawing", url, response)
+
+                val body = response.body()
+                    ?: return@withContext DownloadResult.Failure(
+                        error = "Empty body for drawing $url (HTTP ${response.code()})"
+                    )
+
+                writeResponseBodyToDisk(body, destination)
 
                 DownloadResult.Success(destination, destination.length())
             } catch (e: Exception) {
@@ -73,7 +82,14 @@ class FileDownloader(
 
                 // Download with streaming
                 val response = api.downloadThumbnail(url)
-                writeResponseBodyToDisk(response, destination)
+                logCdnHeaders("thumbnail", url, response)
+
+                val body = response.body()
+                    ?: return@withContext DownloadResult.Failure(
+                        error = "Empty body for thumbnail $url (HTTP ${response.code()})"
+                    )
+
+                writeResponseBodyToDisk(body, destination)
 
                 DownloadResult.Success(destination, destination.length())
             } catch (e: Exception) {
@@ -87,6 +103,31 @@ class FileDownloader(
                 )
             }
         }
+    }
+
+    /**
+     * Logs the CDN response headers we care about for cache diagnostics.
+     * x-cache + x-cache-hits tell us if Fastly's edge served bytes from its
+     * cache (vs. fetching origin), which is the prime suspect when the client
+     * downloads bytes whose MD5 doesn't match the freshly-published manifest.
+     */
+    private fun logCdnHeaders(kind: String, url: String, response: Response<ResponseBody>) {
+        if (!response.isSuccessful) {
+            Timber.w("FileDownloader: %s download HTTP %d for %s", kind, response.code(), url)
+            return
+        }
+        val headers = response.headers()
+        Timber.d(
+            "FileDownloader: %s %s — x-cache=%s x-cache-hits=%s etag=%s last-modified=%s age=%s cc=%s",
+            kind,
+            url,
+            headers["x-cache"] ?: "-",
+            headers["x-cache-hits"] ?: "-",
+            headers["etag"] ?: "-",
+            headers["last-modified"] ?: "-",
+            headers["age"] ?: "-",
+            headers["cache-control"] ?: "-"
+        )
     }
 
     /**

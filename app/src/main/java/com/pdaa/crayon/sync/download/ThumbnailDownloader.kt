@@ -7,6 +7,8 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeout
 import timber.log.Timber
+import java.io.File
+import java.security.MessageDigest
 
 /**
  * Downloads thumbnails for remote drawings during sync.
@@ -103,7 +105,12 @@ class ThumbnailDownloader(
 
             when (downloadResult) {
                 is FileDownloader.DownloadResult.Success -> {
-                    Timber.d("ThumbnailDownloader: Downloaded thumbnail for ${drawing.id} (${downloadResult.bytesDownloaded} bytes)")
+                    Timber.d(
+                        "ThumbnailDownloader: Downloaded thumbnail for %s (%d bytes, md5=%s)",
+                        drawing.id,
+                        downloadResult.bytesDownloaded,
+                        md5OfFile(downloadResult.file)
+                    )
                     ThumbnailDownloadResult.Success(
                         drawing.copy(thumbnailPath = downloadResult.file.absolutePath)
                     )
@@ -117,5 +124,26 @@ class ThumbnailDownloader(
             Timber.e(e, "ThumbnailDownloader: Exception downloading thumbnail for ${drawing.id}")
             ThumbnailDownloadResult.Failure(drawing, e.message ?: "Unknown error")
         }
+    }
+
+    /**
+     * Computes the MD5 of the just-downloaded thumbnail so we can correlate
+     * "I see the old image" bug reports against the actual bytes the client
+     * received. Cheap on small thumbnail files; kept defensive so a logging
+     * failure never fails the sync.
+     */
+    private fun md5OfFile(file: File): String = try {
+        val digest = MessageDigest.getInstance("MD5")
+        val buffer = ByteArray(8192)
+        file.inputStream().use { input ->
+            while (true) {
+                val read = input.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        digest.digest().joinToString("") { "%02x".format(it) }
+    } catch (e: Exception) {
+        "md5-error:${e.message}"
     }
 }
