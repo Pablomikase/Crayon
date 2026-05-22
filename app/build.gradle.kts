@@ -78,6 +78,7 @@ dependencies {
     implementation(project(":domain:painting"))
     implementation(project(":domain:drawing"))
     implementation(project(":domain:sync"))
+    implementation(project(":domain:remoteconfig"))
 
     // Data modules
     implementation(project(":data:network"))
@@ -118,6 +119,12 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
+
+    // Firebase Remote Config (BoM provided by pdaa.android.firebase)
+    implementation(libs.firebase.config)
+
+    // Coroutines bridge for Play Services Tasks (Task.await())
+    implementation(libs.kotlinx.coroutines.play.services)
 
     // Logging
     implementation(libs.timber)

@@ -18,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.pdaa.crayon.di.analyticsModule
 import com.pdaa.crayon.di.networkModule
+import com.pdaa.crayon.di.remoteConfigModule
 import com.pdaa.crayon.di.syncModule
 import com.pdaa.crayon.sync.worker.WorkManagerInitializer
 import com.pdaa.crayon.ui.DashboardViewModel
@@ -127,7 +128,8 @@ class CrayonApp : Application() {
                 appModule,
                 networkModule,
                 syncModule,
-                analyticsModule
+                analyticsModule,
+                remoteConfigModule
             )
         }
 

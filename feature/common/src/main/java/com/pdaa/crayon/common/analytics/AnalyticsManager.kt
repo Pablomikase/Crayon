@@ -70,6 +70,10 @@ class AnalyticsManager(context: Context) {
         // Notification permission parameters
         private const val KEY_TRIGGER = "trigger"
         private const val KEY_SAVE_COUNT = "save_count"
+
+        // Force update parameters
+        private const val KEY_CURRENT_VERSION_CODE = "current_version_code"
+        private const val KEY_MIN_REQUIRED_VERSION_CODE = "min_required_version_code"
     }
 
     // =========================================================================
@@ -432,6 +436,24 @@ class AnalyticsManager(context: Context) {
         logEvent("notification_permission_shown") {
             param(KEY_TRIGGER, trigger)
             param(KEY_SAVE_COUNT, saveCount)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    // =========================================================================
+    // FORCE UPDATE EVENTS
+    // =========================================================================
+
+    fun logForceUpdateShown(currentVersionCode: Long, minRequiredVersionCode: Long) {
+        logEvent("force_update_shown") {
+            param(KEY_CURRENT_VERSION_CODE, currentVersionCode)
+            param(KEY_MIN_REQUIRED_VERSION_CODE, minRequiredVersionCode)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logForceUpdateClicked() {
+        logEvent("force_update_clicked") {
             param(KEY_TIMESTAMP, System.currentTimeMillis())
         }
     }

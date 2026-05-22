@@ -30,11 +30,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.analytics.AnalyticsManager
+import com.pdaa.crayon.common.forceupdate.ForceUpdateDialog
+import com.pdaa.crayon.common.forceupdate.ForceUpdateState
+import com.pdaa.crayon.common.forceupdate.ForceUpdateViewModel
 import com.pdaa.crayon.common.theme.CrayonTheme
+import com.pdaa.crayon.common.utils.PlayStoreLauncher
 import com.pdaa.crayon.home.HomeScreen
 import com.pdaa.crayon.paintings.PaintingsScreen
 import com.pdaa.crayon.paintings.PaintingsViewModel
@@ -62,6 +67,8 @@ fun DashboardRoot(
 ) {
     val drawingsListState by dashboardViewModel.drawingList.collectAsState()
     val analyticsManager: AnalyticsManager = koinInject()
+    val forceUpdateViewModel: ForceUpdateViewModel = koinViewModel()
+    val forceUpdateState by forceUpdateViewModel.state.collectAsState()
 
     var selectedScreenName by rememberSaveable { mutableStateOf(DestinationNames.HOME) }
     var selectedDrawingId by rememberSaveable { mutableStateOf("") }
@@ -170,6 +177,16 @@ fun DashboardRoot(
                     }
                 }
             }
+        }
+
+        if (forceUpdateState is ForceUpdateState.Required) {
+            val context = LocalContext.current
+            ForceUpdateDialog(
+                onUpdate = {
+                    forceUpdateViewModel.onUpdateClicked()
+                    PlayStoreLauncher.open(context, context.packageName)
+                }
+            )
         }
     }
 }

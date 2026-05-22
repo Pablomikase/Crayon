@@ -153,4 +153,9 @@
 
     <!-- Badges -->
     <string name="badge_new">NUEVO</string>
+
+    <!-- Force Update -->
+    <string name="force_update_title">¡Hay un Crayon nuevo! 🚀</string>
+    <string name="force_update_body">¡Añadimos más dibujos, colores y diversión! 🎨✨ Pide a una persona mayor que te ayude a actualizar Crayon para seguir pintando.</string>
+    <string name="force_update_cta">📲 Actualizar</string>
 </resources>

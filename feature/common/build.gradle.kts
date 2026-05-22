@@ -15,6 +15,10 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
 
+    // ViewModel + viewModelScope for ForceUpdateViewModel
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+
     // Firebase Analytics for AnalyticsManager
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
@@ -25,6 +29,7 @@ dependencies {
     // Domain dependencies for LocalizationUtils
     implementation(project(":domain:drawing"))
     implementation(project(":domain:sync"))
+    implementation(project(":domain:remoteconfig"))
     implementation(libs.material3)
 
     // Navigation 3 NavKey type + kotlinx.serialization for @Serializable
@@ -33,6 +38,9 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.arch.core.testing)
+    testImplementation(libs.turbine)
 
     // Dependencias para tests instrumentados
     androidTestImplementation(libs.androidx.test.junit)

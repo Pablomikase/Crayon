@@ -152,4 +152,9 @@
     <!-- Error States -->
     <string name="error_oops">Oops!</string>
     <string name="error_home_load_failed">We couldn\'t load the screen</string>
+
+    <!-- Force Update -->
+    <string name="force_update_title">Time for a new Crayon! 🚀</string>
+    <string name="force_update_body">We added more drawings, colors and fun! 🎨✨ Ask a grown-up to help you update Crayon so you can keep painting.</string>
+    <string name="force_update_cta">📲 Update now</string>
 </resources>
