@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>Filename:PintingUI.kt$com.pdaa.crayon.entity.PintingUI.kt</ID>
+    <ID>MatchingDeclarationName:PintingUI.kt$PaintingUI</ID>
+  </CurrentIssues>
+</SmellBaseline>

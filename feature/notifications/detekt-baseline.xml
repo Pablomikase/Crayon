@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:CrayonMessagingService.kt$CrayonMessagingService$override fun onMessageReceived(message: RemoteMessage)</ID>
+    <ID>FunctionNaming:NotificationPermissionRequest.kt$@Composable fun NotificationPermissionRequest()</ID>
+    <ID>FunctionNaming:NotificationPermissionRequest.kt$@Composable private fun NotificationRationaleDialog(onAccept: () -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
+    <ID>LongMethod:CrayonMessagingService.kt$CrayonMessagingService$override fun onMessageReceived(message: RemoteMessage)</ID>
+    <ID>LongParameterList:NotificationHelper.kt$NotificationHelper$( context: Context, channelId: String, @StringRes titleResId: Int, @StringRes bodyStringResId: Int = 0, @PluralsRes bodyPluralsResId: Int = 0, pluralQuantity: Int = 0, bodyArgs: List&lt;Any&gt; = emptyList(), titleArgs: List&lt;Any&gt; = emptyList(), deepLinkRoute: String? = null, notificationId: Int = NOTIFICATION_ID_BASE, )</ID>
+    <ID>MagicNumber:CrayonMessagingService.kt$CrayonMessagingService$0x7fffffff</ID>
+    <ID>MagicNumber:CrayonMessagingService.kt$CrayonMessagingService$0xffff</ID>
+    <ID>MagicNumber:CrayonMessagingService.kt$CrayonMessagingService$100_000</ID>
+    <ID>SpreadOperator:NotificationHelper.kt$NotificationHelper$( bodyPluralsResId, pluralQuantity, *bodyArgs.toTypedArray(), )</ID>
+    <ID>SpreadOperator:NotificationHelper.kt$NotificationHelper$(bodyStringResId, *bodyArgs.toTypedArray())</ID>
+    <ID>SpreadOperator:NotificationHelper.kt$NotificationHelper$(titleResId, *titleArgs.toTypedArray())</ID>
+    <ID>TopLevelPropertyNaming:NotificationPermissionRequest.kt$private const val KEY_PERMISSION_ASKED = "permission_asked"</ID>
+    <ID>TopLevelPropertyNaming:NotificationPermissionRequest.kt$private const val PREFS_NAME = "notification_prefs"</ID>
+  </CurrentIssues>
+</SmellBaseline>

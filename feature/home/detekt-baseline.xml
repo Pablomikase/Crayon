@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:HomeScreen.kt$HomeErrorState</ID>
+    <ID>ComposableParamOrder:NewDrawingsCarousel.kt$DrawingCarouselCard</ID>
+    <ID>ComposableParamOrder:SuggestedDrawingsCarousel.kt$DrawingCarouselCard</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt$@Composable fun HomeScreen( onNavigateToCanvas: (String) -&gt; Unit, onNavigateToPaintingDetail: (String) -&gt; Unit, onNavigateToDrawings: () -&gt; Unit = {}, onNavigateToBlankCanvas: () -&gt; Unit = {}, onNavigateToAdventure: () -&gt; Unit = {}, viewModel: HomeViewModel = koinViewModel(), )</ID>
+    <ID>FunctionNaming:CategoriesGrid.kt$@Composable fun CategoriesGrid( categories: List&lt;DrawingCategory&gt;, onCategoryClick: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:CategoriesGrid.kt$@Composable private fun CategoryCard(category: DrawingCategory, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:DrawingThumbnail.kt$@Composable fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErrorBadge: Boolean = true)</ID>
+    <ID>FunctionNaming:HomeScreen.kt$@Composable fun HomeScreen( onNavigateToCanvas: (String) -&gt; Unit, onNavigateToPaintingDetail: (String) -&gt; Unit, onNavigateToDrawings: () -&gt; Unit = {}, onNavigateToBlankCanvas: () -&gt; Unit = {}, onNavigateToAdventure: () -&gt; Unit = {}, viewModel: HomeViewModel = koinViewModel(), )</ID>
+    <ID>FunctionNaming:HomeScreen.kt$@Composable private fun HomeErrorState(modifier: Modifier = Modifier, errorMessage: String)</ID>
+    <ID>FunctionNaming:HomeScreen.kt$@Composable private fun HomeLoadingState(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:NewDrawingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun NewDrawingsCarousel( drawings: List&lt;DrawingUI&gt;, allDrawings: List&lt;DrawingUI&gt;, onDrawingClick: (DrawingUI) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:NewDrawingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CarouselItemScope.DrawingCarouselCard( modifier: Modifier = Modifier, drawing: DrawingUI, onClick: () -&gt; Unit, showBadge: Boolean = false, containerColor: Color, )</ID>
+    <ID>FunctionNaming:NewDrawingsCarousel.kt$@Preview(showBackground = true, showSystemUi = true, device = "id:pixel_5") @Composable private fun NewDrawingsCarouselPreview()</ID>
+    <ID>FunctionNaming:PlayModeCard.kt$@Composable fun PlayModeCard(mode: PlayMode, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:PlayModeCard.kt$@Composable private fun IconBadgeContent(@DrawableRes iconRes: Int, isAvailable: Boolean)</ID>
+    <ID>FunctionNaming:PlayModeHero.kt$@Composable fun PlayModeHero(onSelectMode: (PlayMode) -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:RecentPaintingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun RecentPaintingsCarousel( paintings: List&lt;PaintingUI&gt;, allDrawings: List&lt;DrawingUI&gt;, onPaintingClick: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:RecentPaintingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CarouselItemScope.PaintingCard( painting: PaintingUI, allDrawings: List&lt;DrawingUI&gt;, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:SuggestedDrawingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuggestedDrawingsCarousel( drawings: List&lt;DrawingUI&gt;, allDrawings: List&lt;DrawingUI&gt;, onDrawingClick: (DrawingUI) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:SuggestedDrawingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CarouselItemScope.DrawingCarouselCard( drawing: DrawingUI, onClick: () -&gt; Unit, showBadge: Boolean = false, containerColor: Color, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:CategoriesGrid.kt$@Composable private fun CategoryCard(category: DrawingCategory, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>LongMethod:CategoryCardStyle.kt$CategoryStyles$@Composable fun getCategoryStyle(categoryId: String): CategoryStyle</ID>
+    <ID>LongMethod:DrawingThumbnail.kt$@Composable fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErrorBadge: Boolean = true)</ID>
+    <ID>LongMethod:HomeScreen.kt$@Composable fun HomeScreen( onNavigateToCanvas: (String) -&gt; Unit, onNavigateToPaintingDetail: (String) -&gt; Unit, onNavigateToDrawings: () -&gt; Unit = {}, onNavigateToBlankCanvas: () -&gt; Unit = {}, onNavigateToAdventure: () -&gt; Unit = {}, viewModel: HomeViewModel = koinViewModel(), )</ID>
+    <ID>LongMethod:NewDrawingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CarouselItemScope.DrawingCarouselCard( modifier: Modifier = Modifier, drawing: DrawingUI, onClick: () -&gt; Unit, showBadge: Boolean = false, containerColor: Color, )</ID>
+    <ID>LongMethod:PlayModeCard.kt$@Composable fun PlayModeCard(mode: PlayMode, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>LongMethod:SuggestedDrawingsCarousel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CarouselItemScope.DrawingCarouselCard( drawing: DrawingUI, onClick: () -&gt; Unit, showBadge: Boolean = false, containerColor: Color, modifier: Modifier = Modifier, )</ID>
+    <ID>MagicNumber:CategoriesGrid.kt$3</ID>
+    <ID>MagicNumber:CategoriesGrid.kt$4</ID>
+    <ID>MagicNumber:HomeScreen.kt$100L</ID>
+    <ID>MagicNumber:HomeScreen.kt$300</ID>
+    <ID>MagicNumber:HomeScreen.kt$50</ID>
+    <ID>MagicNumber:HomeViewModel.kt$HomeViewModel$10</ID>
+    <ID>MagicNumber:HomeViewModel.kt$HomeViewModel$5</ID>
+    <ID>MagicNumber:HomeViewModel.kt$HomeViewModel$8</ID>
+    <ID>MagicNumber:PlayModeCard.kt$0.55f</ID>
+    <ID>MagicNumber:PlayModeCard.kt$0.95f</ID>
+    <ID>MagicNumber:PlayModeCard.kt$12f</ID>
+    <ID>MagicNumber:PlayModeCard.kt$8f</ID>
+    <ID>MagicNumber:PlayModeHero.kt$1.5f</ID>
+    <ID>ModifierMissing:HomeScreen.kt$HomeScreen</ID>
+    <ID>SwallowedException:HomeViewModel.kt$HomeViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HomeViewModel.kt$HomeViewModel$e: Exception</ID>
+    <ID>UnusedParameter:HomeScreen.kt$errorMessage: String</ID>
+    <ID>UnusedParameter:NewDrawingsCarousel.kt$allDrawings: List&lt;DrawingUI&gt;</ID>
+    <ID>UnusedParameter:SuggestedDrawingsCarousel.kt$allDrawings: List&lt;DrawingUI&gt;</ID>
+    <ID>UnusedPrivateMember:NewDrawingsCarousel.kt$@Preview(showBackground = true, showSystemUi = true, device = "id:pixel_5") @Composable private fun NewDrawingsCarouselPreview()</ID>
+  </CurrentIssues>
+</SmellBaseline>

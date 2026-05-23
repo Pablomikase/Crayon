@@ -1,0 +1,156 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>ComplexCondition:MagnifierView.kt$contentWidth &lt;= 0f || contentHeight &lt;= 0f || containerWidth &lt;= 0f || containerHeight &lt;= 0f</ID>
+    <ID>ComposableParamOrder:ActionBar.kt$ActionsBar</ID>
+    <ID>ComposableParamOrder:BottomBarButtons.kt$EraserButton</ID>
+    <ID>ComposableParamOrder:BottomBarButtons.kt$RedoButton</ID>
+    <ID>ComposableParamOrder:BottomBarButtons.kt$TopBarSaveButton</ID>
+    <ID>ComposableParamOrder:ColorPaleteBottomSheet.kt$ToolConfiguratorBottomSheet</ID>
+    <ID>ComposableParamOrder:ColorPicker.kt$ColorCategoryItem</ID>
+    <ID>ComposableParamOrder:ColorPicker.kt$ColorPicker</ID>
+    <ID>ComposableParamOrder:ColorPickerFAB.kt$ColorPickerFAB</ID>
+    <ID>ComposableParamOrder:ColorThiknessSlider.kt$ColorThicknessSlider</ID>
+    <ID>ComposableParamOrder:DrawingArea.kt$DrawingArea</ID>
+    <ID>ComposableParamOrder:DrawingDesk.kt$DrawingDesk</ID>
+    <ID>ComposableParamOrder:EditorToolBar.kt$EditorToolBar</ID>
+    <ID>ComposableParamOrder:ExpressiveBottomToolbar.kt$ExpressiveBottomToolbar</ID>
+    <ID>ComposableParamOrder:ExpressiveColorButton.kt$ExpressiveColorButton</ID>
+    <ID>ComposableParamOrder:ExpressiveSideToolbar.kt$ExpressiveSideToolbar</ID>
+    <ID>ComposableParamOrder:MagnifierView.kt$MagnifierView</ID>
+    <ID>ComposableParamOrder:PaintCreator.kt$PaintCreator</ID>
+    <ID>ComposableParamOrder:ThicknessPreviewPill.kt$ThicknessPreviewPill</ID>
+    <ID>ComposableParamOrder:Tool.kt$Tool</ID>
+    <ID>ComposableParamOrder:ToolGroupContainer.kt$ToolGroupContainer</ID>
+    <ID>CyclomaticComplexMethod:EditorViewModel.kt$EditorViewModel$fun handleEvent(contentEvent: EditorEvent)</ID>
+    <ID>CyclomaticComplexMethod:MagnifierView.kt$@Composable fun MagnifierView( modifier: Modifier = Modifier, touchPosition: Offset?, canvasBounds: Rect, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject.BrushPath?, brushThickness: Float, brushColor: Color, pathVersion: Long, drawingSourceId: Int? = null, drawingSvgPath: String? = null, drawingName: String, isActivelyDrawing: Boolean = false, )</ID>
+    <ID>FunctionNaming:ActionBar.kt$@Composable fun ActionsBar( modifier: Modifier = Modifier, selectedTool: EditorTool?, drawingObjects: List&lt;EditorObject&gt;?, handleEvent: (event: EditorEvent) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ActionBar.kt$@Preview @Composable fun ActionBarPreview()</ID>
+    <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun EraserButton(modifier: Modifier = Modifier, onClick: () -&gt; Unit, isActive: Boolean = false)</ID>
+    <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun RedoButton(modifier: Modifier = Modifier, onClick: () -&gt; Unit, enabled: Boolean = true)</ID>
+    <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun SavePaintButton( modifier: Modifier, onClick: () -&gt; Unit, isSaving: Boolean = false, showSuccessAnimation: Boolean = false, )</ID>
+    <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun SelectThicknessButton(modifier: Modifier = Modifier, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun TopBarSaveButton( modifier: Modifier = Modifier, onClick: () -&gt; Unit, isSaving: Boolean = false, showSuccessAnimation: Boolean = false, )</ID>
+    <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun UndoButton(modifier: Modifier = Modifier, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:CanvasScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CanvasScreen( drawing: Drawing, onNavigateBack: () -&gt; Unit, editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }, )</ID>
+    <ID>FunctionNaming:ColorCategoryHeader.kt$@Composable fun ColorCategoryHeader( category: ColorCategory, colorCount: Int, isExpanded: Boolean, onToggle: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:ColorPaleteBottomSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ToolConfiguratorBottomSheet( drawingConfigurationOption: DrawingConfigurationOption = DrawingConfigurationOption.COLOR, onDismissRequest: () -&gt; Unit, sheetState: SheetState, scope: CoroutineScope, onHideBottomSheet: () -&gt; Unit, onColorSelected: (color: Color) -&gt; Unit, onThicknessSelected: (thicknessSelected: Float) -&gt; Unit, thicknessSliderPosition: Float, // New parameters for color palette system colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onToggleColorCategory: (Int) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ColorPicker.kt$@Composable fun ColorPicker( modifier: Modifier = Modifier, colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onColorSelected: (Color) -&gt; Unit, onToggleCategory: (Int) -&gt; Unit, bottomSpacing: Int = 0, )</ID>
+    <ID>FunctionNaming:ColorPicker.kt$@Composable fun SingleColor(modifier: Modifier, color: Color, isSelected: Boolean, onColorSelected: (Color) -&gt; Unit)</ID>
+    <ID>FunctionNaming:ColorPicker.kt$@Composable private fun ColorCategoryItem( modifier: Modifier = Modifier, category: ColorPaletteCategory, currentColor: Color, onColorSelected: (Color) -&gt; Unit, onToggleCategory: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ColorPickerFAB.kt$@Composable fun ColorPickerFAB(modifier: Modifier = Modifier, currentColor: Color, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ColorThiknessSlider.kt$@Composable fun ColorThicknessSlider( modifier: Modifier = Modifier, onThicknessSelected: (selectedThikness: Float) -&gt; Unit, thicknessSliderPosition: Float, bottomSpacing: Int = 0, )</ID>
+    <ID>FunctionNaming:ColorThiknessSlider.kt$@Preview @Composable fun ColorThicknessSliderPreview()</ID>
+    <ID>FunctionNaming:DrawingArea.kt$@OptIn(ExperimentalComposeUiApi::class) @Composable fun DrawingArea( modifier: Modifier = Modifier, selectedTool: EditorTool?, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject?, pathVersion: Long, isMirrorMode: Boolean, isEraserMode: Boolean, handleEvent: (event: EditorEvent) -&gt; Unit, onDrawingStart: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingMove: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingEnd: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:DrawingDesk.kt$@Composable private fun ErrorOverlay(message: String)</ID>
+    <ID>FunctionNaming:DrawingDesk.kt$@Composable private fun SuccessAnimationOverlay()</ID>
+    <ID>FunctionNaming:DrawingDesk.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsChanged: (Rect) -&gt; Unit = {})</ID>
+    <ID>FunctionNaming:DrawingDesk.kt$@Preview @Composable fun DrawingDeskPreview()</ID>
+    <ID>FunctionNaming:EditorToolBar.kt$@Composable fun EditorToolBar(modifier: Modifier = Modifier, onToolSelected: (tool: EditorTool) -&gt; Unit, closeEditor: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:EditorToolBar.kt$@Preview @Composable fun EditorToolBarPreview()</ID>
+    <ID>FunctionNaming:ExpressiveBottomToolbar.kt$@Composable fun ExpressiveBottomToolbar( modifier: Modifier = Modifier, // Thickness thickness: Float, brushColor: Color, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, // Tools onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, // Color onColorClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ExpressiveColorButton.kt$@Composable fun ExpressiveColorButton( modifier: Modifier = Modifier, currentColor: Color, onClick: () -&gt; Unit, isDisabled: Boolean = false, )</ID>
+    <ID>FunctionNaming:ExpressiveSideToolbar.kt$@Composable fun ExpressiveSideToolbar( modifier: Modifier = Modifier, thickness: Float, brushColor: Color, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, onColorClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:MagnifierView.kt$@Composable fun MagnifierView( modifier: Modifier = Modifier, touchPosition: Offset?, canvasBounds: Rect, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject.BrushPath?, brushThickness: Float, brushColor: Color, pathVersion: Long, drawingSourceId: Int? = null, drawingSvgPath: String? = null, drawingName: String, isActivelyDrawing: Boolean = false, )</ID>
+    <ID>FunctionNaming:MirrorAxisIndicator.kt$@Composable fun MirrorAxisIndicator(visible: Boolean, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:MirrorToggleButton.kt$@Composable fun MirrorToggleButton(isActive: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:PaintCreator.kt$@Composable fun PaintCreator( modifier: Modifier = Modifier, drawing: Drawing, state: EditorState, handleEvent: (event: EditorEvent) -&gt; Unit, onDrawingStart: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingMove: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingEnd: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:PaintCreator.kt$@Preview @Composable fun PaintCreatorPreview()</ID>
+    <ID>FunctionNaming:PaletteButton.kt$@Composable fun ColorPaletteFloatingActBut(modifier: Modifier = Modifier, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:PaletteButton.kt$@Preview @Composable fun ColorPaletteFloatingActButPreview()</ID>
+    <ID>FunctionNaming:ThicknessPreviewPill.kt$@Composable fun ThicknessPreviewPill( modifier: Modifier = Modifier, thickness: Float, brushColor: Color, isEraserActive: Boolean = false, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:Tool.kt$@Composable fun Tool(modifier: Modifier = Modifier, tool: EditorTool, onSelected: (tool: EditorTool) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Tool.kt$@Preview @Composable fun ToolPreview()</ID>
+    <ID>FunctionNaming:ToolGroupContainer.kt$@Composable fun ToolGroupContainer( modifier: Modifier = Modifier, onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, )</ID>
+    <ID>FunctionNaming:ToolGroupContainer.kt$@Composable private fun EraserSegment(onClick: () -&gt; Unit, isActive: Boolean, isOnlySegment: Boolean)</ID>
+    <ID>FunctionNaming:ToolGroupContainer.kt$@Composable private fun SplitSegment( onClick: () -&gt; Unit, color: Color, startRadiusRest: Dp, endRadiusRest: Dp, startRadiusPressed: Dp, endRadiusPressed: Dp, content: @Composable () -&gt; Unit, )</ID>
+    <ID>ImplicitDefaultLocale:EditorViewModel.kt$EditorViewModel$String.format("#%08X", contentEvent.color.toArgb())</ID>
+    <ID>LambdaParameterEventTrailing:BottomBarButtons.kt$onClick</ID>
+    <ID>LambdaParameterEventTrailing:ColorPicker.kt$onColorSelected</ID>
+    <ID>LambdaParameterEventTrailing:ColorPicker.kt$onToggleCategory</ID>
+    <ID>LambdaParameterEventTrailing:ColorPickerFAB.kt$onClick</ID>
+    <ID>LambdaParameterEventTrailing:ExpressiveBottomToolbar.kt$onColorClick</ID>
+    <ID>LambdaParameterEventTrailing:ExpressiveSideToolbar.kt$onColorClick</ID>
+    <ID>LambdaParameterEventTrailing:PaletteButton.kt$onClick</ID>
+    <ID>LambdaParameterEventTrailing:Tool.kt$onSelected</ID>
+    <ID>LongMethod:CanvasScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CanvasScreen( drawing: Drawing, onNavigateBack: () -&gt; Unit, editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }, )</ID>
+    <ID>LongMethod:DrawingDesk.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsChanged: (Rect) -&gt; Unit = {})</ID>
+    <ID>LongMethod:EditorViewModel.kt$EditorViewModel$fun handleEvent(contentEvent: EditorEvent)</ID>
+    <ID>LongMethod:EditorViewModel.kt$EditorViewModel$fun savePaint(canvasWidth: Int, canvasHeight: Int)</ID>
+    <ID>LongMethod:EditorViewModel.kt$EditorViewModel$private suspend fun renderCanvasToBitmap( uiCanvasWidth: Int, uiCanvasHeight: Int, outputWidth: Int, outputHeight: Int, drawableId: Int?, svgFilePath: String?, editorObjects: List&lt;EditorObject&gt;, ): Bitmap</ID>
+    <ID>LongMethod:ExpressiveColorButton.kt$@Composable fun ExpressiveColorButton( modifier: Modifier = Modifier, currentColor: Color, onClick: () -&gt; Unit, isDisabled: Boolean = false, )</ID>
+    <ID>LongMethod:MagnifierView.kt$@Composable fun MagnifierView( modifier: Modifier = Modifier, touchPosition: Offset?, canvasBounds: Rect, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject.BrushPath?, brushThickness: Float, brushColor: Color, pathVersion: Long, drawingSourceId: Int? = null, drawingSvgPath: String? = null, drawingName: String, isActivelyDrawing: Boolean = false, )</ID>
+    <ID>LongMethod:MirrorToggleButton.kt$@Composable fun MirrorToggleButton(isActive: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>LongMethod:ThicknessPreviewPill.kt$@Composable fun ThicknessPreviewPill( modifier: Modifier = Modifier, thickness: Float, brushColor: Color, isEraserActive: Boolean = false, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:ToolGroupContainer.kt$@Composable fun ToolGroupContainer( modifier: Modifier = Modifier, onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, )</ID>
+    <ID>LongMethod:ToolGroupContainer.kt$@Composable private fun EraserSegment(onClick: () -&gt; Unit, isActive: Boolean, isOnlySegment: Boolean)</ID>
+    <ID>LongParameterList:ColorPaleteBottomSheet.kt$( drawingConfigurationOption: DrawingConfigurationOption = DrawingConfigurationOption.COLOR, onDismissRequest: () -&gt; Unit, sheetState: SheetState, scope: CoroutineScope, onHideBottomSheet: () -&gt; Unit, onColorSelected: (color: Color) -&gt; Unit, onThicknessSelected: (thicknessSelected: Float) -&gt; Unit, thicknessSliderPosition: Float, // New parameters for color palette system colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onToggleColorCategory: (Int) -&gt; Unit, )</ID>
+    <ID>LongParameterList:DrawingArea.kt$( modifier: Modifier = Modifier, selectedTool: EditorTool?, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject?, pathVersion: Long, isMirrorMode: Boolean, isEraserMode: Boolean, handleEvent: (event: EditorEvent) -&gt; Unit, onDrawingStart: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingMove: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingEnd: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:ExpressiveBottomToolbar.kt$( modifier: Modifier = Modifier, // Thickness thickness: Float, brushColor: Color, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, // Tools onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, // Color onColorClick: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:ExpressiveSideToolbar.kt$( modifier: Modifier = Modifier, thickness: Float, brushColor: Color, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, onColorClick: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:MagnifierView.kt$( modifier: Modifier = Modifier, touchPosition: Offset?, canvasBounds: Rect, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject.BrushPath?, brushThickness: Float, brushColor: Color, pathVersion: Long, drawingSourceId: Int? = null, drawingSvgPath: String? = null, drawingName: String, isActivelyDrawing: Boolean = false, )</ID>
+    <ID>MagicNumber:BottomBarButtons.kt$0.9f</ID>
+    <ID>MagicNumber:BottomBarButtons.kt$1.3f</ID>
+    <ID>MagicNumber:BottomBarButtons.kt$300</ID>
+    <ID>MagicNumber:ColorPicker.kt$0.114f</ID>
+    <ID>MagicNumber:ColorPicker.kt$0.299f</ID>
+    <ID>MagicNumber:ColorPicker.kt$0.587f</ID>
+    <ID>MagicNumber:ColorPicker.kt$0.6f</ID>
+    <ID>MagicNumber:ColorPicker.kt$4</ID>
+    <ID>MagicNumber:ColorPickerFAB.kt$0.114</ID>
+    <ID>MagicNumber:ColorPickerFAB.kt$0.299</ID>
+    <ID>MagicNumber:ColorPickerFAB.kt$0.5</ID>
+    <ID>MagicNumber:ColorPickerFAB.kt$0.587</ID>
+    <ID>MagicNumber:DrawingDesk.kt$0.2f</ID>
+    <ID>MagicNumber:DrawingDesk.kt$0.6f</ID>
+    <ID>MagicNumber:DrawingDesk.kt$0.85f</ID>
+    <ID>MagicNumber:DrawingDesk.kt$0.9f</ID>
+    <ID>MagicNumber:DrawingDesk.kt$20f</ID>
+    <ID>MagicNumber:EditorViewModel.kt$EditorViewModel$2500</ID>
+    <ID>MagicNumber:EditorViewModel.kt$EditorViewModel$500</ID>
+    <ID>MagicNumber:ExpressiveBottomToolbar.kt$0.5f</ID>
+    <ID>MagicNumber:ExpressiveColorButton.kt$0.5f</ID>
+    <ID>MagicNumber:MirrorAxisIndicator.kt$12f</ID>
+    <ID>MagicNumber:MirrorAxisIndicator.kt$180</ID>
+    <ID>MagicNumber:MirrorAxisIndicator.kt$220</ID>
+    <ID>MagicNumber:MirrorToggleButton.kt$300</ID>
+    <ID>MagicNumber:ThicknessPreviewPill.kt$0.2f</ID>
+    <ID>MagicNumber:ThicknessPreviewPill.kt$100</ID>
+    <ID>MagicNumber:ThicknessPreviewPill.kt$300</ID>
+    <ID>MagicNumber:ToolGroupContainer.kt$300</ID>
+    <ID>MatchingDeclarationName:ColorPaleteBottomSheet.kt$DrawingConfigurationOption</ID>
+    <ID>ModifierMissing:CanvasScreen.kt$CanvasScreen</ID>
+    <ID>ModifierNotUsedAtRoot:Tool.kt$modifier = modifier</ID>
+    <ID>ModifierWithoutDefault:BottomBarButtons.kt$modifier</ID>
+    <ID>ModifierWithoutDefault:ColorPicker.kt$modifier</ID>
+    <ID>NestedBlockDepth:EditorViewModel.kt$EditorViewModel$fun handleEvent(contentEvent: EditorEvent)</ID>
+    <ID>ParameterNaming:ColorPaleteBottomSheet.kt$onColorSelected</ID>
+    <ID>ParameterNaming:ColorPaleteBottomSheet.kt$onThicknessSelected</ID>
+    <ID>ParameterNaming:ColorPicker.kt$onColorSelected</ID>
+    <ID>ParameterNaming:ColorThiknessSlider.kt$onThicknessSelected</ID>
+    <ID>ParameterNaming:DrawingDesk.kt$onCanvasBoundsChanged</ID>
+    <ID>ParameterNaming:EditorToolBar.kt$onToolSelected</ID>
+    <ID>ParameterNaming:Tool.kt$onSelected</ID>
+    <ID>PreviewPublic:ActionBar.kt$ActionBarPreview</ID>
+    <ID>PreviewPublic:ColorThiknessSlider.kt$ColorThicknessSliderPreview</ID>
+    <ID>PreviewPublic:DrawingDesk.kt$DrawingDeskPreview</ID>
+    <ID>PreviewPublic:EditorToolBar.kt$EditorToolBarPreview</ID>
+    <ID>PreviewPublic:PaintCreator.kt$PaintCreatorPreview</ID>
+    <ID>PreviewPublic:PaletteButton.kt$ColorPaletteFloatingActButPreview</ID>
+    <ID>PreviewPublic:Tool.kt$ToolPreview</ID>
+    <ID>TooGenericExceptionCaught:EditorViewModel.kt$EditorViewModel$e: Exception</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$// Visual thickness range for the wavy line preview (scaled to fit within track) private const val VISUAL_MIN_THICKNESS = 3f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$// Wave animation parameters private const val WAVE_COUNT = 3f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val BASE_AMPLITUDE_MULTIPLIER = 1.0f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val HORIZONTAL_PADDING_DP = 16f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val MAX_THICKNESS = 75f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val MIN_THICKNESS = 10f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val PULSE_AMPLITUDE_MULTIPLIER = 1.8f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val THUMB_WIDTH_DP = 12f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val VISUAL_MAX_THICKNESS = 18f</ID>
+    <ID>UnusedParameter:DrawingArea.kt$selectedTool: EditorTool?</ID>
+    <ID>UnusedParameter:MagnifierView.kt$drawingName: String</ID>
+    <ID>UnusedPrivateProperty:EditorViewModelLocalizationTest.kt$EditorViewModelLocalizationTest$val viewModel = EditorViewModel( mockContext, mockPaintingDataSource, mockUserPreferencesDataSource, testDrawing, mockCalculateAspectRatioUseCase, mockAnalyticsManager, mockNotificationPermissionManager, )</ID>
+  </CurrentIssues>
+</SmellBaseline>

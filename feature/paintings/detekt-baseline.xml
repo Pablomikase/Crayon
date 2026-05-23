@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:DrawingThumbnail.kt$DrawingThumbnail</ID>
+    <ID>ComposableParamOrder:VisualCategoryHeader.kt$VisualCategoryHeader</ID>
+    <ID>ComposableParamOrder:VisualCounter.kt$VisualCounter</ID>
+    <ID>CyclomaticComplexMethod:DrawingNameMapper.kt$DrawingNameMapper$@StringRes fun getDrawingNameRes(internalName: String): Int</ID>
+    <ID>FunctionNaming:CategoryHeader.kt$@Composable fun CategoryHeader( @StringRes categoryNameResId: Int, paintingCount: Int, isExpanded: Boolean, onToggle: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:CategoryHeader.kt$@Composable fun CategoryHeaderNonExpandible(categoryName: String, paintingCount: Int, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:DrawingThumbnail.kt$@Composable fun DrawingThumbnail( drawingName: String, size: ThumbnailSize = ThumbnailSize.MEDIUM, circular: Boolean = true, showBorder: Boolean = true, drawingSourceId: Int? = null, drawingThumbnailUrl: String? = null, drawingThumbnailPath: String? = null, isLocalDrawing: Boolean = true, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:DrawingThumbnail.kt$@Composable private fun FallbackIcon(drawingName: String, size: ThumbnailSize)</ID>
+    <ID>FunctionNaming:DrawingThumbnail.kt$@Composable private fun RemoteThumbnail(url: String, size: ThumbnailSize)</ID>
+    <ID>FunctionNaming:NewBadge.kt$@Composable fun NewBadge(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:PaintingCard.kt$@Composable fun PaintingCard(painting: PaintingUI, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:PaintingsEmptyState.kt$@Composable fun PaintingsEmptyState(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:PaintingsListDetailScreen.kt$@Composable private fun PaintingDetailEmptyState()</ID>
+    <ID>FunctionNaming:PaintingsListDetailScreen.kt$@OptIn(ExperimentalMaterial3AdaptiveApi::class) @Composable fun PaintingsListDetailScreen(initialSelection: String?, onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:PaintingsScreen.kt$@Composable fun PaintingsScreen( modifier: Modifier = Modifier, viewModel: PaintingsViewModel = koinViewModel(), onPaintingClick: (String) -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:VisualCategoryHeader.kt$@Composable fun VisualCategoryHeader( modifier: Modifier = Modifier, drawingName: String, paintingCount: Int, isExpanded: Boolean, onToggle: () -&gt; Unit, drawingSourceId: Int? = null, drawingThumbnailUrl: String? = null, drawingThumbnailPath: String? = null, isLocalDrawing: Boolean = true, isBlankCanvas: Boolean = false, )</ID>
+    <ID>FunctionNaming:VisualCategoryHeader.kt$@Composable private fun BlankCanvasBadge()</ID>
+    <ID>FunctionNaming:VisualCounter.kt$@Composable fun VisualCounter(count: Int, animate: Boolean = false, modifier: Modifier = Modifier)</ID>
+    <ID>LongMethod:DrawingThumbnail.kt$@Composable fun DrawingThumbnail( drawingName: String, size: ThumbnailSize = ThumbnailSize.MEDIUM, circular: Boolean = true, showBorder: Boolean = true, drawingSourceId: Int? = null, drawingThumbnailUrl: String? = null, drawingThumbnailPath: String? = null, isLocalDrawing: Boolean = true, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PaintingCard.kt$@Composable fun PaintingCard(painting: PaintingUI, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>LongMethod:PaintingsScreen.kt$@Composable fun PaintingsScreen( modifier: Modifier = Modifier, viewModel: PaintingsViewModel = koinViewModel(), onPaintingClick: (String) -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:VisualCategoryHeader.kt$@Composable fun VisualCategoryHeader( modifier: Modifier = Modifier, drawingName: String, paintingCount: Int, isExpanded: Boolean, onToggle: () -&gt; Unit, drawingSourceId: Int? = null, drawingThumbnailUrl: String? = null, drawingThumbnailPath: String? = null, isLocalDrawing: Boolean = true, isBlankCanvas: Boolean = false, )</ID>
+    <ID>LongMethod:VisualCounter.kt$@Composable fun VisualCounter(count: Int, animate: Boolean = false, modifier: Modifier = Modifier)</ID>
+    <ID>LongParameterList:DrawingThumbnail.kt$( drawingName: String, size: ThumbnailSize = ThumbnailSize.MEDIUM, circular: Boolean = true, showBorder: Boolean = true, drawingSourceId: Int? = null, drawingThumbnailUrl: String? = null, drawingThumbnailPath: String? = null, isLocalDrawing: Boolean = true, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:VisualCategoryHeader.kt$( modifier: Modifier = Modifier, drawingName: String, paintingCount: Int, isExpanded: Boolean, onToggle: () -&gt; Unit, drawingSourceId: Int? = null, drawingThumbnailUrl: String? = null, drawingThumbnailPath: String? = null, isLocalDrawing: Boolean = true, isBlankCanvas: Boolean = false, )</ID>
+    <ID>MagicNumber:DrawingThumbnail.kt$0.6f</ID>
+    <ID>MagicNumber:DrawingThumbnail.kt$0.7f</ID>
+    <ID>MagicNumber:DrawingThumbnail.kt$0.9f</ID>
+    <ID>MagicNumber:NewBadge.kt$1000L</ID>
+    <ID>MagicNumber:NewBadge.kt$24</ID>
+    <ID>MagicNumber:NewBadge.kt$60</ID>
+    <ID>MagicNumber:VisualCounter.kt$5</ID>
+    <ID>MagicNumber:VisualCounter.kt$50L</ID>
+    <ID>MatchingDeclarationName:DrawingThumbnail.kt$ThumbnailSize</ID>
+  </CurrentIssues>
+</SmellBaseline>

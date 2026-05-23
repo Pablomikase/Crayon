@@ -1,3 +1,4 @@
+import com.pdaa.convention.configureDetekt
 import com.pdaa.convention.libs
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
@@ -38,6 +39,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
             dependencies {
                 add("implementation", libs.findLibrary("kotlinx.coroutines.core").get())
             }
+
+            configureDetekt()
         }
     }
 

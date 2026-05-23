@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>FunctionNaming:PaintingDetailScreen.kt$@Composable private fun DeleteConfirmationOverlay(onConfirm: () -&gt; Unit, onCancel: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:PaintingDetailScreen.kt$@Composable private fun DeleteErrorOverlay(message: String)</ID>
+    <ID>FunctionNaming:PaintingDetailScreen.kt$@Composable private fun DeleteSuccessOverlay(onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:PaintingDetailScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PaintingDetailScreen( paintingId: String, onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier, showTopBar: Boolean = true, viewModel: PaintingDetailViewModel = koinViewModel { parametersOf(paintingId) }, )</ID>
+    <ID>LambdaParameterInRestartableEffect:PaintingDetailScreen.kt$onDismiss</ID>
+    <ID>LongMethod:PaintingDetailScreen.kt$@Composable private fun DeleteConfirmationOverlay(onConfirm: () -&gt; Unit, onCancel: () -&gt; Unit)</ID>
+    <ID>LongMethod:PaintingDetailScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PaintingDetailScreen( paintingId: String, onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier, showTopBar: Boolean = true, viewModel: PaintingDetailViewModel = koinViewModel { parametersOf(paintingId) }, )</ID>
+    <ID>MagicNumber:PaintingDetailScreen.kt$1000</ID>
+    <ID>TooGenericExceptionCaught:PaintingDetailViewModel.kt$PaintingDetailViewModel$e: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>

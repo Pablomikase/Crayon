@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>FunctionNaming:MainActivity.kt$@androidx.compose.runtime.Composable private fun CanvasEntry(drawingId: String?, dashboardViewModel: DashboardViewModel, onNavigateBack: () -&gt; Unit)</ID>
+    <ID>LongMethod:CrayonApp.kt$CrayonApp$override fun onCreate()</ID>
+    <ID>LongMethod:DatabaseMigrations.kt$DatabaseMigrations.&lt;no name provided&gt;$override fun migrate(db: SupportSQLiteDatabase)</ID>
+    <ID>LongMethod:DrawingCatalogRepositoryImpl.kt$DrawingCatalogRepositoryImpl$override fun getAllDrawings(): List&lt;Drawing&gt;</ID>
+    <ID>LongMethod:DrawingDownloadManagerImpl.kt$DrawingDownloadManagerImpl$override suspend fun downloadDrawingSVG(drawing: Drawing): DrawingDownloadResult</ID>
+    <ID>LongMethod:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$override suspend fun syncDrawings(forceSync: Boolean): SyncResult</ID>
+    <ID>LongMethod:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$private suspend fun syncDrawingsFromManifest(manifest: DrawingManifest): SyncResult</ID>
+    <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>MagicNumber:ChecksumValidator.kt$ChecksumValidator$8192</ID>
+    <ID>MagicNumber:DrawingDownloadManagerImpl.kt$DrawingDownloadManagerImpl$8192</ID>
+    <ID>MagicNumber:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$5</ID>
+    <ID>MagicNumber:FileDownloader.kt$FileDownloader$4096</ID>
+    <ID>MagicNumber:PaintingLocalRepository.kt$PaintingLocalRepository$1000L</ID>
+    <ID>MagicNumber:PaintingLocalRepository.kt$PaintingLocalRepository$24</ID>
+    <ID>MagicNumber:PaintingLocalRepository.kt$PaintingLocalRepository$60</ID>
+    <ID>MagicNumber:ThumbnailDownloader.kt$ThumbnailDownloader$8192</ID>
+    <ID>MaxLineLength:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$"DrawingSyncManager: Prepared ${drawings.size} drawings ($newDrawingsCount new, $updatedDrawingsCount updates)"</ID>
+    <ID>MaxLineLength:ThumbnailDownloader.kt$ThumbnailDownloader$"ThumbnailDownloader: Completed $successCount/${drawingsToDownload.size} downloads ($failureCount failures)"</ID>
+    <ID>MaximumLineLength:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$ </ID>
+    <ID>MaximumLineLength:ThumbnailDownloader.kt$ThumbnailDownloader$ </ID>
+    <ID>NestedBlockDepth:DrawingDownloadManagerImpl.kt$DrawingDownloadManagerImpl$private fun calculateMd5(file: File): String?</ID>
+    <ID>NestedBlockDepth:ThumbnailDownloader.kt$ThumbnailDownloader$private fun md5OfFile(file: File): String</ID>
+    <ID>PrintStackTrace:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$e</ID>
+    <ID>ReturnCount:DrawingDownloadManagerImpl.kt$DrawingDownloadManagerImpl$override suspend fun isDrawingDownloaded(drawing: Drawing): Boolean</ID>
+    <ID>SwallowedException:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChecksumValidator.kt$ChecksumValidator$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DrawingDownloadManagerImpl.kt$DrawingDownloadManagerImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DrawingLocalRepositoryImpl.kt$DrawingLocalRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DrawingSyncWorker.kt$DrawingSyncWorker$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FileDownloader.kt$FileDownloader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FirebaseRemoteConfigDataSourceImpl.kt$FirebaseRemoteConfigDataSourceImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PaintingLocalRepository.kt$PaintingLocalRepository$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ThumbnailCacheMigration.kt$ThumbnailCacheMigration$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ThumbnailDownloader.kt$ThumbnailDownloader$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:RemoteDrawingRepositoryImpl.kt$RemoteDrawingRepositoryImpl$throw Exception( "Checksum validation failed for ${drawing.id} " + "(expected=${validationResult.expected} actual=${validationResult.actual})", )</ID>
+    <ID>TooGenericExceptionThrown:RemoteDrawingRepositoryImpl.kt$RemoteDrawingRepositoryImpl$throw Exception("Checksum validation error for ${drawing.id}: ${validationResult.message}")</ID>
+    <ID>TooGenericExceptionThrown:RemoteDrawingRepositoryImpl.kt$RemoteDrawingRepositoryImpl$throw Exception(downloadResult.error)</ID>
+    <ID>TooManyFunctions:CrayonDAO.kt$CrayonDAO</ID>
+    <ID>TopLevelPropertyNaming:RemoteConfigModule.kt$private const val DEBUG_FETCH_INTERVAL_SECONDS = 0L</ID>
+    <ID>TopLevelPropertyNaming:RemoteConfigModule.kt$private const val RELEASE_FETCH_INTERVAL_SECONDS = 3_600L</ID>
+    <ID>UnusedParameter:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$isNew: Boolean</ID>
+    <ID>UnusedPrivateProperty:DrawingLocalRepositoryImpl.kt$DrawingLocalRepositoryImpl$private val catalogRepository: DrawingCatalogRepository</ID>
+    <ID>UnusedPrivateProperty:DrawingSyncManagerImpl.kt$DrawingSyncManagerImpl$private val remoteDrawingDataSource: RemoteDrawingDataSource</ID>
+    <ID>UnusedPrivateProperty:PaintingLocalRepository.kt$PaintingLocalRepository$private val context: Context</ID>
+    <ID>UnusedPrivateProperty:RemoteDrawingRepositoryImpl.kt$RemoteDrawingRepositoryImpl$private val context: Context</ID>
+    <ID>UseCheckOrError:DrawingDownloadManagerImpl.kt$DrawingDownloadManagerImpl$throw IllegalStateException("Downloaded file is invalid: $svgPath")</ID>
+  </CurrentIssues>
+</SmellBaseline>

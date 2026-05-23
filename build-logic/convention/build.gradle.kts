@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group="com.pdaa.crayon.buildlogic"
+group = "com.pdaa.crayon.buildlogic"
 
 dependencies {
     compileOnly(libs.android.gradlePlugin)
@@ -12,13 +12,14 @@ dependencies {
     compileOnly(libs.room.gradlePlugin)
     compileOnly(libs.google.services.gradlePlugin)
     compileOnly(libs.firebase.crashlytics.gradlePlugin)
+    compileOnly(libs.detekt.gradlePlugin)
 }
 
-gradlePlugin{
+gradlePlugin {
     plugins {
-        register("androidApplication"){
-            id="pdaa.android.application"
-            implementationClass="AndroidApplicationConventionPlugin"
+        register("androidApplication") {
+            id = "pdaa.android.application"
+            implementationClass = "AndroidApplicationConventionPlugin"
         }
 
         register("androidApplicationCompose") {
@@ -36,9 +37,9 @@ gradlePlugin{
             implementationClass = "AndroidLibraryComposeConventionPlugin"
         }
 
-        register("androidFeature"){
-            id="pdaa.android.feature"
-            implementationClass="AndroidFeatureConventionPlugin"
+        register("androidFeature") {
+            id = "pdaa.android.feature"
+            implementationClass = "AndroidFeatureConventionPlugin"
         }
 
         register("androidTest") {

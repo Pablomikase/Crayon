@@ -1,5 +1,6 @@
 
 import com.android.build.gradle.LibraryExtension
+import com.pdaa.convention.configureDetekt
 import com.pdaa.convention.configureKotlinAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -22,6 +23,8 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                     }
                 }
             }
+
+            configureDetekt()
         }
     }
 }

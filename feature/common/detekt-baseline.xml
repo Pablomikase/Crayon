@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:DrawingIconMapper.kt$DrawingIconMapper$fun getDrawingEmoji(internalName: String): String</ID>
+    <ID>CyclomaticComplexMethod:DrawingIconMapper.kt$DrawingIconMapper$fun getDrawingIconName(internalName: String): String</ID>
+    <ID>FunctionNaming:CrayonLoadingIndicator.kt$@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun CrayonLoadingIndicator( modifier: Modifier = Modifier, size: Dp = 64.dp, color: Color = MaterialTheme.colorScheme.primary, )</ID>
+    <ID>FunctionNaming:CrayonLoadingIndicator.kt$@Preview(showBackground = true) @Composable private fun CrayonLoadingIndicatorPreview()</ID>
+    <ID>FunctionNaming:ForceUpdateDialog.kt$@Composable fun ForceUpdateDialog(onUpdate: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ForceUpdateDialog.kt$@Composable private fun ExpressiveUpdateButton(onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate Dark", uiMode = UI_MODE_NIGHT_YES, showBackground = true) @Composable private fun ForceUpdateDialogPreviewDark()</ID>
+    <ID>FunctionNaming:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate EN", locale = "en", showBackground = true) @Composable private fun ForceUpdateDialogPreviewEn()</ID>
+    <ID>FunctionNaming:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate ES", locale = "es", showBackground = true) @Composable private fun ForceUpdateDialogPreviewEs()</ID>
+    <ID>FunctionNaming:ImageErrorBadge.kt$@Composable fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️")</ID>
+    <ID>FunctionNaming:ImageLoadingIndicator.kt$@Composable fun ImageLoadingIndicator(modifier: Modifier = Modifier, isLoading: Boolean = true)</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable fun CrayonTheme( // Dynamic color is available on Android 12+ dynamicColor: Boolean = true, content: @Composable () -&gt; Unit, )</ID>
+    <ID>MagicNumber:CategoryAnimations.kt$CategoryAnimations$10</ID>
+    <ID>MagicNumber:TextEffects.kt$TextEffects$4f</ID>
+    <ID>MatchingDeclarationName:Animations.kt$CrayonAnimations</ID>
+    <ID>ModifierComposed:Animations.kt$bounceClickable</ID>
+    <ID>TooManyFunctions:AnalyticsManager.kt$AnalyticsManager</ID>
+    <ID>UnusedParameter:CrayonLoadingIndicator.kt$color: Color = MaterialTheme.colorScheme.primary</ID>
+    <ID>UnusedPrivateMember:CrayonLoadingIndicator.kt$@Preview(showBackground = true) @Composable private fun CrayonLoadingIndicatorPreview()</ID>
+    <ID>UnusedPrivateMember:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate Dark", uiMode = UI_MODE_NIGHT_YES, showBackground = true) @Composable private fun ForceUpdateDialogPreviewDark()</ID>
+    <ID>UnusedPrivateMember:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate EN", locale = "en", showBackground = true) @Composable private fun ForceUpdateDialogPreviewEn()</ID>
+    <ID>UnusedPrivateMember:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate ES", locale = "es", showBackground = true) @Composable private fun ForceUpdateDialogPreviewEs()</ID>
+  </CurrentIssues>
+</SmellBaseline>
