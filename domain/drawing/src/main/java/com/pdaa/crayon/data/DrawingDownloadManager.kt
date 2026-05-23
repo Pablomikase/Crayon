@@ -1,6 +1,7 @@
 package com.pdaa.crayon.data
 
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.entity.DrawingDownloadResult
 import com.pdaa.crayon.entity.DrawingDownloadState
 import kotlinx.coroutines.flow.StateFlow
 
@@ -33,13 +34,17 @@ interface DrawingDownloadManager {
      * 2. Downloads SVG from drawing.svgUrl to local file storage
      * 3. Validates checksum (if available)
      * 4. Updates drawing.svgPath in Room database
-     * 5. Emits Success state with updated drawing
-     * 6. On error: Emits Error state with kid-friendly emoji
+     * 5. Returns Success with the updated drawing, or Error on failure
+     *
+     * The return value is the source of truth for the caller: the shared
+     * [downloadState] flow is only kept for progress UI and may reflect other
+     * concurrent transitions, so per-screen navigation must use the result
+     * instead.
      *
      * @param drawing Remote drawing to download (must have svgUrl)
      * @throws IllegalArgumentException if drawing.svgUrl is null or drawing is local
      */
-    suspend fun downloadDrawingSVG(drawing: Drawing)
+    suspend fun downloadDrawingSVG(drawing: Drawing): DrawingDownloadResult
 
     /**
      * Checks if a drawing's SVG file is already downloaded locally.

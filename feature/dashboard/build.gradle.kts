@@ -21,4 +21,8 @@ dependencies {
     // Timber for logging
     implementation(libs.timber)
 
+    // Testing dependencies
+    testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
