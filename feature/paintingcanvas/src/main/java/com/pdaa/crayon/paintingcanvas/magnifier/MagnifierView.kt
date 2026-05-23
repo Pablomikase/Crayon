@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
@@ -77,7 +76,6 @@ private fun calculateContentScaleFit(
  * - Shows both the drawing template and user strokes
  * - Replicates ContentScale.Fit transformation for accurate SVG positioning
  * - Double border: inner border shows current brush color, outer border shows rainbow gradient
- * - Glass shadow effect for depth
  * - Brush thickness indicator showing current brush size (only when actively drawing)
  *
  * @param modifier Modifier to be applied to the magnifier
@@ -156,12 +154,6 @@ fun MagnifierView(
             .background(
                 color = CanvasConstants.CANVAS_BACKGROUND_COLOR,
                 shape = CrayonShapes.canvasContainer
-            )
-            .shadow(
-                elevation = 8.dp,
-                shape = CrayonShapes.canvasContainer,
-                spotColor = Color.Black.copy(alpha = 0.3f),
-                ambientColor = Color.Black.copy(alpha = 0.15f)
             )
             .clip(CrayonShapes.canvasContainer)
             .border(
