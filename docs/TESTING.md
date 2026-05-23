@@ -2,6 +2,33 @@
 
 This document describes the testing strategy and tools used in Crayon.
 
+## TDD Workflow
+
+All new features MUST follow Test-Driven Development:
+
+1. **Red**: Write tests that define the desired behavior. Tests must fail.
+2. **Green**: Write the minimum production code to make tests pass.
+3. **Refactor**: Clean up while keeping tests green.
+
+Use the `/feature` skill to guide TDD workflow automatically.
+
+### Test Ratio Target
+
+- **70% Unit Tests**: ViewModels, repositories, domain logic, use cases
+- **20% Integration Tests**: Cross-component, Room queries with in-memory DB
+- **10% UI Tests**: Compose component tests for critical user interactions
+
+### Bug Fix Testing
+
+Bug fixes follow a regression-first approach:
+1. Write a test that reproduces the bug (must fail)
+2. Apply the fix (test passes)
+3. The test prevents recurrence in future releases
+
+Use the `/bugfix` skill to guide this workflow.
+
+---
+
 ## Overview
 
 Crayon uses a comprehensive testing strategy covering:

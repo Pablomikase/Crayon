@@ -47,6 +47,29 @@ The project uses **Gradle with Kotlin DSL** and **custom convention plugins** fo
 
 **Coverage Report Location**: `app/build/reports/jacoco/jacocoTestReport/html/index.html`
 
+### Code Quality
+
+```bash
+# Check formatting (fails if code is not formatted)
+./gradlew spotlessCheck
+
+# Auto-fix formatting
+./gradlew spotlessApply
+
+# Run static analysis (Detekt)
+./gradlew detekt
+
+# Generate Detekt baseline for existing issues
+./gradlew detektBaseline
+
+# Run all quality checks combined
+./gradlew codeQuality
+```
+
+**Detekt config**: `config/detekt/detekt.yml`
+**Detekt baselines**: `<module>/detekt-baseline.xml` (per module)
+**Detekt reports**: `<module>/build/reports/detekt/`
+
 ### Troubleshooting
 
 ```bash

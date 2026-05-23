@@ -48,8 +48,9 @@ Pick the doc that matches the task — do **not** read everything up front.
 | Design tokens (color/type/shape) reference | [docs/DESIGN_TOKENS.md](docs/DESIGN_TOKENS.md) |
 | Compose Navigation, state patterns | [docs/NAVIGATION_AND_STATE.md](docs/NAVIGATION_AND_STATE.md) |
 | Room DB, repositories, sync, soft-delete | [docs/DATA_PERSISTENCE.md](docs/DATA_PERSISTENCE.md) |
-| Tests, coverage, strategy | [docs/TESTING.md](docs/TESTING.md) |
+| Tests, coverage, TDD strategy | [docs/TESTING.md](docs/TESTING.md) |
 | Adding features, analytics, Git-Flow | [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) |
+| CI/CD pipeline, GitHub Actions, branch protection | [docs/CI_CD.md](docs/CI_CD.md) |
 | Product roadmap & philosophy | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
 **Per-module READMEs** (open only when working in that module):
@@ -149,3 +150,44 @@ analytics.logEvent("drawing_saved") {
 ```
 
 Catalog and conventions → [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md#firebase-analytics)
+
+---
+
+## Development Workflows
+
+### Feature Development (TDD)
+
+Use `/feature <name>`. Branches from `devel`, follows Red/Green/Refactor.
+Test ratio: **70% unit / 20% integration / 10% UI**.
+
+### Bug Fixes
+
+Use `/bugfix <name>`. Branches from `devel`, investigates root cause,
+writes regression test first, then applies minimal fix.
+
+### Code Quality
+
+Use `/quality` (or `/quality fix` to auto-format). Runs all checks locally.
+
+```bash
+./gradlew spotlessApply   # Auto-fix formatting (ktlint)
+./gradlew detekt          # Static analysis
+./gradlew codeQuality     # All checks combined
+```
+
+Detekt and Spotless are configured via convention plugins — every module
+gets them automatically. Config: `config/detekt/detekt.yml`.
+
+### Branch Naming
+
+| Type | Pattern | Example |
+|------|---------|---------|
+| Feature | `feature/short-description` | `feature/mirror-mode` |
+| Bug fix | `bugfix/issue-description` | `bugfix/42-canvas-crash` |
+| Hotfix | `hotfix/description` | `hotfix/save-corruption` |
+| Release | `release/version` | `release/1.8.0` |
+
+Branches are created from `devel`. PRs target `devel`.
+`main` receives merges from `devel` for releases only.
+
+CI runs automatically on PRs → [docs/CI_CD.md](docs/CI_CD.md)
