@@ -4,10 +4,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 
-class FirebaseRemoteConfigDataSourceImpl(
-    private val remoteConfig: FirebaseRemoteConfig,
-) : RemoteConfigDataSource {
-
+class FirebaseRemoteConfigDataSourceImpl(private val remoteConfig: FirebaseRemoteConfig) : RemoteConfigDataSource {
     override suspend fun fetchAndActivate(): Boolean = try {
         remoteConfig.fetchAndActivate().await()
     } catch (e: Exception) {

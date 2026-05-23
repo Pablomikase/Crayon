@@ -30,36 +30,41 @@ private fun Lint.configureLint() {
     // xmlOutput = file("build/reports/lint/lint-results.xml")
 
     // Disable checks that are too noisy or not applicable
-    disable += listOf(
-        "ObsoleteLintCustomCheck",
-        "GradleDependency",
-        "NewerVersionAvailable",
-        "Typos", // Can be too noisy in Spanish/English mixed code
-    )
+    disable +=
+        listOf(
+            "ObsoleteLintCustomCheck",
+            "GradleDependency",
+            "NewerVersionAvailable",
+            "Typos", // Can be too noisy in Spanish/English mixed code
+        )
 
     // Enable specific checks
-    enable += listOf(
-        "RtlHardcoded",
-        "RtlCompat",
-        "RtlEnabled",
-    )
+    enable +=
+        listOf(
+            "RtlHardcoded",
+            "RtlCompat",
+            "RtlEnabled",
+        )
 
     // Treat specific warnings as errors
-    error += listOf(
-        "StopShip",
-        "VisibleForTests",
-    )
+    error +=
+        listOf(
+            "StopShip",
+            "VisibleForTests",
+        )
 
     // Warning level for specific checks
-    warning += listOf(
-        "UnusedResources",
-        "MissingTranslation",
-    )
+    warning +=
+        listOf(
+            "UnusedResources",
+            "MissingTranslation",
+        )
 
     // Ignore specific checks
-    ignore += listOf(
-        "ExtraTranslation", // OK to have translations that don't exist in base
-    )
+    ignore +=
+        listOf(
+            "ExtraTranslation", // OK to have translations that don't exist in base
+        )
 
     // Only check source files, not dependencies
     checkDependencies = false
@@ -71,17 +76,13 @@ private fun Lint.configureLint() {
 /**
  * Configure lint for Android Application modules
  */
-internal fun Project.configureApplicationLint(
-    extension: ApplicationExtension
-) {
+internal fun Project.configureApplicationLint(extension: ApplicationExtension) {
     extension.lint.configureLint()
 }
 
 /**
  * Configure lint for Android Library modules
  */
-internal fun Project.configureLibraryLint(
-    extension: LibraryExtension
-) {
+internal fun Project.configureLibraryLint(extension: LibraryExtension) {
     extension.lint.configureLint()
 }

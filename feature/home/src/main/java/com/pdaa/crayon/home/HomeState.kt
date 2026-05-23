@@ -17,5 +17,5 @@ data class HomeState(
     val categories: List<DrawingCategory> = emptyList(),
     val syncStatus: SyncStatus = SyncStatus.NOT_SYNCED,
     val isLoading: Boolean = true,
-    val error: String? = null
+    val error: String? = null,
 )

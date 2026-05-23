@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.Color
 //
 // See docs/DESIGN_TOKENS.md and docs/BRANDING.md for the broader system.
 object CrayonColors {
-
     // Play Mode picker gradients. Each mode owns its identity color:
     // BlankCanvas = creative purple, Templates = structured cyan,
     // Adventure = warm orange. Border reuses the gradient end stop.

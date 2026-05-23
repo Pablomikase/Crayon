@@ -63,7 +63,7 @@ fun DashboardRoot(
     onNavigateToBlankCanvas: () -> Unit,
     onNavigateToPaintingDetail: (String) -> Unit,
     onNavigateToAdventure: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val drawingsListState by dashboardViewModel.drawingList.collectAsState()
     val analyticsManager: AnalyticsManager = koinInject()
@@ -92,21 +92,23 @@ fun DashboardRoot(
                 CrayonNavigationSuite(
                     layoutType = layoutType,
                     selected = selectedScreenName,
-                    onSelect = { selectedScreenName = it }
+                    onSelect = { selectedScreenName = it },
                 )
-            }
+            },
         ) {
             Surface {
                 AnimatedContent(
                     targetState = selectedScreenName,
                     transitionSpec = {
-                        (fadeIn(animationSpec = tween(220, delayMillis = 90)) +
-                            slideInVertically(
-                                animationSpec = tween(220, delayMillis = 90),
-                                initialOffsetY = { it / 16 }
-                            )).togetherWith(fadeOut(animationSpec = tween(90)))
+                        (
+                            fadeIn(animationSpec = tween(220, delayMillis = 90)) +
+                                slideInVertically(
+                                    animationSpec = tween(220, delayMillis = 90),
+                                    initialOffsetY = { it / 16 },
+                                )
+                            ).togetherWith(fadeOut(animationSpec = tween(90)))
                     },
-                    label = "DashboardTabSwitch"
+                    label = "DashboardTabSwitch",
                 ) { tab ->
                     when (tab) {
                         DestinationNames.HOME -> {
@@ -120,7 +122,7 @@ fun DashboardRoot(
                                     selectedScreenName = DestinationNames.DRAWINGS
                                 },
                                 onNavigateToBlankCanvas = onNavigateToBlankCanvas,
-                                onNavigateToAdventure = onNavigateToAdventure
+                                onNavigateToAdventure = onNavigateToAdventure,
                             )
                         }
 
@@ -146,7 +148,7 @@ fun DashboardRoot(
                                 selectedDrawingId = selectedDrawingId,
                                 onFabPressedWithoutSelection = {
                                     analyticsManager.logFabPressedWithoutDrawingSelected()
-                                }
+                                },
                             )
                         }
 
@@ -169,7 +171,7 @@ fun DashboardRoot(
                                             paintingsViewModel.onPaintingSelectedForDetail(painting)
                                         }
                                     onNavigateToPaintingDetail(paintingId)
-                                }
+                                },
                             )
                         }
 
@@ -185,7 +187,7 @@ fun DashboardRoot(
                 onUpdate = {
                     forceUpdateViewModel.onUpdateClicked()
                     PlayStoreLauncher.open(context, context.packageName)
-                }
+                },
             )
         }
     }
@@ -196,7 +198,7 @@ fun DashboardRoot(
 private fun CrayonNavigationSuite(
     layoutType: NavigationSuiteType,
     selected: DestinationNames,
-    onSelect: (DestinationNames) -> Unit
+    onSelect: (DestinationNames) -> Unit,
 ) {
     when (layoutType) {
         NavigationSuiteType.NavigationBar -> {
@@ -206,7 +208,7 @@ private fun CrayonNavigationSuite(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
                         icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) }
+                        label = { Text(stringResource(item.descriptionId)) },
                     )
                 }
             }
@@ -219,7 +221,7 @@ private fun CrayonNavigationSuite(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
                         icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) }
+                        label = { Text(stringResource(item.descriptionId)) },
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -233,7 +235,7 @@ private fun CrayonNavigationSuite(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
                         icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) }
+                        label = { Text(stringResource(item.descriptionId)) },
                     )
                 }
                 Spacer(Modifier.weight(1f))

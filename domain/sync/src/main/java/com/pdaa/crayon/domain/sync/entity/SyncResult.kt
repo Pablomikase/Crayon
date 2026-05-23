@@ -5,11 +5,7 @@ data class SyncResult(
     val newDrawingsCount: Int,
     val updatedDrawingsCount: Int,
     val failedDrawingsCount: Int,
-    val error: String? = null
+    val error: String? = null,
 )
 
-data class UpdateCheckResult(
-    val updatesAvailable: Boolean,
-    val currentVersion: Int,
-    val latestVersion: Int
-)
+data class UpdateCheckResult(val updatesAvailable: Boolean, val currentVersion: Int, val latestVersion: Int)

@@ -47,14 +47,14 @@ fun RecentPaintingsCarousel(
     paintings: List<PaintingUI>,
     allDrawings: List<DrawingUI>,
     onPaintingClick: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
             text = stringResource(R.string.carousel_header_recent_paintings),
-            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp)
+            style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
+            modifier = Modifier.padding(horizontal = 16.dp),
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -68,12 +68,12 @@ fun RecentPaintingsCarousel(
                 .padding(vertical = 4.dp),
             preferredItemWidth = adaptiveCarouselWidth(),
             itemSpacing = 12.dp,
-            contentPadding = PaddingValues(horizontal = 16.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp),
         ) { index ->
             PaintingCard(
                 painting = paintings[index],
                 allDrawings = allDrawings,
-                onClick = { onPaintingClick(paintings[index].id) }
+                onClick = { onPaintingClick(paintings[index].id) },
             )
         }
     }
@@ -85,7 +85,7 @@ private fun CarouselItemScope.PaintingCard(
     painting: PaintingUI,
     allDrawings: List<DrawingUI>,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier
@@ -93,17 +93,17 @@ private fun CarouselItemScope.PaintingCard(
             .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
             .maskClip(MaterialTheme.shapes.extraLarge)
             .clickable(onClick = onClick),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         ) {
             // Painting image as full background
             AsyncImage(
                 model = painting.path,
                 contentDescription = "Painting: ${painting.displayName}",
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
             )
 
             // Text at bottom with stroke for readability
@@ -111,7 +111,7 @@ private fun CarouselItemScope.PaintingCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .padding(12.dp)
+                    .padding(12.dp),
             ) {
                 // Get localized painting display name using app translations
                 val context = LocalContext.current
@@ -129,12 +129,12 @@ private fun CarouselItemScope.PaintingCard(
                         shadow = Shadow(
                             color = Color.Black,
                             offset = Offset(0f, 0f),
-                            blurRadius = 8f
-                        )
+                            blurRadius = 8f,
+                        ),
                     ),
                     color = Color.White,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

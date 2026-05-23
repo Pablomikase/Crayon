@@ -17,9 +17,9 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.LineWeight
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,41 +27,36 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonAnimations
 
-
 @Composable
-fun UndoButton(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
+fun UndoButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
     IconButton(
         modifier = modifier,
-        onClick = { onClick() }
+        onClick = { onClick() },
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Undo,
             contentDescription = stringResource(id = com.pdaa.crayon.ui.common.R.string.undo_description_button),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
 
 @Composable
-fun SelectThicknessButton(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
+fun SelectThicknessButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
     IconButton(
         modifier = modifier,
-        onClick = { onClick() }) {
+        onClick = { onClick() },
+    ) {
         Icon(
             imageVector = Icons.Default.LineWeight,
-            contentDescription = stringResource(id = com.pdaa.crayon.ui.common.R.string.select_thickness_description_button),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            contentDescription = stringResource(
+                id = com.pdaa.crayon.ui.common.R.string.select_thickness_description_button,
+            ),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -71,7 +66,7 @@ fun SavePaintButton(
     modifier: Modifier,
     onClick: () -> Unit,
     isSaving: Boolean = false,
-    showSuccessAnimation: Boolean = false
+    showSuccessAnimation: Boolean = false,
 ) {
     // Scale animation: 1.0 → 0.9 (saving) → 1.3 (success) → 1.0
     val targetScale = when {
@@ -84,9 +79,9 @@ fun SavePaintButton(
         targetValue = targetScale,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "save_button_scale"
+        label = "save_button_scale",
     )
 
     // Rotation animation: 360° spin on success
@@ -94,9 +89,9 @@ fun SavePaintButton(
         targetValue = if (showSuccessAnimation) 360f else 0f,
         animationSpec = tween(
             durationMillis = 600,
-            easing = FastOutSlowInEasing
+            easing = FastOutSlowInEasing,
         ),
-        label = "save_button_rotation"
+        label = "save_button_rotation",
     )
 
     // Color animation: Gray → Secondary (saving) → Tertiary (success) → Gray
@@ -108,7 +103,7 @@ fun SavePaintButton(
             else -> MaterialTheme.colorScheme.onSurfaceVariant
         },
         animationSpec = CrayonAnimations.colorTween,
-        label = "save_button_color"
+        label = "save_button_color",
     )
 
     IconButton(
@@ -116,64 +111,62 @@ fun SavePaintButton(
             .scale(scale)
             .rotate(rotation),
         onClick = { onClick() },
-        enabled = !isSaving
+        enabled = !isSaving,
     ) {
         Icon(
-            imageVector = if (showSuccessAnimation)
+            imageVector = if (showSuccessAnimation) {
                 Icons.Default.Check
-            else
-                Icons.Default.Save,
+            } else {
+                Icons.Default.Save
+            },
             contentDescription = null,
-            tint = iconColor
+            tint = iconColor,
         )
     }
 }
 
 @Composable
-fun RedoButton(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-    enabled: Boolean = true
-) {
+fun RedoButton(modifier: Modifier = Modifier, onClick: () -> Unit, enabled: Boolean = true) {
     IconButton(
         modifier = modifier,
         onClick = onClick,
-        enabled = enabled
+        enabled = enabled,
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Redo,
             contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.redo_description_button),
-            tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
+            tint =
+            if (enabled) {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
+            },
         )
     }
 }
 
 @Composable
-fun EraserButton(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-    isActive: Boolean = false
-) {
+fun EraserButton(modifier: Modifier = Modifier, onClick: () -> Unit, isActive: Boolean = false) {
     val iconColor by animateColorAsState(
         targetValue = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         animationSpec = tween(300),
-        label = "eraser_color"
+        label = "eraser_color",
     )
 
     val scale by animateFloatAsState(
         targetValue = if (isActive) 1.1f else 1.0f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-        label = "eraser_scale"
+        label = "eraser_scale",
     )
 
     IconButton(
         modifier = modifier.scale(scale),
-        onClick = onClick
+        onClick = onClick,
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Backspace,
             contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.eraser_description_button),
-            tint = iconColor
+            tint = iconColor,
         )
     }
 }
@@ -187,7 +180,7 @@ fun TopBarSaveButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     isSaving: Boolean = false,
-    showSuccessAnimation: Boolean = false
+    showSuccessAnimation: Boolean = false,
 ) {
     // Scale animation: 1.0 → 0.9 (saving) → 1.3 (success) → 1.0
     val targetScale = when {
@@ -200,9 +193,9 @@ fun TopBarSaveButton(
         targetValue = targetScale,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "top_bar_save_scale"
+        label = "top_bar_save_scale",
     )
 
     // Rotation animation: 360° spin on success
@@ -210,9 +203,9 @@ fun TopBarSaveButton(
         targetValue = if (showSuccessAnimation) 360f else 0f,
         animationSpec = tween(
             durationMillis = 600,
-            easing = FastOutSlowInEasing
+            easing = FastOutSlowInEasing,
         ),
-        label = "top_bar_save_rotation"
+        label = "top_bar_save_rotation",
     )
 
     // Color animation for icon
@@ -223,7 +216,7 @@ fun TopBarSaveButton(
             else -> MaterialTheme.colorScheme.onSurface
         },
         animationSpec = CrayonAnimations.colorTween,
-        label = "top_bar_save_color"
+        label = "top_bar_save_color",
     )
 
     Surface(
@@ -234,19 +227,20 @@ fun TopBarSaveButton(
             .rotate(rotation),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-        onClick = { if (!isSaving) onClick() }
+        onClick = { if (!isSaving) onClick() },
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(48.dp)
+            modifier = Modifier.size(48.dp),
         ) {
             Icon(
-                imageVector = if (showSuccessAnimation)
+                imageVector = if (showSuccessAnimation) {
                     Icons.Default.Check
-                else
-                    Icons.Default.Save,
+                } else {
+                    Icons.Default.Save
+                },
                 contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.save_description_button),
-                tint = iconColor
+                tint = iconColor,
             )
         }
     }

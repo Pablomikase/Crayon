@@ -1,9 +1,9 @@
 package com.pdaa.crayon.common.theme
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.TextStyle
 
 /**
@@ -19,11 +19,8 @@ object TextEffects {
      * @param secondary Secondary color for the gradient
      * @return Brush with linear gradient
      */
-    fun playfulGradient(
-        primary: Color,
-        secondary: Color
-    ): Brush = Brush.linearGradient(
-        colors = listOf(primary, secondary)
+    fun playfulGradient(primary: Color, secondary: Color): Brush = Brush.linearGradient(
+        colors = listOf(primary, secondary),
     )
 
     /**
@@ -36,7 +33,7 @@ object TextEffects {
     fun boldShadow(color: Color = Color.Black): Shadow = Shadow(
         color = color.copy(alpha = 0.6f),
         offset = Offset(0f, 4f),
-        blurRadius = 12f
+        blurRadius = 12f,
     )
 
     /**
@@ -49,7 +46,7 @@ object TextEffects {
     fun softGlow(color: Color): Shadow = Shadow(
         color = color.copy(alpha = 0.8f),
         offset = Offset(0f, 0f),
-        blurRadius = 16f
+        blurRadius = 16f,
     )
 }
 

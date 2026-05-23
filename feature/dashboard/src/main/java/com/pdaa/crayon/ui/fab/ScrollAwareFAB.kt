@@ -20,11 +20,7 @@ import com.pdaa.crayon.ui.dashboard.R
  * - Con scroll → FAB estándar (56dp)
  */
 @Composable
-fun ScrollAwareFAB(
-    isExpanded: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun ScrollAwareFAB(isExpanded: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     if (isExpanded) {
         // Large FAB when expanded
         LargeFloatingActionButton(
@@ -33,13 +29,13 @@ fun ScrollAwareFAB(
             containerColor = MaterialTheme.colorScheme.tertiaryContainer,
             elevation = FloatingActionButtonDefaults.elevation(
                 defaultElevation = 6.dp,
-                pressedElevation = 12.dp
-            )
+                pressedElevation = 12.dp,
+            ),
         ) {
             Image(
                 modifier = Modifier.padding(4.dp),
                 painter = painterResource(id = R.drawable.ic_palette),
-                contentDescription = stringResource(id = R.string.fab_button_description)
+                contentDescription = stringResource(id = R.string.fab_button_description),
             )
         }
     } else {
@@ -50,12 +46,12 @@ fun ScrollAwareFAB(
             containerColor = MaterialTheme.colorScheme.tertiaryContainer,
             elevation = FloatingActionButtonDefaults.elevation(
                 defaultElevation = 6.dp,
-                pressedElevation = 12.dp
-            )
+                pressedElevation = 12.dp,
+            ),
         ) {
             Image(
                 painter = painterResource(id = R.drawable.ic_palette),
-                contentDescription = stringResource(id = R.string.fab_button_description)
+                contentDescription = stringResource(id = R.string.fab_button_description),
             )
         }
     }

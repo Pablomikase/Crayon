@@ -21,10 +21,7 @@ import androidx.compose.ui.unit.dp
  * Designed for kid-friendly visual feedback.
  */
 @Composable
-fun ImageLoadingIndicator(
-    modifier: Modifier = Modifier,
-    isLoading: Boolean = true
-) {
+fun ImageLoadingIndicator(modifier: Modifier = Modifier, isLoading: Boolean = true) {
     if (!isLoading) return
 
     val infiniteTransition = rememberInfiniteTransition(label = "shimmer")
@@ -36,11 +33,11 @@ fun ImageLoadingIndicator(
         animationSpec = infiniteRepeatable(
             animation = tween(
                 durationMillis = 800,
-                easing = androidx.compose.animation.core.FastOutSlowInEasing
+                easing = androidx.compose.animation.core.FastOutSlowInEasing,
             ),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "alpha_pulse"
+        label = "alpha_pulse",
     )
 
     Box(
@@ -48,7 +45,7 @@ fun ImageLoadingIndicator(
             .alpha(alpha)
             .background(
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(12.dp)
-            )
+                shape = RoundedCornerShape(12.dp),
+            ),
     )
 }

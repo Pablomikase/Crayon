@@ -37,13 +37,13 @@ fun ColorCategoryHeader(
     colorCount: Int,
     isExpanded: Boolean,
     onToggle: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Animate icon rotation smoothly
     val rotationAngle by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
         animationSpec = tween(durationMillis = 300),
-        label = "expand_icon_rotation"
+        label = "expand_icon_rotation",
     )
 
     // Get localized strings for expand/collapse
@@ -55,24 +55,24 @@ fun ColorCategoryHeader(
             .fillMaxWidth()
             .clickable(onClick = onToggle),
         color = MaterialTheme.colorScheme.surfaceVariant,
-        shape = RoundedCornerShape(8.dp)
+        shape = RoundedCornerShape(8.dp),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 12.dp),  // Increased padding for easier touch
+                .padding(horizontal = 12.dp, vertical = 12.dp), // Increased padding for easier touch
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             // Left side: Emoji + Text with gradient + Color count
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Nature emoji for visual identification
                 Text(
                     text = category.iconEmoji,
-                    fontSize = 24.sp
+                    fontSize = 24.sp,
                 )
 
                 // Category name with horizontal gradient
@@ -80,17 +80,17 @@ fun ColorCategoryHeader(
                     text = stringResource(id = category.displayNameResId),
                     style = MaterialTheme.typography.titleMedium.copy(
                         brush = Brush.horizontalGradient(
-                            colors = category.gradientColors
-                        )
+                            colors = category.gradientColors,
+                        ),
                     ),
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
 
                 // Color count
                 Text(
                     text = "($colorCount)",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
@@ -99,7 +99,7 @@ fun ColorCategoryHeader(
                 imageVector = Icons.Default.ExpandMore,
                 contentDescription = if (isExpanded) collapseDescription else expandDescription,
                 modifier = Modifier.rotate(rotationAngle),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

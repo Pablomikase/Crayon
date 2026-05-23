@@ -23,7 +23,7 @@ sealed class PlayMode(
     val gradientEnd: Color,
     val containerShape: Shape,
     val borderColor: Color,
-    val isAvailable: Boolean = true
+    val isAvailable: Boolean = true,
 ) {
     object BlankCanvas : PlayMode(
         id = "blank",
@@ -31,13 +31,14 @@ sealed class PlayMode(
         visual = PlayModeVisual.IconBadge(HomeR.drawable.ic_free_drawing),
         gradientStart = CrayonColors.PlayMode.blankCanvasGradientStart,
         gradientEnd = CrayonColors.PlayMode.blankCanvasGradientEnd,
-        containerShape = RoundedCornerShape(
+        containerShape =
+        RoundedCornerShape(
             topStart = 40.dp,
             topEnd = 16.dp,
             bottomEnd = 40.dp,
-            bottomStart = 16.dp
+            bottomStart = 16.dp,
         ),
-        borderColor = CrayonColors.PlayMode.blankCanvasBorder
+        borderColor = CrayonColors.PlayMode.blankCanvasBorder,
     )
 
     object Templates : PlayMode(
@@ -47,7 +48,7 @@ sealed class PlayMode(
         gradientStart = CrayonColors.PlayMode.templatesGradientStart,
         gradientEnd = CrayonColors.PlayMode.templatesGradientEnd,
         containerShape = RoundedCornerShape(percent = 50),
-        borderColor = CrayonColors.PlayMode.templatesBorder
+        borderColor = CrayonColors.PlayMode.templatesBorder,
     )
 
     object Adventure : PlayMode(
@@ -56,14 +57,15 @@ sealed class PlayMode(
         visual = PlayModeVisual.IconBadge(HomeR.drawable.ic_painting_stories),
         gradientStart = CrayonColors.PlayMode.adventureGradientStart,
         gradientEnd = CrayonColors.PlayMode.adventureGradientEnd,
-        containerShape = CutCornerShape(
+        containerShape =
+        CutCornerShape(
             topStart = 36.dp,
             topEnd = 12.dp,
             bottomEnd = 36.dp,
-            bottomStart = 12.dp
+            bottomStart = 12.dp,
         ),
         borderColor = CrayonColors.PlayMode.adventureBorder,
-        isAvailable = false
+        isAvailable = false,
     )
 
     companion object {

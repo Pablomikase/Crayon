@@ -108,14 +108,20 @@ private fun ExpressiveUpdateButton(onClick: () -> Unit) {
     )
 
     val containerColor by animateColorAsState(
-        targetValue = if (isPressed) MaterialTheme.colorScheme.primaryContainer
-        else MaterialTheme.colorScheme.primary,
+        targetValue = if (isPressed) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.primary
+        },
         label = "force-update-button-color",
     )
 
     val contentColor by animateColorAsState(
-        targetValue = if (isPressed) MaterialTheme.colorScheme.onPrimaryContainer
-        else MaterialTheme.colorScheme.onPrimary,
+        targetValue = if (isPressed) {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        } else {
+            MaterialTheme.colorScheme.onPrimary
+        },
         label = "force-update-button-content-color",
     )
 

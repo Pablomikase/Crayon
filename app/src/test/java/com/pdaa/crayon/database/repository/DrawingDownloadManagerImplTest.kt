@@ -2,7 +2,6 @@ package com.pdaa.crayon.database.repository
 
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.domain.sync.data.RemoteDrawingDataSource
-import com.pdaa.crayon.domain.sync.entity.RemoteDrawing
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingDownloadResult
@@ -35,7 +34,6 @@ import java.security.MessageDigest
  * leaking the wrong drawing.
  */
 class DrawingDownloadManagerImplTest {
-
     @get:Rule
     val tempFolder = TemporaryFolder()
 
@@ -66,7 +64,8 @@ class DrawingDownloadManagerImplTest {
         val mushroom = remoteDrawing("nature_mushroom").copy(checksum = md5(mushroomFile))
         val bee = remoteDrawing("nature_abeja").copy(checksum = md5(beeFile))
 
-        coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == mushroom.id }) } returns mushroomFile.absolutePath
+        coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == mushroom.id }) } returns
+            mushroomFile.absolutePath
         coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == bee.id }) } returns beeFile.absolutePath
 
         val mushroomResult = manager.downloadDrawingSVG(mushroom) as DrawingDownloadResult.Success
@@ -85,13 +84,15 @@ class DrawingDownloadManagerImplTest {
         val mushroom = remoteDrawing("nature_mushroom").copy(checksum = md5(mushroomFile))
         val bee = remoteDrawing("nature_abeja").copy(checksum = md5(beeFile))
 
-        coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == mushroom.id }) } returns mushroomFile.absolutePath
+        coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == mushroom.id }) } returns
+            mushroomFile.absolutePath
         coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == bee.id }) } returns beeFile.absolutePath
 
-        val results = listOf(
-            async { manager.downloadDrawingSVG(mushroom) },
-            async { manager.downloadDrawingSVG(bee) }
-        ).awaitAll()
+        val results =
+            listOf(
+                async { manager.downloadDrawingSVG(mushroom) },
+                async { manager.downloadDrawingSVG(bee) },
+            ).awaitAll()
 
         val ids = results.filterIsInstance<DrawingDownloadResult.Success>().map { it.drawing.id }
         assertTrue("both calls must succeed: $results", ids.containsAll(listOf(mushroom.id, bee.id)))
@@ -103,7 +104,8 @@ class DrawingDownloadManagerImplTest {
         val bee = remoteDrawing("nature_abeja")
         val beeFile = tempFolder.newFile("bee-after-error.svg").apply { writeText("bee bytes") }
 
-        coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == mushroom.id }) } throws RuntimeException("network unreachable")
+        coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == mushroom.id }) } throws
+            RuntimeException("network unreachable")
         coEvery { remoteDataSource.downloadDrawingSVG(match { it.id == bee.id }) } returns beeFile.absolutePath
 
         val mushroomResult = manager.downloadDrawingSVG(mushroom)
@@ -135,26 +137,28 @@ class DrawingDownloadManagerImplTest {
     @Test
     fun `isDrawingDownloaded returns false when cached file checksum mismatches manifest`() = runTest {
         val cachedFile = tempFolder.newFile("stale-mushroom.svg").apply { writeText("old bytes") }
-        val drawing = remoteDrawing("nature_mushroom").copy(
-            svgPath = cachedFile.absolutePath,
-            checksum = "expected-new-checksum-from-manifest"
-        )
+        val drawing =
+            remoteDrawing("nature_mushroom").copy(
+                svgPath = cachedFile.absolutePath,
+                checksum = "expected-new-checksum-from-manifest",
+            )
 
         val downloaded = manager.isDrawingDownloaded(drawing)
 
         assertFalse(
             "stale cached file must be reported as not-downloaded so the loading screen re-fetches",
-            downloaded
+            downloaded,
         )
     }
 
     @Test
     fun `isDrawingDownloaded returns true when cached file matches manifest checksum`() = runTest {
         val cachedFile = tempFolder.newFile("fresh-bee.svg").apply { writeText("fresh bytes") }
-        val drawing = remoteDrawing("nature_abeja").copy(
-            svgPath = cachedFile.absolutePath,
-            checksum = md5(cachedFile)
-        )
+        val drawing =
+            remoteDrawing("nature_abeja").copy(
+                svgPath = cachedFile.absolutePath,
+                checksum = md5(cachedFile),
+            )
 
         assertTrue(manager.isDrawingDownloaded(drawing))
     }
@@ -178,33 +182,36 @@ class DrawingDownloadManagerImplTest {
         // Older drawings sometimes ship with an empty checksum. If we can't
         // compare we must trust the cache rather than re-download every open.
         val cachedFile = tempFolder.newFile("nochecksum.svg").apply { writeText("payload") }
-        val drawing = remoteDrawing("shapes_circle").copy(
-            svgPath = cachedFile.absolutePath,
-            checksum = null
-        )
+        val drawing =
+            remoteDrawing("shapes_circle").copy(
+                svgPath = cachedFile.absolutePath,
+                checksum = null,
+            )
 
         assertTrue(manager.isDrawingDownloaded(drawing))
     }
 
     @Test
     fun `local drawings are always considered downloaded`() = runTest {
-        val drawing = Drawing(
-            id = "local_squirrel",
-            name = "Ardilla",
-            category = "local",
-            isLocal = true,
-            sourceId = 1234
-        )
+        val drawing =
+            Drawing(
+                id = "local_squirrel",
+                name = "Ardilla",
+                category = "local",
+                isLocal = true,
+                sourceId = 1234,
+            )
         assertTrue(manager.isDrawingDownloaded(drawing))
     }
 
     @Test
     fun `downloadDrawingSVG short-circuits with Success when cache already matches manifest`() = runTest {
         val cachedFile = tempFolder.newFile("cached.svg").apply { writeText("matched") }
-        val drawing = remoteDrawing("animals_horse").copy(
-            svgPath = cachedFile.absolutePath,
-            checksum = md5(cachedFile)
-        )
+        val drawing =
+            remoteDrawing("animals_horse").copy(
+                svgPath = cachedFile.absolutePath,
+                checksum = md5(cachedFile),
+            )
 
         val result = manager.downloadDrawingSVG(drawing)
 
@@ -218,10 +225,11 @@ class DrawingDownloadManagerImplTest {
         // refreshed under the same id must not open with the stale local copy.
         val cachedFile = tempFolder.newFile("stale.svg").apply { writeText("OLD") }
         val newFile = tempFolder.newFile("fresh-from-backend.svg").apply { writeText("NEW") }
-        val drawing = remoteDrawing("nature_mushroom").copy(
-            svgPath = cachedFile.absolutePath,
-            checksum = md5(newFile) // manifest already has the new checksum
-        )
+        val drawing =
+            remoteDrawing("nature_mushroom").copy(
+                svgPath = cachedFile.absolutePath,
+                checksum = md5(newFile), // manifest already has the new checksum
+            )
         coEvery { remoteDataSource.downloadDrawingSVG(any()) } returns newFile.absolutePath
 
         val result = manager.downloadDrawingSVG(drawing) as DrawingDownloadResult.Success
@@ -251,7 +259,7 @@ class DrawingDownloadManagerImplTest {
         addedDate = "2026-01-01",
         checksum = null,
         isLocal = false,
-        syncStatus = SyncStatus.NOT_SYNCED
+        syncStatus = SyncStatus.NOT_SYNCED,
     )
 
     private fun md5(file: File): String {

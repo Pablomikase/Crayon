@@ -13,7 +13,6 @@ import org.junit.Test
 import java.io.IOException
 
 class FirebaseRemoteConfigDataSourceImplTest {
-
     private val remoteConfig: FirebaseRemoteConfig = mockk()
     private val dataSource = FirebaseRemoteConfigDataSourceImpl(remoteConfig)
 

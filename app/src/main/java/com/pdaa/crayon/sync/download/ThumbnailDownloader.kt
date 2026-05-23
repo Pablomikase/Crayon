@@ -14,11 +14,7 @@ import java.security.MessageDigest
  * Downloads thumbnails for remote drawings during sync.
  * Updates Drawing entities with local thumbnailPath.
  */
-class ThumbnailDownloader(
-    private val fileDownloader: FileDownloader,
-    private val fileStorage: FileStorage
-) {
-
+class ThumbnailDownloader(private val fileDownloader: FileDownloader, private val fileStorage: FileStorage) {
     companion object {
         private const val TIMEOUT_PER_THUMBNAIL_MS = 10_000L // 10 seconds
     }
@@ -28,6 +24,7 @@ class ThumbnailDownloader(
      */
     sealed class ThumbnailDownloadResult {
         data class Success(val drawing: Drawing) : ThumbnailDownloadResult()
+
         data class Failure(val drawing: Drawing, val error: String) : ThumbnailDownloadResult()
     }
 
@@ -43,11 +40,12 @@ class ThumbnailDownloader(
         Timber.d("ThumbnailDownloader: Starting download for ${drawings.size} drawings")
 
         // Filter: only remote drawings with thumbnailUrl that don't already have local thumbnailPath
-        val drawingsToDownload = drawings.filter { drawing ->
-            !drawing.isLocal &&
-            drawing.thumbnailUrl != null &&
-            drawing.thumbnailPath == null
-        }
+        val drawingsToDownload =
+            drawings.filter { drawing ->
+                !drawing.isLocal &&
+                    drawing.thumbnailUrl != null &&
+                    drawing.thumbnailPath == null
+            }
 
         Timber.d("ThumbnailDownloader: ${drawingsToDownload.size} thumbnails need downloading")
 
@@ -57,21 +55,26 @@ class ThumbnailDownloader(
         }
 
         // Download all thumbnails in parallel
-        val downloadResults = drawingsToDownload.map { drawing ->
-            async {
-                downloadSingleThumbnail(drawing)
-            }
-        }.awaitAll()
+        val downloadResults =
+            drawingsToDownload
+                .map { drawing ->
+                    async {
+                        downloadSingleThumbnail(drawing)
+                    }
+                }.awaitAll()
 
         // Log results
         val successCount = downloadResults.count { it is ThumbnailDownloadResult.Success }
         val failureCount = downloadResults.count { it is ThumbnailDownloadResult.Failure }
-        Timber.i("ThumbnailDownloader: Completed $successCount/${drawingsToDownload.size} downloads ($failureCount failures)")
+        Timber.i(
+            "ThumbnailDownloader: Completed $successCount/${drawingsToDownload.size} downloads ($failureCount failures)",
+        )
 
         // Create map of drawing ID to updated Drawing
-        val updatedDrawingsMap = downloadResults
-            .filterIsInstance<ThumbnailDownloadResult.Success>()
-            .associate { it.drawing.id to it.drawing }
+        val updatedDrawingsMap =
+            downloadResults
+                .filterIsInstance<ThumbnailDownloadResult.Success>()
+                .associate { it.drawing.id to it.drawing }
 
         // Return updated list: Replace successful downloads, keep original for failures/local
         drawings.map { original ->
@@ -85,23 +88,25 @@ class ThumbnailDownloader(
      */
     private suspend fun downloadSingleThumbnail(drawing: Drawing): ThumbnailDownloadResult {
         return try {
-            val thumbnailUrl = drawing.thumbnailUrl
-                ?: return ThumbnailDownloadResult.Failure(drawing, "No thumbnailUrl")
+            val thumbnailUrl =
+                drawing.thumbnailUrl
+                    ?: return ThumbnailDownloadResult.Failure(drawing, "No thumbnailUrl")
 
             // Check if already cached (safety check)
             if (fileStorage.thumbnailExists(drawing.id, drawing.category)) {
                 val existingFile = fileStorage.getThumbnailFile(drawing.id, drawing.category)
                 Timber.d("ThumbnailDownloader: Thumbnail already cached for ${drawing.id}")
                 return ThumbnailDownloadResult.Success(
-                    drawing.copy(thumbnailPath = existingFile.absolutePath)
+                    drawing.copy(thumbnailPath = existingFile.absolutePath),
                 )
             }
 
             // Download with timeout
-            val downloadResult = withTimeout(TIMEOUT_PER_THUMBNAIL_MS) {
-                val destinationFile = fileStorage.getThumbnailFile(drawing.id, drawing.category)
-                fileDownloader.downloadThumbnail(thumbnailUrl, destinationFile)
-            }
+            val downloadResult =
+                withTimeout(TIMEOUT_PER_THUMBNAIL_MS) {
+                    val destinationFile = fileStorage.getThumbnailFile(drawing.id, drawing.category)
+                    fileDownloader.downloadThumbnail(thumbnailUrl, destinationFile)
+                }
 
             when (downloadResult) {
                 is FileDownloader.DownloadResult.Success -> {
@@ -109,14 +114,16 @@ class ThumbnailDownloader(
                         "ThumbnailDownloader: Downloaded thumbnail for %s (%d bytes, md5=%s)",
                         drawing.id,
                         downloadResult.bytesDownloaded,
-                        md5OfFile(downloadResult.file)
+                        md5OfFile(downloadResult.file),
                     )
                     ThumbnailDownloadResult.Success(
-                        drawing.copy(thumbnailPath = downloadResult.file.absolutePath)
+                        drawing.copy(thumbnailPath = downloadResult.file.absolutePath),
                     )
                 }
                 is FileDownloader.DownloadResult.Failure -> {
-                    Timber.w("ThumbnailDownloader: Failed to download thumbnail for ${drawing.id}: ${downloadResult.error}")
+                    Timber.w(
+                        "ThumbnailDownloader: Failed to download thumbnail for ${drawing.id}: ${downloadResult.error}",
+                    )
                     ThumbnailDownloadResult.Failure(drawing, downloadResult.error)
                 }
             }

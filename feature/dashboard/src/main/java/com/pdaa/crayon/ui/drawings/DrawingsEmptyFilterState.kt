@@ -26,24 +26,22 @@ import com.pdaa.crayon.ui.dashboard.R
  * @param modifier Optional modifier for the container
  */
 @Composable
-fun DrawingsEmptyFilterState(
-    modifier: Modifier = Modifier
-) {
+fun DrawingsEmptyFilterState(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(32.dp)
+            modifier = Modifier.padding(32.dp),
         ) {
             // Search emoji icon
             Text(
                 text = "🔍",
                 style = MaterialTheme.typography.displayLarge,
                 fontSize = 80.sp,
-                modifier = Modifier.padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = 8.dp),
             )
 
             Text(
@@ -51,14 +49,14 @@ fun DrawingsEmptyFilterState(
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
 
             Text(
                 text = stringResource(R.string.drawings_empty_filter_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }

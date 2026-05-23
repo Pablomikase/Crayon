@@ -23,7 +23,6 @@ import java.io.File
  *           └── circle.png
  */
 class FileStorage(private val context: Context) {
-
     private val drawingsDir: File
         get() = File(context.filesDir, "drawings").apply { mkdirs() }
 
@@ -119,10 +118,10 @@ class FileStorage(private val context: Context) {
      *
      * @return Total size in bytes
      */
-    fun getTotalStorageUsed(): Long {
-        return (drawingsDir.walkTopDown().filter { it.isFile }.sumOf { it.length() } +
-                thumbnailsDir.walkTopDown().filter { it.isFile }.sumOf { it.length() })
-    }
+    fun getTotalStorageUsed(): Long = (
+        drawingsDir.walkTopDown().filter { it.isFile }.sumOf { it.length() } +
+            thumbnailsDir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+        )
 
     /**
      * Clears all downloaded drawings and thumbnails.
@@ -130,9 +129,7 @@ class FileStorage(private val context: Context) {
      *
      * @return true if all files were deleted successfully
      */
-    fun clearAllDownloads(): Boolean {
-        return drawingsDir.deleteRecursively() && thumbnailsDir.deleteRecursively()
-    }
+    fun clearAllDownloads(): Boolean = drawingsDir.deleteRecursively() && thumbnailsDir.deleteRecursively()
 
     /**
      * Clears every cached thumbnail. Used by the one-time migration that

@@ -15,15 +15,15 @@ object AspectRatioConstants {
      * Width is 80% of height, providing more vertical space while allowing
      * horizontal content to fit comfortably.
      */
-    const val PORTRAIT_4_5 = 4f / 5f  // = 0.8
+    const val PORTRAIT_4_5 = 4f / 5f // = 0.8
 
     // Additional predefined aspect ratios for dynamic staggered grid display
-    const val SQUARE_1_1 = 1.0f        // 1:1 Square (Instagram compatible)
-    const val PORTRAIT_3_4 = 0.75f     // 3:4 Portrait (classic photo)
-    const val LANDSCAPE_16_9 = 1.78f   // 16:9 Landscape (widescreen)
-    const val PORTRAIT_2_3 = 0.67f     // 2:3 Portrait (classic print)
-    const val LANDSCAPE_4_3 = 1.33f    // 4:3 Landscape (classic screen)
-    const val LANDSCAPE_3_2 = 1.5f     // 3:2 Landscape (DSLR photo)
+    const val SQUARE_1_1 = 1.0f // 1:1 Square (Instagram compatible)
+    const val PORTRAIT_3_4 = 0.75f // 3:4 Portrait (classic photo)
+    const val LANDSCAPE_16_9 = 1.78f // 16:9 Landscape (widescreen)
+    const val PORTRAIT_2_3 = 0.67f // 2:3 Portrait (classic print)
+    const val LANDSCAPE_4_3 = 1.33f // 4:3 Landscape (classic screen)
+    const val LANDSCAPE_3_2 = 1.5f // 3:2 Landscape (DSLR photo)
 
     /**
      * Standard canvas width for rendering bitmaps.
@@ -57,9 +57,8 @@ object AspectRatioConstants {
      * @param height Image height in pixels
      * @return Aspect ratio as width/height, or 1.0 if height is 0
      */
-    fun calculateAspectRatio(width: Int, height: Int): Float {
-        return if (height > 0) width.toFloat() / height.toFloat() else 1f
-    }
+    fun calculateAspectRatio(width: Int, height: Int): Float =
+        if (height > 0) width.toFloat() / height.toFloat() else 1f
 
     /**
      * Gets the canvas width for a given height maintaining the 4:5 aspect ratio.
@@ -67,9 +66,7 @@ object AspectRatioConstants {
      * @param height Desired canvas height
      * @return Calculated width to maintain 4:5 ratio
      */
-    fun getWidthForHeight(height: Int): Int {
-        return (height * PORTRAIT_4_5).toInt()
-    }
+    fun getWidthForHeight(height: Int): Int = (height * PORTRAIT_4_5).toInt()
 
     /**
      * Gets the canvas height for a given width maintaining the 4:5 aspect ratio.
@@ -77,7 +74,5 @@ object AspectRatioConstants {
      * @param width Desired canvas width
      * @return Calculated height to maintain 4:5 ratio
      */
-    fun getHeightForWidth(width: Int): Int {
-        return (width / PORTRAIT_4_5).toInt()
-    }
+    fun getHeightForWidth(width: Int): Int = (width / PORTRAIT_4_5).toInt()
 }

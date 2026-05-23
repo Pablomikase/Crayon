@@ -18,7 +18,6 @@ import androidx.compose.runtime.getValue
  * Category-specific animations for expandable headers and card transitions.
  */
 object CategoryAnimations {
-
     /**
      * Animated rotation for category expand/collapse icon.
      * Rotates 180 degrees with bouncy spring animation.
@@ -30,11 +29,12 @@ object CategoryAnimations {
     fun animateIconRotation(isExpanded: Boolean): Float {
         val rotation by animateFloatAsState(
             targetValue = if (isExpanded) 180f else 0f,
-            animationSpec = spring(
+            animationSpec =
+            spring(
                 dampingRatio = Spring.DampingRatioLowBouncy,
-                stiffness = Spring.StiffnessLow
+                stiffness = Spring.StiffnessLow,
             ),
-            label = "icon_rotation"
+            label = "icon_rotation",
         )
         return rotation
     }
@@ -49,22 +49,26 @@ object CategoryAnimations {
     fun cardEnterTransition(index: Int): EnterTransition {
         val delay = if (index < 10) index * CrayonAnimations.STAGGER_STEP_MS else 0
         return fadeIn(
-            animationSpec = tween(durationMillis = 200, delayMillis = delay)
-        ) + expandVertically(
-            animationSpec = tween(durationMillis = 200, delayMillis = delay)
-        ) + scaleIn(
-            initialScale = 0.8f,
-            animationSpec = tween(durationMillis = 200, delayMillis = delay)
-        )
+            animationSpec = tween(durationMillis = 200, delayMillis = delay),
+        ) +
+            expandVertically(
+                animationSpec = tween(durationMillis = 200, delayMillis = delay),
+            ) +
+            scaleIn(
+                initialScale = 0.8f,
+                animationSpec = tween(durationMillis = 200, delayMillis = delay),
+            )
     }
 
     /**
      * Exit transition for category cards.
      * Fast fade out and vertical shrink.
      */
-    val cardExitTransition: ExitTransition = fadeOut(
-        animationSpec = tween(durationMillis = 150)
-    ) + shrinkVertically(
-        animationSpec = tween(durationMillis = 150)
-    )
+    val cardExitTransition: ExitTransition =
+        fadeOut(
+            animationSpec = tween(durationMillis = 150),
+        ) +
+            shrinkVertically(
+                animationSpec = tween(durationMillis = 150),
+            )
 }

@@ -16,13 +16,11 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -68,116 +66,116 @@ fun PaintingDetailScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     showTopBar: Boolean = true,
-    viewModel: PaintingDetailViewModel = koinViewModel { parametersOf(paintingId) }
+    viewModel: PaintingDetailViewModel = koinViewModel { parametersOf(paintingId) },
 ) {
     val state by viewModel.paintingState.collectAsState()
 
     CrayonTheme {
         Scaffold(
-        modifier = modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.systemBars),
-        topBar = {
-            if (showTopBar) {
-                TopAppBar(
-                    title = { },
-                    navigationIcon = {
-                        IconButton(onClick = onNavigateBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.navigate_back_description)
-                            )
-                        }
-                    },
-                    actions = {
-                        IconButton(onClick = { viewModel.showDeleteConfirmation() }) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = stringResource(R.string.delete_painting_description),
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent
+            modifier = modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.systemBars),
+            topBar = {
+                if (showTopBar) {
+                    TopAppBar(
+                        title = { },
+                        navigationIcon = {
+                            IconButton(onClick = onNavigateBack) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(R.string.navigate_back_description),
+                                )
+                            }
+                        },
+                        actions = {
+                            IconButton(onClick = { viewModel.showDeleteConfirmation() }) {
+                                Icon(
+                                    imageVector = Icons.Default.Delete,
+                                    contentDescription = stringResource(R.string.delete_painting_description),
+                                    tint = MaterialTheme.colorScheme.error,
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.Transparent,
+                        ),
                     )
+                }
+            },
+            floatingActionButton = {
+                if (!showTopBar) {
+                    androidx.compose.material3.FloatingActionButton(
+                        onClick = { viewModel.showDeleteConfirmation() },
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.delete_painting_description),
+                        )
+                    }
+                }
+            },
+        ) { paddingValues ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .background(CanvasConstants.CANVAS_BACKGROUND_COLOR),
+            ) {
+                when (val currentState = state) {
+                    is PaintingDetailState.Loading -> {
+                        CrayonLoadingIndicator(
+                            modifier = Modifier.align(Alignment.Center),
+                            size = 64.dp,
+                        )
+                    }
+
+                    is PaintingDetailState.Error -> {
+                        Text(
+                            text = currentState.message,
+                            modifier = Modifier.align(Alignment.Center),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
+
+                    is PaintingDetailState.Success -> {
+                        AsyncImage(
+                            model = File(currentState.painting.path),
+                            contentDescription = currentState.painting.displayName,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit,
+                            alignment = Alignment.Center,
+                        )
+                    }
+                }
+            }
+
+            // Delete confirmation overlay
+            if (viewModel.showDeleteConfirmation.collectAsState().value) {
+                DeleteConfirmationOverlay(
+                    onConfirm = {
+                        viewModel.deletePainting()
+                    },
+                    onCancel = {
+                        viewModel.hideDeleteConfirmation()
+                    },
                 )
             }
-        },
-        floatingActionButton = {
-            if (!showTopBar) {
-                androidx.compose.material3.FloatingActionButton(
-                    onClick = { viewModel.showDeleteConfirmation() },
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = stringResource(R.string.delete_painting_description)
-                    )
-                }
+
+            // Success feedback overlay
+            if (viewModel.deleteSuccess.collectAsState().value) {
+                DeleteSuccessOverlay(
+                    onDismiss = onNavigateBack, // Navigate back after success
+                )
+            }
+
+            // Error feedback overlay
+            viewModel.deleteError.collectAsState().value?.let { errorMessage ->
+                DeleteErrorOverlay(message = errorMessage)
             }
         }
-    ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .background(CanvasConstants.CANVAS_BACKGROUND_COLOR)
-        ) {
-            when (val currentState = state) {
-                is PaintingDetailState.Loading -> {
-                    CrayonLoadingIndicator(
-                        modifier = Modifier.align(Alignment.Center),
-                        size = 64.dp
-                    )
-                }
-
-                is PaintingDetailState.Error -> {
-                    Text(
-                        text = currentState.message,
-                        modifier = Modifier.align(Alignment.Center),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-
-                is PaintingDetailState.Success -> {
-                    AsyncImage(
-                        model = File(currentState.painting.path),
-                        contentDescription = currentState.painting.displayName,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Fit,
-                        alignment = Alignment.Center
-                    )
-                }
-            }
-        }
-
-        // Delete confirmation overlay
-        if (viewModel.showDeleteConfirmation.collectAsState().value) {
-            DeleteConfirmationOverlay(
-                onConfirm = {
-                    viewModel.deletePainting()
-                },
-                onCancel = {
-                    viewModel.hideDeleteConfirmation()
-                }
-            )
-        }
-
-        // Success feedback overlay
-        if (viewModel.deleteSuccess.collectAsState().value) {
-            DeleteSuccessOverlay(
-                onDismiss = onNavigateBack  // Navigate back after success
-            )
-        }
-
-        // Error feedback overlay
-        viewModel.deleteError.collectAsState().value?.let { errorMessage ->
-            DeleteErrorOverlay(message = errorMessage)
-        }
-    }
     }
 }
 
@@ -185,16 +183,13 @@ fun PaintingDetailScreen(
  * Delete confirmation overlay with trash can emoji and two action buttons
  */
 @Composable
-private fun DeleteConfirmationOverlay(
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit
-) {
+private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f))
             .clickable { onCancel() }, // Tap outside to cancel
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
@@ -202,30 +197,30 @@ private fun DeleteConfirmationOverlay(
             tonalElevation = 8.dp,
             modifier = Modifier
                 .padding(32.dp)
-                .clickable(enabled = false) { } // Prevent clicks from propagating to background
+                .clickable(enabled = false) { }, // Prevent clicks from propagating to background
         ) {
             Column(
                 modifier = Modifier.padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(24.dp)
+                verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 // Trash can emoji/icon
                 Text(
                     text = "🗑️",
-                    fontSize = 80.sp
+                    fontSize = 80.sp,
                 )
 
                 // Optional minimal text
                 Text(
                     text = stringResource(R.string.delete_confirmation_title),
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
 
                 // Action buttons
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     // Cancel button (✗)
                     Button(
@@ -234,14 +229,14 @@ private fun DeleteConfirmationOverlay(
                             .weight(1f)
                             .height(64.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
                         ),
-                        shape = MaterialTheme.shapes.large
+                        shape = MaterialTheme.shapes.large,
                     ) {
                         Text(
                             text = "✗",
                             fontSize = 32.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         )
                     }
 
@@ -252,14 +247,14 @@ private fun DeleteConfirmationOverlay(
                             .weight(1f)
                             .height(64.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error
+                            containerColor = MaterialTheme.colorScheme.error,
                         ),
-                        shape = MaterialTheme.shapes.large
+                        shape = MaterialTheme.shapes.large,
                     ) {
                         Text(
                             text = "✓",
                             fontSize = 32.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
@@ -273,12 +268,10 @@ private fun DeleteConfirmationOverlay(
  * Auto-navigates back after 1 second
  */
 @Composable
-private fun DeleteSuccessOverlay(
-    onDismiss: () -> Unit
-) {
+private fun DeleteSuccessOverlay(onDismiss: () -> Unit) {
     LaunchedEffect(Unit) {
-        delay(1000)  // Wait 1 second
-        onDismiss()  // Navigate back
+        delay(1000) // Wait 1 second
+        onDismiss() // Navigate back
     }
 
     Box(
@@ -286,7 +279,7 @@ private fun DeleteSuccessOverlay(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.3f))
             .clickable(enabled = false) { },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "✓",
@@ -297,9 +290,9 @@ private fun DeleteSuccessOverlay(
                 .size(200.dp)
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.95f),
-                    shape = CircleShape
+                    shape = CircleShape,
                 )
-                .wrapContentSize(Alignment.Center)
+                .wrapContentSize(Alignment.Center),
         )
     }
 }
@@ -309,31 +302,29 @@ private fun DeleteSuccessOverlay(
  * Auto-dismisses after 3 seconds
  */
 @Composable
-private fun DeleteErrorOverlay(
-    message: String
-) {
+private fun DeleteErrorOverlay(message: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .padding(top = 80.dp),
-        contentAlignment = Alignment.TopCenter
+        contentAlignment = Alignment.TopCenter,
     ) {
         Surface(
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.errorContainer,
             tonalElevation = 4.dp,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
                     text = message,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onErrorContainer
+                    color = MaterialTheme.colorScheme.onErrorContainer,
                 )
             }
         }

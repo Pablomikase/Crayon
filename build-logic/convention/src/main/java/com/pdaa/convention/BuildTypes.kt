@@ -1,16 +1,13 @@
 package com.pdaa.convention
 
-import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.ApplicationBuildType
-import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.Project
 
 /**
  * Configures standard build types for Android application modules
  */
-internal fun Project.configureApplicationBuildTypes(
-    extension: ApplicationExtension
-) {
+internal fun Project.configureApplicationBuildTypes(extension: ApplicationExtension) {
     extension.apply {
         buildTypes {
             getByName("debug") {
@@ -45,7 +42,7 @@ private fun ApplicationBuildType.configureReleaseBuildType(project: Project) {
 
     proguardFiles(
         project.file("proguard-android-optimize.txt"),
-        project.file("proguard-rules.pro")
+        project.file("proguard-rules.pro"),
     )
 
     // Use default ProGuard file from Android SDK
@@ -55,9 +52,7 @@ private fun ApplicationBuildType.configureReleaseBuildType(project: Project) {
 /**
  * Configures library build types (simplified version)
  */
-internal fun Project.configureLibraryBuildTypes(
-    extension: com.android.build.gradle.LibraryExtension
-) {
+internal fun Project.configureLibraryBuildTypes(extension: com.android.build.gradle.LibraryExtension) {
     extension.apply {
         buildTypes {
             getByName("debug") {
@@ -68,7 +63,7 @@ internal fun Project.configureLibraryBuildTypes(
                 isMinifyEnabled = false
                 proguardFiles(
                     getDefaultProguardFile("proguard-android-optimize.txt"),
-                    "proguard-rules.pro"
+                    "proguard-rules.pro",
                 )
             }
         }

@@ -15,29 +15,22 @@ import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.ui.dashboard.R
 
 @Composable
-fun PaintingsScreen(
-    modifier: Modifier,
-    filteredList: List<List<PaintingUI>>
-) {
-
-    if (filteredList.all { it.isEmpty() }){
+fun PaintingsScreen(modifier: Modifier, filteredList: List<List<PaintingUI>>) {
+    if (filteredList.all { it.isEmpty() }) {
         PaintingsEmptyState()
-
-    }else{
+    } else {
         LazyColumn(modifier) {
-
-            items(filteredList) {currentList ->
-                if (currentList.isNotEmpty()) PaintingSection(
-                    modifier = Modifier,
-                    sectionTitle = currentList.first().drawingName,
-                    paintingsList = currentList
-                )
+            items(filteredList) { currentList ->
+                if (currentList.isNotEmpty()) {
+                    PaintingSection(
+                        modifier = Modifier,
+                        sectionTitle = currentList.first().drawingName,
+                        paintingsList = currentList,
+                    )
+                }
             }
-
         }
     }
-
-
 }
 
 @Composable
@@ -46,11 +39,10 @@ fun PaintingsEmptyState() {
         Image(
             painter = painterResource(id = R.drawable.ic_box_empty),
             contentDescription = stringResource(
-                id = R.string.empty_box_state
-            )
+                id = R.string.empty_box_state,
+            ),
         )
     }
-
 }
 
 @Preview

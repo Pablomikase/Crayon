@@ -11,5 +11,6 @@ package com.pdaa.crayon.entity
  */
 sealed class DrawingDownloadResult {
     data class Success(val drawing: Drawing) : DrawingDownloadResult()
+
     data class Error(val message: String, val emoji: String = "😢") : DrawingDownloadResult()
 }

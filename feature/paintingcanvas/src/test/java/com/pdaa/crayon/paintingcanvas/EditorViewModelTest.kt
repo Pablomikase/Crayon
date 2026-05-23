@@ -34,7 +34,6 @@ import org.junit.Test
 
 @ExperimentalCoroutinesApi
 class EditorViewModelTest {
-
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private lateinit var viewModel: EditorViewModel
@@ -45,12 +44,13 @@ class EditorViewModelTest {
     private lateinit var mockCalculateAspectRatioUseCase: CalculateAspectRatioUseCase
     private lateinit var mockAnalyticsManager: AnalyticsManager
     private lateinit var mockNotificationPermissionManager: NotificationPermissionManager
-    private val testDrawing = Drawing(
-        id = "test_drawing",
-        name = "Test Drawing",
-        sourceId = 1,
-        category = "test"
-    )
+    private val testDrawing =
+        Drawing(
+            id = "test_drawing",
+            name = "Test Drawing",
+            sourceId = 1,
+            category = "test",
+        )
 
     @Before
     fun setup() {
@@ -70,15 +70,16 @@ class EditorViewModelTest {
         coEvery { mockUserPreferencesDataSource.incrementDrawingSaveCount() } returns 1
         coEvery { mockNotificationPermissionManager.shouldShowSaveReminderDialog() } returns false
 
-        viewModel = EditorViewModel(
-            mockContext,
-            mockRepository,
-            mockUserPreferencesDataSource,
-            testDrawing,
-            mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager,
-            mockNotificationPermissionManager
-        )
+        viewModel =
+            EditorViewModel(
+                mockContext,
+                mockRepository,
+                mockUserPreferencesDataSource,
+                testDrawing,
+                mockCalculateAspectRatioUseCase,
+                mockAnalyticsManager,
+                mockNotificationPermissionManager,
+            )
     }
 
     @After
@@ -161,15 +162,16 @@ class EditorViewModelTest {
     @Test
     fun `uiState initial values are correct`() {
         // Given - Fresh viewModel
-        val freshViewModel = EditorViewModel(
-            mockContext,
-            mockRepository,
-            mockUserPreferencesDataSource,
-            testDrawing,
-            mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager,
-            mockNotificationPermissionManager
-        )
+        val freshViewModel =
+            EditorViewModel(
+                mockContext,
+                mockRepository,
+                mockUserPreferencesDataSource,
+                testDrawing,
+                mockCalculateAspectRatioUseCase,
+                mockAnalyticsManager,
+                mockNotificationPermissionManager,
+            )
 
         // Then
         with(freshViewModel.uiState.value) {
@@ -179,5 +181,4 @@ class EditorViewModelTest {
             assertNotNull(brushConfiguration)
         }
     }
-
 }

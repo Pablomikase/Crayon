@@ -16,7 +16,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -75,7 +74,7 @@ fun ThicknessPreviewPill(
     brushColor: Color,
     isEraserActive: Boolean = false,
     onThicknessChange: (Float) -> Unit,
-    onThicknessChangeEnd: (Float) -> Unit = {}
+    onThicknessChangeEnd: (Float) -> Unit = {},
 ) {
     // Track if we should trigger the post-interaction pulse
     var shouldPulse by remember { mutableStateOf(false) }
@@ -86,13 +85,13 @@ fun ThicknessPreviewPill(
         targetValue = if (shouldPulse) PULSE_AMPLITUDE_MULTIPLIER else BASE_AMPLITUDE_MULTIPLIER,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioLowBouncy,
-            stiffness = Spring.StiffnessMediumLow
+            stiffness = Spring.StiffnessMediumLow,
         ),
         finishedListener = {
             // Reset pulse state after animation completes
             if (shouldPulse) shouldPulse = false
         },
-        label = "amplitude_pulse"
+        label = "amplitude_pulse",
     )
 
     // Infinite animation for the wavy line phase offset
@@ -103,11 +102,11 @@ fun ThicknessPreviewPill(
         animationSpec = infiniteRepeatable(
             animation = tween(
                 durationMillis = CrayonAnimations.WAVY_LINE_DURATION_MS,
-                easing = LinearEasing
+                easing = LinearEasing,
             ),
-            repeatMode = RepeatMode.Restart
+            repeatMode = RepeatMode.Restart,
         ),
-        label = "wavy_phase"
+        label = "wavy_phase",
     )
 
     // Colors from theme - use neutral tones when eraser is active
@@ -117,7 +116,7 @@ fun ThicknessPreviewPill(
     val effectiveLineColor by animateColorAsState(
         targetValue = if (isEraserActive) eraserLineColor else brushColor,
         animationSpec = tween(300),
-        label = "line_color"
+        label = "line_color",
     )
     val activeBackgroundColor by animateColorAsState(
         targetValue = if (isEraserActive) {
@@ -126,7 +125,7 @@ fun ThicknessPreviewPill(
             brushColor.copy(alpha = 0.3f)
         },
         animationSpec = tween(300),
-        label = "active_bg_color"
+        label = "active_bg_color",
     )
 
     // Track current drag position for smooth updates during drag
@@ -138,7 +137,7 @@ fun ThicknessPreviewPill(
             .height(56.dp),
         shape = CrayonShapes.toolbarPill,
         color = pillBackgroundColor,
-        shadowElevation = 3.dp
+        shadowElevation = 3.dp,
     ) {
         Canvas(
             modifier = Modifier
@@ -192,9 +191,9 @@ fun ThicknessPreviewPill(
                         onDragCancel = {
                             // Also pulse on cancel for feedback
                             shouldPulse = true
-                        }
+                        },
                     )
-                }
+                },
         ) {
             val width = size.width
             val height = size.height
@@ -220,7 +219,7 @@ fun ThicknessPreviewPill(
                 color = inactiveTrackColor,
                 topLeft = Offset(trackLeft, trackTop),
                 size = Size(trackRight - trackLeft, trackHeight),
-                cornerRadius = trackCornerRadius
+                cornerRadius = trackCornerRadius,
             )
 
             // 2. Draw active track with wavy line (clipped with rounded edge)
@@ -231,8 +230,8 @@ fun ThicknessPreviewPill(
                         top = trackTop,
                         right = thumbX + thumbWidthPx / 2 + trackCornerRadius.x,
                         bottom = trackTop + trackHeight,
-                        cornerRadius = trackCornerRadius
-                    )
+                        cornerRadius = trackCornerRadius,
+                    ),
                 )
             }
 
@@ -242,7 +241,7 @@ fun ThicknessPreviewPill(
                     color = activeBackgroundColor,
                     topLeft = Offset(trackLeft, trackTop),
                     size = Size(trackRight - trackLeft, trackHeight),
-                    cornerRadius = trackCornerRadius
+                    cornerRadius = trackCornerRadius,
                 )
 
                 // Wavy line with animated amplitude (pulses after interaction)
@@ -251,7 +250,7 @@ fun ThicknessPreviewPill(
                 val wavyRight = trackRight - thumbWidthPx - 12.dp.toPx()
                 val wavyWidth = wavyRight - wavyLeft
                 val baseAmplitude = trackHeight * 0.2f
-                val amplitude = baseAmplitude * amplitudeMultiplier  // Animated amplitude
+                val amplitude = baseAmplitude * amplitudeMultiplier // Animated amplitude
                 val wavelength = wavyWidth / WAVE_COUNT
                 val steps = 100
 
@@ -260,14 +259,15 @@ fun ThicknessPreviewPill(
                 for (i in 1..steps) {
                     val x = wavyLeft + (i.toFloat() / steps) * wavyWidth
                     val y = centerY + amplitude * sin(
-                        ((x - wavyLeft) / wavelength) * 2f * Math.PI.toFloat() + phaseOffset
+                        ((x - wavyLeft) / wavelength) * 2f * Math.PI.toFloat() + phaseOffset,
                     )
                     wavyPath.lineTo(x, y)
                 }
 
                 // Map actual thickness (10-75) to visual thickness (3-18)
                 val normalizedValue = (currentThickness - MIN_THICKNESS) / (MAX_THICKNESS - MIN_THICKNESS)
-                val visualThickness = VISUAL_MIN_THICKNESS + normalizedValue * (VISUAL_MAX_THICKNESS - VISUAL_MIN_THICKNESS)
+                val visualThickness =
+                    VISUAL_MIN_THICKNESS + normalizedValue * (VISUAL_MAX_THICKNESS - VISUAL_MIN_THICKNESS)
 
                 drawPath(
                     path = wavyPath,
@@ -275,11 +275,10 @@ fun ThicknessPreviewPill(
                     style = Stroke(
                         width = visualThickness,
                         cap = StrokeCap.Round,
-                        join = StrokeJoin.Round
-                    )
+                        join = StrokeJoin.Round,
+                    ),
                 )
             }
-
         }
     }
 }

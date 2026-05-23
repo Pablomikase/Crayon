@@ -7,9 +7,7 @@ import org.gradle.kotlin.dsl.dependencies
 /**
  * Configures Room database dependencies and KSP for Android modules
  */
-internal fun Project.configureAndroidRoom(
-    commonExtension: CommonExtension<*, *, *, *, *, *>
-) {
+internal fun Project.configureAndroidRoom(commonExtension: CommonExtension<*, *, *, *, *, *>) {
     // Apply KSP plugin
     pluginManager.apply("com.google.devtools.ksp")
 

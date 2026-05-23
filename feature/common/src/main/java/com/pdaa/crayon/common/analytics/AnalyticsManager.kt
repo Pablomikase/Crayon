@@ -18,7 +18,6 @@ import timber.log.Timber
  * in the app module's AndroidManifest.xml
  */
 class AnalyticsManager(context: Context) {
-
     @SuppressLint("MissingPermission")
     private val analytics = FirebaseAnalytics.getInstance(context)
 
@@ -472,17 +471,22 @@ class AnalyticsManager(context: Context) {
     }
 
     private fun Bundle.toReadableString(): String {
-        val pairs = keySet().map { key ->
-            val value = get(key)
-            "$key=$value"
-        }
+        val pairs =
+            keySet().map { key ->
+                val value = get(key)
+                "$key=$value"
+            }
         return pairs.joinToString(", ", prefix = "{", postfix = "}")
     }
 }
 
 // Bundle extension functions for type-safe parameters
 private fun Bundle.param(key: String, value: String) = putString(key, value)
+
 private fun Bundle.param(key: String, value: Long) = putLong(key, value)
+
 private fun Bundle.param(key: String, value: Int) = putInt(key, value)
+
 private fun Bundle.param(key: String, value: Double) = putDouble(key, value)
+
 private fun Bundle.param(key: String, value: Boolean) = putBoolean(key, value)

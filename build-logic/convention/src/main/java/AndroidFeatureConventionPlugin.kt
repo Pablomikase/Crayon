@@ -14,42 +14,41 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 add("implementation", project(":feature:common"))
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.lifecycle.viewmodel.compose").get()
+                    libs.findLibrary("androidx.lifecycle.viewmodel.compose").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("koin.androidx.compose").get()
+                    libs.findLibrary("koin.androidx.compose").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.navigation3.runtime").get()
+                    libs.findLibrary("androidx.navigation3.runtime").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.navigation3.ui").get()
+                    libs.findLibrary("androidx.navigation3.ui").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.lifecycle.viewmodel.navigation3").get()
+                    libs.findLibrary("androidx.lifecycle.viewmodel.navigation3").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.material3.adaptive").get()
+                    libs.findLibrary("androidx.material3.adaptive").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.material3.adaptive.layout").get()
+                    libs.findLibrary("androidx.material3.adaptive.layout").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.material3.adaptive.navigation").get()
+                    libs.findLibrary("androidx.material3.adaptive.navigation").get(),
                 )
                 add(
                     "implementation",
-                    libs.findLibrary("androidx.material3.adaptive.navigation.suite").get()
+                    libs.findLibrary("androidx.material3.adaptive.navigation.suite").get(),
                 )
             }
         }
     }
-
 }

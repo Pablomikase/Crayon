@@ -2,10 +2,10 @@ package com.pdaa.crayon.paintingdetail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pdaa.crayon.data.PaintingDataSource
-import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.data.PaintingDataSource
+import com.pdaa.crayon.entity.PaintingUI
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,12 +22,12 @@ import kotlinx.coroutines.launch
 class PaintingDetailViewModel(
     private val paintingDataSource: PaintingDataSource,
     private val paintingId: String,
-    private val analyticsManager: AnalyticsManager
+    private val analyticsManager: AnalyticsManager,
 ) : ViewModel() {
-
-    private val _paintingState = MutableStateFlow<PaintingDetailState>(
-        PaintingDetailState.Loading
-    )
+    private val _paintingState =
+        MutableStateFlow<PaintingDetailState>(
+            PaintingDetailState.Loading,
+        )
     val paintingState: StateFlow<PaintingDetailState> = _paintingState.asStateFlow()
 
     // Confirmation dialog state
@@ -52,20 +52,22 @@ class PaintingDetailViewModel(
         viewModelScope.launch {
             try {
                 val painting = paintingDataSource.getPaintingById(paintingId)
-                _paintingState.value = if (painting != null) {
-                    // Track detail opened
-                    analyticsManager.logPaintingDetailOpened(
-                        paintingId = painting.id,
-                        drawingName = painting.drawingName
-                    )
-                    PaintingDetailState.Success(painting)
-                } else {
-                    PaintingDetailState.Error("Painting not found")
-                }
+                _paintingState.value =
+                    if (painting != null) {
+                        // Track detail opened
+                        analyticsManager.logPaintingDetailOpened(
+                            paintingId = painting.id,
+                            drawingName = painting.drawingName,
+                        )
+                        PaintingDetailState.Success(painting)
+                    } else {
+                        PaintingDetailState.Error("Painting not found")
+                    }
             } catch (e: Exception) {
-                _paintingState.value = PaintingDetailState.Error(
-                    e.localizedMessage ?: "Unknown error occurred"
-                )
+                _paintingState.value =
+                    PaintingDetailState.Error(
+                        e.localizedMessage ?: "Unknown error occurred",
+                    )
             }
         }
     }
@@ -105,7 +107,7 @@ class PaintingDetailViewModel(
                 // Track successful deletion
                 analyticsManager.logPaintingDeleted(
                     paintingId = paintingId,
-                    drawingName = drawingName
+                    drawingName = drawingName,
                 )
 
                 // Show success feedback (overlay will handle navigation)
@@ -114,7 +116,7 @@ class PaintingDetailViewModel(
                 // Track delete error
                 analyticsManager.logPaintingDeleteError(
                     errorMessage = e.message ?: "Unknown error",
-                    paintingId = paintingId
+                    paintingId = paintingId,
                 )
 
                 // Show error feedback

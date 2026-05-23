@@ -11,16 +11,13 @@ import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.entity.PaintingUI
 
 @Composable
-fun PaintingSection(
-    modifier: Modifier,
-    sectionTitle: String,
-    paintingsList: List<PaintingUI>
-) {
-    Column (modifier.padding(8.dp)){
+fun PaintingSection(modifier: Modifier, sectionTitle: String, paintingsList: List<PaintingUI>) {
+    Column(modifier.padding(8.dp)) {
         Text(
             textAlign = TextAlign.Start,
-            text = sectionTitle)
-        //PaintingsReel(paintingList = paintingsList)
+            text = sectionTitle,
+        )
+        // PaintingsReel(paintingList = paintingsList)
     }
 }
 

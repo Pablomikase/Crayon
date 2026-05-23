@@ -16,9 +16,8 @@ class RemoteDrawingRepositoryImpl(
     private val context: Context,
     private val fileDownloader: FileDownloader,
     private val fileStorage: FileStorage,
-    private val checksumValidator: ChecksumValidator
+    private val checksumValidator: ChecksumValidator,
 ) : RemoteDrawingDataSource {
-
     override suspend fun getRemoteDrawings(): List<RemoteDrawing> {
         // This would typically fetch from a repository or database
         // For now, return empty - DrawingSyncManager will get drawings from manifest
@@ -46,12 +45,12 @@ class RemoteDrawingRepositoryImpl(
                             validationResult.expected,
                             validationResult.actual,
                             downloadResult.bytesDownloaded,
-                            drawing.svgUrl
+                            drawing.svgUrl,
                         )
                         fileStorage.deleteDrawingSvg(drawing.id, drawing.category)
                         throw Exception(
                             "Checksum validation failed for ${drawing.id} " +
-                                "(expected=${validationResult.expected} actual=${validationResult.actual})"
+                                "(expected=${validationResult.expected} actual=${validationResult.actual})",
                         )
                     }
                     is ChecksumValidator.ValidationResult.Error -> {
@@ -59,7 +58,7 @@ class RemoteDrawingRepositoryImpl(
                             validationResult.exception,
                             "Checksum validation error for %s: %s",
                             drawing.id,
-                            validationResult.message
+                            validationResult.message,
                         )
                         fileStorage.deleteDrawingSvg(drawing.id, drawing.category)
                         throw Exception("Checksum validation error for ${drawing.id}: ${validationResult.message}")

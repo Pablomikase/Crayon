@@ -14,13 +14,12 @@ import coil.compose.AsyncImage
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.CanvasConstants
-import java.io.File
 import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.paintingcanvas.MirrorAxisIndicator
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorState
-
+import java.io.File
 
 @Composable
 fun PaintCreator(
@@ -30,12 +29,12 @@ fun PaintCreator(
     handleEvent: (event: EditorEvent) -> Unit,
     onDrawingStart: (androidx.compose.ui.geometry.Offset) -> Unit = {},
     onDrawingMove: (androidx.compose.ui.geometry.Offset) -> Unit = {},
-    onDrawingEnd: () -> Unit = {}
+    onDrawingEnd: () -> Unit = {},
 ) {
     Box(
         modifier = modifier
             .background(CanvasConstants.CANVAS_BACKGROUND_COLOR)
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         DrawingArea(
             modifier = Modifier.fillMaxSize(),
@@ -48,7 +47,7 @@ fun PaintCreator(
             handleEvent = handleEvent,
             onDrawingStart = onDrawingStart,
             onDrawingMove = onDrawingMove,
-            onDrawingEnd = onDrawingEnd
+            onDrawingEnd = onDrawingEnd,
         )
 
         // Template image overlay (supports both local R.drawable and remote SVG files).
@@ -64,7 +63,7 @@ fun PaintCreator(
                     modifier = Modifier.fillMaxSize(),
                     painter = painterResource(id = sourceId),
                     contentDescription = drawing.name,
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
                 )
             }
 
@@ -78,7 +77,7 @@ fun PaintCreator(
                         .build(),
                     contentDescription = drawing.name,
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
                 )
             }
 
@@ -101,6 +100,6 @@ fun PaintCreatorPreview() {
         modifier = Modifier,
         drawing = BlankDrawing.create(),
         state = EditorState(),
-        handleEvent = {}
+        handleEvent = {},
     )
 }

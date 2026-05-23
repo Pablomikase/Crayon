@@ -22,7 +22,6 @@ import timber.log.Timber
  *   - optional: `drawing_id`, `category_id`, `count`, `hours`
  */
 class CrayonMessagingService : FirebaseMessagingService() {
-
     override fun onNewToken(token: String) {
         Timber.d("FCM token refreshed: $token")
     }
@@ -55,30 +54,33 @@ class CrayonMessagingService : FirebaseMessagingService() {
         val hours = message.data["hours"]?.toIntOrNull() ?: 0
 
         when (type) {
-            "new_drawing_single" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
-                titleResId = R.string.notif_new_drawing_single_title,
-                bodyStringResId = R.string.notif_new_drawing_single_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, drawingId),
-            )
+            "new_drawing_single" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
+                    titleResId = R.string.notif_new_drawing_single_title,
+                    bodyStringResId = R.string.notif_new_drawing_single_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, drawingId),
+                )
 
-            "new_drawings_multiple" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
-                titleResId = R.string.notif_new_drawings_multiple_title,
-                bodyPluralsResId = R.plurals.notif_new_drawings_multiple_body,
-                pluralQuantity = count,
-                bodyArgs = listOf(count),
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, count.toString()),
-            )
+            "new_drawings_multiple" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
+                    titleResId = R.string.notif_new_drawings_multiple_title,
+                    bodyPluralsResId = R.plurals.notif_new_drawings_multiple_body,
+                    pluralQuantity = count,
+                    bodyArgs = listOf(count),
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, count.toString()),
+                )
 
             "new_drawings_in_category" -> {
-                val localizedCategory = categoryId?.let {
-                    NotificationRouter.localizedCategoryName(this, it)
-                } ?: ""
+                val localizedCategory =
+                    categoryId?.let {
+                        NotificationRouter.localizedCategoryName(this, it)
+                    } ?: ""
                 NotificationHelper.showLocalizedNotification(
                     context = this,
                     channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
@@ -92,19 +94,21 @@ class CrayonMessagingService : FirebaseMessagingService() {
                 )
             }
 
-            "new_premium_drawing" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
-                titleResId = R.string.notif_new_premium_drawing_title,
-                bodyStringResId = R.string.notif_new_premium_drawing_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, drawingId),
-            )
+            "new_premium_drawing" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
+                    titleResId = R.string.notif_new_premium_drawing_title,
+                    bodyStringResId = R.string.notif_new_premium_drawing_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, drawingId),
+                )
 
             "new_category" -> {
-                val localizedCategory = categoryId?.let {
-                    NotificationRouter.localizedCategoryName(this, it)
-                } ?: ""
+                val localizedCategory =
+                    categoryId?.let {
+                        NotificationRouter.localizedCategoryName(this, it)
+                    } ?: ""
                 NotificationHelper.showLocalizedNotification(
                     context = this,
                     channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
@@ -116,61 +120,67 @@ class CrayonMessagingService : FirebaseMessagingService() {
                 )
             }
 
-            "drawing_updated" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
-                titleResId = R.string.notif_drawing_updated_title,
-                bodyStringResId = R.string.notif_drawing_updated_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, drawingId),
-            )
+            "drawing_updated" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
+                    titleResId = R.string.notif_drawing_updated_title,
+                    bodyStringResId = R.string.notif_drawing_updated_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, drawingId),
+                )
 
-            "featured_drawing" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
-                titleResId = R.string.notif_featured_drawing_title,
-                bodyStringResId = R.string.notif_featured_drawing_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, drawingId),
-            )
+            "featured_drawing" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
+                    titleResId = R.string.notif_featured_drawing_title,
+                    bodyStringResId = R.string.notif_featured_drawing_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, drawingId),
+                )
 
-            "maintenance_window" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
-                titleResId = R.string.notif_maintenance_title,
-                bodyPluralsResId = R.plurals.notif_maintenance_body,
-                pluralQuantity = hours,
-                bodyArgs = listOf(hours),
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, hours.toString()),
-            )
+            "maintenance_window" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
+                    titleResId = R.string.notif_maintenance_title,
+                    bodyPluralsResId = R.plurals.notif_maintenance_body,
+                    pluralQuantity = hours,
+                    bodyArgs = listOf(hours),
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, hours.toString()),
+                )
 
-            "app_update_available" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
-                titleResId = R.string.notif_app_update_title,
-                bodyStringResId = R.string.notif_app_update_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, null),
-            )
+            "app_update_available" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
+                    titleResId = R.string.notif_app_update_title,
+                    bodyStringResId = R.string.notif_app_update_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, null),
+                )
 
-            "announcement_welcome_back" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
-                titleResId = R.string.notif_announcement_welcome_back_title,
-                bodyStringResId = R.string.notif_announcement_welcome_back_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, null),
-            )
+            "announcement_welcome_back" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
+                    titleResId = R.string.notif_announcement_welcome_back_title,
+                    bodyStringResId = R.string.notif_announcement_welcome_back_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, null),
+                )
 
-            "announcement_thanks" -> NotificationHelper.showLocalizedNotification(
-                context = this,
-                channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
-                titleResId = R.string.notif_announcement_thanks_title,
-                bodyStringResId = R.string.notif_announcement_thanks_body,
-                deepLinkRoute = route,
-                notificationId = notificationIdFor(type, null),
-            )
+            "announcement_thanks" ->
+                NotificationHelper.showLocalizedNotification(
+                    context = this,
+                    channelId = NotificationHelper.CHANNEL_ANNOUNCEMENTS,
+                    titleResId = R.string.notif_announcement_thanks_title,
+                    bodyStringResId = R.string.notif_announcement_thanks_body,
+                    deepLinkRoute = route,
+                    notificationId = notificationIdFor(type, null),
+                )
 
             else -> Timber.w("Unknown FCM type='$type', ignoring (data=${message.data})")
         }

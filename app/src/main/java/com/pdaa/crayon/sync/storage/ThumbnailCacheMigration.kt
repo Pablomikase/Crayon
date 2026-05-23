@@ -28,9 +28,8 @@ class ThumbnailCacheMigration(
     private val fileStorage: FileStorage,
     // Indirection so unit tests can pass a no-op instead of touching the Coil
     // singleton, which can't initialize in pure-JVM tests.
-    private val imageCacheClearer: ImageCacheClearer = CoilImageCacheClearer
+    private val imageCacheClearer: ImageCacheClearer = CoilImageCacheClearer,
 ) {
-
     fun interface ImageCacheClearer {
         fun clear(context: Context)
     }
@@ -58,12 +57,13 @@ class ThumbnailCacheMigration(
     }
 
     fun markComplete() {
-        prefs.edit()
+        prefs
+            .edit()
             .putInt(KEY_LAST_RUN_VERSION, BuildConfig.VERSION_CODE)
             .apply()
         Timber.d(
             "ThumbnailCacheMigration: marked complete for versionCode " +
-                BuildConfig.VERSION_CODE
+                BuildConfig.VERSION_CODE,
         )
     }
 

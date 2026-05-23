@@ -10,15 +10,14 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.MaterialTheme
 
 /**
  * Vertical dashed line drawn on the canvas-centre when mirror mode is active.
@@ -28,10 +27,7 @@ import androidx.compose.material3.MaterialTheme
  * Sized to fillMaxSize() — overlay on top of the canvas Box.
  */
 @Composable
-fun MirrorAxisIndicator(
-    visible: Boolean,
-    modifier: Modifier = Modifier
-) {
+fun MirrorAxisIndicator(visible: Boolean, modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.primary
 
     val transition = rememberInfiniteTransition(label = "mirror_axis_marching")
@@ -40,25 +36,25 @@ fun MirrorAxisIndicator(
         targetValue = 24f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 900),
-            repeatMode = RepeatMode.Restart
+            repeatMode = RepeatMode.Restart,
         ),
-        label = "mirror_phase"
+        label = "mirror_phase",
     )
     val alphaPulse by transition.animateFloat(
         initialValue = 0.55f,
         targetValue = 0.9f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 1400),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "mirror_alpha"
+        label = "mirror_alpha",
     )
 
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(animationSpec = tween(220)),
         exit = fadeOut(animationSpec = tween(180)),
-        modifier = modifier
+        modifier = modifier,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val centerX = size.width / 2f
@@ -70,8 +66,8 @@ fun MirrorAxisIndicator(
                 cap = StrokeCap.Round,
                 pathEffect = PathEffect.dashPathEffect(
                     intervals = floatArrayOf(12f, 12f),
-                    phase = phase
-                )
+                    phase = phase,
+                ),
             )
         }
     }

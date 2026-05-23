@@ -55,30 +55,30 @@ fun ToolGroupContainer(
     undoEnabled: Boolean,
     redoEnabled: Boolean,
     onEraserClick: () -> Unit,
-    isEraserActive: Boolean
+    isEraserActive: Boolean,
 ) {
     val enterTransition = expandHorizontally(
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        )
+            stiffness = Spring.StiffnessMedium,
+        ),
     ) + fadeIn(
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        )
+            stiffness = Spring.StiffnessMedium,
+        ),
     )
 
     val exitTransition = shrinkHorizontally(
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        )
+            stiffness = Spring.StiffnessMedium,
+        ),
     ) + fadeOut(
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        )
+            stiffness = Spring.StiffnessMedium,
+        ),
     )
 
     val showUndo = undoEnabled
@@ -87,13 +87,13 @@ fun ToolGroupContainer(
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(SplitButtonSpacing),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         // Undo segment (leading position)
         AnimatedVisibility(
             visible = showUndo,
             enter = enterTransition,
-            exit = exitTransition
+            exit = exitTransition,
         ) {
             SplitSegment(
                 onClick = onUndoClick,
@@ -101,14 +101,14 @@ fun ToolGroupContainer(
                 startRadiusRest = OuterRadius,
                 endRadiusRest = InnerRadius,
                 startRadiusPressed = OuterRadius,
-                endRadiusPressed = PressedInnerRadius
+                endRadiusPressed = PressedInnerRadius,
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Undo,
                     contentDescription = stringResource(
-                        id = com.pdaa.crayon.ui.common.R.string.undo_description_button
+                        id = com.pdaa.crayon.ui.common.R.string.undo_description_button,
                     ),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -117,7 +117,7 @@ fun ToolGroupContainer(
         AnimatedVisibility(
             visible = showRedo,
             enter = enterTransition,
-            exit = exitTransition
+            exit = exitTransition,
         ) {
             val startRadius = if (showUndo) InnerRadius else OuterRadius
             SplitSegment(
@@ -126,14 +126,14 @@ fun ToolGroupContainer(
                 startRadiusRest = startRadius,
                 endRadiusRest = InnerRadius,
                 startRadiusPressed = if (showUndo) PressedInnerRadius else OuterRadius,
-                endRadiusPressed = PressedInnerRadius
+                endRadiusPressed = PressedInnerRadius,
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Redo,
                     contentDescription = stringResource(
-                        id = com.pdaa.crayon.ui.common.R.string.redo_description_button
+                        id = com.pdaa.crayon.ui.common.R.string.redo_description_button,
                     ),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -142,7 +142,7 @@ fun ToolGroupContainer(
         EraserSegment(
             onClick = onEraserClick,
             isActive = isEraserActive,
-            isOnlySegment = !showUndo && !showRedo
+            isOnlySegment = !showUndo && !showRedo,
         )
     }
 }
@@ -159,7 +159,7 @@ private fun SplitSegment(
     endRadiusRest: Dp,
     startRadiusPressed: Dp,
     endRadiusPressed: Dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val currentOnClick by rememberUpdatedState(onClick)
     var isPressed by remember { mutableStateOf(false) }
@@ -168,18 +168,18 @@ private fun SplitSegment(
         targetValue = if (isPressed) 1f else 0f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "segment_press"
+        label = "segment_press",
     )
 
     val scale by animateFloatAsState(
         targetValue = if (isPressed) CrayonAnimations.TOOLBAR_PRESSED_SCALE else CrayonAnimations.DEFAULT_SCALE,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "segment_scale"
+        label = "segment_scale",
     )
 
     val startRadius = lerp(startRadiusRest, startRadiusPressed, pressProgress)
@@ -188,14 +188,14 @@ private fun SplitSegment(
         topStart = startRadius,
         bottomStart = startRadius,
         topEnd = endRadius,
-        bottomEnd = endRadius
+        bottomEnd = endRadius,
     )
 
     Surface(
         modifier = Modifier.scale(scale),
         shape = shape,
         color = color,
-        shadowElevation = 3.dp
+        shadowElevation = 3.dp,
     ) {
         Box(
             modifier = Modifier
@@ -207,23 +207,18 @@ private fun SplitSegment(
                             val released = tryAwaitRelease()
                             isPressed = false
                             if (released) currentOnClick()
-                        }
+                        },
                     )
                 },
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             content()
         }
     }
 }
 
-
 @Composable
-private fun EraserSegment(
-    onClick: () -> Unit,
-    isActive: Boolean,
-    isOnlySegment: Boolean
-) {
+private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment: Boolean) {
     val currentOnClick by rememberUpdatedState(onClick)
     var isPressed by remember { mutableStateOf(false) }
 
@@ -231,9 +226,9 @@ private fun EraserSegment(
         targetValue = if (isPressed) 1f else 0f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "eraser_press"
+        label = "eraser_press",
     )
 
     val scale by animateFloatAsState(
@@ -244,9 +239,9 @@ private fun EraserSegment(
         },
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "eraser_scale"
+        label = "eraser_scale",
     )
 
     val iconColor by animateColorAsState(
@@ -256,7 +251,7 @@ private fun EraserSegment(
             MaterialTheme.colorScheme.onSurfaceVariant
         },
         animationSpec = tween(300),
-        label = "eraser_icon_color"
+        label = "eraser_icon_color",
     )
 
     val containerColor by animateColorAsState(
@@ -266,7 +261,7 @@ private fun EraserSegment(
             MaterialTheme.colorScheme.surfaceContainerHigh
         },
         animationSpec = tween(300),
-        label = "eraser_container_color"
+        label = "eraser_container_color",
     )
 
     // Shape: when only segment → pill, when trailing → asymmetric
@@ -281,14 +276,14 @@ private fun EraserSegment(
         topStart = startRadius,
         bottomStart = startRadius,
         topEnd = endRadius,
-        bottomEnd = endRadius
+        bottomEnd = endRadius,
     )
 
     Surface(
         modifier = Modifier.scale(scale),
         shape = shape,
         color = containerColor,
-        shadowElevation = 3.dp
+        shadowElevation = 3.dp,
     ) {
         Box(
             modifier = Modifier
@@ -300,17 +295,17 @@ private fun EraserSegment(
                             val released = tryAwaitRelease()
                             isPressed = false
                             if (released) currentOnClick()
-                        }
+                        },
                     )
                 },
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = CrayonIcons.InkEraser,
                 contentDescription = stringResource(
-                    id = com.pdaa.crayon.ui.common.R.string.eraser_description_button
+                    id = com.pdaa.crayon.ui.common.R.string.eraser_description_button,
                 ),
-                tint = iconColor
+                tint = iconColor,
             )
         }
     }
@@ -319,6 +314,6 @@ private fun EraserSegment(
 // Split button shape constants
 private val SegmentSize = 48.dp
 private val SplitButtonSpacing = 2.dp
-private val OuterRadius = 24.dp       // Fully rounded (pill) for outer edges
-private val InnerRadius = 4.dp        // Small radius where segments meet (rest)
+private val OuterRadius = 24.dp // Fully rounded (pill) for outer edges
+private val InnerRadius = 4.dp // Small radius where segments meet (rest)
 private val PressedInnerRadius = 16.dp // Morphed inner radius on press (more rounded)

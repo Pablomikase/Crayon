@@ -40,11 +40,7 @@ import com.pdaa.crayon.ui.common.R as CommonR
  * - Pressed: scale 0.85x with bouncy spring
  */
 @Composable
-fun MirrorToggleButton(
-    isActive: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun MirrorToggleButton(isActive: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val currentOnClick by rememberUpdatedState(onClick)
     var isPressed by remember { mutableStateOf(false) }
 
@@ -56,9 +52,9 @@ fun MirrorToggleButton(
         },
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "mirror_scale"
+        label = "mirror_scale",
     )
 
     val iconColor by animateColorAsState(
@@ -68,7 +64,7 @@ fun MirrorToggleButton(
             MaterialTheme.colorScheme.onSurface
         },
         animationSpec = tween(300),
-        label = "mirror_icon_color"
+        label = "mirror_icon_color",
     )
 
     val containerColor by animateColorAsState(
@@ -78,7 +74,7 @@ fun MirrorToggleButton(
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
         },
         animationSpec = tween(300),
-        label = "mirror_container_color"
+        label = "mirror_container_color",
     )
 
     Surface(
@@ -93,23 +89,23 @@ fun MirrorToggleButton(
                         val released = tryAwaitRelease()
                         isPressed = false
                         if (released) currentOnClick()
-                    }
+                    },
                 )
             },
         shape = CircleShape,
         color = containerColor,
-        shadowElevation = 3.dp
+        shadowElevation = 3.dp,
     ) {
         Box(
             modifier = Modifier.size(48.dp),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Default.Compare,
                 contentDescription = stringResource(
-                    id = CommonR.string.mirror_description_button
+                    id = CommonR.string.mirror_description_button,
                 ),
-                tint = iconColor
+                tint = iconColor,
             )
         }
     }

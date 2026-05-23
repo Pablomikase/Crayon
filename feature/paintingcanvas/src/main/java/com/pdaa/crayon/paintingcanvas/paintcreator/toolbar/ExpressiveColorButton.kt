@@ -49,7 +49,7 @@ fun ExpressiveColorButton(
     modifier: Modifier = Modifier,
     currentColor: Color,
     onClick: () -> Unit,
-    isDisabled: Boolean = false
+    isDisabled: Boolean = false,
 ) {
     val currentOnClick by rememberUpdatedState(onClick)
     val scope = rememberCoroutineScope()
@@ -59,12 +59,12 @@ fun ExpressiveColorButton(
     val disabledAlpha by animateFloatAsState(
         targetValue = if (isDisabled) CrayonAnimations.DISABLED_ALPHA else 1f,
         animationSpec = CrayonAnimations.colorButtonPressSpring,
-        label = "disabled_alpha"
+        label = "disabled_alpha",
     )
     val disabledScale by animateFloatAsState(
         targetValue = if (isDisabled) CrayonAnimations.DISABLED_SCALE else 1f,
         animationSpec = CrayonAnimations.colorButtonPressSpring,
-        label = "disabled_scale"
+        label = "disabled_scale",
     )
 
     // Track press state for shape morphing
@@ -74,7 +74,7 @@ fun ExpressiveColorButton(
     val shapeMorphProgress by animateFloatAsState(
         targetValue = if (isPressed) 1f else 0f,
         animationSpec = CrayonAnimations.colorButtonPressSpring,
-        label = "shapeMorph"
+        label = "shapeMorph",
     )
 
     // Color splash effect state
@@ -88,7 +88,7 @@ fun ExpressiveColorButton(
             splashProgress.snapTo(0f)
             splashProgress.animateTo(
                 targetValue = 1f,
-                animationSpec = tween(CrayonAnimations.COLOR_SPLASH_DURATION_MS)
+                animationSpec = tween(CrayonAnimations.COLOR_SPLASH_DURATION_MS),
             )
         }
     }
@@ -120,7 +120,7 @@ fun ExpressiveColorButton(
                         scope.launch {
                             scale.animateTo(
                                 CrayonAnimations.TOOLBAR_PRESSED_SCALE,
-                                CrayonAnimations.colorButtonPressSpring
+                                CrayonAnimations.colorButtonPressSpring,
                             )
                         }
                         val released = tryAwaitRelease()
@@ -128,20 +128,20 @@ fun ExpressiveColorButton(
                         scope.launch {
                             scale.animateTo(
                                 CrayonAnimations.DEFAULT_SCALE,
-                                CrayonAnimations.colorButtonPressSpring
+                                CrayonAnimations.colorButtonPressSpring,
                             )
                         }
                         if (released) currentOnClick()
-                    }
+                    },
                 )
             },
         shape = morphingShape,
         color = currentColor,
-        shadowElevation = 4.dp
+        shadowElevation = 4.dp,
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         ) {
             // Color splash effect overlay
             if (splashProgress.value > 0f && splashProgress.value < 1f) {
@@ -153,7 +153,7 @@ fun ExpressiveColorButton(
                     drawCircle(
                         color = splashColor.copy(alpha = alpha),
                         radius = currentRadius,
-                        center = Offset(size.width / 2, size.height / 2)
+                        center = Offset(size.width / 2, size.height / 2),
                     )
                 }
             }
@@ -162,10 +162,10 @@ fun ExpressiveColorButton(
             Icon(
                 imageVector = Icons.Default.Palette,
                 contentDescription = stringResource(
-                    id = com.pdaa.crayon.ui.common.R.string.color_picker_description
+                    id = com.pdaa.crayon.ui.common.R.string.color_picker_description,
                 ),
                 tint = iconColor,
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(28.dp),
             )
         }
     }

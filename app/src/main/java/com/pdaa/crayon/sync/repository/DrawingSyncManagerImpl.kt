@@ -15,7 +15,6 @@ import com.pdaa.crayon.sync.storage.FileStorage
 import com.pdaa.crayon.sync.storage.ThumbnailCacheMigration
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -31,7 +30,7 @@ class DrawingSyncManagerImpl(
     private val localDrawingDataSource: DrawingLocalDataSource,
     private val thumbnailDownloader: ThumbnailDownloader,
     private val fileStorage: FileStorage,
-    private val thumbnailCacheMigration: ThumbnailCacheMigration
+    private val thumbnailCacheMigration: ThumbnailCacheMigration,
 ) : DrawingSyncManager {
 
     private val _syncStatus = MutableStateFlow<SyncStatus>(SyncStatus.NOT_SYNCED)
@@ -72,7 +71,7 @@ class DrawingSyncManagerImpl(
                     newDrawingsCount = 0,
                     updatedDrawingsCount = 0,
                     failedDrawingsCount = 0,
-                    error = "Sync already in progress"
+                    error = "Sync already in progress",
                 )
             }
 
@@ -99,7 +98,7 @@ class DrawingSyncManagerImpl(
                     newDrawingsCount = 0,
                     updatedDrawingsCount = 0,
                     failedDrawingsCount = 0,
-                    error = "Failed to fetch manifest: ${e.message}"
+                    error = "Failed to fetch manifest: ${e.message}",
                 )
             }
 
@@ -127,12 +126,11 @@ class DrawingSyncManagerImpl(
                     newDrawingsCount = 0,
                     updatedDrawingsCount = 0,
                     failedDrawingsCount = 0,
-                    error = null
+                    error = null,
                 )
             }
 
             Timber.i("DrawingSyncManager: Update available! Syncing drawings...")
-
 
             // Step 4: Download and sync drawings
             Timber.d("DrawingSyncManager: Syncing ${manifest.drawings.size} drawings to database...")
@@ -156,7 +154,6 @@ class DrawingSyncManagerImpl(
             manifestDataSource.setSyncInProgress(false)
             Timber.d("DrawingSyncManager: ===== SYNC PROCESS COMPLETED =====")
             return result
-
         } catch (e: Exception) {
             Timber.e(e, "DrawingSyncManager: Exception during sync")
             manifestDataSource.setSyncInProgress(false)
@@ -166,7 +163,7 @@ class DrawingSyncManagerImpl(
                 newDrawingsCount = 0,
                 updatedDrawingsCount = 0,
                 failedDrawingsCount = 0,
-                error = "Sync failed: ${e.message}"
+                error = "Sync failed: ${e.message}",
             )
         }
     }
@@ -189,7 +186,7 @@ class DrawingSyncManagerImpl(
             if (changedDrawings.isNotEmpty()) {
                 Timber.i(
                     "DrawingSyncManager: ${changedDrawings.size} drawings changed content, " +
-                        "purging local cache: ${changedDrawings.map { it.id }}"
+                        "purging local cache: ${changedDrawings.map { it.id }}",
                 )
                 changedDrawings.forEach { drawing ->
                     fileStorage.deleteDrawing(drawing.id, drawing.category)
@@ -204,7 +201,7 @@ class DrawingSyncManagerImpl(
             val orphanIds = existingDrawingIds - manifestIds
             if (orphanIds.isNotEmpty()) {
                 Timber.i(
-                    "DrawingSyncManager: ${orphanIds.size} orphan drawings to remove: $orphanIds"
+                    "DrawingSyncManager: ${orphanIds.size} orphan drawings to remove: $orphanIds",
                 )
                 orphanIds.forEach { id ->
                     val category = existingChecksums[id]?.category ?: return@forEach
@@ -214,7 +211,9 @@ class DrawingSyncManagerImpl(
             }
 
             // Convert manifest drawings to Drawing entities with remote URLs
-            Timber.d("DrawingSyncManager: Converting ${manifest.drawings.size} manifest drawings to Drawing entities...")
+            Timber.d(
+                "DrawingSyncManager: Converting ${manifest.drawings.size} manifest drawings to Drawing entities...",
+            )
             val drawings = manifest.drawings.map { remoteDrawing ->
                 val isNew = !existingDrawingIds.contains(remoteDrawing.id)
                 remoteDrawingToDrawing(remoteDrawing, isNew)
@@ -223,7 +222,9 @@ class DrawingSyncManagerImpl(
             val newDrawingsCount = drawings.count { !existingDrawingIds.contains(it.id) }
             val updatedDrawingsCount = drawings.count { existingDrawingIds.contains(it.id) }
 
-            Timber.d("DrawingSyncManager: Prepared ${drawings.size} drawings (${newDrawingsCount} new, ${updatedDrawingsCount} updates)")
+            Timber.d(
+                "DrawingSyncManager: Prepared ${drawings.size} drawings ($newDrawingsCount new, $updatedDrawingsCount updates)",
+            )
             Timber.d("DrawingSyncManager: Sample drawing IDs: ${drawings.take(5).map { it.id }}")
 
             // Download thumbnails BEFORE saving to database to prevent UI flickering
@@ -245,7 +246,7 @@ class DrawingSyncManagerImpl(
                 newDrawingsCount = newDrawingsCount,
                 updatedDrawingsCount = updatedDrawingsCount,
                 failedDrawingsCount = 0,
-                error = null
+                error = null,
             )
         } catch (e: Exception) {
             Timber.e(e, "DrawingSyncManager: Exception while syncing drawings from manifest")
@@ -256,29 +257,27 @@ class DrawingSyncManagerImpl(
                 newDrawingsCount = 0,
                 updatedDrawingsCount = 0,
                 failedDrawingsCount = manifest.drawings.size,
-                error = "Failed to save drawings: ${e.message}"
+                error = "Failed to save drawings: ${e.message}",
             )
         }
     }
 
-    override suspend fun checkForUpdates(): UpdateCheckResult {
-        return try {
-            val currentVersion = manifestDataSource.getCurrentManifestVersion()
-            val manifest = manifestDataSource.fetchRemoteManifest()
-            val remoteVersion = manifest.version
+    override suspend fun checkForUpdates(): UpdateCheckResult = try {
+        val currentVersion = manifestDataSource.getCurrentManifestVersion()
+        val manifest = manifestDataSource.fetchRemoteManifest()
+        val remoteVersion = manifest.version
 
-            UpdateCheckResult(
-                updatesAvailable = remoteVersion > currentVersion,
-                currentVersion = currentVersion,
-                latestVersion = remoteVersion
-            )
-        } catch (e: Exception) {
-            UpdateCheckResult(
-                updatesAvailable = false,
-                currentVersion = manifestDataSource.getCurrentManifestVersion(),
-                latestVersion = manifestDataSource.getCurrentManifestVersion()
-            )
-        }
+        UpdateCheckResult(
+            updatesAvailable = remoteVersion > currentVersion,
+            currentVersion = currentVersion,
+            latestVersion = remoteVersion,
+        )
+    } catch (e: Exception) {
+        UpdateCheckResult(
+            updatesAvailable = false,
+            currentVersion = manifestDataSource.getCurrentManifestVersion(),
+            latestVersion = manifestDataSource.getCurrentManifestVersion(),
+        )
     }
 
     override suspend fun hasSyncedToday(): Boolean {
@@ -303,31 +302,26 @@ class DrawingSyncManagerImpl(
      * @param isNew Whether this is a new drawing (not in database)
      * @return Drawing entity with remote URLs set
      */
-    private fun remoteDrawingToDrawing(
-        remote: RemoteDrawing,
-        isNew: Boolean
-    ): Drawing {
-        return Drawing(
-            id = remote.id,
-            name = remote.name,
-            nameEn = remote.nameEn,
-            sourceId = null, // Remote drawings don't have R.drawable resources
-            category = remote.category,
-            difficulty = remote.difficulty,
-            tags = remote.tags,
-            svgPath = null,                    // Will be set when SVG is downloaded
-            thumbnailPath = null,              // Will be set when thumbnail is downloaded
-            svgUrl = remote.svgUrl,            // Remote URL for lazy download
-            thumbnailUrl = remote.thumbnailUrl, // Remote URL for immediate display
-            aspectRatio = remote.aspectRatio,
-            width = remote.dimensions.width,
-            height = remote.dimensions.height,
-            fileSize = remote.fileSize,
-            premium = remote.premium,
-            addedDate = remote.addedDate,
-            checksum = remote.checksum,
-            isLocal = false,
-            syncStatus = SyncStatus.NOT_SYNCED // Files not downloaded yet
-        )
-    }
+    private fun remoteDrawingToDrawing(remote: RemoteDrawing, isNew: Boolean): Drawing = Drawing(
+        id = remote.id,
+        name = remote.name,
+        nameEn = remote.nameEn,
+        sourceId = null, // Remote drawings don't have R.drawable resources
+        category = remote.category,
+        difficulty = remote.difficulty,
+        tags = remote.tags,
+        svgPath = null, // Will be set when SVG is downloaded
+        thumbnailPath = null, // Will be set when thumbnail is downloaded
+        svgUrl = remote.svgUrl, // Remote URL for lazy download
+        thumbnailUrl = remote.thumbnailUrl, // Remote URL for immediate display
+        aspectRatio = remote.aspectRatio,
+        width = remote.dimensions.width,
+        height = remote.dimensions.height,
+        fileSize = remote.fileSize,
+        premium = remote.premium,
+        addedDate = remote.addedDate,
+        checksum = remote.checksum,
+        isLocal = false,
+        syncStatus = SyncStatus.NOT_SYNCED, // Files not downloaded yet
+    )
 }

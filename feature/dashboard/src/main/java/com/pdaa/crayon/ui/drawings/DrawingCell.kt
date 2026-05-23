@@ -18,22 +18,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.bounceClickable
 import com.pdaa.crayon.common.utils.AspectRatioConstants
@@ -64,13 +61,42 @@ import java.io.File
 
 // Sample catalog for preview purposes only
 private val previewCatalog = listOf(
-    Drawing(id = "local_ardilla", name = "Ardilla", sourceId = R.drawable.drawing_animals_ardilla, category = "animals", isLocal = true),
-    Drawing(id = "local_buho", name = "Buho", sourceId = R.drawable.drawing_animals_buho, category = "animals", isLocal = true),
-    Drawing(id = "local_elefante", name = "Elefante", sourceId = R.drawable.drawing_animals_elefante, category = "animals", isLocal = true),
-    Drawing(id = "local_jirafa", name = "Jirafa", sourceId = R.drawable.drawing_animals_jirafa, category = "animals", isLocal = true),
-    Drawing(id = "local_leon", name = "Leon", sourceId = R.drawable.drawing_animals_leon, category = "animals", isLocal = true),
+    Drawing(
+        id = "local_ardilla",
+        name = "Ardilla",
+        sourceId = R.drawable.drawing_animals_ardilla,
+        category = "animals",
+        isLocal = true,
+    ),
+    Drawing(
+        id = "local_buho",
+        name = "Buho",
+        sourceId = R.drawable.drawing_animals_buho,
+        category = "animals",
+        isLocal = true,
+    ),
+    Drawing(
+        id = "local_elefante",
+        name = "Elefante",
+        sourceId = R.drawable.drawing_animals_elefante,
+        category = "animals",
+        isLocal = true,
+    ),
+    Drawing(
+        id = "local_jirafa",
+        name = "Jirafa",
+        sourceId = R.drawable.drawing_animals_jirafa,
+        category = "animals",
+        isLocal = true,
+    ),
+    Drawing(
+        id = "local_leon",
+        name = "Leon",
+        sourceId = R.drawable.drawing_animals_leon,
+        category = "animals",
+        isLocal = true,
+    ),
 )
-
 
 @Composable
 fun DrawingsCatalog(
@@ -81,7 +107,7 @@ fun DrawingsCatalog(
     onCategoryToggle: (String) -> Unit,
     onCategoryFilterToggle: ((String) -> Unit)? = null,
     selectedDrawingId: String,
-    onFabPressedWithoutSelection: (() -> Unit)? = null
+    onFabPressedWithoutSelection: (() -> Unit)? = null,
 ) {
     Scaffold(
         floatingActionButton = {
@@ -91,10 +117,10 @@ fun DrawingsCatalog(
                         onFabPressedWithoutSelection?.invoke()
                     }
                     onNavigateToDrawingDesk()
-                }
+                },
             )
         },
-        contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
+        contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
     ) { paddingValues ->
         Surface(modifier = Modifier.padding(paddingValues)) {
             when {
@@ -104,7 +130,7 @@ fun DrawingsCatalog(
                 drawingsList.error.isNotEmpty() -> {
                     ErrorState(
                         modifier = Modifier.padding(paddingValues),
-                        errorMessage = drawingsList.error
+                        errorMessage = drawingsList.error,
                     )
                 }
                 drawingsList.drawings.isEmpty() && drawingsList.selectedCategories.isEmpty() -> {
@@ -125,7 +151,7 @@ fun DrawingsCatalog(
                             onDrawingClicked = onDrawingClicked,
                             onCategoryFilterToggle = onCategoryFilterToggle,
                             selectedDrawingId = selectedDrawingId,
-                            modifier = Modifier
+                            modifier = Modifier,
                         )
                     } else {
                         // Fallback to old expandable view for backward compatibility
@@ -134,7 +160,7 @@ fun DrawingsCatalog(
                             onDrawingClicked = onDrawingClicked,
                             onCategoryToggle = onCategoryToggle,
                             selectedDrawingId = selectedDrawingId,
-                            modifier = Modifier
+                            modifier = Modifier,
                         )
                     }
                 }
@@ -144,7 +170,9 @@ fun DrawingsCatalog(
 }
 
 // Helper to convert flat list to categories (for backward compatibility)
-private fun groupDrawingsIntoCategories(drawings: List<DrawingUI>): List<com.pdaa.crayon.ui.drawings.data.DrawingCategory> {
+private fun groupDrawingsIntoCategories(
+    drawings: List<DrawingUI>,
+): List<com.pdaa.crayon.ui.drawings.data.DrawingCategory> {
     // Simplified grouping - just return empty for now, caller will handle
     return emptyList()
 }
@@ -160,7 +188,7 @@ fun FilteredDrawingsCatalog(
     onDrawingClicked: (DrawingUI) -> Unit,
     onCategoryFilterToggle: (String) -> Unit,
     selectedDrawingId: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
 
@@ -180,19 +208,19 @@ fun FilteredDrawingsCatalog(
                     top = systemBarsPadding.calculateTopPadding() + 16.dp,
                     start = 16.dp,
                     end = 16.dp,
-                    bottom = 8.dp
-                )
+                    bottom = 8.dp,
+                ),
         )
 
         // Filter chips row (horizontal scroll)
         androidx.compose.foundation.lazy.LazyRow(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(
                 count = categories.size,
-                key = { index -> categories[index].id }
+                key = { index -> categories[index].id },
             ) { index ->
                 val category = categories[index]
                 CategoryFilterChip(
@@ -200,10 +228,10 @@ fun FilteredDrawingsCatalog(
                     categoryName = com.pdaa.crayon.common.utils.LocalizationUtils.getLocalizedCategoryName(
                         context = context,
                         categoryId = category.id,
-                        backendCategory = category
+                        backendCategory = category,
                     ),
                     isSelected = category.id in selectedCategories,
-                    onClick = { onCategoryFilterToggle(category.id) }
+                    onClick = { onCategoryFilterToggle(category.id) },
                 )
             }
         }
@@ -216,12 +244,12 @@ fun FilteredDrawingsCatalog(
                 top = 8.dp,
                 bottom = systemBarsPadding.calculateBottomPadding() + 160.dp, // Bottom nav + FAB + extra space
                 start = 8.dp,
-                end = 8.dp
-            )
+                end = 8.dp,
+            ),
         ) {
             items(
                 items = drawings,
-                key = { it.id }
+                key = { it.id },
             ) { drawing ->
                 DrawingCell(
                     modifier = Modifier
@@ -231,12 +259,12 @@ fun FilteredDrawingsCatalog(
                             fadeOutSpec = androidx.compose.animation.core.tween(300),
                             placementSpec = androidx.compose.animation.core.spring(
                                 dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
-                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow
-                            )
+                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
+                            ),
                         ),
                     drawingUI = drawing,
                     onDrawingClicked = onDrawingClicked,
-                    isSelected = drawing.id == selectedDrawingId
+                    isSelected = drawing.id == selectedDrawingId,
                 )
             }
         }
@@ -250,21 +278,20 @@ private fun DrawingsCatalogPreview() {
         modifier = Modifier,
         onNavigateToDrawingDesk = {},
         drawingsList = DrawingListState(
-            data = previewCatalog.map { it.asUiModel() }
+            data = previewCatalog.map { it.asUiModel() },
         ),
         onDrawingClicked = {},
         onCategoryToggle = {},
-        selectedDrawingId = ""
+        selectedDrawingId = "",
     )
 }
-
 
 @Composable
 fun DrawingCells(
     modifier: Modifier,
     drawingList: List<DrawingUI>,
     onDrawingClicked: (DrawingUI) -> Unit,
-    selectedDrawingIndex: Int
+    selectedDrawingIndex: Int,
 ) {
     // Separate local and remote drawings
     val localDrawings = drawingList.filter { it.isLocal }
@@ -280,7 +307,7 @@ fun DrawingCells(
         "food" to ("Comida" to "\uD83C\uDF4E"),
         "vehicles" to ("Vehículos" to "\uD83D\uDE97"),
         "characters" to ("Personajes" to "\uD83D\uDC64"),
-        "objects" to ("Objetos" to "\uD83C\uDFA8")
+        "objects" to ("Objetos" to "\uD83C\uDFA8"),
     )
 
     LazyVerticalGrid(
@@ -289,7 +316,7 @@ fun DrawingCells(
             top = WindowInsets.systemBars.asPaddingValues().calculateTopPadding() + 8.dp,
             bottom = 80.dp,
             start = 8.dp,
-            end = 8.dp
+            end = 8.dp,
         ),
     ) {
         // Show local drawings section if available
@@ -298,7 +325,7 @@ fun DrawingCells(
                 CategoryHeader(
                     emoji = "\uD83D\uDCDD",
                     title = "Mis Dibujos Locales",
-                    count = localDrawings.size
+                    count = localDrawings.size,
                 )
             }
 
@@ -308,7 +335,7 @@ fun DrawingCells(
                     Modifier.padding(12.dp),
                     localDrawings[index],
                     onDrawingClicked = onDrawingClicked,
-                    isSelected = globalIndex == selectedDrawingIndex
+                    isSelected = globalIndex == selectedDrawingIndex,
                 )
             }
 
@@ -327,7 +354,7 @@ fun DrawingCells(
                     CategoryHeader(
                         emoji = emoji,
                         title = categoryName,
-                        count = categoryDrawings.size
+                        count = categoryDrawings.size,
                     )
                 }
 
@@ -337,7 +364,7 @@ fun DrawingCells(
                         Modifier.padding(12.dp),
                         categoryDrawings[index],
                         onDrawingClicked = onDrawingClicked,
-                        isSelected = globalIndex == selectedDrawingIndex
+                        isSelected = globalIndex == selectedDrawingIndex,
                     )
                 }
 
@@ -350,20 +377,16 @@ fun DrawingCells(
 }
 
 @Composable
-private fun CategoryHeader(
-    emoji: String,
-    title: String,
-    count: Int
-) {
+private fun CategoryHeader(emoji: String, title: String, count: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = emoji,
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.headlineMedium,
         )
         Spacer(modifier = Modifier.width(12.dp))
         Column {
@@ -371,12 +394,12 @@ private fun CategoryHeader(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = "$count dibujos",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -388,14 +411,8 @@ private fun DrawingCellsPreview() {
     DrawingCells(Modifier, previewCatalog.map { it.asUiModel() }, {}, 0)
 }
 
-
 @Composable
-fun DrawingCell(
-    modifier: Modifier,
-    drawingUI: DrawingUI,
-    onDrawingClicked: (DrawingUI) -> Unit,
-    isSelected: Boolean
-) {
+fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (DrawingUI) -> Unit, isSelected: Boolean) {
     // Estado para trackear error de carga de imagen
     var imageLoadError by remember { mutableStateOf(false) }
 
@@ -404,7 +421,7 @@ fun DrawingCell(
     val scale by animateFloatAsState(
         targetValue = targetScale,
         animationSpec = CrayonAnimations.scaleSpring,
-        label = "drawing_cell_scale"
+        label = "drawing_cell_scale",
     )
 
     Box(
@@ -412,13 +429,18 @@ fun DrawingCell(
             .scale(scale)
             .border(
                 width = 8.dp,
-                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
-                shape = MaterialTheme.shapes.medium
+                color =
+                if (isSelected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
+                shape = MaterialTheme.shapes.medium,
             )
             .clip(shape = MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.onPrimary)
             .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-            .bounceClickable { onDrawingClicked(drawingUI) }
+            .bounceClickable { onDrawingClicked(drawingUI) },
 
     ) {
         // Display image with fallback chain:
@@ -445,7 +467,7 @@ fun DrawingCell(
                 Image(
                     modifier = Modifier.align(Alignment.Center),
                     painter = painterResource(id = sourceId),
-                    contentDescription = drawingUI.name
+                    contentDescription = drawingUI.name,
                 )
             }
             localThumbnailFile != null -> {
@@ -455,12 +477,12 @@ fun DrawingCell(
                         .data(localThumbnailFile)
                         .listener(
                             onError = { _, _ -> imageLoadError = true },
-                            onSuccess = { _, _ -> imageLoadError = false }
+                            onSuccess = { _, _ -> imageLoadError = false },
                         )
                         .build(),
                     contentDescription = drawingUI.name,
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
                 )
             }
             thumbnailUrl != null -> {
@@ -468,13 +490,13 @@ fun DrawingCell(
                 // file isn't ready yet. Emoji shows while Coil loads.
                 Box(
                     modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     // Placeholder emoji shown while image loads
                     Text(
                         text = "🎨",
                         style = MaterialTheme.typography.displayLarge,
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier.align(Alignment.Center),
                     )
 
                     // Actual image overlays placeholder when loaded
@@ -484,12 +506,12 @@ fun DrawingCell(
                             .crossfade(true)
                             .listener(
                                 onError = { _, _ -> imageLoadError = true },
-                                onSuccess = { _, _ -> imageLoadError = false }
+                                onSuccess = { _, _ -> imageLoadError = false },
                             )
                             .build(),
                         contentDescription = drawingUI.name,
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Fit
+                        contentScale = ContentScale.Fit,
                     )
                 }
             }
@@ -498,7 +520,7 @@ fun DrawingCell(
                 Text(
                     text = "\uD83C\uDFA8",
                     style = MaterialTheme.typography.displayLarge,
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier.align(Alignment.Center),
                 )
             }
         }
@@ -512,24 +534,23 @@ fun DrawingCell(
                     .size(28.dp)
                     .background(
                         color = MaterialTheme.colorScheme.errorContainer,
-                        shape = CircleShape
+                        shape = CircleShape,
                     )
                     .border(
                         width = 2.dp,
                         color = MaterialTheme.colorScheme.error,
-                        shape = CircleShape
+                        shape = CircleShape,
                     ),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = "⚠️",
-                    fontSize = 16.sp
+                    fontSize = 16.sp,
                 )
             }
         }
     }
 }
-
 
 @Preview
 @Composable
@@ -541,10 +562,10 @@ private fun DrawingCellPreview() {
             sourceId = R.drawable.ic_drawings,
             name = "prueba",
             category = "animals",
-            isSelected = false
+            isSelected = false,
         ),
         onDrawingClicked = {},
-        false
+        false,
 
     )
 }
@@ -559,10 +580,10 @@ private fun DrawingCellPreviewSelected() {
             sourceId = R.drawable.drawing_animals_zorro,
             name = "prueba",
             category = "animals",
-            isSelected = true
+            isSelected = true,
         ),
         onDrawingClicked = {},
-        true
+        true,
     )
 }
 
@@ -570,39 +591,36 @@ private fun DrawingCellPreviewSelected() {
 private fun LoadingState(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxWidth().padding(32.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         CrayonLoadingIndicator(size = 64.dp)
     }
 }
 
 @Composable
-private fun ErrorState(
-    modifier: Modifier = Modifier,
-    errorMessage: String
-) {
+private fun ErrorState(modifier: Modifier = Modifier, errorMessage: String) {
     Box(
         modifier = modifier.fillMaxWidth().padding(32.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
                 text = "😕",
-                style = MaterialTheme.typography.displayLarge
+                style = MaterialTheme.typography.displayLarge,
             )
             Text(
                 text = "Oops!",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.error
+                color = MaterialTheme.colorScheme.error,
             )
             Text(
                 text = "No pudimos cargar los dibujos",
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -612,25 +630,25 @@ private fun ErrorState(
 private fun EmptyState(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxWidth().padding(32.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
                 text = "🎨",
-                style = MaterialTheme.typography.displayLarge
+                style = MaterialTheme.typography.displayLarge,
             )
             Text(
                 text = "No hay dibujos",
                 style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
             Text(
                 text = "Todavía no hay dibujos disponibles",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

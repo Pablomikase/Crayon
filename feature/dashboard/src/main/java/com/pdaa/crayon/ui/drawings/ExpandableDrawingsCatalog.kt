@@ -35,7 +35,7 @@ fun ExpandableDrawingsCatalog(
     onDrawingClicked: (DrawingUI) -> Unit,
     onCategoryToggle: (String) -> Unit,
     selectedDrawingId: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
@@ -44,8 +44,8 @@ fun ExpandableDrawingsCatalog(
             top = WindowInsets.systemBars.asPaddingValues().calculateTopPadding() + 8.dp,
             bottom = 80.dp, // FAB clearance
             start = 8.dp,
-            end = 8.dp
-        )
+            end = 8.dp,
+        ),
     ) {
         categories.forEach { category ->
             // Full-width category header
@@ -54,19 +54,19 @@ fun ExpandableDrawingsCatalog(
                     category = category,
                     isExpanded = category.isExpanded,
                     onToggle = { onCategoryToggle(category.categoryKey) },
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.padding(vertical = 8.dp),
                 )
             }
 
             // Animated grid items for drawings in this category
             items(
                 count = category.drawings.size,
-                key = { index -> category.drawings[index].id }
+                key = { index -> category.drawings[index].id },
             ) { index ->
                 AnimatedVisibility(
                     visible = category.isExpanded,
                     enter = CategoryAnimations.cardEnterTransition(index),
-                    exit = CategoryAnimations.cardExitTransition
+                    exit = CategoryAnimations.cardExitTransition,
                 ) {
                     val drawing = category.drawings[index]
 
@@ -74,7 +74,7 @@ fun ExpandableDrawingsCatalog(
                         modifier = Modifier.padding(12.dp),
                         drawingUI = drawing,
                         onDrawingClicked = onDrawingClicked,
-                        isSelected = drawing.id == selectedDrawingId
+                        isSelected = drawing.id == selectedDrawingId,
                     )
                 }
             }

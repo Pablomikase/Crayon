@@ -53,20 +53,20 @@ fun CategoryFilterChip(
     categoryName: String,
     isSelected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Animated shape: pill (50dp) when unselected, rounded rectangle (12dp) when selected
     val borderRadius by animateDpAsState(
         targetValue = if (isSelected) 12.dp else 50.dp,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-        label = "chip_border_radius"
+        label = "chip_border_radius",
     )
 
     // Animated color: transparent when unselected, primary when selected
     val backgroundColor by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
         animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy),
-        label = "chip_background"
+        label = "chip_background",
     )
 
     // Selection scale animation: scale up briefly then back to 1.0
@@ -76,9 +76,9 @@ fun CategoryFilterChip(
         targetValue = targetScale,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            stiffness = Spring.StiffnessMedium,
         ),
-        label = "chip_selection_scale"
+        label = "chip_selection_scale",
     )
 
     LaunchedEffect(isSelected) {
@@ -106,18 +106,18 @@ fun CategoryFilterChip(
             BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
         } else {
             null
-        }
+        },
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             // Emoji icon
             Text(
                 text = emoji,
                 style = MaterialTheme.typography.titleMedium,
-                fontSize = 20.sp
+                fontSize = 20.sp,
             )
 
             // Category name
@@ -128,7 +128,7 @@ fun CategoryFilterChip(
                     MaterialTheme.colorScheme.onPrimary
                 } else {
                     MaterialTheme.colorScheme.onSurface
-                }
+                },
             )
         }
     }

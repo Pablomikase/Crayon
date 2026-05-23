@@ -6,7 +6,4 @@ package com.pdaa.crayon.data
  * so sync can both diff checksums (cache invalidation) and resolve the
  * category of orphan ids (file cleanup) without fetching the full Drawing.
  */
-data class RemoteDrawingChecksum(
-    val checksum: String?,
-    val category: String
-)
+data class RemoteDrawingChecksum(val checksum: String?, val category: String)

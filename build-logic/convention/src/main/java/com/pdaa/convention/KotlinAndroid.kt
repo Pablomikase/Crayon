@@ -7,12 +7,20 @@ import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
-internal fun Project.configureKotlinAndroid(
-    commonExtension: CommonExtension<*, *, *, *, *, *>
-) {
+internal fun Project.configureKotlinAndroid(commonExtension: CommonExtension<*, *, *, *, *, *>) {
     commonExtension.apply {
-        compileSdk = libs.findVersion("projectCompileSdk").get().toString().toInt()
-        defaultConfig.minSdk = libs.findVersion("projectMinSdk").get().toString().toInt()
+        compileSdk =
+            libs
+                .findVersion("projectCompileSdk")
+                .get()
+                .toString()
+                .toInt()
+        defaultConfig.minSdk =
+            libs
+                .findVersion("projectMinSdk")
+                .get()
+                .toString()
+                .toInt()
 
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_21
@@ -29,8 +37,8 @@ internal fun Project.configureKotlinAndroid(
 }
 
 private fun Project.configureKotlin() {
-    tasks.withType<KotlinCompile>().configureEach{
-        compilerOptions{
+    tasks.withType<KotlinCompile>().configureEach {
+        compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
         }
     }

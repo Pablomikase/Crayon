@@ -4,17 +4,13 @@ import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 
-internal fun Project.configureAndroidCompose(
-    commonExtension: CommonExtension<*, *, *, *, *, *>,
-) {
+internal fun Project.configureAndroidCompose(commonExtension: CommonExtension<*, *, *, *, *, *>) {
     pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
 
     commonExtension.apply {
-
         buildFeatures {
             compose = true
         }
-
     }
 
     dependencies {
@@ -28,5 +24,4 @@ internal fun Project.configureAndroidCompose(
         add("implementation", libs.findLibrary("coil.compose").get())
         add("debugImplementation", libs.findLibrary("androidx.ui.tooling").get())
     }
-
 }

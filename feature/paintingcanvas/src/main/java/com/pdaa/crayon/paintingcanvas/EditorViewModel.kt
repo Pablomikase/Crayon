@@ -17,22 +17,22 @@ import androidx.lifecycle.viewModelScope
 import coil.ImageLoader
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.common.theme.CrayonAnimations
-import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.common.utils.AspectRatioConstants
+import com.pdaa.crayon.common.utils.CanvasConstants
 import com.pdaa.crayon.common.utils.ColorPalettes
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.data.UserPreferencesDataSource
 import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
+import com.pdaa.crayon.notifications.NotificationPermissionManager
 import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorState
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
-import com.pdaa.crayon.common.analytics.AnalyticsManager
-import com.pdaa.crayon.notifications.NotificationPermissionManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +51,7 @@ class EditorViewModel(
     val drawing: Drawing,
     private val calculateAspectRatioUseCase: CalculateAspectRatioUseCase,
     private val analyticsManager: AnalyticsManager,
-    private val notificationPermissionManager: NotificationPermissionManager
+    private val notificationPermissionManager: NotificationPermissionManager,
 ) : ViewModel() {
 
     // Track session duration for analytics
@@ -61,9 +61,9 @@ class EditorViewModel(
         EditorState(
             brushConfiguration = BrushConfiguration(
                 color = getRandomBasicColor(),
-                thickness = 20f
-            )
-        )
+                thickness = 20f,
+            ),
+        ),
     )
     val isSaving = MutableStateFlow(false)
 
@@ -91,7 +91,7 @@ class EditorViewModel(
         } else {
             analyticsManager.logCanvasScreenOpened(
                 drawingName = drawing.name,
-                drawingId = drawing.id
+                drawingId = drawing.id,
             )
         }
     }
@@ -106,13 +106,13 @@ class EditorViewModel(
                 analyticsManager.logToolSelected(toolName)
 
                 uiState.value = uiState.value.copy(
-                    selectedTool = contentEvent.tool
+                    selectedTool = contentEvent.tool,
                 )
             }
 
             is EditorEvent.UnselectTool -> {
                 uiState.value = uiState.value.copy(
-                    selectedTool = null
+                    selectedTool = null,
                 )
             }
 
@@ -128,7 +128,7 @@ class EditorViewModel(
                     val removedObject = objects.last()
                     uiState.value = uiState.value.copy(
                         drawingObjects = objects.dropLast(1),
-                        redoStack = uiState.value.redoStack + removedObject
+                        redoStack = uiState.value.redoStack + removedObject,
                     )
                 }
 
@@ -145,7 +145,7 @@ class EditorViewModel(
                         val path = Path().apply {
                             moveTo(
                                 contentEvent.event.x,
-                                contentEvent.event.y
+                                contentEvent.event.y,
                             )
                         }
 
@@ -160,9 +160,9 @@ class EditorViewModel(
                             currentDrawingPath =
                             EditorObject.BrushPath(
                                 path,
-                                effectiveConfiguration
+                                effectiveConfiguration,
                             ),
-                            redoStack = listOf()  // Clear redo on new drawing
+                            redoStack = listOf(), // Clear redo on new drawing
                         )
                     }
 
@@ -175,7 +175,7 @@ class EditorViewModel(
                             uiState.update { currentState ->
                                 currentState.copy(
                                     currentDrawingPath = it,
-                                    pathVersion = currentState.pathVersion + 1
+                                    pathVersion = currentState.pathVersion + 1,
                                 )
                             }
                         }
@@ -192,7 +192,7 @@ class EditorViewModel(
                             ) {
                                 EditorObject.MirroredBrushPath(
                                     path = path.path,
-                                    brushConfiguration = path.brushConfiguration
+                                    brushConfiguration = path.brushConfiguration,
                                 )
                             } else {
                                 path
@@ -203,7 +203,7 @@ class EditorViewModel(
                                     .apply {
                                         add(finalized)
                                     }.toList(),
-                                currentDrawingPath = null
+                                currentDrawingPath = null,
                             )
                         }
                     }
@@ -214,21 +214,21 @@ class EditorViewModel(
                 val expandedPalette = uiState.value.colorPalettes.firstOrNull { it.isExpanded }
                 analyticsManager.logColorSelected(
                     colorValue = String.format("#%08X", contentEvent.color.toArgb()),
-                    paletteName = expandedPalette?.category?.name ?: "unknown"
+                    paletteName = expandedPalette?.category?.name ?: "unknown",
                 )
 
                 uiState.value = uiState.value.copy(
                     brushConfiguration = uiState.value.brushConfiguration.copy(
-                        color = contentEvent.color
-                    )
+                        color = contentEvent.color,
+                    ),
                 )
             }
 
             is EditorEvent.UpdateToolThickness -> {
                 uiState.value = uiState.value.copy(
                     brushConfiguration = uiState.value.brushConfiguration.copy(
-                        thickness = contentEvent.thickness
-                    )
+                        thickness = contentEvent.thickness,
+                    ),
                 )
             }
 
@@ -252,7 +252,7 @@ class EditorViewModel(
                 }
 
                 uiState.value = uiState.value.copy(
-                    colorPalettes = updatedPalettes
+                    colorPalettes = updatedPalettes,
                 )
             }
 
@@ -264,7 +264,7 @@ class EditorViewModel(
                     val objectToRestore = redoStack.last()
                     uiState.value = uiState.value.copy(
                         drawingObjects = uiState.value.drawingObjects + objectToRestore,
-                        redoStack = redoStack.dropLast(1)
+                        redoStack = redoStack.dropLast(1),
                     )
                 }
             }
@@ -292,14 +292,13 @@ class EditorViewModel(
      * @param height Target height for the bitmap
      * @return Bitmap representation of the SVG, or null if loading fails
      */
-    private suspend fun loadSvgFromFile(
-        file: File,
-        width: Int,
-        height: Int
-    ): Bitmap? {
+    private suspend fun loadSvgFromFile(file: File, width: Int, height: Int): Bitmap? {
         return withContext(Dispatchers.IO) {
             try {
-                Log.d(TAG, "loadSvgFromFile: Loading ${file.absolutePath} (exists=${file.exists()}, size=${file.length()})")
+                Log.d(
+                    TAG,
+                    "loadSvgFromFile: Loading ${file.absolutePath} (exists=${file.exists()}, size=${file.length()})",
+                )
 
                 if (!file.exists()) {
                     Log.e(TAG, "loadSvgFromFile: SVG file does not exist: ${file.absolutePath}")
@@ -346,7 +345,7 @@ class EditorViewModel(
         outputHeight: Int,
         drawableId: Int?,
         svgFilePath: String?,
-        editorObjects: List<EditorObject>
+        editorObjects: List<EditorObject>,
     ): Bitmap = withContext(Dispatchers.Default) {
         // Create bitmap with standard output dimensions
         val bitmap = Bitmap.createBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
@@ -438,7 +437,10 @@ class EditorViewModel(
         }
 
         if (backgroundBitmap != null) {
-            Log.d(TAG, "renderCanvasToBitmap: Drawing background bitmap ${backgroundBitmap.width}x${backgroundBitmap.height}")
+            Log.d(
+                TAG,
+                "renderCanvasToBitmap: Drawing background bitmap ${backgroundBitmap.width}x${backgroundBitmap.height}",
+            )
             canvas.drawBitmap(backgroundBitmap, 0f, 0f, null)
         } else {
             Log.e(TAG, "renderCanvasToBitmap: Failed to load background bitmap")
@@ -464,7 +466,7 @@ class EditorViewModel(
                 val aspectRatio = calculateAspectRatioUseCase.calculate(
                     paths = paths,
                     canvasWidth = canvasWidth,
-                    canvasHeight = canvasHeight
+                    canvasHeight = canvasHeight,
                 )
 
                 // Render bitmap with standard 4:5 aspect ratio dimensions (1200×1500)
@@ -476,7 +478,7 @@ class EditorViewModel(
                     outputHeight = AspectRatioConstants.CANVAS_HEIGHT_STANDARD,
                     drawableId = drawing.sourceId,
                     svgFilePath = drawing.svgPath,
-                    editorObjects = uiState.value.drawingObjects
+                    editorObjects = uiState.value.drawingObjects,
                 )
 
                 // Save bitmap in background thread
@@ -489,7 +491,7 @@ class EditorViewModel(
                     is SavingImageResult.Success -> {
                         val paintingPath = File(
                             File(applicationContext.filesDir, "paintings"),
-                            result.relativePath
+                            result.relativePath,
                         ).absolutePath
 
                         val paintingId = result.relativePath.substringBeforeLast(".png")
@@ -500,7 +502,7 @@ class EditorViewModel(
                         // synthetic Drawing carries no name.
                         val localizedDrawingName = if (drawing.id == BlankDrawing.ID) {
                             applicationContext.getString(
-                                com.pdaa.crayon.ui.common.R.string.blank_canvas_default_save_name
+                                com.pdaa.crayon.ui.common.R.string.blank_canvas_default_save_name,
                             )
                         } else if (Locale.getDefault().language == "en") {
                             drawing.nameEn
@@ -521,8 +523,8 @@ class EditorViewModel(
                                 path = paintingPath,
                                 version = 1,
                                 createdAt = timestamp,
-                                aspectRatio = aspectRatio
-                            )
+                                aspectRatio = aspectRatio,
+                            ),
                         )
 
                         // Track successful save
@@ -531,13 +533,13 @@ class EditorViewModel(
                         if (drawing.id == BlankDrawing.ID) {
                             analyticsManager.logBlankCanvasSaved(
                                 strokeCount = strokeCount,
-                                saveDurationMs = saveDuration
+                                saveDurationMs = saveDuration,
                             )
                         } else {
                             analyticsManager.logPaintingSaved(
                                 drawingName = drawing.name,
                                 saveDurationMs = saveDuration,
-                                strokeCount = strokeCount
+                                strokeCount = strokeCount,
                             )
                         }
 
@@ -553,7 +555,7 @@ class EditorViewModel(
                             if (notificationPermissionManager.shouldShowSaveReminderDialog()) {
                                 analyticsManager.logNotificationPermissionShown(
                                     trigger = "save_reminder",
-                                    saveCount = newSaveCount
+                                    saveCount = newSaveCount,
                                 )
                                 showNotificationPermissionDialog.value = true
                             }
@@ -564,7 +566,7 @@ class EditorViewModel(
                         // Track save error
                         analyticsManager.logPaintingSaveError(
                             errorMessage = result.error.message ?: "Unknown error",
-                            drawingName = drawing.name
+                            drawingName = drawing.name,
                         )
 
                         saveError.value = "😢 Oops!"
@@ -577,14 +579,13 @@ class EditorViewModel(
 
                 // Recycle bitmap to free memory
                 bitmap.recycle()
-
             } catch (e: Exception) {
                 Log.e(TAG, "Error saving paint", e)
 
                 // Track exception
                 analyticsManager.logPaintingSaveError(
                     errorMessage = e.message ?: "Exception during save",
-                    drawingName = drawing.name
+                    drawingName = drawing.name,
                 )
 
                 saveError.value = "😢 Oops!"
@@ -606,68 +607,57 @@ class EditorViewModel(
         if (drawing.id == BlankDrawing.ID) {
             analyticsManager.logBlankCanvasClosed(
                 sessionDurationMs = sessionDuration,
-                strokesCount = strokesCount
+                strokesCount = strokesCount,
             )
         } else {
             analyticsManager.logCanvasScreenClosed(
                 drawingName = drawing.name,
                 sessionDurationMs = sessionDuration,
-                strokesCount = strokesCount
+                strokesCount = strokesCount,
             )
         }
     }
 
-
-    private fun saveBitmapImage(bitmap: Bitmap): SavingImageResult {
-
-        return try {
-            // Create paintings directory if it doesn't exist
-            val paintingsDir = File(applicationContext.filesDir, "paintings")
-            if (!paintingsDir.exists()) {
-                paintingsDir.mkdirs()
-            }
-
-            // Generate unique filename
-            val paintName = UUID.randomUUID().toString().plus(".png")
-            val paintFile = File(paintingsDir, paintName)
-
-            // Compress and write bitmap to file
-            val bos = ByteArrayOutputStream()
-            bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos)
-            val bitmapData = bos.toByteArray()
-
-            paintFile.outputStream().use {
-                it.write(bitmapData)
-            }
-
-            SavingImageResult.Success(
-                relativePath = paintName,
-                width = bitmap.width,
-                height = bitmap.height
-            )
-        } catch (e: Exception) {
-            SavingImageResult.Error(e)
+    private fun saveBitmapImage(bitmap: Bitmap): SavingImageResult = try {
+        // Create paintings directory if it doesn't exist
+        val paintingsDir = File(applicationContext.filesDir, "paintings")
+        if (!paintingsDir.exists()) {
+            paintingsDir.mkdirs()
         }
+
+        // Generate unique filename
+        val paintName = UUID.randomUUID().toString().plus(".png")
+        val paintFile = File(paintingsDir, paintName)
+
+        // Compress and write bitmap to file
+        val bos = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos)
+        val bitmapData = bos.toByteArray()
+
+        paintFile.outputStream().use {
+            it.write(bitmapData)
+        }
+
+        SavingImageResult.Success(
+            relativePath = paintName,
+            width = bitmap.width,
+            height = bitmap.height,
+        )
+    } catch (e: Exception) {
+        SavingImageResult.Error(e)
     }
 
     companion object {
         // Uses ColorPalettes.basicColors for consistency with the color picker
         // This ensures the initial brush color matches one of the selectable colors
-        private fun getRandomBasicColor(): androidx.compose.ui.graphics.Color {
-            return ColorPalettes.basicColors.random()
-        }
+        private fun getRandomBasicColor(): androidx.compose.ui.graphics.Color = ColorPalettes.basicColors.random()
     }
-
 }
 
 private const val TAG = "EditorViewModel"
 
 sealed class SavingImageResult {
-    data class Success(
-        val relativePath: String,
-        val width: Int,
-        val height: Int
-    ) : SavingImageResult()
+    data class Success(val relativePath: String, val width: Int, val height: Int) : SavingImageResult()
 
     data class Error(val error: Exception) : SavingImageResult()
 }

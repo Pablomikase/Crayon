@@ -28,13 +28,13 @@ fun ExpressiveSideToolbar(
     redoEnabled: Boolean,
     onEraserClick: () -> Unit,
     isEraserActive: Boolean,
-    onColorClick: () -> Unit
+    onColorClick: () -> Unit,
 ) {
     Column(
         modifier = modifier
             .fillMaxHeight(),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         ThicknessPreviewPill(
             modifier = Modifier.fillMaxWidth(),
@@ -42,14 +42,14 @@ fun ExpressiveSideToolbar(
             brushColor = brushColor,
             isEraserActive = isEraserActive,
             onThicknessChange = onThicknessChange,
-            onThicknessChangeEnd = onThicknessChangeEnd
+            onThicknessChangeEnd = onThicknessChangeEnd,
         )
 
         ExpressiveColorButton(
             modifier = Modifier.fillMaxWidth(),
             currentColor = brushColor,
             onClick = if (isEraserActive) onEraserClick else onColorClick,
-            isDisabled = isEraserActive
+            isDisabled = isEraserActive,
         )
 
         ToolGroupContainer(
@@ -59,7 +59,7 @@ fun ExpressiveSideToolbar(
             undoEnabled = undoEnabled,
             redoEnabled = redoEnabled,
             onEraserClick = onEraserClick,
-            isEraserActive = isEraserActive
+            isEraserActive = isEraserActive,
         )
     }
 }

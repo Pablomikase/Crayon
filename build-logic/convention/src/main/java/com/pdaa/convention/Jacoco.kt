@@ -12,9 +12,7 @@ import org.gradle.testing.jacoco.tasks.JacocoReport
 /**
  * Configures Jacoco code coverage for Android modules
  */
-internal fun Project.configureJacoco(
-    commonExtension: CommonExtension<*, *, *, *, *, *>
-) {
+internal fun Project.configureJacoco(commonExtension: CommonExtension<*, *, *, *, *, *>) {
     // Apply Jacoco plugin
     pluginManager.apply("jacoco")
 
@@ -52,21 +50,22 @@ internal fun Project.configureJacoco(
         }
 
         // Standard file filters
-        val fileFilter = listOf(
-            "**/R.class",
-            "**/R\$*.class",
-            "**/BuildConfig.*",
-            "**/Manifest*.*",
-            "**/*Test*.*",
-            "**/*ComposableSingletons*.*",
-            "**/*\$\$serializer.*",
-            "**/*_Factory.*",
-            "**/*_MembersInjector.*",
-            "**/Dagger*.*",
-            "**/*Module.*",
-            "**/*Component.*",
-            "**/*\$Lambda$*.*",
-        )
+        val fileFilter =
+            listOf(
+                "**/R.class",
+                "**/R\$*.class",
+                "**/BuildConfig.*",
+                "**/Manifest*.*",
+                "**/*Test*.*",
+                "**/*ComposableSingletons*.*",
+                "**/*\$\$serializer.*",
+                "**/*_Factory.*",
+                "**/*_MembersInjector.*",
+                "**/Dagger*.*",
+                "**/*Module.*",
+                "**/*Component.*",
+                "**/*\$Lambda$*.*",
+            )
 
         classDirectories.setFrom(
             files(
@@ -75,23 +74,23 @@ internal fun Project.configureJacoco(
                 },
                 fileTree("$buildDir/tmp/kotlin-classes/debug") {
                     exclude(fileFilter)
-                }
-            )
+                },
+            ),
         )
 
         sourceDirectories.setFrom(
             files(
                 "src/main/java",
-                "src/main/kotlin"
-            )
+                "src/main/kotlin",
+            ),
         )
 
         executionData.setFrom(
             fileTree(buildDir).include(
                 "outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec",
                 "outputs/code_coverage/debugAndroidTest/connected/coverage.ec",
-                "jacoco/testDebugUnitTest.exec"
-            )
+                "jacoco/testDebugUnitTest.exec",
+            ),
         )
     }
 }

@@ -2,13 +2,12 @@ package com.pdaa.crayon.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.PaintingDataSource
 import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
-import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
-import com.pdaa.crayon.common.analytics.AnalyticsManager
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,9 +25,8 @@ class HomeViewModel(
     private val paintingDataSource: PaintingDataSource,
     private val drawingDataSource: DrawingLocalDataSource,
     private val syncManager: DrawingSyncManager,
-    private val analyticsManager: AnalyticsManager
+    private val analyticsManager: AnalyticsManager,
 ) : ViewModel() {
-
     private val _state = MutableStateFlow(HomeState())
     val state: StateFlow<HomeState> = _state.asStateFlow()
 
@@ -52,32 +50,33 @@ class HomeViewModel(
         viewModelScope.launch {
             combine(
                 paintingDataSource.getAllPaintings(),
-                drawingDataSource.getAllDrawings()
+                drawingDataSource.getAllDrawings(),
             ) { paintings, drawings ->
                 Pair(paintings, drawings)
-            }
-                .catch { error ->
-                    _state.value = _state.value.copy(
+            }.catch { error ->
+                _state.value =
+                    _state.value.copy(
                         error = error.message ?: "Failed to load data",
-                        isLoading = false
+                        isLoading = false,
                     )
-                }
-                .collect { (paintings, drawings) ->
-                    _state.value = _state.value.copy(
+            }.collect { (paintings, drawings) ->
+                _state.value =
+                    _state.value.copy(
                         recentPaintings = paintings.take(5),
                         newDrawings = getNewDrawings(drawings),
                         suggestedDrawings = getSuggestedDrawings(drawings),
                         allDrawings = drawings,
                         isLoading = false,
-                        error = null
+                        error = null,
                     )
-                }
+            }
         }
     }
 
     private fun observeSyncStatus() {
         viewModelScope.launch {
-            syncManager.observeSyncStatus()
+            syncManager
+                .observeSyncStatus()
                 .collect { status ->
                     _state.value = _state.value.copy(syncStatus = status)
                 }
@@ -89,40 +88,38 @@ class HomeViewModel(
      * Executes sync if it hasn't been performed today.
      * Shows loading state while syncing.
      */
-    private fun triggerDailySyncIfNeeded(): Job {
-        return viewModelScope.launch {
-            try {
-                // Check if we've already synced today
-                val hasSyncedToday = syncManager.hasSyncedToday()
+    private fun triggerDailySyncIfNeeded(): Job = viewModelScope.launch {
+        try {
+            // Check if we've already synced today
+            val hasSyncedToday = syncManager.hasSyncedToday()
 
-                if (!hasSyncedToday) {
-                    // Keep loading state true while syncing
-                    _state.value = _state.value.copy(isLoading = true)
+            if (!hasSyncedToday) {
+                // Keep loading state true while syncing
+                _state.value = _state.value.copy(isLoading = true)
 
-                    // Track sync triggered
-                    analyticsManager.logSyncTriggered(triggerType = "auto")
-                    val syncStartTime = System.currentTimeMillis()
+                // Track sync triggered
+                analyticsManager.logSyncTriggered(triggerType = "auto")
+                val syncStartTime = System.currentTimeMillis()
 
-                    // Trigger sync with force to ensure it runs
-                    val result = syncManager.syncDrawings(forceSync = true)
+                // Trigger sync with force to ensure it runs
+                val result = syncManager.syncDrawings(forceSync = true)
 
-                    // Track result
-                    if (result.success) {
-                        val duration = System.currentTimeMillis() - syncStartTime
-                        val totalDrawings = result.newDrawingsCount + result.updatedDrawingsCount
-                        analyticsManager.logSyncCompleted(duration, totalDrawings)
-                    } else {
-                        analyticsManager.logSyncFailed(result.error ?: "Auto sync failed")
-                    }
-
-                    // Loading state will be set to false when loadHomeData completes
+                // Track result
+                if (result.success) {
+                    val duration = System.currentTimeMillis() - syncStartTime
+                    val totalDrawings = result.newDrawingsCount + result.updatedDrawingsCount
+                    analyticsManager.logSyncCompleted(duration, totalDrawings)
+                } else {
+                    analyticsManager.logSyncFailed(result.error ?: "Auto sync failed")
                 }
-            } catch (e: Exception) {
-                // Track exception
-                analyticsManager.logSyncFailed(e.message ?: "Exception during auto sync")
-                // Silent failure - sync is optional, don't block home screen
-                // Continue with loading home data
+
+                // Loading state will be set to false when loadHomeData completes
             }
+        } catch (e: Exception) {
+            // Track exception
+            analyticsManager.logSyncFailed(e.message ?: "Exception during auto sync")
+            // Silent failure - sync is optional, don't block home screen
+            // Continue with loading home data
         }
     }
 
@@ -130,12 +127,10 @@ class HomeViewModel(
      * Gets recently synced remote drawings (not local drawings).
      * Returns up to 10 most recent remote drawings.
      */
-    private fun getNewDrawings(allDrawings: List<DrawingUI>): List<DrawingUI> {
-        return allDrawings
-            .filter { !it.isLocal } // Only remote drawings
-            .sortedByDescending { it.addedDate }
-            .take(10)
-    }
+    private fun getNewDrawings(allDrawings: List<DrawingUI>): List<DrawingUI> = allDrawings
+        .filter { !it.isLocal } // Only remote drawings
+        .sortedByDescending { it.addedDate }
+        .take(10)
 
     /**
      * Gets a curated selection of suggested drawings from various categories.
@@ -148,8 +143,7 @@ class HomeViewModel(
         return byCategory.values
             .flatMap { categoryDrawings ->
                 categoryDrawings.shuffled().take(2) // 2 from each category
-            }
-            .shuffled()
+            }.shuffled()
             .take(8)
     }
 
@@ -160,7 +154,8 @@ class HomeViewModel(
     private fun loadCategories() {
         viewModelScope.launch {
             try {
-                drawingDataSource.getCategories()
+                drawingDataSource
+                    .getCategories()
                     .collect { categories ->
                         _state.value = _state.value.copy(categories = categories)
                     }
@@ -208,7 +203,7 @@ class HomeViewModel(
             drawingName = drawing.name,
             drawingId = drawing.id,
             source = source,
-            screenContext = "home_new_drawings"
+            screenContext = "home_new_drawings",
         )
 
         // Track context-specific event
@@ -223,7 +218,7 @@ class HomeViewModel(
             drawingName = drawing.name,
             drawingId = drawing.id,
             source = source,
-            screenContext = "home_suggestions"
+            screenContext = "home_suggestions",
         )
 
         // Track context-specific event

@@ -18,15 +18,10 @@ import kotlinx.coroutines.flow.Flow
  * orphan-cleanup path can also remove the on-disk files without an extra
  * query.
  */
-data class DrawingIdChecksum(
-    val drawingId: String,
-    val checksum: String?,
-    val category: String
-)
+data class DrawingIdChecksum(val drawingId: String, val checksum: String?, val category: String)
 
 @Dao
 interface CrayonDAO {
-
     @Query("SELECT * FROM painting WHERE isDeleted = 0 ORDER BY createdAt DESC")
     fun getPaintings(): Flow<List<PaintingDB>>
 
@@ -121,5 +116,4 @@ interface CrayonDAO {
 
     @Query("UPDATE user_preferences SET firstLaunchCompleted = 1 WHERE id = 1")
     suspend fun markFirstLaunchCompleted()
-
 }

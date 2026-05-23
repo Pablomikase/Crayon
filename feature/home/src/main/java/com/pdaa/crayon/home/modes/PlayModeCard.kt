@@ -4,11 +4,11 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,8 +44,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonAnimations
-import com.pdaa.crayon.ui.common.R as CommonR
 import kotlinx.coroutines.launch
+import com.pdaa.crayon.ui.common.R as CommonR
 
 private val CardWidth = 200.dp
 private val CardHeight = 270.dp
@@ -61,11 +61,7 @@ private val BorderWidth = 3.dp
  *   availability without using a punishing lock metaphor.
  */
 @Composable
-fun PlayModeCard(
-    mode: PlayMode,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun PlayModeCard(mode: PlayMode, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     val scale = remember { Animatable(1f) }
     val shake = remember { Animatable(0f) }
@@ -76,13 +72,13 @@ fun PlayModeCard(
         targetValue = if (mode.isAvailable) 1.02f else 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 2400),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "breath"
+        label = "breath",
     )
 
     val backgroundBrush = Brush.linearGradient(
-        colors = listOf(mode.gradientStart, mode.gradientEnd)
+        colors = listOf(mode.gradientStart, mode.gradientEnd),
     )
 
     Surface(
@@ -94,7 +90,7 @@ fun PlayModeCard(
             .border(
                 width = BorderWidth,
                 color = mode.borderColor.copy(alpha = 0.85f),
-                shape = mode.containerShape
+                shape = mode.containerShape,
             )
             .pointerInput(mode.id) {
                 detectTapGestures(
@@ -102,7 +98,7 @@ fun PlayModeCard(
                         scope.launch {
                             scale.animateTo(
                                 CrayonAnimations.PRESSED_SCALE,
-                                CrayonAnimations.scaleSpring
+                                CrayonAnimations.scaleSpring,
                             )
                         }
                         val released = tryAwaitRelease()
@@ -121,25 +117,25 @@ fun PlayModeCard(
                                             target,
                                             spring(
                                                 dampingRatio = Spring.DampingRatioLowBouncy,
-                                                stiffness = Spring.StiffnessHigh
-                                            )
+                                                stiffness = Spring.StiffnessHigh,
+                                            ),
                                         )
                                     }
                                 }
                             }
                         }
-                    }
+                    },
                 )
             },
         shape = mode.containerShape,
         shadowElevation = 6.dp,
-        color = Color.Transparent
+        color = Color.Transparent,
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(mode.containerShape)
-                .background(brush = backgroundBrush)
+                .background(brush = backgroundBrush),
         ) {
             // Translate horizontally for shake effect (only triggers when unavailable)
             Column(
@@ -148,17 +144,17 @@ fun PlayModeCard(
                     .padding(horizontal = 16.dp, vertical = 20.dp)
                     .scale(if (mode.isAvailable) 1f else 0.95f),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.SpaceBetween
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 Box(
                     modifier = Modifier.size(VisualBoxSize),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     when (val visual = mode.visual) {
                         is PlayModeVisual.IconBadge -> {
                             IconBadgeContent(
                                 iconRes = visual.resId,
-                                isAvailable = mode.isAvailable
+                                isAvailable = mode.isAvailable,
                             )
                         }
                     }
@@ -166,14 +162,14 @@ fun PlayModeCard(
 
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
                         text = stringResource(mode.labelRes),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
                     )
                     if (!mode.isAvailable) {
                         Text(
@@ -181,7 +177,7 @@ fun PlayModeCard(
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.White.copy(alpha = 0.85f),
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = 2.dp),
                         )
                     }
                 }
@@ -191,54 +187,51 @@ fun PlayModeCard(
 }
 
 @Composable
-private fun IconBadgeContent(
-    @DrawableRes iconRes: Int,
-    isAvailable: Boolean
-) {
+private fun IconBadgeContent(@DrawableRes iconRes: Int, isAvailable: Boolean) {
     val infiniteTransition = rememberInfiniteTransition(label = "icon_badge_pulse")
     val pulse by infiniteTransition.animateFloat(
         initialValue = 1f,
         targetValue = if (isAvailable) 1.08f else 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 1600),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "icon_pulse"
+        label = "icon_pulse",
     )
     val ringAlpha by infiniteTransition.animateFloat(
         initialValue = 0.35f,
         targetValue = if (isAvailable) 0.05f else 0.2f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 1600),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "ring_alpha"
+        label = "ring_alpha",
     )
 
     Box(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
                 .size(118.dp)
                 .scale(pulse)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = ringAlpha))
+                .background(Color.White.copy(alpha = ringAlpha)),
         )
         Box(
             modifier = Modifier
                 .size(86.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.95f)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Image(
                 painter = painterResource(id = iconRes),
                 contentDescription = null,
                 modifier = Modifier
                     .size(64.dp)
-                    .scale(pulse)
+                    .scale(pulse),
             )
         }
     }

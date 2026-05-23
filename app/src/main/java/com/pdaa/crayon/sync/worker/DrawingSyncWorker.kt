@@ -12,11 +12,9 @@ import org.koin.core.component.inject
  * WorkManager worker that performs background synchronization of remote drawings.
  * Runs weekly with WiFi-only constraint to minimize data usage and battery impact.
  */
-class DrawingSyncWorker(
-    context: Context,
-    params: WorkerParameters
-) : CoroutineWorker(context, params), KoinComponent {
-
+class DrawingSyncWorker(context: Context, params: WorkerParameters) :
+    CoroutineWorker(context, params),
+    KoinComponent {
     private val syncManager: DrawingSyncManager by inject()
 
     override suspend fun doWork(): Result {
@@ -30,9 +28,9 @@ class DrawingSyncWorker(
                 Log.i(
                     TAG,
                     "Sync completed successfully: " +
-                            "${syncResult.newDrawingsCount} new, " +
-                            "${syncResult.updatedDrawingsCount} updated, " +
-                            "${syncResult.failedDrawingsCount} failed"
+                        "${syncResult.newDrawingsCount} new, " +
+                        "${syncResult.updatedDrawingsCount} updated, " +
+                        "${syncResult.failedDrawingsCount} failed",
                 )
                 Result.success()
             } else {

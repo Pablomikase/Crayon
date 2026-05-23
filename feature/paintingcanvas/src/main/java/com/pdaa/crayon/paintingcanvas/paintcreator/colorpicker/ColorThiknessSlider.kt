@@ -16,7 +16,7 @@ fun ColorThicknessSlider(
     modifier: Modifier = Modifier,
     onThicknessSelected: (selectedThikness: Float) -> Unit,
     thicknessSliderPosition: Float,
-    bottomSpacing: Int = 0
+    bottomSpacing: Int = 0,
 ) {
     Column(modifier = modifier) {
         Slider(
@@ -28,10 +28,10 @@ fun ColorThicknessSlider(
             colors = SliderDefaults.colors(
                 thumbColor = MaterialTheme.colorScheme.secondary,
                 activeTrackColor = MaterialTheme.colorScheme.secondary,
-                inactiveTickColor = MaterialTheme.colorScheme.secondaryContainer
+                inactiveTickColor = MaterialTheme.colorScheme.secondaryContainer,
             ),
             steps = 6,
-            valueRange = 10f..75f
+            valueRange = 10f..75f,
         )
 
         if (bottomSpacing > 0) {
@@ -45,6 +45,6 @@ fun ColorThicknessSlider(
 fun ColorThicknessSliderPreview() {
     ColorThicknessSlider(
         onThicknessSelected = {},
-        thicknessSliderPosition = 10f
+        thicknessSliderPosition = 10f,
     )
 }

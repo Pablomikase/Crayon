@@ -14,7 +14,6 @@ class ForceUpdateViewModel(
     private val currentVersionCode: Long,
     private val analytics: AnalyticsManager,
 ) : ViewModel() {
-
     private val _state = MutableStateFlow<ForceUpdateState>(ForceUpdateState.Idle)
     val state: StateFlow<ForceUpdateState> = _state.asStateFlow()
 
@@ -26,17 +25,18 @@ class ForceUpdateViewModel(
         viewModelScope.launch {
             _state.value = ForceUpdateState.Loading
             val config = repository.loadForceUpdateConfig()
-            _state.value = when {
-                config == null -> ForceUpdateState.Skipped
-                currentVersionCode < config.minRequiredVersionCode -> {
-                    analytics.logForceUpdateShown(
-                        currentVersionCode = currentVersionCode,
-                        minRequiredVersionCode = config.minRequiredVersionCode,
-                    )
-                    ForceUpdateState.Required
+            _state.value =
+                when {
+                    config == null -> ForceUpdateState.Skipped
+                    currentVersionCode < config.minRequiredVersionCode -> {
+                        analytics.logForceUpdateShown(
+                            currentVersionCode = currentVersionCode,
+                            minRequiredVersionCode = config.minRequiredVersionCode,
+                        )
+                        ForceUpdateState.Required
+                    }
+                    else -> ForceUpdateState.NotRequired
                 }
-                else -> ForceUpdateState.NotRequired
-            }
         }
     }
 

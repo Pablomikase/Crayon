@@ -1,6 +1,5 @@
 package com.pdaa.crayon.paintingcanvas
 
-
 import android.os.Build
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -20,10 +19,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.window.core.layout.WindowSizeClass
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
@@ -68,19 +67,12 @@ import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.DrawingConfigurat
 import com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker.ToolConfiguratorBottomSheet
 import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveBottomToolbar
 import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveSideToolbar
-import androidx.window.core.layout.WindowSizeClass
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DrawingDesk(
-    modifier: Modifier = Modifier,
-    drawing: Drawing,
-    onCanvasBoundsChanged: (Rect) -> Unit = {}
-) {
-
+fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsChanged: (Rect) -> Unit = {}) {
     val viewModel: EditorViewModel = koinViewModel()
     val bottomSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
@@ -93,28 +85,26 @@ fun DrawingDesk(
     var isActivelyDrawing by remember { mutableStateOf(false) }
     var showMagnifier by remember { mutableStateOf(false) }
 
-
     var composableBounds by remember { mutableStateOf<Rect?>(null) }
     val uiState = viewModel.uiState.collectAsState().value
-
 
     // Magnifier animations
     val magnifierAlpha by animateFloatAsState(
         targetValue = if (showMagnifier) 1f else 0f,
         animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
-        label = "magnifierAlpha"
+        label = "magnifierAlpha",
     )
     val magnifierScale by animateFloatAsState(
         targetValue = if (showMagnifier) 1f else 0.8f,
         animationSpec = if (showMagnifier) {
             spring(
                 dampingRatio = Spring.DampingRatioMediumBouncy,
-                stiffness = Spring.StiffnessMedium
+                stiffness = Spring.StiffnessMedium,
             )
         } else {
             tween(durationMillis = 200)
         },
-        label = "magnifierScale"
+        label = "magnifierScale",
     )
 
     // Auto-hide magnifier after AUTO_DISMISS_SHORT_MS when drawing stops
@@ -131,20 +121,22 @@ fun DrawingDesk(
 
     val canvasContent: @Composable () -> Unit = {
         PaintCreator(
-            modifier = (if (isWide) {
-                Modifier
-                    .fillMaxHeight(0.9f)
-                    .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-            } else {
-                Modifier
-                    .fillMaxWidth(0.85f)
-                    .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
-            })
+            modifier = (
+                if (isWide) {
+                    Modifier
+                        .fillMaxHeight(0.9f)
+                        .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
+                } else {
+                    Modifier
+                        .fillMaxWidth(0.85f)
+                        .aspectRatio(AspectRatioConstants.PORTRAIT_4_5)
+                }
+                )
                 .clip(CrayonShapes.canvasContainer)
                 .border(
                     width = 4.dp,
                     color = MaterialTheme.colorScheme.primary,
-                    shape = CrayonShapes.canvasContainer
+                    shape = CrayonShapes.canvasContainer,
                 )
                 .onGloballyPositioned {
                     val bounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -168,7 +160,7 @@ fun DrawingDesk(
             },
             onDrawingEnd = {
                 isActivelyDrawing = false
-            }
+            },
         )
 
         if (viewModel.showSuccessAnimation.collectAsState().value) {
@@ -197,7 +189,7 @@ fun DrawingDesk(
                 drawingSourceId = drawing.sourceId,
                 drawingSvgPath = drawing.svgPath,
                 drawingName = drawing.name,
-                isActivelyDrawing = isActivelyDrawing
+                isActivelyDrawing = isActivelyDrawing,
             )
         }
     }
@@ -210,7 +202,7 @@ fun DrawingDesk(
                     .weight(1f)
                     .fillMaxHeight()
                     .padding(horizontal = 16.dp, vertical = 16.dp),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 canvasContent()
                 Box(
@@ -218,7 +210,7 @@ fun DrawingDesk(
                         .align(Alignment.TopEnd)
                         .padding(8.dp)
                         .size(width = 200.dp, height = 140.dp),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     magnifierContent(Modifier.fillMaxSize())
                 }
@@ -244,7 +236,7 @@ fun DrawingDesk(
                 onColorClick = {
                     toolConfigurationParameter = DrawingConfigurationOption.COLOR
                     showBottomSheet = true
-                }
+                },
             )
         }
     } else {
@@ -254,7 +246,7 @@ fun DrawingDesk(
                     .fillMaxWidth()
                     .weight(0.2f)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 magnifierContent(Modifier.fillMaxSize())
             }
@@ -263,7 +255,7 @@ fun DrawingDesk(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(0.6f),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 canvasContent()
             }
@@ -274,7 +266,7 @@ fun DrawingDesk(
                     .weight(0.2f)
                     .padding(horizontal = 16.dp)
                     .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ExpressiveBottomToolbar(
                     modifier = Modifier.fillMaxWidth(),
@@ -295,13 +287,11 @@ fun DrawingDesk(
                     onColorClick = {
                         toolConfigurationParameter = DrawingConfigurationOption.COLOR
                         showBottomSheet = true
-                    }
+                    },
                 )
             }
         }
     }
-
-
 
     if (showBottomSheet) {
         val uiState = viewModel.uiState.collectAsState().value
@@ -314,12 +304,12 @@ fun DrawingDesk(
             onHideBottomSheet = { showBottomSheet = false },
             onColorSelected = {
                 viewModel.handleEvent(
-                    EditorEvent.UpdateToolColor(it)
+                    EditorEvent.UpdateToolColor(it),
                 )
             },
             onThicknessSelected = {
                 viewModel.handleEvent(
-                    EditorEvent.UpdateToolThickness(it)
+                    EditorEvent.UpdateToolThickness(it),
                 )
                 sliderPosition = it
             },
@@ -329,11 +319,9 @@ fun DrawingDesk(
             currentColor = uiState.brushConfiguration.color,
             onToggleColorCategory = { categoryIndex ->
                 viewModel.handleEvent(EditorEvent.ToggleColorCategory(categoryIndex))
-            }
+            },
         )
     }
-
-
 }
 
 @Composable
@@ -343,14 +331,14 @@ private fun SuccessAnimationOverlay() {
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.3f))
             .clickable(enabled = false) { }, // Block interaction
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         LottieAnimation(
             composition = rememberLottieComposition(
-                LottieCompositionSpec.RawRes(R.raw.save_success)
+                LottieCompositionSpec.RawRes(R.raw.save_success),
             ).value,
             iterations = 1,
-            modifier = Modifier.size(300.dp)
+            modifier = Modifier.size(300.dp),
         )
     }
 }
@@ -361,23 +349,23 @@ private fun ErrorOverlay(message: String) {
         modifier = Modifier
             .fillMaxSize()
             .padding(top = 80.dp),
-        contentAlignment = Alignment.TopCenter
+        contentAlignment = Alignment.TopCenter,
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.errorContainer,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
                     text = message,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onErrorContainer
+                    color = MaterialTheme.colorScheme.onErrorContainer,
                 )
             }
         }
@@ -389,5 +377,3 @@ private fun ErrorOverlay(message: String) {
 fun DrawingDeskPreview() {
     DrawingDesk(drawing = BlankDrawing.create())
 }
-
-

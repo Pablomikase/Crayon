@@ -29,25 +29,22 @@ import com.pdaa.crayon.ui.common.R as CommonR
  * carry the meaning, not text.
  */
 @Composable
-fun PlayModeHero(
-    onSelectMode: (PlayMode) -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun PlayModeHero(onSelectMode: (PlayMode) -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
             text = stringResource(CommonR.string.play_mode_hero_title),
             style = MaterialTheme.typography.headlineMedium.withGradient(
                 TextEffects.playfulGradient(
                     primary = MaterialTheme.colorScheme.primary,
-                    secondary = MaterialTheme.colorScheme.tertiary
-                )
+                    secondary = MaterialTheme.colorScheme.tertiary,
+                ),
             ),
             modifier = Modifier
                 .padding(start = 16.dp, end = 16.dp)
-                .graphicsLayer { rotationZ = -1.5f }
+                .graphicsLayer { rotationZ = -1.5f },
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -55,12 +52,12 @@ fun PlayModeHero(
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             items(PlayMode.ALL) { mode ->
                 PlayModeCard(
                     mode = mode,
-                    onClick = { onSelectMode(mode) }
+                    onClick = { onSelectMode(mode) },
                 )
             }
         }

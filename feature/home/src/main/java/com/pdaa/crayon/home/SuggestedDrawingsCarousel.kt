@@ -47,14 +47,14 @@ fun SuggestedDrawingsCarousel(
     drawings: List<DrawingUI>,
     allDrawings: List<DrawingUI>,
     onDrawingClick: (DrawingUI) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
             text = stringResource(R.string.carousel_header_suggested_drawings),
-            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp)
+            style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
+            modifier = Modifier.padding(horizontal = 16.dp),
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -68,13 +68,13 @@ fun SuggestedDrawingsCarousel(
                 .padding(vertical = 4.dp),
             preferredItemWidth = adaptiveCarouselWidth(),
             itemSpacing = 12.dp,
-            contentPadding = PaddingValues(horizontal = 16.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp),
         ) { index ->
             DrawingCarouselCard(
                 drawing = drawings[index],
                 onClick = { onDrawingClick(drawings[index]) },
                 showBadge = false,
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
             )
         }
     }
@@ -87,7 +87,7 @@ private fun CarouselItemScope.DrawingCarouselCard(
     onClick: () -> Unit,
     showBadge: Boolean = false,
     containerColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier
@@ -96,21 +96,21 @@ private fun CarouselItemScope.DrawingCarouselCard(
             .maskClip(MaterialTheme.shapes.extraLarge)
             .clickable(onClick = onClick),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor)
+        colors = CardDefaults.cardColors(containerColor = containerColor),
     ) {
         Box(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         ) {
             // Drawing thumbnail as full background
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.surface),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 DrawingThumbnail(
                     drawing = drawing,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
 
@@ -119,7 +119,7 @@ private fun CarouselItemScope.DrawingCarouselCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .padding(12.dp)
+                    .padding(12.dp),
             ) {
                 // Drawing name with localized app translation
                 val context = LocalContext.current
@@ -134,13 +134,13 @@ private fun CarouselItemScope.DrawingCarouselCard(
                         shadow = Shadow(
                             color = Color.Black,
                             offset = Offset(0f, 0f),
-                            blurRadius = 8f
+                            blurRadius = 8f,
                         ),
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     ),
                     color = Color.White,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
 
@@ -152,15 +152,15 @@ private fun CarouselItemScope.DrawingCarouselCard(
                         .padding(8.dp)
                         .background(
                             color = MaterialTheme.colorScheme.primary,
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(8.dp),
                         )
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.badge_new),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onPrimary,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }

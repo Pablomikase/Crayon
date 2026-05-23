@@ -28,7 +28,6 @@ import org.junit.Test
  */
 @ExperimentalCoroutinesApi
 class RemoteConfigFlowIntegrationTest {
-
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private lateinit var analytics: AnalyticsManager
@@ -118,10 +117,7 @@ class RemoteConfigFlowIntegrationTest {
         }
     }
 
-    private fun buildViewModel(
-        dataSource: RemoteConfigDataSource,
-        currentVersionCode: Long,
-    ): ForceUpdateViewModel {
+    private fun buildViewModel(dataSource: RemoteConfigDataSource, currentVersionCode: Long): ForceUpdateViewModel {
         val repository = RemoteConfigRepositoryImpl(dataSource)
         return ForceUpdateViewModel(
             repository = repository,
@@ -137,11 +133,8 @@ class RemoteConfigFlowIntegrationTest {
  * @param fetchSucceeds whether [fetchAndActivate] reports a successful fetch.
  * @param remoteValue the value [getLong] returns for [RemoteConfigKeys.MIN_REQUIRED_VERSION_CODE].
  */
-private class FakeRemoteConfigDataSource(
-    private val fetchSucceeds: Boolean,
-    private var remoteValue: Long,
-) : RemoteConfigDataSource {
-
+private class FakeRemoteConfigDataSource(private val fetchSucceeds: Boolean, private var remoteValue: Long) :
+    RemoteConfigDataSource {
     fun setRemoteValue(newValue: Long) {
         remoteValue = newValue
     }

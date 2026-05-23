@@ -13,9 +13,8 @@ import com.pdaa.crayon.data.UserPreferencesDataSource
  */
 class NotificationPermissionManager(
     private val context: Context,
-    private val userPreferencesDataSource: UserPreferencesDataSource
+    private val userPreferencesDataSource: UserPreferencesDataSource,
 ) {
-
     companion object {
         private const val SAVE_REMINDER_THRESHOLD = 10
     }
@@ -24,16 +23,14 @@ class NotificationPermissionManager(
      * Checks if notification permission is already granted.
      * On Android 12 and below, notifications are always enabled by default.
      */
-    fun hasNotificationPermission(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
-        } else {
-            // Notifications enabled by default on Android 12 and below
-            true
-        }
+    fun hasNotificationPermission(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.POST_NOTIFICATIONS,
+        ) == PackageManager.PERMISSION_GRANTED
+    } else {
+        // Notifications enabled by default on Android 12 and below
+        true
     }
 
     /**

@@ -18,61 +18,62 @@ import org.koin.dsl.module
  * Koin module for sync layer dependencies.
  * Provides all components needed for remote drawing synchronization.
  */
-val syncModule = module {
+val syncModule =
+    module {
 
-    // Storage utilities
-    single {
-        FileStorage(androidContext())
-    }
+        // Storage utilities
+        single {
+            FileStorage(androidContext())
+        }
 
-    single {
-        ThumbnailCacheMigration(
-            context = androidContext(),
-            fileStorage = get()
-        )
-    }
+        single {
+            ThumbnailCacheMigration(
+                context = androidContext(),
+                fileStorage = get(),
+            )
+        }
 
-    single {
-        ChecksumValidator()
-    }
+        single {
+            ChecksumValidator()
+        }
 
-    single {
-        FileDownloader(api = get())
-    }
+        single {
+            FileDownloader(api = get())
+        }
 
-    single {
-        ThumbnailDownloader(
-            fileDownloader = get(),
-            fileStorage = get()
-        )
-    }
+        single {
+            ThumbnailDownloader(
+                fileDownloader = get(),
+                fileStorage = get(),
+            )
+        }
 
-    // Repository implementations
-    single<ManifestDataSource> {
-        ManifestRepositoryImpl(
-            api = get(),
-            dao = get()
-        )
-    }
+        // Repository implementations
+        single<ManifestDataSource> {
+            ManifestRepositoryImpl(
+                api = get(),
+                dao = get(),
+            )
+        }
 
-    single<RemoteDrawingDataSource> {
-        RemoteDrawingRepositoryImpl(
-            context = androidContext(),
-            fileDownloader = get(),
-            fileStorage = get(),
-            checksumValidator = get()
-        )
-    }
+        single<RemoteDrawingDataSource> {
+            RemoteDrawingRepositoryImpl(
+                context = androidContext(),
+                fileDownloader = get(),
+                fileStorage = get(),
+                checksumValidator = get(),
+            )
+        }
 
-    // Sync Manager - Main orchestrator
-    single<DrawingSyncManager> {
-        DrawingSyncManagerImpl(
-            manifestDataSource = get(),
-            remoteDrawingDataSource = get(),
-            localDrawingDataSource = get(),
-            thumbnailDownloader = get(),
-            fileStorage = get(),
-            thumbnailCacheMigration = get()
-        )
+        // Sync Manager - Main orchestrator
+        single<DrawingSyncManager> {
+            DrawingSyncManagerImpl(
+                manifestDataSource = get(),
+                remoteDrawingDataSource = get(),
+                localDrawingDataSource = get(),
+                thumbnailDownloader = get(),
+                fileStorage = get(),
+                thumbnailCacheMigration = get(),
+            )
+        }
     }
-}

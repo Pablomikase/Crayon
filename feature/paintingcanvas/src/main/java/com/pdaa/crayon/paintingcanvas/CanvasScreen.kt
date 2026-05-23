@@ -46,7 +46,7 @@ import timber.log.Timber
 fun CanvasScreen(
     drawing: Drawing,
     onNavigateBack: () -> Unit,
-    editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }
+    editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) },
 ) {
     // Track canvas bounds for save functionality
     var canvasBounds by remember { mutableStateOf<Rect?>(null) }
@@ -61,7 +61,7 @@ fun CanvasScreen(
 
     // Permission launcher for notifications (Android 13+)
     val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
+        contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         Timber.d("POST_NOTIFICATIONS permission granted: $granted")
         editorViewModel.dismissNotificationPermissionDialog()
@@ -88,18 +88,18 @@ fun CanvasScreen(
                                 .size(48.dp),
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                            onClick = onNavigateBack
+                            onClick = onNavigateBack,
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
-                                modifier = Modifier.size(48.dp)
+                                modifier = Modifier.size(48.dp),
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                     contentDescription = stringResource(
-                                        id = com.pdaa.crayon.ui.common.R.string.go_back_button_description
+                                        id = com.pdaa.crayon.ui.common.R.string.go_back_button_description,
                                     ),
-                                    tint = MaterialTheme.colorScheme.onSurface
+                                    tint = MaterialTheme.colorScheme.onSurface,
                                 )
                             }
                         }
@@ -109,41 +109,41 @@ fun CanvasScreen(
                             isActive = uiState.isMirrorMode,
                             onClick = {
                                 editorViewModel.handleEvent(
-                                    EditorEvent.ToggleMirror(!uiState.isMirrorMode)
+                                    EditorEvent.ToggleMirror(!uiState.isMirrorMode),
                                 )
-                            }
+                            },
                         )
                         TopBarSaveButton(
                             onClick = {
                                 canvasBounds?.let { bounds ->
                                     editorViewModel.savePaint(
                                         canvasWidth = bounds.width.toInt(),
-                                        canvasHeight = bounds.height.toInt()
+                                        canvasHeight = bounds.height.toInt(),
                                     )
                                 }
                             },
                             isSaving = isSaving,
-                            showSuccessAnimation = showSuccessAnimation
+                            showSuccessAnimation = showSuccessAnimation,
                         )
                     },
                     colors = TopAppBarDefaults.topAppBarColors().copy(
                         containerColor = Color.Transparent,
-                        scrolledContainerColor = Color.Transparent
-                    )
+                        scrolledContainerColor = Color.Transparent,
+                    ),
                 )
-            }
+            },
         ) { paddingValues ->
             Surface(
                 modifier = Modifier
                     .fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
+                color = MaterialTheme.colorScheme.background,
             ) {
                 DrawingDesk(
                     modifier = Modifier.padding(paddingValues),
                     drawing = drawing,
                     onCanvasBoundsChanged = { bounds ->
                         canvasBounds = bounds
-                    }
+                    },
                 )
             }
         }

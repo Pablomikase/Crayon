@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LoadingIndicatorDefaults
-
-
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -67,16 +65,15 @@ import androidx.compose.ui.unit.dp
 fun CrayonLoadingIndicator(
     modifier: Modifier = Modifier,
     size: Dp = 64.dp,
-    color: Color = MaterialTheme.colorScheme.primary
+    color: Color = MaterialTheme.colorScheme.primary,
 ) {
     Box(
         modifier = modifier.size(size),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         LoadingIndicator(
-            polygons = LoadingIndicatorDefaults.IndeterminateIndicatorPolygons
+            polygons = LoadingIndicatorDefaults.IndeterminateIndicatorPolygons,
         )
-
     }
 }
 
@@ -87,4 +84,3 @@ private fun CrayonLoadingIndicatorPreview() {
         CrayonLoadingIndicator()
     }
 }
-

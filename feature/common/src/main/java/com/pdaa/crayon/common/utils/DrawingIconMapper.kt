@@ -72,17 +72,34 @@ object DrawingIconMapper {
      */
     private fun extractBaseName(normalizedName: String): String {
         // List of descriptive words to remove
-        val descriptiveWords = listOf(
-            "feliz", "triste", "enojado", "contento",
-            "mirando", "saltando", "corriendo", "volando",
-            "pequeño", "pequeña", "grande", "bebé", "bebe",
-            "y", "su", "hijo", "peludo", "con"
-        )
+        val descriptiveWords =
+            listOf(
+                "feliz",
+                "triste",
+                "enojado",
+                "contento",
+                "mirando",
+                "saltando",
+                "corriendo",
+                "volando",
+                "pequeño",
+                "pequeña",
+                "grande",
+                "bebé",
+                "bebe",
+                "y",
+                "su",
+                "hijo",
+                "peludo",
+                "con",
+            )
 
         // Split by spaces and filter out descriptive words
-        val words = normalizedName.split(" ", "-", "_")
-            .filter { it.isNotBlank() }
-            .filterNot { it in descriptiveWords }
+        val words =
+            normalizedName
+                .split(" ", "-", "_")
+                .filter { it.isNotBlank() }
+                .filterNot { it in descriptiveWords }
 
         // Return the first meaningful word (the animal name)
         return words.firstOrNull() ?: normalizedName

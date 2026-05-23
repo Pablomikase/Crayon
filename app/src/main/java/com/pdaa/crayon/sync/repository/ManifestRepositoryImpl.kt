@@ -11,11 +11,7 @@ import com.pdaa.crayon.network.mappers.toDomain
  * Repository implementation for managing manifest data.
  * Handles fetching manifests from the backend and tracking version in the database.
  */
-class ManifestRepositoryImpl(
-    private val api: CrayonBackendApi,
-    private val dao: CrayonDAO
-) : ManifestDataSource {
-
+class ManifestRepositoryImpl(private val api: CrayonBackendApi, private val dao: CrayonDAO) : ManifestDataSource {
     override suspend fun fetchRemoteManifest(): DrawingManifest {
         val manifestDto = api.getManifest()
         return manifestDto.toDomain()
@@ -30,21 +26,22 @@ class ManifestRepositoryImpl(
         val currentMetadata = dao.getManifestMetadata()
         val timestamp = System.currentTimeMillis()
 
-        val updatedMetadata = if (currentMetadata != null) {
-            currentMetadata.copy(
-                currentVersion = version,
-                lastSuccessfulSyncTimestamp = timestamp,
-                syncInProgress = false
-            )
-        } else {
-            ManifestMetadataDB(
-                id = 1,
-                currentVersion = version,
-                lastSyncTimestamp = timestamp,
-                lastSuccessfulSyncTimestamp = timestamp,
-                syncInProgress = false
-            )
-        }
+        val updatedMetadata =
+            if (currentMetadata != null) {
+                currentMetadata.copy(
+                    currentVersion = version,
+                    lastSuccessfulSyncTimestamp = timestamp,
+                    syncInProgress = false,
+                )
+            } else {
+                ManifestMetadataDB(
+                    id = 1,
+                    currentVersion = version,
+                    lastSyncTimestamp = timestamp,
+                    lastSuccessfulSyncTimestamp = timestamp,
+                    syncInProgress = false,
+                )
+            }
 
         dao.upsertManifestMetadata(updatedMetadata)
     }
@@ -57,20 +54,21 @@ class ManifestRepositoryImpl(
     override suspend fun updateLastSyncTimestamp(timestamp: Long) {
         val currentMetadata = dao.getManifestMetadata()
 
-        val updatedMetadata = if (currentMetadata != null) {
-            currentMetadata.copy(
-                lastSyncTimestamp = timestamp,
-                lastSuccessfulSyncTimestamp = timestamp
-            )
-        } else {
-            ManifestMetadataDB(
-                id = 1,
-                currentVersion = 0,
-                lastSyncTimestamp = timestamp,
-                lastSuccessfulSyncTimestamp = timestamp,
-                syncInProgress = false
-            )
-        }
+        val updatedMetadata =
+            if (currentMetadata != null) {
+                currentMetadata.copy(
+                    lastSyncTimestamp = timestamp,
+                    lastSuccessfulSyncTimestamp = timestamp,
+                )
+            } else {
+                ManifestMetadataDB(
+                    id = 1,
+                    currentVersion = 0,
+                    lastSyncTimestamp = timestamp,
+                    lastSuccessfulSyncTimestamp = timestamp,
+                    syncInProgress = false,
+                )
+            }
 
         dao.upsertManifestMetadata(updatedMetadata)
     }
@@ -84,20 +82,21 @@ class ManifestRepositoryImpl(
         val currentMetadata = dao.getManifestMetadata()
         val timestamp = System.currentTimeMillis()
 
-        val updatedMetadata = if (currentMetadata != null) {
-            currentMetadata.copy(
-                syncInProgress = inProgress,
-                lastSyncTimestamp = if (inProgress) timestamp else currentMetadata.lastSyncTimestamp
-            )
-        } else {
-            ManifestMetadataDB(
-                id = 1,
-                currentVersion = 0,
-                lastSyncTimestamp = timestamp,
-                lastSuccessfulSyncTimestamp = null,
-                syncInProgress = inProgress
-            )
-        }
+        val updatedMetadata =
+            if (currentMetadata != null) {
+                currentMetadata.copy(
+                    syncInProgress = inProgress,
+                    lastSyncTimestamp = if (inProgress) timestamp else currentMetadata.lastSyncTimestamp,
+                )
+            } else {
+                ManifestMetadataDB(
+                    id = 1,
+                    currentVersion = 0,
+                    lastSyncTimestamp = timestamp,
+                    lastSuccessfulSyncTimestamp = null,
+                    syncInProgress = inProgress,
+                )
+            }
 
         dao.upsertManifestMetadata(updatedMetadata)
     }

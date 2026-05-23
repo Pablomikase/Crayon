@@ -26,10 +26,7 @@ import androidx.compose.ui.unit.sp
  * Designed for kid-friendly error communication.
  */
 @Composable
-fun ImageErrorBadge(
-    modifier: Modifier = Modifier,
-    emoji: String = "⚠️"
-) {
+fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️") {
     // Gentle pulse animation to draw attention
     val infiniteTransition = rememberInfiniteTransition(label = "error_pulse")
 
@@ -39,11 +36,11 @@ fun ImageErrorBadge(
         animationSpec = infiniteRepeatable(
             animation = tween(
                 durationMillis = 600,
-                easing = androidx.compose.animation.core.FastOutSlowInEasing
+                easing = androidx.compose.animation.core.FastOutSlowInEasing,
             ),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "error_scale"
+        label = "error_scale",
     )
 
     Box(
@@ -52,18 +49,18 @@ fun ImageErrorBadge(
             .size(32.dp)
             .background(
                 color = MaterialTheme.colorScheme.errorContainer,
-                shape = CircleShape
+                shape = CircleShape,
             )
             .border(
                 width = 2.dp,
                 color = MaterialTheme.colorScheme.error,
-                shape = CircleShape
+                shape = CircleShape,
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(
             text = emoji,
-            fontSize = 18.sp
+            fontSize = 18.sp,
         )
     }
 }

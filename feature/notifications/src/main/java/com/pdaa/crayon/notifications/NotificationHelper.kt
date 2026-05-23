@@ -18,7 +18,6 @@ import com.google.firebase.messaging.FirebaseMessaging
 import timber.log.Timber
 
 object NotificationHelper {
-
     const val CHANNEL_NEW_DRAWINGS = "new_drawings"
     const val CHANNEL_ANNOUNCEMENTS = "announcements"
 
@@ -36,7 +35,8 @@ object NotificationHelper {
     private const val MAIN_ACTIVITY_CLASS = "com.pdaa.crayon.MainActivity"
 
     fun subscribeToNewDrawingsTopic() {
-        FirebaseMessaging.getInstance()
+        FirebaseMessaging
+            .getInstance()
             .subscribeToTopic(NEW_DRAWINGS_TOPIC)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
@@ -49,28 +49,32 @@ object NotificationHelper {
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_NEW_DRAWINGS,
-                context.getString(R.string.channel_new_drawings),
-                NotificationManager.IMPORTANCE_DEFAULT,
-            ).apply {
-                description = context.getString(R.string.channel_new_drawings_description)
-            }
-            context.getSystemService(NotificationManager::class.java)
+            val channel =
+                NotificationChannel(
+                    CHANNEL_NEW_DRAWINGS,
+                    context.getString(R.string.channel_new_drawings),
+                    NotificationManager.IMPORTANCE_DEFAULT,
+                ).apply {
+                    description = context.getString(R.string.channel_new_drawings_description)
+                }
+            context
+                .getSystemService(NotificationManager::class.java)
                 .createNotificationChannel(channel)
         }
     }
 
     fun createAnnouncementsChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ANNOUNCEMENTS,
-                context.getString(R.string.channel_announcements),
-                NotificationManager.IMPORTANCE_HIGH,
-            ).apply {
-                description = context.getString(R.string.channel_announcements_description)
-            }
-            context.getSystemService(NotificationManager::class.java)
+            val channel =
+                NotificationChannel(
+                    CHANNEL_ANNOUNCEMENTS,
+                    context.getString(R.string.channel_announcements),
+                    NotificationManager.IMPORTANCE_HIGH,
+                ).apply {
+                    description = context.getString(R.string.channel_announcements_description)
+                }
+            context
+                .getSystemService(NotificationManager::class.java)
                 .createNotificationChannel(channel)
         }
     }
@@ -118,36 +122,43 @@ object NotificationHelper {
             return
         }
 
-        val title = if (titleArgs.isEmpty()) {
-            context.getString(titleResId)
-        } else {
-            context.getString(titleResId, *titleArgs.toTypedArray())
-        }
+        val title =
+            if (titleArgs.isEmpty()) {
+                context.getString(titleResId)
+            } else {
+                context.getString(titleResId, *titleArgs.toTypedArray())
+            }
 
-        val body = if (bodyPluralsResId != 0) {
-            context.resources.getQuantityString(
-                bodyPluralsResId,
-                pluralQuantity,
-                *bodyArgs.toTypedArray(),
-            )
-        } else if (bodyArgs.isEmpty()) {
-            context.getString(bodyStringResId)
-        } else {
-            context.getString(bodyStringResId, *bodyArgs.toTypedArray())
-        }
+        val body =
+            if (bodyPluralsResId != 0) {
+                context.resources.getQuantityString(
+                    bodyPluralsResId,
+                    pluralQuantity,
+                    *bodyArgs.toTypedArray(),
+                )
+            } else if (bodyArgs.isEmpty()) {
+                context.getString(bodyStringResId)
+            } else {
+                context.getString(bodyStringResId, *bodyArgs.toTypedArray())
+            }
 
         val pendingIntent = buildContentPendingIntent(context, deepLinkRoute, notificationId)
 
-        val builder = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setAutoCancel(true)
-            .setContentIntent(pendingIntent)
-            .setPriority(
-                if (channelId == CHANNEL_ANNOUNCEMENTS) NotificationCompat.PRIORITY_HIGH
-                else NotificationCompat.PRIORITY_DEFAULT
-            )
+        val builder =
+            NotificationCompat
+                .Builder(context, channelId)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent)
+                .setPriority(
+                    if (channelId == CHANNEL_ANNOUNCEMENTS) {
+                        NotificationCompat.PRIORITY_HIGH
+                    } else {
+                        NotificationCompat.PRIORITY_DEFAULT
+                    },
+                )
 
         NotificationManagerCompat.from(context).notify(notificationId, builder.build())
         Timber.d("Notification posted: channel=$channelId, route=$deepLinkRoute, title=$title")
@@ -162,11 +173,7 @@ object NotificationHelper {
         replaceWith = ReplaceWith("showLocalizedNotification(...)"),
     )
     @SuppressLint("MissingPermission")
-    fun showNewDrawingsNotification(
-        context: Context,
-        title: String?,
-        body: String?,
-    ) {
+    fun showNewDrawingsNotification(context: Context, title: String?, body: String?) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
             != PackageManager.PERMISSION_GRANTED
@@ -177,29 +184,28 @@ object NotificationHelper {
 
         val pendingIntent = buildContentPendingIntent(context, null, NOTIFICATION_ID_BASE)
 
-        val builder = NotificationCompat.Builder(context, CHANNEL_NEW_DRAWINGS)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title ?: "🎨✨")
-            .setContentText(body ?: "")
-            .setAutoCancel(true)
-            .setContentIntent(pendingIntent)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+        val builder =
+            NotificationCompat
+                .Builder(context, CHANNEL_NEW_DRAWINGS)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(title ?: "🎨✨")
+                .setContentText(body ?: "")
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_BASE, builder.build())
     }
 
-    private fun buildContentPendingIntent(
-        context: Context,
-        deepLinkRoute: String?,
-        requestCode: Int,
-    ): PendingIntent {
-        val intent = Intent().apply {
-            setClassName(context.packageName, MAIN_ACTIVITY_CLASS)
-            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            if (!deepLinkRoute.isNullOrBlank()) {
-                putExtra(NotificationRouter.EXTRA_ROUTE, deepLinkRoute)
+    private fun buildContentPendingIntent(context: Context, deepLinkRoute: String?, requestCode: Int): PendingIntent {
+        val intent =
+            Intent().apply {
+                setClassName(context.packageName, MAIN_ACTIVITY_CLASS)
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                if (!deepLinkRoute.isNullOrBlank()) {
+                    putExtra(NotificationRouter.EXTRA_ROUTE, deepLinkRoute)
+                }
             }
-        }
         return PendingIntent.getActivity(
             context,
             requestCode,

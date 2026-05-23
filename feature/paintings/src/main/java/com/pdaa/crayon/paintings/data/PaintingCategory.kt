@@ -22,5 +22,5 @@ data class PaintingCategory(
     val drawingThumbnailUrl: String? = null,
     val drawingThumbnailPath: String? = null,
     val isLocalDrawing: Boolean = true,
-    val isBlankCanvas: Boolean = false
+    val isBlankCanvas: Boolean = false,
 )

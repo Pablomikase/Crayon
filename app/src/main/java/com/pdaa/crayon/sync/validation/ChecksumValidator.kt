@@ -11,13 +11,14 @@ import java.security.MessageDigest
  * Used to verify that downloaded files match the expected content from the manifest.
  */
 class ChecksumValidator {
-
     /**
      * Result of a checksum validation.
      */
     sealed class ValidationResult {
         data object Valid : ValidationResult()
+
         data class Invalid(val expected: String, val actual: String) : ValidationResult()
+
         data class Error(val message: String, val exception: Exception? = null) : ValidationResult()
     }
 
@@ -46,13 +47,13 @@ class ChecksumValidator {
                 } else {
                     ValidationResult.Invalid(
                         expected = expectedChecksum,
-                        actual = actualChecksum
+                        actual = actualChecksum,
                     )
                 }
             } catch (e: Exception) {
                 ValidationResult.Error(
                     message = "Failed to validate checksum for ${file.path}: ${e.message}",
-                    exception = e
+                    exception = e,
                 )
             }
         }
@@ -90,11 +91,10 @@ class ChecksumValidator {
      * @param files Map of files to their expected checksums
      * @return Map of file paths to their validation results
      */
-    suspend fun validateFiles(files: Map<File, String>): Map<String, ValidationResult> {
-        return withContext(Dispatchers.IO) {
-            files.map { (file, expectedChecksum) ->
+    suspend fun validateFiles(files: Map<File, String>): Map<String, ValidationResult> = withContext(Dispatchers.IO) {
+        files
+            .map { (file, expectedChecksum) ->
                 file.path to validateFile(file, expectedChecksum)
             }.toMap()
-        }
     }
 }

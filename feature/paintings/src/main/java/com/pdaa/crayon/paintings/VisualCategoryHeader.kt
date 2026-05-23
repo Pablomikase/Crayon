@@ -67,14 +67,14 @@ fun VisualCategoryHeader(
     drawingThumbnailUrl: String? = null,
     drawingThumbnailPath: String? = null,
     isLocalDrawing: Boolean = true,
-    isBlankCanvas: Boolean = false
+    isBlankCanvas: Boolean = false,
 ) {
     var isPressed by remember { mutableStateOf(false) }
 
     val scale by animateFloatAsState(
         targetValue = if (isPressed) CrayonAnimations.PRESSED_SCALE else CrayonAnimations.DEFAULT_SCALE,
         animationSpec = CrayonAnimations.scaleSpring,
-        label = "header_scale"
+        label = "header_scale",
     )
 
     val rotation = CategoryAnimations.animateIconRotation(isExpanded)
@@ -90,24 +90,24 @@ fun VisualCategoryHeader(
                         tryAwaitRelease()
                         isPressed = false
                     },
-                    onTap = { onToggle() }
+                    onTap = { onToggle() },
                 )
             },
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = CrayonShapes.categoryHeader,
-        tonalElevation = 2.dp
+        tonalElevation = 2.dp,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             // Left side: Thumbnail (or blank canvas badge) + Visual counter
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (isBlankCanvas) {
                     BlankCanvasBadge()
@@ -115,7 +115,7 @@ fun VisualCategoryHeader(
                         text = stringResource(CommonR.string.category_blank),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
                     DrawingThumbnail(
@@ -126,13 +126,13 @@ fun VisualCategoryHeader(
                         drawingSourceId = drawingSourceId,
                         drawingThumbnailUrl = drawingThumbnailUrl,
                         drawingThumbnailPath = drawingThumbnailPath,
-                        isLocalDrawing = isLocalDrawing
+                        isLocalDrawing = isLocalDrawing,
                     )
                 }
 
                 VisualCounter(
                     count = paintingCount,
-                    animate = false
+                    animate = false,
                 )
             }
 
@@ -143,7 +143,7 @@ fun VisualCategoryHeader(
                 modifier = Modifier
                     .size(24.dp)
                     .rotate(rotation),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -156,13 +156,13 @@ private fun BlankCanvasBadge() {
             .size(48.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.tertiaryContainer),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = Icons.Default.Brush,
             contentDescription = null,
             modifier = Modifier.size(28.dp),
-            tint = MaterialTheme.colorScheme.onTertiaryContainer
+            tint = MaterialTheme.colorScheme.onTertiaryContainer,
         )
     }
 }

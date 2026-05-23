@@ -13,19 +13,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.io.File
 
-class PaintingLocalRepository(
-    private val crayonDAO: CrayonDAO,
-    private val context: Context
-): PaintingDataSource {
-
-    override fun getAllPaintings(): Flow<List<PaintingUI>> {
-        return crayonDAO.getPaintings().map { myList -> myList.map { it.asUIModel() } }
+class PaintingLocalRepository(private val crayonDAO: CrayonDAO, private val context: Context) : PaintingDataSource {
+    override fun getAllPaintings(): Flow<List<PaintingUI>> = crayonDAO.getPaintings().map { myList ->
+        myList.map { it.asUIModel() }
     }
 
-    override suspend fun getPaintingById(paintingId: String): PaintingUI? {
-        return withContext(Dispatchers.IO) {
-            crayonDAO.getPaintingById(paintingId)?.asUIModel()
-        }
+    override suspend fun getPaintingById(paintingId: String): PaintingUI? = withContext(Dispatchers.IO) {
+        crayonDAO.getPaintingById(paintingId)?.asUIModel()
     }
 
     override suspend fun savePainting(painting: PaintingUI) {
@@ -70,11 +64,9 @@ class PaintingLocalRepository(
         }
     }
 
-    override suspend fun cleanupOldDeletedPaintings(olderThanDays: Int): Int {
-        return withContext(Dispatchers.IO) {
-            val cutoffTime = System.currentTimeMillis() - (olderThanDays * 24 * 60 * 60 * 1000L)
-            crayonDAO.cleanupDeletedPaintings(cutoffTime)
-        }
+    override suspend fun cleanupOldDeletedPaintings(olderThanDays: Int): Int = withContext(Dispatchers.IO) {
+        val cutoffTime = System.currentTimeMillis() - (olderThanDays * 24 * 60 * 60 * 1000L)
+        crayonDAO.cleanupDeletedPaintings(cutoffTime)
     }
 
     companion object {

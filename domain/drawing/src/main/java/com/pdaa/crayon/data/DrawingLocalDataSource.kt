@@ -6,7 +6,6 @@ import com.pdaa.crayon.entity.DrawingUI
 import kotlinx.coroutines.flow.Flow
 
 interface DrawingLocalDataSource {
-
     /**
      * Gets all drawings (local + remote) as a reactive Flow.
      * Emits updates whenever the database changes.

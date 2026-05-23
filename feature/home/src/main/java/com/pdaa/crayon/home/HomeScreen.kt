@@ -11,12 +11,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,7 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.home.modes.PlayMode
 import com.pdaa.crayon.home.modes.PlayModeHero
 import com.pdaa.crayon.ui.common.R
@@ -54,7 +51,7 @@ fun HomeScreen(
     onNavigateToDrawings: () -> Unit = {},
     onNavigateToBlankCanvas: () -> Unit = {},
     onNavigateToAdventure: () -> Unit = {},
-    viewModel: HomeViewModel = koinViewModel()
+    viewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -102,12 +99,12 @@ fun HomeScreen(
                 brush = Brush.verticalGradient(
                     colors = listOf(
                         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
-                        MaterialTheme.colorScheme.surface
+                        MaterialTheme.colorScheme.surface,
                     ),
                     startY = 0f,
-                    endY = 1500f
-                )
-            )
+                    endY = 1500f,
+                ),
+            ),
     ) {
         when {
             state.isLoading -> {
@@ -117,7 +114,7 @@ fun HomeScreen(
             state.error != null -> {
                 HomeErrorState(
                     modifier = Modifier.align(Alignment.Center),
-                    errorMessage = state.error!!
+                    errorMessage = state.error!!,
                 )
             }
 
@@ -130,9 +127,9 @@ fun HomeScreen(
                         start = 0.dp,
                         top = topInset + 16.dp,
                         end = 0.dp,
-                        bottom = 16.dp
+                        bottom = 16.dp,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(32.dp)  // Increased for more "air"
+                    verticalArrangement = Arrangement.spacedBy(32.dp), // Increased for more "air"
                 ) {
                     // Play Mode Hero — primary discovery surface for non-readers
                     item {
@@ -142,9 +139,9 @@ fun HomeScreen(
                                 initialOffsetY = { -it / 2 },
                                 animationSpec = spring(
                                     dampingRatio = Spring.DampingRatioMediumBouncy,
-                                    stiffness = Spring.StiffnessMediumLow
-                                )
-                            ) + fadeIn(animationSpec = tween(300))
+                                    stiffness = Spring.StiffnessMediumLow,
+                                ),
+                            ) + fadeIn(animationSpec = tween(300)),
                         ) {
                             PlayModeHero(
                                 onSelectMode = { mode ->
@@ -159,7 +156,7 @@ fun HomeScreen(
                                         viewModel.onPlayModeUnavailableTapped(mode.id)
                                     }
                                 },
-                                modifier = Modifier.padding(top = 8.dp, bottom = 8.dp)
+                                modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
                             )
                         }
                     }
@@ -173,14 +170,14 @@ fun HomeScreen(
                                     initialOffsetY = { -it / 2 },
                                     animationSpec = spring(
                                         dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow
-                                    )
-                                ) + fadeIn(animationSpec = tween(300))
+                                        stiffness = Spring.StiffnessMediumLow,
+                                    ),
+                                ) + fadeIn(animationSpec = tween(300)),
                             ) {
                                 RecentPaintingsCarousel(
                                     paintings = state.recentPaintings,
                                     allDrawings = state.allDrawings,
-                                    onPaintingClick = onNavigateToPaintingDetail
+                                    onPaintingClick = onNavigateToPaintingDetail,
                                 )
                             }
                         }
@@ -195,9 +192,9 @@ fun HomeScreen(
                                     initialOffsetY = { -it / 2 },
                                     animationSpec = spring(
                                         dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow
-                                    )
-                                ) + fadeIn(animationSpec = tween(300))
+                                        stiffness = Spring.StiffnessMediumLow,
+                                    ),
+                                ) + fadeIn(animationSpec = tween(300)),
                             ) {
                                 NewDrawingsCarousel(
                                     drawings = state.newDrawings,
@@ -205,7 +202,7 @@ fun HomeScreen(
                                     onDrawingClick = { drawing ->
                                         viewModel.onNewDrawingExplored(drawing)
                                         onNavigateToCanvas(drawing.id)
-                                    }
+                                    },
                                 )
                             }
                         }
@@ -220,9 +217,9 @@ fun HomeScreen(
                                     initialOffsetY = { -it / 2 },
                                     animationSpec = spring(
                                         dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow
-                                    )
-                                ) + fadeIn(animationSpec = tween(300))
+                                        stiffness = Spring.StiffnessMediumLow,
+                                    ),
+                                ) + fadeIn(animationSpec = tween(300)),
                             ) {
                                 SuggestedDrawingsCarousel(
                                     drawings = state.suggestedDrawings,
@@ -230,7 +227,7 @@ fun HomeScreen(
                                     onDrawingClick = { drawing ->
                                         viewModel.onSuggestedDrawingSelected(drawing)
                                         onNavigateToCanvas(drawing.id)
-                                    }
+                                    },
                                 )
                             }
                         }
@@ -245,16 +242,16 @@ fun HomeScreen(
                                     initialOffsetY = { -it / 2 },
                                     animationSpec = spring(
                                         dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow
-                                    )
-                                ) + fadeIn(animationSpec = tween(300))
+                                        stiffness = Spring.StiffnessMediumLow,
+                                    ),
+                                ) + fadeIn(animationSpec = tween(300)),
                             ) {
                                 CategoriesGrid(
                                     categories = state.categories,
                                     onCategoryClick = { category ->
                                         // Navigate to drawings tab
                                         onNavigateToDrawings()
-                                    }
+                                    },
                                 )
                             }
                         }
@@ -269,37 +266,34 @@ fun HomeScreen(
 private fun HomeLoadingState(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         CrayonLoadingIndicator(size = 80.dp)
     }
 }
 
 @Composable
-private fun HomeErrorState(
-    modifier: Modifier = Modifier,
-    errorMessage: String
-) {
+private fun HomeErrorState(modifier: Modifier = Modifier, errorMessage: String) {
     Column(
         modifier = modifier.padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
             text = "😕",
-            style = MaterialTheme.typography.displayLarge
+            style = MaterialTheme.typography.displayLarge,
         )
         Text(
             text = stringResource(R.string.error_oops),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.error
+            color = MaterialTheme.colorScheme.error,
         )
         Text(
             text = stringResource(R.string.error_home_load_failed),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
     }
 }

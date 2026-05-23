@@ -12,7 +12,6 @@ import retrofit2.http.Url
  * Base URL: https://crayon-3a0e7.web.app
  */
 interface CrayonBackendApi {
-
     /**
      * Fetches the current manifest with all available drawings.
      * Endpoint: GET /manifest.json

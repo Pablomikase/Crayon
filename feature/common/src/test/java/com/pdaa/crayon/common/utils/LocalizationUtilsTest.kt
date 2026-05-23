@@ -15,7 +15,6 @@ import org.junit.Test
 import java.util.Locale
 
 class LocalizationUtilsTest {
-
     private lateinit var mockContext: Context
     private lateinit var mockResources: Resources
 
@@ -42,12 +41,13 @@ class LocalizationUtilsTest {
     @Test
     fun `getLocalizedDrawingName returns app translation when resource exists`() {
         // Given
-        val drawing = DrawingUI(
-            id = "animals_horse",
-            name = "Caballo",
-            nameEn = "Horse",
-            category = "animals"
-        )
+        val drawing =
+            DrawingUI(
+                id = "animals_horse",
+                name = "Caballo",
+                nameEn = "Horse",
+                category = "animals",
+            )
 
         every { mockResources.getIdentifier("drawing_animals_horse", "string", "com.pdaa.crayon") } returns 123
         every { mockContext.getString(123) } returns "Horse"
@@ -62,12 +62,13 @@ class LocalizationUtilsTest {
     @Test
     fun `getLocalizedDrawingName falls back to backend nameEn when resource not found`() {
         // Given
-        val drawing = DrawingUI(
-            id = "unknown_drawing",
-            name = "Desconocido",
-            nameEn = "Unknown",
-            category = "test"
-        )
+        val drawing =
+            DrawingUI(
+                id = "unknown_drawing",
+                name = "Desconocido",
+                nameEn = "Unknown",
+                category = "test",
+            )
 
         every { mockResources.getIdentifier("drawing_unknown_drawing", "string", "com.pdaa.crayon") } returns 0
 
@@ -81,12 +82,13 @@ class LocalizationUtilsTest {
     @Test
     fun `getLocalizedDrawingName falls back to backend name when nameEn is blank`() {
         // Given
-        val drawing = DrawingUI(
-            id = "unknown_drawing",
-            name = "Desconocido",
-            nameEn = "",
-            category = "test"
-        )
+        val drawing =
+            DrawingUI(
+                id = "unknown_drawing",
+                name = "Desconocido",
+                nameEn = "",
+                category = "test",
+            )
 
         every { mockResources.getIdentifier("drawing_unknown_drawing", "string", "com.pdaa.crayon") } returns 0
 
@@ -100,12 +102,13 @@ class LocalizationUtilsTest {
     @Test
     fun `getLocalizedDrawingName capitalizes ID when both resource and backend text are empty`() {
         // Given
-        val drawing = DrawingUI(
-            id = "animals_horse",
-            name = "",
-            nameEn = "",
-            category = "animals"
-        )
+        val drawing =
+            DrawingUI(
+                id = "animals_horse",
+                name = "",
+                nameEn = "",
+                category = "animals",
+            )
 
         every { mockResources.getIdentifier("drawing_animals_horse", "string", "com.pdaa.crayon") } returns 0
 
@@ -119,12 +122,13 @@ class LocalizationUtilsTest {
     @Test
     fun `getLocalizedDrawingName replaces hyphens with underscores in resource lookup`() {
         // Given
-        val drawing = DrawingUI(
-            id = "animals-horse-head",
-            name = "Cabeza de Caballo",
-            nameEn = "Horse Head",
-            category = "animals"
-        )
+        val drawing =
+            DrawingUI(
+                id = "animals-horse-head",
+                name = "Cabeza de Caballo",
+                nameEn = "Horse Head",
+                category = "animals",
+            )
 
         every { mockResources.getIdentifier("drawing_animals_horse_head", "string", "com.pdaa.crayon") } returns 456
         every { mockContext.getString(456) } returns "Horse Head"
@@ -142,22 +146,24 @@ class LocalizationUtilsTest {
     fun `getLocalizedCategoryName returns app translation when resource exists`() {
         // Given
         val categoryId = "animals"
-        val category = DrawingCategory(
-            id = "animals",
-            name = "Animales",
-            nameEn = "Animals",
-            iconUrl = ""
-        )
+        val category =
+            DrawingCategory(
+                id = "animals",
+                name = "Animales",
+                nameEn = "Animals",
+                iconUrl = "",
+            )
 
         every { mockResources.getIdentifier("category_animals", "string", "com.pdaa.crayon") } returns 789
         every { mockContext.getString(789) } returns "Animals"
 
         // When
-        val result = LocalizationUtils.getLocalizedCategoryName(
-            context = mockContext,
-            categoryId = categoryId,
-            backendCategory = category
-        )
+        val result =
+            LocalizationUtils.getLocalizedCategoryName(
+                context = mockContext,
+                categoryId = categoryId,
+                backendCategory = category,
+            )
 
         // Then
         assertEquals("Animals", result)
@@ -167,21 +173,23 @@ class LocalizationUtilsTest {
     fun `getLocalizedCategoryName falls back to backend nameEn when resource not found`() {
         // Given
         val categoryId = "unknown"
-        val category = DrawingCategory(
-            id = "unknown",
-            name = "Desconocida",
-            nameEn = "Unknown",
-            iconUrl = ""
-        )
+        val category =
+            DrawingCategory(
+                id = "unknown",
+                name = "Desconocida",
+                nameEn = "Unknown",
+                iconUrl = "",
+            )
 
         every { mockResources.getIdentifier("category_unknown", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedCategoryName(
-            context = mockContext,
-            categoryId = categoryId,
-            backendCategory = category
-        )
+        val result =
+            LocalizationUtils.getLocalizedCategoryName(
+                context = mockContext,
+                categoryId = categoryId,
+                backendCategory = category,
+            )
 
         // Then
         assertEquals("Unknown", result)
@@ -191,21 +199,23 @@ class LocalizationUtilsTest {
     fun `getLocalizedCategoryName falls back to backend name when nameEn is blank`() {
         // Given
         val categoryId = "unknown"
-        val category = DrawingCategory(
-            id = "unknown",
-            name = "Desconocida",
-            nameEn = "",
-            iconUrl = ""
-        )
+        val category =
+            DrawingCategory(
+                id = "unknown",
+                name = "Desconocida",
+                nameEn = "",
+                iconUrl = "",
+            )
 
         every { mockResources.getIdentifier("category_unknown", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedCategoryName(
-            context = mockContext,
-            categoryId = categoryId,
-            backendCategory = category
-        )
+        val result =
+            LocalizationUtils.getLocalizedCategoryName(
+                context = mockContext,
+                categoryId = categoryId,
+                backendCategory = category,
+            )
 
         // Then
         assertEquals("Desconocida", result)
@@ -219,11 +229,12 @@ class LocalizationUtilsTest {
         every { mockResources.getIdentifier("category_unknown", "string", "com.pdaa.crayon") } returns 0
 
         // When
-        val result = LocalizationUtils.getLocalizedCategoryName(
-            context = mockContext,
-            categoryId = categoryId,
-            backendCategory = null
-        )
+        val result =
+            LocalizationUtils.getLocalizedCategoryName(
+                context = mockContext,
+                categoryId = categoryId,
+                backendCategory = null,
+            )
 
         // Then
         assertEquals("Unknown", result)

@@ -34,7 +34,6 @@ import java.util.Locale
  */
 @ExperimentalCoroutinesApi
 class EditorViewModelLocalizationTest {
-
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private lateinit var mockContext: Context
@@ -57,14 +56,15 @@ class EditorViewModelLocalizationTest {
         mockNotificationPermissionManager = mockk(relaxed = true)
 
         // Setup test drawing with both Spanish and English names
-        testDrawing = Drawing(
-            id = "test_star",
-            name = "Estrella",
-            nameEn = "Star",
-            category = "shapes",
-            difficulty = "easy",
-            isLocal = true
-        )
+        testDrawing =
+            Drawing(
+                id = "test_star",
+                name = "Estrella",
+                nameEn = "Star",
+                category = "shapes",
+                difficulty = "easy",
+                isLocal = true,
+            )
 
         // Mock file operations
         every { mockContext.filesDir } returns mockk(relaxed = true)
@@ -87,15 +87,16 @@ class EditorViewModelLocalizationTest {
     fun `savePaint uses English displayName when locale is English`() {
         // Given
         Locale.setDefault(Locale.ENGLISH)
-        val viewModel = EditorViewModel(
-            mockContext,
-            mockPaintingDataSource,
-            mockUserPreferencesDataSource,
-            testDrawing,
-            mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager,
-            mockNotificationPermissionManager
-        )
+        val viewModel =
+            EditorViewModel(
+                mockContext,
+                mockPaintingDataSource,
+                mockUserPreferencesDataSource,
+                testDrawing,
+                mockCalculateAspectRatioUseCase,
+                mockAnalyticsManager,
+                mockNotificationPermissionManager,
+            )
 
         // Capture the saved painting
         val paintingSlot = slot<PaintingUI>()
@@ -106,11 +107,12 @@ class EditorViewModelLocalizationTest {
         // This test demonstrates the PATTERN - actual implementation would mock bitmap creation
 
         // For now, we can test the localization logic directly:
-        val localizedName = if (Locale.getDefault().language == "en") {
-            testDrawing.nameEn
-        } else {
-            testDrawing.name
-        }
+        val localizedName =
+            if (Locale.getDefault().language == "en") {
+                testDrawing.nameEn
+            } else {
+                testDrawing.name
+            }
 
         // Then
         assertEquals("Star", localizedName)
@@ -120,22 +122,24 @@ class EditorViewModelLocalizationTest {
     fun `savePaint uses Spanish displayName when locale is Spanish`() {
         // Given
         Locale.setDefault(Locale.forLanguageTag("es"))
-        val viewModel = EditorViewModel(
-            mockContext,
-            mockPaintingDataSource,
-            mockUserPreferencesDataSource,
-            testDrawing,
-            mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager,
-            mockNotificationPermissionManager
-        )
+        val viewModel =
+            EditorViewModel(
+                mockContext,
+                mockPaintingDataSource,
+                mockUserPreferencesDataSource,
+                testDrawing,
+                mockCalculateAspectRatioUseCase,
+                mockAnalyticsManager,
+                mockNotificationPermissionManager,
+            )
 
         // When
-        val localizedName = if (Locale.getDefault().language == "en") {
-            testDrawing.nameEn
-        } else {
-            testDrawing.name
-        }
+        val localizedName =
+            if (Locale.getDefault().language == "en") {
+                testDrawing.nameEn
+            } else {
+                testDrawing.name
+            }
 
         // Then
         assertEquals("Estrella", localizedName)
@@ -145,22 +149,24 @@ class EditorViewModelLocalizationTest {
     fun `savePaint uses Spanish displayName for non-English locale`() {
         // Given
         Locale.setDefault(Locale.FRENCH)
-        val viewModel = EditorViewModel(
-            mockContext,
-            mockPaintingDataSource,
-            mockUserPreferencesDataSource,
-            testDrawing,
-            mockCalculateAspectRatioUseCase,
-            mockAnalyticsManager,
-            mockNotificationPermissionManager
-        )
+        val viewModel =
+            EditorViewModel(
+                mockContext,
+                mockPaintingDataSource,
+                mockUserPreferencesDataSource,
+                testDrawing,
+                mockCalculateAspectRatioUseCase,
+                mockAnalyticsManager,
+                mockNotificationPermissionManager,
+            )
 
         // When
-        val localizedName = if (Locale.getDefault().language == "en") {
-            testDrawing.nameEn
-        } else {
-            testDrawing.name
-        }
+        val localizedName =
+            if (Locale.getDefault().language == "en") {
+                testDrawing.nameEn
+            } else {
+                testDrawing.name
+            }
 
         // Then
         assertEquals("Estrella", localizedName)

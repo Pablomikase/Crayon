@@ -24,7 +24,6 @@ import org.junit.Test
  * already swallows failures defensively.
  */
 class ThumbnailCacheMigrationTest {
-
     private lateinit var context: Context
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
@@ -55,11 +54,12 @@ class ThumbnailCacheMigrationTest {
         }
         every { editor.apply() } answers { /* no-op */ }
 
-        migration = ThumbnailCacheMigration(
-            context,
-            fileStorage,
-            imageCacheClearer = ThumbnailCacheMigration.ImageCacheClearer { /* no-op for tests */ }
-        )
+        migration =
+            ThumbnailCacheMigration(
+                context,
+                fileStorage,
+                imageCacheClearer = ThumbnailCacheMigration.ImageCacheClearer { /* no-op for tests */ },
+            )
     }
 
     @Test

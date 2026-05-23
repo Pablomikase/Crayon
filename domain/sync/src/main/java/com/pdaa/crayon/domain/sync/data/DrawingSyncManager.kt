@@ -7,7 +7,10 @@ import kotlinx.coroutines.flow.Flow
 
 interface DrawingSyncManager {
     suspend fun syncDrawings(forceSync: Boolean = false): SyncResult
+
     suspend fun checkForUpdates(): UpdateCheckResult
+
     fun observeSyncStatus(): Flow<SyncStatus>
+
     suspend fun hasSyncedToday(): Boolean
 }

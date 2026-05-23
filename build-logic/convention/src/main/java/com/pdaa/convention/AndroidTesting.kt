@@ -7,9 +7,7 @@ import org.gradle.kotlin.dsl.dependencies
 /**
  * Configures testing dependencies and options for Android modules
  */
-internal fun Project.configureAndroidTesting(
-    commonExtension: CommonExtension<*, *, *, *, *, *>
-) {
+internal fun Project.configureAndroidTesting(commonExtension: CommonExtension<*, *, *, *, *, *>) {
     commonExtension.apply {
         defaultConfig {
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

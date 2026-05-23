@@ -1,5 +1,6 @@
 package com.pdaa.crayon.common.theme
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -11,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.animation.core.Animatable
 import kotlinx.coroutines.launch
 
 /**
@@ -20,16 +20,18 @@ import kotlinx.coroutines.launch
  */
 object CrayonAnimations {
     /** Spring spec for scale animations (buttons, cards) */
-    val scaleSpring: AnimationSpec<Float> = spring(
-        dampingRatio = Spring.DampingRatioMediumBouncy,
-        stiffness = Spring.StiffnessLow
-    )
+    val scaleSpring: AnimationSpec<Float> =
+        spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessLow,
+        )
 
     /** Spring spec for rotation animations */
-    val rotationSpring: AnimationSpec<Float> = spring(
-        dampingRatio = Spring.DampingRatioLowBouncy,
-        stiffness = Spring.StiffnessMedium
-    )
+    val rotationSpring: AnimationSpec<Float> =
+        spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessMedium,
+        )
 
     /** Tween spec for color transitions */
     val colorTween = tween<androidx.compose.ui.graphics.Color>(durationMillis = 300)
@@ -44,15 +46,17 @@ object CrayonAnimations {
     const val TOOLBAR_SELECTED_SCALE = 1.15f
 
     /** Spring specs for toolbar interactions */
-    val toolbarPressSpring: AnimationSpec<Float> = spring(
-        dampingRatio = 0.5f,
-        stiffness = 200f
-    )
+    val toolbarPressSpring: AnimationSpec<Float> =
+        spring(
+            dampingRatio = 0.5f,
+            stiffness = 200f,
+        )
 
-    val toolbarSelectionSpring: AnimationSpec<Float> = spring(
-        dampingRatio = 0.5f,
-        stiffness = 400f
-    )
+    val toolbarSelectionSpring: AnimationSpec<Float> =
+        spring(
+            dampingRatio = 0.5f,
+            stiffness = 400f,
+        )
 
     /** Wavy line animation duration in milliseconds */
     const val WAVY_LINE_DURATION_MS = 2000
@@ -61,10 +65,11 @@ object CrayonAnimations {
     const val COLOR_SPLASH_DURATION_MS = 400
 
     /** Spring spec for color button press animation with morphing */
-    val colorButtonPressSpring: AnimationSpec<Float> = spring(
-        dampingRatio = Spring.DampingRatioMediumBouncy,
-        stiffness = Spring.StiffnessMedium
-    )
+    val colorButtonPressSpring: AnimationSpec<Float> =
+        spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium,
+        )
 
     /** Disabled state visual values */
     const val DISABLED_SCALE = 0.9f
@@ -85,7 +90,7 @@ object CrayonAnimations {
 fun Modifier.bounceClickable(
     enabled: Boolean = true,
     pressScale: Float = CrayonAnimations.PRESSED_SCALE,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ): Modifier = composed {
     val scale = remember { Animatable(1f) }
     val scope = rememberCoroutineScope()
@@ -105,7 +110,7 @@ fun Modifier.bounceClickable(
                         scale.animateTo(1f, CrayonAnimations.scaleSpring)
                     }
                     if (released) onClick()
-                }
+                },
             )
         }
 }

@@ -3,6 +3,7 @@ package com.pdaa.crayon.ui
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.data.DrawingCatalogRepository
 import com.pdaa.crayon.data.DrawingDownloadManager
@@ -10,7 +11,6 @@ import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingUI
-import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.ui.dashboard.R
 import com.pdaa.crayon.ui.drawings.data.DrawingCategory
 import com.pdaa.crayon.ui.stateEntities.DrawingListState
@@ -28,7 +28,7 @@ class DashboardViewModel(
     private val catalogRepository: DrawingCatalogRepository,
     private val syncManager: DrawingSyncManager,
     val downloadManager: DrawingDownloadManager,
-    private val analyticsManager: AnalyticsManager
+    private val analyticsManager: AnalyticsManager,
 ) : ViewModel() {
 
     companion object {
@@ -36,17 +36,17 @@ class DashboardViewModel(
             BottomNavigationBarItem(
                 name = DestinationNames.HOME,
                 descriptionId = R.string.bottom_navigation_home_description,
-                iconId = R.drawable.ic_home
+                iconId = R.drawable.ic_home,
             ),
             BottomNavigationBarItem(
                 name = DestinationNames.DRAWINGS,
                 descriptionId = R.string.bottom_navigation_dashboard_description,
-                iconId = R.drawable.ic_drawings
+                iconId = R.drawable.ic_drawings,
             ),
             BottomNavigationBarItem(
                 name = DestinationNames.PAINTINGS,
                 descriptionId = R.string.bottom_navigation_gallery_description,
-                iconId = R.drawable.ic_paintings_painted
+                iconId = R.drawable.ic_paintings_painted,
             ),
             /*BottomNavigationBarItem(
                 name = DestinationNames.SETTINGS,
@@ -56,13 +56,11 @@ class DashboardViewModel(
         )
     }
 
-
     private val _drawingList = MutableStateFlow(DrawingListState())
     val drawingList: StateFlow<DrawingListState> = _drawingList.asStateFlow()
 
     // Separate flow for selected categories to enable reactive filtering
     private val _selectedCategoriesFlow = MutableStateFlow<Set<String>>(emptySet())
-
 
     init {
         initializeLocalDrawingsIfNeeded()
@@ -99,7 +97,7 @@ class DashboardViewModel(
             kotlinx.coroutines.flow.combine(
                 drawingDataSource.getAllDrawings(),
                 drawingDataSource.getCategories(),
-                _selectedCategoriesFlow
+                _selectedCategoriesFlow,
             ) { drawings, categories, selectedCategories ->
                 Triple(drawings, categories, selectedCategories)
             }
@@ -113,7 +111,9 @@ class DashboardViewModel(
                 }.collect { (allDrawings, allCategories, selectedCategories) ->
                     val localCount = allDrawings.count { it.isLocal }
                     val remoteCount = allDrawings.count { !it.isLocal }
-                    Timber.d("DashboardViewModel: Received ${allDrawings.size} drawings (local: $localCount, remote: $remoteCount)")
+                    Timber.d(
+                        "DashboardViewModel: Received ${allDrawings.size} drawings (local: $localCount, remote: $remoteCount)",
+                    )
                     Timber.d("DashboardViewModel: Selected categories: $selectedCategories")
 
                     // Log remote drawings for debugging
@@ -145,7 +145,7 @@ class DashboardViewModel(
                         drawings = sortedDrawings,
                         categories = allCategories,
                         selectedCategories = selectedCategories,
-                        data = allDrawings // Keep for backward compatibility
+                        data = allDrawings, // Keep for backward compatibility
                     )
                 }
         }
@@ -180,7 +180,6 @@ class DashboardViewModel(
 
                 // The UI will update via Flow when DB changes
                 // Loading state will be cleared by requestDrawingsList's onStart
-
             } catch (e: Exception) {
                 Timber.e(e, "DashboardViewModel: === SYNC EXCEPTION ===")
                 Timber.e(e, "DashboardViewModel: Exception details: ${e.message}")
@@ -189,7 +188,7 @@ class DashboardViewModel(
                 // Clear loading state on error
                 _drawingList.value = _drawingList.value.copy(
                     isLoading = false,
-                    error = "Error sincronizando: ${e.message}"
+                    error = "Error sincronizando: ${e.message}",
                 )
             }
         }
@@ -216,12 +215,12 @@ class DashboardViewModel(
                     categoryKey = "local",
                     categoryName = LocalizationUtils.getLocalizedCategoryName(
                         context = applicationContext,
-                        categoryId = "local"
+                        categoryId = "local",
                     ),
                     emoji = "📝",
                     drawings = localDrawings,
-                    isExpanded = true // Local category expanded by default
-                )
+                    isExpanded = true, // Local category expanded by default
+                ),
             )
         }
 
@@ -233,7 +232,7 @@ class DashboardViewModel(
             "food" to "🍎",
             "vehicles" to "🚗",
             "characters" to "👤",
-            "objects" to "🎨"
+            "objects" to "🎨",
         )
 
         // Group remote drawings by category
@@ -248,17 +247,19 @@ class DashboardViewModel(
                         categoryKey = categoryId,
                         categoryName = LocalizationUtils.getLocalizedCategoryName(
                             context = applicationContext,
-                            categoryId = categoryId
+                            categoryId = categoryId,
                         ),
                         emoji = emoji,
                         drawings = categoryDrawings,
-                        isExpanded = false // Remote categories collapsed by default
-                    )
+                        isExpanded = false, // Remote categories collapsed by default
+                    ),
                 )
             }
         }
 
-        Timber.d("DashboardViewModel: Grouped into ${categories.size} categories (${localDrawings.size} local, ${remoteDrawings.size} remote)")
+        Timber.d(
+            "DashboardViewModel: Grouped into ${categories.size} categories (${localDrawings.size} local, ${remoteDrawings.size} remote)",
+        )
 
         return categories
     }
@@ -301,9 +302,7 @@ class DashboardViewModel(
      * @param drawing Drawing to check
      * @return true if SVG file exists and is valid
      */
-    suspend fun isDrawingDownloaded(drawing: Drawing): Boolean {
-        return downloadManager.isDrawingDownloaded(drawing)
-    }
+    suspend fun isDrawingDownloaded(drawing: Drawing): Boolean = downloadManager.isDrawingDownloaded(drawing)
 
     // UI event tracking methods
     fun onDrawingSelected(drawing: DrawingUI) {
@@ -322,15 +321,13 @@ class DashboardViewModel(
     fun onRemoteDrawingDownloadFailed(drawing: DrawingUI, errorMessage: String) {
         analyticsManager.logRemoteDrawingDownloadFailed(drawing.name, errorMessage)
     }
-
 }
 
-data class BottomNavigationBarItem(
-    val name: DestinationNames,
-    val descriptionId: Int,
-    val iconId: Int
-)
+data class BottomNavigationBarItem(val name: DestinationNames, val descriptionId: Int, val iconId: Int)
 
 enum class DestinationNames {
-    HOME, DRAWINGS, PAINTINGS, SETTINGS
+    HOME,
+    DRAWINGS,
+    PAINTINGS,
+    SETTINGS,
 }

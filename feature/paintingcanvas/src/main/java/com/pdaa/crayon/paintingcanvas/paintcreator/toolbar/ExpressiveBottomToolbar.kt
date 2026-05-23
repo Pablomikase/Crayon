@@ -33,11 +33,11 @@ fun ExpressiveBottomToolbar(
     onEraserClick: () -> Unit,
     isEraserActive: Boolean,
     // Color
-    onColorClick: () -> Unit
+    onColorClick: () -> Unit,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // Row 1: Thickness slider pill (full width)
         ThicknessPreviewPill(
@@ -46,14 +46,14 @@ fun ExpressiveBottomToolbar(
             brushColor = brushColor,
             isEraserActive = isEraserActive,
             onThicknessChange = onThicknessChange,
-            onThicknessChangeEnd = onThicknessChangeEnd
+            onThicknessChangeEnd = onThicknessChangeEnd,
         )
 
         // Row 2: Color button (left) + Tool group (right)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             // Color picker button (left, ~50% width)
             // When eraser is active, pressing deactivates it (returns to painting)
@@ -61,7 +61,7 @@ fun ExpressiveBottomToolbar(
                 modifier = Modifier.weight(0.5f),
                 currentColor = brushColor,
                 onClick = if (isEraserActive) onEraserClick else onColorClick,
-                isDisabled = isEraserActive
+                isDisabled = isEraserActive,
             )
 
             // Grouped tools: Undo, Redo, Eraser (right, ~50% width)
@@ -72,7 +72,7 @@ fun ExpressiveBottomToolbar(
                 undoEnabled = undoEnabled,
                 redoEnabled = redoEnabled,
                 onEraserClick = onEraserClick,
-                isEraserActive = isEraserActive
+                isEraserActive = isEraserActive,
             )
         }
     }

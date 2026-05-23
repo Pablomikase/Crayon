@@ -36,11 +36,7 @@ import java.io.File
  * Follows DrawingCell pattern with loading/error states.
  */
 @Composable
-fun DrawingThumbnail(
-    drawing: DrawingUI,
-    modifier: Modifier = Modifier,
-    showErrorBadge: Boolean = true
-) {
+fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErrorBadge: Boolean = true) {
     var imageLoadError by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
 
@@ -63,7 +59,7 @@ fun DrawingThumbnail(
                     modifier = Modifier.fillMaxSize(),
                     painter = painterResource(id = sourceId),
                     contentDescription = localizedName,
-                    contentScale = ContentScale.Crop
+                    contentScale = ContentScale.Crop,
                 )
             }
 
@@ -71,19 +67,19 @@ fun DrawingThumbnail(
                 // Tier 2: Remote URL (show with loading state)
                 Box(
                     modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     // Loading indicator overlay
                     ImageLoadingIndicator(
                         modifier = Modifier.fillMaxSize(),
-                        isLoading = isLoading
+                        isLoading = isLoading,
                     )
 
                     // Emoji placeholder while loading
                     Text(
                         text = getCategoryEmoji(drawing.category),
                         style = MaterialTheme.typography.displayMedium,
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier.align(Alignment.Center),
                     )
 
                     // AsyncImage overlays placeholder when loaded
@@ -100,12 +96,12 @@ fun DrawingThumbnail(
                                 onError = { _, _ ->
                                     isLoading = false
                                     imageLoadError = true
-                                }
+                                },
                             )
                             .build(),
                         contentDescription = localizedName,
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                        contentScale = ContentScale.Crop,
                     )
                 }
             }
@@ -114,12 +110,12 @@ fun DrawingThumbnail(
                 // Tier 3: Downloaded file from cache
                 Box(
                     modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     // Loading indicator
                     ImageLoadingIndicator(
                         modifier = Modifier.fillMaxSize(),
-                        isLoading = isLoading
+                        isLoading = isLoading,
                     )
 
                     AsyncImage(
@@ -135,12 +131,12 @@ fun DrawingThumbnail(
                                 onError = { _, _ ->
                                     isLoading = false
                                     imageLoadError = true
-                                }
+                                },
                             )
                             .build(),
                         contentDescription = localizedName,
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                        contentScale = ContentScale.Crop,
                     )
                 }
             }
@@ -150,7 +146,7 @@ fun DrawingThumbnail(
                 Text(
                     text = getCategoryEmoji(drawing.category),
                     fontSize = 48.sp,
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier.align(Alignment.Center),
                 )
             }
         }
@@ -160,7 +156,7 @@ fun DrawingThumbnail(
             ImageErrorBadge(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(8.dp)
+                    .padding(8.dp),
             )
         }
     }
@@ -169,15 +165,13 @@ fun DrawingThumbnail(
 /**
  * Returns emoji for category (matches SuggestedDrawingsCarousel.kt)
  */
-private fun getCategoryEmoji(category: String): String {
-    return when (category.lowercase()) {
-        "animals" -> "🐾"
-        "shapes" -> "🔷"
-        "nature" -> "🌿"
-        "food" -> "🍎"
-        "vehicles" -> "🚗"
-        "characters" -> "👤"
-        "objects" -> "🎨"
-        else -> "✏️"
-    }
+private fun getCategoryEmoji(category: String): String = when (category.lowercase()) {
+    "animals" -> "🐾"
+    "shapes" -> "🔷"
+    "nature" -> "🌿"
+    "food" -> "🍎"
+    "vehicles" -> "🚗"
+    "characters" -> "👤"
+    "objects" -> "🎨"
+    else -> "✏️"
 }

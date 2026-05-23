@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
             var showFirstLaunchPermission by remember { mutableStateOf(false) }
 
             val permissionLauncher = rememberLauncherForActivityResult(
-                ActivityResultContracts.RequestPermission()
+                ActivityResultContracts.RequestPermission(),
             ) { _ ->
                 coroutineScope.launch {
                     notificationPermissionManager.markFirstLaunchCompleted()
@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
                     val prefs = userPreferencesDataSource.getUserPreferences()
                     analyticsManager.logNotificationPermissionShown(
                         trigger = "first_launch",
-                        saveCount = prefs.drawingSaveCount
+                        saveCount = prefs.drawingSaveCount,
                     )
                     showFirstLaunchPermission = true
                 }
@@ -120,7 +120,7 @@ class MainActivity : ComponentActivity() {
                 onBack = { if (backStack.size > 1) backStack.removeLastOrNull() else finish() },
                 entryDecorators = listOf(
                     rememberSaveableStateHolderNavEntryDecorator(),
-                    rememberViewModelStoreNavEntryDecorator()
+                    rememberViewModelStoreNavEntryDecorator(),
                 ),
                 entryProvider = entryProvider {
                     entry<DashboardKey> {
@@ -135,7 +135,7 @@ class MainActivity : ComponentActivity() {
                             onNavigateToPaintingDetail = { paintingId ->
                                 backStack.add(PaintingsListDetailKey(initialPaintingId = paintingId))
                             },
-                            onNavigateToAdventure = { }
+                            onNavigateToAdventure = { },
                         )
                     }
 
@@ -143,17 +143,17 @@ class MainActivity : ComponentActivity() {
                         CanvasEntry(
                             drawingId = key.drawingId,
                             dashboardViewModel = dashboardViewModel,
-                            onNavigateBack = { backStack.removeLastOrNull() }
+                            onNavigateBack = { backStack.removeLastOrNull() },
                         )
                     }
 
                     entry<PaintingsListDetailKey> { key ->
                         PaintingsListDetailScreen(
                             initialSelection = key.initialPaintingId,
-                            onNavigateBack = { backStack.removeLastOrNull() }
+                            onNavigateBack = { backStack.removeLastOrNull() },
                         )
                     }
-                }
+                },
             )
         }
     }
@@ -178,22 +178,18 @@ class MainActivity : ComponentActivity() {
                 Intent(
                     Intent.ACTION_VIEW,
                     Uri.parse("https://play.google.com/store/apps/details?id=$packageName"),
-                ).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK }
+                ).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK },
             )
         }
     }
 }
 
 @androidx.compose.runtime.Composable
-private fun CanvasEntry(
-    drawingId: String?,
-    dashboardViewModel: DashboardViewModel,
-    onNavigateBack: () -> Unit
-) {
+private fun CanvasEntry(drawingId: String?, dashboardViewModel: DashboardViewModel, onNavigateBack: () -> Unit) {
     if (drawingId == null) {
         CanvasScreen(
             drawing = BlankDrawing.create(),
-            onNavigateBack = onNavigateBack
+            onNavigateBack = onNavigateBack,
         )
         return
     }
@@ -224,7 +220,7 @@ private fun CanvasEntry(
                 downloadedDrawing != null -> {
                     CanvasScreen(
                         drawing = downloadedDrawing!!,
-                        onNavigateBack = onNavigateBack
+                        onNavigateBack = onNavigateBack,
                     )
                 }
 
@@ -240,7 +236,7 @@ private fun CanvasEntry(
                             downloadedDrawing = updatedDrawing
                         },
                         onDownloadError = onNavigateBack,
-                        onNavigateBack = onNavigateBack
+                        onNavigateBack = onNavigateBack,
                     )
                 }
             }

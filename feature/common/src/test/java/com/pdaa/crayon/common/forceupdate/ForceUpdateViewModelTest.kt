@@ -20,7 +20,6 @@ import org.junit.Test
 
 @ExperimentalCoroutinesApi
 class ForceUpdateViewModelTest {
-
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private lateinit var repository: RemoteConfigRepository
@@ -43,11 +42,12 @@ class ForceUpdateViewModelTest {
     fun `emits Required and logs analytics when currentVersion is below min`() = runTest {
         coEvery { repository.loadForceUpdateConfig() } returns ForceUpdateConfig(50L)
 
-        val viewModel = ForceUpdateViewModel(
-            repository = repository,
-            currentVersionCode = 19L,
-            analytics = analytics,
-        )
+        val viewModel =
+            ForceUpdateViewModel(
+                repository = repository,
+                currentVersionCode = 19L,
+                analytics = analytics,
+            )
 
         viewModel.state.test {
             // Init kicks off the coroutine; with UnconfinedTestDispatcher it completes immediately.
@@ -71,11 +71,12 @@ class ForceUpdateViewModelTest {
     fun `emits NotRequired when currentVersion equals min`() = runTest {
         coEvery { repository.loadForceUpdateConfig() } returns ForceUpdateConfig(19L)
 
-        val viewModel = ForceUpdateViewModel(
-            repository = repository,
-            currentVersionCode = 19L,
-            analytics = analytics,
-        )
+        val viewModel =
+            ForceUpdateViewModel(
+                repository = repository,
+                currentVersionCode = 19L,
+                analytics = analytics,
+            )
 
         viewModel.state.test {
             val finalState = expectMostRecentItem()
@@ -92,11 +93,12 @@ class ForceUpdateViewModelTest {
     fun `emits NotRequired when currentVersion is above min`() = runTest {
         coEvery { repository.loadForceUpdateConfig() } returns ForceUpdateConfig(10L)
 
-        val viewModel = ForceUpdateViewModel(
-            repository = repository,
-            currentVersionCode = 19L,
-            analytics = analytics,
-        )
+        val viewModel =
+            ForceUpdateViewModel(
+                repository = repository,
+                currentVersionCode = 19L,
+                analytics = analytics,
+            )
 
         viewModel.state.test {
             val finalState = expectMostRecentItem()
@@ -111,11 +113,12 @@ class ForceUpdateViewModelTest {
     fun `emits Skipped when repository returns null (offline first launch)`() = runTest {
         coEvery { repository.loadForceUpdateConfig() } returns null
 
-        val viewModel = ForceUpdateViewModel(
-            repository = repository,
-            currentVersionCode = 19L,
-            analytics = analytics,
-        )
+        val viewModel =
+            ForceUpdateViewModel(
+                repository = repository,
+                currentVersionCode = 19L,
+                analytics = analytics,
+            )
 
         viewModel.state.test {
             val finalState = expectMostRecentItem()
@@ -132,11 +135,12 @@ class ForceUpdateViewModelTest {
     fun `onUpdateClicked logs analytics event`() = runTest {
         coEvery { repository.loadForceUpdateConfig() } returns ForceUpdateConfig(50L)
 
-        val viewModel = ForceUpdateViewModel(
-            repository = repository,
-            currentVersionCode = 19L,
-            analytics = analytics,
-        )
+        val viewModel =
+            ForceUpdateViewModel(
+                repository = repository,
+                currentVersionCode = 19L,
+                analytics = analytics,
+            )
 
         viewModel.onUpdateClicked()
 

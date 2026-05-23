@@ -1,4 +1,3 @@
-import com.android.build.api.dsl.CommonExtension
 import com.pdaa.convention.configureJacoco
 import org.gradle.api.Plugin
 import org.gradle.api.Project

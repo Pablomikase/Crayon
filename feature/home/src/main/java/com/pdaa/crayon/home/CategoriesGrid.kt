@@ -20,13 +20,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
-import androidx.window.core.layout.WindowSizeClass
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -41,11 +39,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.window.core.layout.WindowSizeClass
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.utils.LocalizationUtils
-import com.pdaa.crayon.ui.common.R
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
+import com.pdaa.crayon.ui.common.R
 
 /**
  * Grid displaying drawing categories with remote icons and Material 3 Expressive animations.
@@ -55,14 +54,14 @@ import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 fun CategoriesGrid(
     categories: List<DrawingCategory>,
     onCategoryClick: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
             text = stringResource(R.string.home_section_categories),
-            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp)
+            style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
+            modifier = Modifier.padding(horizontal = 16.dp),
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -84,12 +83,12 @@ fun CategoriesGrid(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalArrangement = Arrangement.spacedBy(verticalSpacing),
-            modifier = Modifier.height(gridHeight)
+            modifier = Modifier.height(gridHeight),
         ) {
             items(categories) { category ->
                 CategoryCard(
                     category = category,
-                    onClick = { onCategoryClick(category.id) }
+                    onClick = { onCategoryClick(category.id) },
                 )
             }
         }
@@ -97,11 +96,7 @@ fun CategoriesGrid(
 }
 
 @Composable
-private fun CategoryCard(
-    category: DrawingCategory,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
@@ -113,18 +108,18 @@ private fun CategoryCard(
         targetValue = if (isPressed) 0.88f else 1f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
+            stiffness = Spring.StiffnessLow,
         ),
-        label = "category_card_scale"
+        label = "category_card_scale",
     )
 
     val rotation by animateFloatAsState(
         targetValue = if (isPressed) 2f else 0f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
+            stiffness = Spring.StiffnessLow,
         ),
-        label = "category_card_rotation"
+        label = "category_card_rotation",
     )
 
     Card(
@@ -136,59 +131,59 @@ private fun CategoryCard(
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick
+                onClick = onClick,
             ),
         shape = style.shape,
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(brush = style.gradientBrush)
+                .background(brush = style.gradientBrush),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.Center,
             ) {
-            // Category icon (remote iconUrl with emoji fallback)
-            Box(
-                modifier = Modifier.size(72.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                // Emoji fallback while loading
-                Text(
-                    text = getCategoryEmojiById(category.id),
-                    fontSize = 72.sp
-                )
+                // Category icon (remote iconUrl with emoji fallback)
+                Box(
+                    modifier = Modifier.size(72.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    // Emoji fallback while loading
+                    Text(
+                        text = getCategoryEmojiById(category.id),
+                        fontSize = 72.sp,
+                    )
 
-                // Remote icon overlay (if available)
-                if (category.iconUrl.isNotEmpty()) {
-                    AsyncImage(
-                        model = ImageRequest.Builder(LocalContext.current)
-                            .data(category.iconUrl)
-                            .crossfade(true)
-                            .build(),
-                        contentDescription = category.name,
-                        modifier = Modifier.size(72.dp),
-                        contentScale = ContentScale.Fit
+                    // Remote icon overlay (if available)
+                    if (category.iconUrl.isNotEmpty()) {
+                        AsyncImage(
+                            model = ImageRequest.Builder(LocalContext.current)
+                                .data(category.iconUrl)
+                                .crossfade(true)
+                                .build(),
+                            contentDescription = category.name,
+                            modifier = Modifier.size(72.dp),
+                            contentScale = ContentScale.Fit,
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Category name with localized app translation
+                val context = LocalContext.current
+                val categoryName = remember(category.id) {
+                    LocalizationUtils.getLocalizedCategoryName(
+                        context = context,
+                        categoryId = category.id,
+                        backendCategory = category,
                     )
                 }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Category name with localized app translation
-            val context = LocalContext.current
-            val categoryName = remember(category.id) {
-                LocalizationUtils.getLocalizedCategoryName(
-                    context = context,
-                    categoryId = category.id,
-                    backendCategory = category
-                )
-            }
 
                 Text(
                     text = categoryName,
@@ -196,7 +191,7 @@ private fun CategoryCard(
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
-                    color = style.contentColor
+                    color = style.contentColor,
                 )
             }
         }
@@ -207,15 +202,13 @@ private fun CategoryCard(
  * Returns emoji fallback for category by ID.
  * Used while remote iconUrl loads or if icon is unavailable.
  */
-private fun getCategoryEmojiById(id: String): String {
-    return when (id.lowercase()) {
-        "animals" -> "🐾"
-        "shapes" -> "🔷"
-        "nature" -> "🌱"
-        "food" -> "🍎"
-        "vehicles" -> "🚗"
-        "characters" -> "👤"
-        "objects" -> "🎨"
-        else -> "✏️"
-    }
+private fun getCategoryEmojiById(id: String): String = when (id.lowercase()) {
+    "animals" -> "🐾"
+    "shapes" -> "🔷"
+    "nature" -> "🌱"
+    "food" -> "🍎"
+    "vehicles" -> "🚗"
+    "characters" -> "👤"
+    "objects" -> "🎨"
+    else -> "✏️"
 }

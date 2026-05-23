@@ -15,15 +15,13 @@ import java.io.InputStream
  * Uses OkHttp streaming to efficiently download large files without loading
  * them entirely into memory.
  */
-class FileDownloader(
-    private val api: CrayonBackendApi
-) {
-
+class FileDownloader(private val api: CrayonBackendApi) {
     /**
      * Result of a file download operation.
      */
     sealed class DownloadResult {
         data class Success(val file: File, val bytesDownloaded: Long) : DownloadResult()
+
         data class Failure(val error: String, val exception: Exception? = null) : DownloadResult()
     }
 
@@ -45,10 +43,11 @@ class FileDownloader(
                 val response = api.downloadDrawing(url)
                 logCdnHeaders("drawing", url, response)
 
-                val body = response.body()
-                    ?: return@withContext DownloadResult.Failure(
-                        error = "Empty body for drawing $url (HTTP ${response.code()})"
-                    )
+                val body =
+                    response.body()
+                        ?: return@withContext DownloadResult.Failure(
+                            error = "Empty body for drawing $url (HTTP ${response.code()})",
+                        )
 
                 writeResponseBodyToDisk(body, destination)
 
@@ -60,7 +59,7 @@ class FileDownloader(
                 }
                 DownloadResult.Failure(
                     error = "Failed to download drawing from $url: ${e.message}",
-                    exception = e
+                    exception = e,
                 )
             }
         }
@@ -84,10 +83,11 @@ class FileDownloader(
                 val response = api.downloadThumbnail(url)
                 logCdnHeaders("thumbnail", url, response)
 
-                val body = response.body()
-                    ?: return@withContext DownloadResult.Failure(
-                        error = "Empty body for thumbnail $url (HTTP ${response.code()})"
-                    )
+                val body =
+                    response.body()
+                        ?: return@withContext DownloadResult.Failure(
+                            error = "Empty body for thumbnail $url (HTTP ${response.code()})",
+                        )
 
                 writeResponseBodyToDisk(body, destination)
 
@@ -99,7 +99,7 @@ class FileDownloader(
                 }
                 DownloadResult.Failure(
                     error = "Failed to download thumbnail from $url: ${e.message}",
-                    exception = e
+                    exception = e,
                 )
             }
         }
@@ -126,7 +126,7 @@ class FileDownloader(
             headers["etag"] ?: "-",
             headers["last-modified"] ?: "-",
             headers["age"] ?: "-",
-            headers["cache-control"] ?: "-"
+            headers["cache-control"] ?: "-",
         )
     }
 

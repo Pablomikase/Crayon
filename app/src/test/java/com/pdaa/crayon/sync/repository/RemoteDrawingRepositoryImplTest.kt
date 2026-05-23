@@ -26,29 +26,29 @@ import java.io.File
  * instrumentation again.
  */
 class RemoteDrawingRepositoryImplTest {
-
     private lateinit var context: Context
     private lateinit var fileDownloader: FileDownloader
     private lateinit var fileStorage: FileStorage
     private lateinit var checksumValidator: ChecksumValidator
     private lateinit var repo: RemoteDrawingRepositoryImpl
 
-    private val sampleDrawing = RemoteDrawing(
-        id = "nature_sunflower",
-        name = "Girasol",
-        nameEn = "Sunflower",
-        category = "nature",
-        difficulty = "hard",
-        tags = emptyList(),
-        svgUrl = "https://example/sunflower.svg?v=5adf19c3",
-        thumbnailUrl = "https://example/sunflower.webp?v=be8d4c35",
-        aspectRatio = "4:5",
-        dimensions = Dimensions(1200, 1500),
-        fileSize = 31107,
-        premium = false,
-        addedDate = "2026-04-19",
-        checksum = "5adf19c33eefc88dfbd9607b4c18e6f6"
-    )
+    private val sampleDrawing =
+        RemoteDrawing(
+            id = "nature_sunflower",
+            name = "Girasol",
+            nameEn = "Sunflower",
+            category = "nature",
+            difficulty = "hard",
+            tags = emptyList(),
+            svgUrl = "https://example/sunflower.svg?v=5adf19c3",
+            thumbnailUrl = "https://example/sunflower.webp?v=be8d4c35",
+            aspectRatio = "4:5",
+            dimensions = Dimensions(1200, 1500),
+            fileSize = 31107,
+            premium = false,
+            addedDate = "2026-04-19",
+            checksum = "5adf19c33eefc88dfbd9607b4c18e6f6",
+        )
 
     @Before
     fun setUp() {
@@ -57,19 +57,21 @@ class RemoteDrawingRepositoryImplTest {
         fileStorage = mockk(relaxed = true)
         checksumValidator = mockk(relaxed = true)
 
-        repo = RemoteDrawingRepositoryImpl(
-            context,
-            fileDownloader,
-            fileStorage,
-            checksumValidator
-        )
+        repo =
+            RemoteDrawingRepositoryImpl(
+                context,
+                fileDownloader,
+                fileStorage,
+                checksumValidator,
+            )
     }
 
     @Test
     fun `successful download returns the local file path`() = runTest {
-        val svgFile = mockk<File>(relaxed = true) {
-            every { absolutePath } returns "/tmp/nature/sunflower.svg"
-        }
+        val svgFile =
+            mockk<File>(relaxed = true) {
+                every { absolutePath } returns "/tmp/nature/sunflower.svg"
+            }
         every { fileStorage.getDrawingFile(any(), any()) } returns svgFile
         coEvery { fileDownloader.downloadDrawing(any(), any()) } returns
             FileDownloader.DownloadResult.Success(svgFile, 31107L)
@@ -85,16 +87,17 @@ class RemoteDrawingRepositoryImplTest {
 
     @Test
     fun `checksum mismatch deletes the local file and surfaces expected vs actual`() = runTest {
-        val svgFile = mockk<File>(relaxed = true) {
-            every { absolutePath } returns "/tmp/nature/sunflower.svg"
-        }
+        val svgFile =
+            mockk<File>(relaxed = true) {
+                every { absolutePath } returns "/tmp/nature/sunflower.svg"
+            }
         every { fileStorage.getDrawingFile(any(), any()) } returns svgFile
         coEvery { fileDownloader.downloadDrawing(any(), any()) } returns
             FileDownloader.DownloadResult.Success(svgFile, 31107L)
         coEvery { checksumValidator.validateFile(any(), any()) } returns
             ChecksumValidator.ValidationResult.Invalid(
                 expected = "5adf19c33eefc88dfbd9607b4c18e6f6",
-                actual = "deadbeefdeadbeefdeadbeefdeadbeef"
+                actual = "deadbeefdeadbeefdeadbeefdeadbeef",
             )
 
         try {

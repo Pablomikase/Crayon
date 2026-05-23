@@ -10,27 +10,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
 
 @Composable
-fun EditorToolBar(
-    modifier: Modifier = Modifier,
-    onToolSelected: (tool: EditorTool) -> Unit,
-    closeEditor: () -> Unit
-) {
+fun EditorToolBar(modifier: Modifier = Modifier, onToolSelected: (tool: EditorTool) -> Unit, closeEditor: () -> Unit) {
     Row(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = { closeEditor() }) {
             Icon(
                 imageVector = Icons.Default.Close,
                 contentDescription = stringResource(
-                    id = com.pdaa.crayon.ui.common.R.string.close_story_editor_description),
-                tint = MaterialTheme.colorScheme.onSurface
+                    id = com.pdaa.crayon.ui.common.R.string.close_story_editor_description,
+                ),
+                tint = MaterialTheme.colorScheme.onSurface,
             )
         }
         Spacer(modifier = Modifier.weight(1f))
@@ -40,7 +36,7 @@ fun EditorToolBar(
         )*/
         Tool(
             tool = EditorTool.Brush(),
-            onSelected = onToolSelected
+            onSelected = onToolSelected,
         )
         /*Tool(
             tool = EditorTool.Emoji,
@@ -55,6 +51,6 @@ fun EditorToolBarPreview() {
     EditorToolBar(
         modifier = Modifier,
         onToolSelected = {},
-        closeEditor = {}
+        closeEditor = {},
     )
 }

@@ -15,7 +15,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 enum class DrawingConfigurationOption {
-    COLOR, THICKNESS
+    COLOR,
+    THICKNESS,
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,7 +33,7 @@ fun ToolConfiguratorBottomSheet(
     // New parameters for color palette system
     colorPalettes: List<ColorPaletteCategory>,
     currentColor: Color,
-    onToggleColorCategory: (Int) -> Unit
+    onToggleColorCategory: (Int) -> Unit,
 ) {
     // Get system navigation bar height
     val density = LocalDensity.current
@@ -43,9 +44,8 @@ fun ToolConfiguratorBottomSheet(
     ModalBottomSheet(
         onDismissRequest = { onDismissRequest() },
         sheetState = sheetState,
-        contentWindowInsets = { WindowInsets(0, 0, 0, 0) }
+        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
     ) {
-
         Column {
             when (drawingConfigurationOption) {
                 DrawingConfigurationOption.COLOR -> ColorPicker(
@@ -57,18 +57,18 @@ fun ToolConfiguratorBottomSheet(
                         closeBottomSheet(
                             scope = scope,
                             sheetState = sheetState,
-                            onHideBottomSheet = onHideBottomSheet
+                            onHideBottomSheet = onHideBottomSheet,
                         )
                     },
                     onToggleCategory = onToggleColorCategory,
-                    bottomSpacing = navigationBarHeight
+                    bottomSpacing = navigationBarHeight,
                 )
 
                 DrawingConfigurationOption.THICKNESS -> ColorThicknessSlider(
                     modifier = Modifier,
                     onThicknessSelected = { onThicknessSelected(it) },
                     thicknessSliderPosition = thicknessSliderPosition,
-                    bottomSpacing = navigationBarHeight
+                    bottomSpacing = navigationBarHeight,
                 )
             }
         }
@@ -76,11 +76,7 @@ fun ToolConfiguratorBottomSheet(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-private fun closeBottomSheet(
-    scope: CoroutineScope,
-    sheetState: SheetState,
-    onHideBottomSheet: () -> Unit,
-) {
+private fun closeBottomSheet(scope: CoroutineScope, sheetState: SheetState, onHideBottomSheet: () -> Unit) {
     scope.launch { sheetState.hide() }.invokeOnCompletion {
         if (!sheetState.isVisible) {
             onHideBottomSheet()

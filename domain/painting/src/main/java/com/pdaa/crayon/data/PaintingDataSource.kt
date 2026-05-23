@@ -4,7 +4,6 @@ import com.pdaa.crayon.entity.PaintingUI
 import kotlinx.coroutines.flow.Flow
 
 interface PaintingDataSource {
-
     fun getAllPaintings(): Flow<List<PaintingUI>>
 
     suspend fun getPaintingById(paintingId: String): PaintingUI?
@@ -16,5 +15,4 @@ interface PaintingDataSource {
     suspend fun deletePaintings(paintingIds: List<String>)
 
     suspend fun cleanupOldDeletedPaintings(olderThanDays: Int = 30): Int
-
 }

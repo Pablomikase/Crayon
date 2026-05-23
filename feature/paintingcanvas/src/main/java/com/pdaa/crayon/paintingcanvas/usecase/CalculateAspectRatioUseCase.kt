@@ -7,26 +7,26 @@ import androidx.compose.ui.graphics.Path
  * Maps the actual ratio to the closest predefined ratio for consistent grid display.
  */
 class CalculateAspectRatioUseCase {
-
     companion object {
         /**
          * Predefined aspect ratios available for paintings.
          * These ratios ensure consistent visual appearance in the staggered grid.
          */
-        private val PREDEFINED_RATIOS = listOf(
-            1.0f,    // 1:1 Square
-            0.8f,    // 4:5 Portrait (Instagram/Pinterest compatible)
-            0.75f,   // 3:4 Portrait
-            1.78f,   // 16:9 Landscape (widescreen)
-            0.67f,   // 2:3 Portrait (classic photo)
-            1.33f,   // 4:3 Landscape (classic screen)
-            1.5f     // 3:2 Landscape (DSLR photo)
-        )
+        private val PREDEFINED_RATIOS =
+            listOf(
+                1.0f, // 1:1 Square
+                0.8f, // 4:5 Portrait (Instagram/Pinterest compatible)
+                0.75f, // 3:4 Portrait
+                1.78f, // 16:9 Landscape (widescreen)
+                0.67f, // 2:3 Portrait (classic photo)
+                1.33f, // 4:3 Landscape (classic screen)
+                1.5f, // 3:2 Landscape (DSLR photo)
+            )
 
         /**
          * Default aspect ratio used when coverage is too low or no paths exist
          */
-        private const val DEFAULT_RATIO = 0.8f  // 4:5 portrait
+        private const val DEFAULT_RATIO = 0.8f // 4:5 portrait
 
         /**
          * Minimum coverage threshold (5% of canvas).
@@ -49,11 +49,7 @@ class CalculateAspectRatioUseCase {
      * @param canvasHeight UI canvas height in pixels
      * @return Closest predefined aspect ratio
      */
-    fun calculate(
-        paths: List<Path>,
-        canvasWidth: Int,
-        canvasHeight: Int
-    ): Float {
+    fun calculate(paths: List<Path>, canvasWidth: Int, canvasHeight: Int): Float {
         // No paths drawn - use default
         if (paths.isEmpty()) return DEFAULT_RATIO
 

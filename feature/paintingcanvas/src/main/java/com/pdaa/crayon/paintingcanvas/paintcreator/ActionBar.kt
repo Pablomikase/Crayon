@@ -5,15 +5,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Done
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
@@ -25,11 +24,11 @@ fun ActionsBar(
     modifier: Modifier = Modifier,
     selectedTool: EditorTool?,
     drawingObjects: List<EditorObject>?,
-    handleEvent: (event: EditorEvent) -> Unit
+    handleEvent: (event: EditorEvent) -> Unit,
 ) {
     Surface(
         modifier = modifier,
-        color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.4f)
+        color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.4f),
     ) {
         if (selectedTool == null) {
             EditorToolBar(
@@ -39,11 +38,11 @@ fun ActionsBar(
                 },
                 closeEditor = {
                     handleEvent(EditorEvent.CloseEditor)
-                }
+                },
             )
         } else if (selectedTool is EditorTool.Brush) {
             Row(
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 if (!drawingObjects.isNullOrEmpty()) {
                     IconButton(onClick = {
@@ -54,8 +53,9 @@ fun ActionsBar(
                             imageVector = Icons.AutoMirrored.Filled.Undo,
                             contentDescription =
                             stringResource(
-                                id = com.pdaa.crayon.ui.common.R.string.undo_description_button),
-                            tint = MaterialTheme.colorScheme.onSurface
+                                id = com.pdaa.crayon.ui.common.R.string.undo_description_button,
+                            ),
+                            tint = MaterialTheme.colorScheme.onSurface,
                         )
                     }
                 }
@@ -66,7 +66,9 @@ fun ActionsBar(
                     Icon(
                         imageVector = Icons.Default.Done,
                         contentDescription = stringResource(
-                            id = com.pdaa.crayon.ui.common.R.string.done_button_description), tint = MaterialTheme.colorScheme.onSurface
+                            id = com.pdaa.crayon.ui.common.R.string.done_button_description,
+                        ),
+                        tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }

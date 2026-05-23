@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.common.theme.CrayonAnimations
 import kotlinx.coroutines.delay
 
 /**
@@ -33,23 +32,19 @@ import kotlinx.coroutines.delay
  * @param modifier Optional modifier for additional styling
  */
 @Composable
-fun VisualCounter(
-    count: Int,
-    animate: Boolean = false,
-    modifier: Modifier = Modifier
-) {
+fun VisualCounter(count: Int, animate: Boolean = false, modifier: Modifier = Modifier) {
     val colors = listOf(
         MaterialTheme.colorScheme.primary,
         MaterialTheme.colorScheme.secondary,
         MaterialTheme.colorScheme.tertiary,
         MaterialTheme.colorScheme.primaryContainer,
-        MaterialTheme.colorScheme.secondaryContainer
+        MaterialTheme.colorScheme.secondaryContainer,
     )
 
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         when {
             count <= 0 -> { /* No dots for empty categories */ }
@@ -71,15 +66,15 @@ fun VisualCounter(
                         enter = fadeIn() + scaleIn(
                             animationSpec = androidx.compose.animation.core.spring(
                                 dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
-                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow
-                            )
-                        )
+                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
+                            ),
+                        ),
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(8.dp)
                                 .clip(CircleShape)
-                                .background(colors[index % colors.size])
+                                .background(colors[index % colors.size]),
                         )
                     }
                 }
@@ -92,7 +87,7 @@ fun VisualCounter(
                         modifier = Modifier
                             .size(8.dp)
                             .clip(CircleShape)
-                            .background(colors[index % colors.size])
+                            .background(colors[index % colors.size]),
                     )
                 }
 
@@ -101,12 +96,12 @@ fun VisualCounter(
                         .clip(MaterialTheme.shapes.small)
                         .background(MaterialTheme.colorScheme.primaryContainer)
                         .size(width = 32.dp, height = 20.dp),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = "$count",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
             }

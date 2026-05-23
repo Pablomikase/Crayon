@@ -12,6 +12,6 @@ object BlankDrawing {
         svgPath = null,
         category = CATEGORY,
         isLocal = true,
-        addedDate = ""
+        addedDate = "",
     )
 }

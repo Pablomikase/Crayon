@@ -9,11 +9,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-class UserPreferencesRepository(
-    private val crayonDAO: CrayonDAO,
-    private val context: Context
-) : UserPreferencesDataSource {
-
+class UserPreferencesRepository(private val crayonDAO: CrayonDAO, private val context: Context) :
+    UserPreferencesDataSource {
     companion object {
         private const val TAG = "UserPreferencesRepo"
         private const val LEGACY_PREFS_NAME = "notification_prefs"
@@ -21,20 +18,18 @@ class UserPreferencesRepository(
         const val SAVE_REMINDER_THRESHOLD = 10
     }
 
-    override suspend fun getUserPreferences(): UserPreferences {
-        return withContext(Dispatchers.IO) {
-            val prefs = crayonDAO.getUserPreferences()
-            if (prefs != null) {
-                UserPreferences(
-                    firstLaunchCompleted = prefs.firstLaunchCompleted,
-                    drawingSaveCount = prefs.drawingSaveCount,
-                    lastNotificationPromptSaveCount = prefs.lastNotificationPromptSaveCount
-                )
-            } else {
-                // Create initial preferences row
-                crayonDAO.upsertUserPreferences(UserPreferencesDB())
-                UserPreferences()
-            }
+    override suspend fun getUserPreferences(): UserPreferences = withContext(Dispatchers.IO) {
+        val prefs = crayonDAO.getUserPreferences()
+        if (prefs != null) {
+            UserPreferences(
+                firstLaunchCompleted = prefs.firstLaunchCompleted,
+                drawingSaveCount = prefs.drawingSaveCount,
+                lastNotificationPromptSaveCount = prefs.lastNotificationPromptSaveCount,
+            )
+        } else {
+            // Create initial preferences row
+            crayonDAO.upsertUserPreferences(UserPreferencesDB())
+            UserPreferences()
         }
     }
 
@@ -45,14 +40,12 @@ class UserPreferencesRepository(
         }
     }
 
-    override suspend fun incrementDrawingSaveCount(): Int {
-        return withContext(Dispatchers.IO) {
-            crayonDAO.incrementDrawingSaveCount()
-            val prefs = crayonDAO.getUserPreferences()
-            val newCount = prefs?.drawingSaveCount ?: 1
-            Timber.tag(TAG).d("Drawing save count incremented to $newCount")
-            newCount
-        }
+    override suspend fun incrementDrawingSaveCount(): Int = withContext(Dispatchers.IO) {
+        crayonDAO.incrementDrawingSaveCount()
+        val prefs = crayonDAO.getUserPreferences()
+        val newCount = prefs?.drawingSaveCount ?: 1
+        Timber.tag(TAG).d("Drawing save count incremented to $newCount")
+        newCount
     }
 
     override suspend fun updateLastNotificationPromptSaveCount(saveCount: Int) {
@@ -80,8 +73,8 @@ class UserPreferencesRepository(
                             id = 1,
                             firstLaunchCompleted = true,
                             drawingSaveCount = currentPrefs?.drawingSaveCount ?: 0,
-                            lastNotificationPromptSaveCount = currentPrefs?.lastNotificationPromptSaveCount ?: 0
-                        )
+                            lastNotificationPromptSaveCount = currentPrefs?.lastNotificationPromptSaveCount ?: 0,
+                        ),
                     )
                     Timber.tag(TAG).d("Migrated legacy permission_asked=true to firstLaunchCompleted=true")
                 }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -48,7 +47,8 @@ fun NotificationPermissionRequest() {
     val context = LocalContext.current
 
     val alreadyGranted = ContextCompat.checkSelfPermission(
-        context, Manifest.permission.POST_NOTIFICATIONS
+        context,
+        Manifest.permission.POST_NOTIFICATIONS,
     ) == PackageManager.PERMISSION_GRANTED
 
     if (alreadyGranted) return
@@ -61,7 +61,7 @@ fun NotificationPermissionRequest() {
     var showDialog by rememberSaveable { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
+        contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         Timber.d("POST_NOTIFICATIONS permission granted: $granted")
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -86,34 +86,31 @@ fun NotificationPermissionRequest() {
                     .edit()
                     .putBoolean(KEY_PERMISSION_ASKED, true)
                     .apply()
-            }
+            },
         )
     }
 }
 
 @Composable
-private fun NotificationRationaleDialog(
-    onAccept: () -> Unit,
-    onDismiss: () -> Unit
-) {
+private fun NotificationRationaleDialog(onAccept: () -> Unit, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Card(
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = MaterialTheme.colorScheme.surface,
             ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         ) {
             Column(
                 modifier = Modifier
                     .padding(24.dp)
                     .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = "\uD83D\uDD14\u2728",
                     fontSize = 48.sp,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -121,19 +118,19 @@ private fun NotificationRationaleDialog(
                 Text(
                     text = "\uD83C\uDFA8\uD83C\uDF1F\uD83D\uDD8D\uFE0F\uD83E\uDD81\uD83D\uDC31\uD83C\uDF08",
                     fontSize = 28.sp,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
+                    horizontalArrangement = Arrangement.Center,
                 ) {
                     OutlinedButton(onClick = onDismiss) {
                         Text(
                             text = "\uD83D\uDE45",
-                            fontSize = 20.sp
+                            fontSize = 20.sp,
                         )
                     }
 
@@ -142,7 +139,7 @@ private fun NotificationRationaleDialog(
                     Button(onClick = onAccept) {
                         Text(
                             text = "\uD83D\uDE4B\u2728",
-                            fontSize = 20.sp
+                            fontSize = 20.sp,
                         )
                     }
                 }

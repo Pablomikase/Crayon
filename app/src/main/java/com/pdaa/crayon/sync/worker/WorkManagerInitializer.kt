@@ -15,7 +15,6 @@ import java.util.concurrent.TimeUnit
  * Sets up weekly periodic sync with WiFi-only and battery constraints.
  */
 object WorkManagerInitializer {
-
     private const val INITIAL_SYNC_WORK_NAME = "initial_drawing_sync"
 
     /**
@@ -24,18 +23,21 @@ object WorkManagerInitializer {
      * Used for initial sync when app opens for the first time.
      */
     fun scheduleInitialSync(context: Context) {
-        val constraints = Constraints.Builder()
-            .setRequiredNetworkType(NetworkType.CONNECTED) // Any network (WiFi or mobile)
-            .build()
+        val constraints =
+            Constraints
+                .Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED) // Any network (WiFi or mobile)
+                .build()
 
-        val initialSyncRequest = OneTimeWorkRequestBuilder<DrawingSyncWorker>()
-            .setConstraints(constraints)
-            .build()
+        val initialSyncRequest =
+            OneTimeWorkRequestBuilder<DrawingSyncWorker>()
+                .setConstraints(constraints)
+                .build()
 
         WorkManager.getInstance(context).enqueueUniqueWork(
             INITIAL_SYNC_WORK_NAME,
             ExistingWorkPolicy.KEEP, // Don't restart if already running
-            initialSyncRequest
+            initialSyncRequest,
         )
     }
 
@@ -48,25 +50,27 @@ object WorkManagerInitializer {
      * Uses KEEP policy to preserve existing schedule if already set up.
      */
     fun scheduleWeeklySync(context: Context) {
-        val constraints = Constraints.Builder()
-            .setRequiredNetworkType(NetworkType.UNMETERED) // WiFi only
-            .setRequiresBatteryNotLow(true) // Battery > 30%
-            .setRequiresDeviceIdle(true) // Device idle
-            .build()
+        val constraints =
+            Constraints
+                .Builder()
+                .setRequiredNetworkType(NetworkType.UNMETERED) // WiFi only
+                .setRequiresBatteryNotLow(true) // Battery > 30%
+                .setRequiresDeviceIdle(true) // Device idle
+                .build()
 
-        val syncWorkRequest = PeriodicWorkRequestBuilder<DrawingSyncWorker>(
-            repeatInterval = 7,
-            repeatIntervalTimeUnit = TimeUnit.DAYS,
-            flexTimeInterval = 1,
-            flexTimeIntervalUnit = TimeUnit.DAYS
-        )
-            .setConstraints(constraints)
-            .build()
+        val syncWorkRequest =
+            PeriodicWorkRequestBuilder<DrawingSyncWorker>(
+                repeatInterval = 7,
+                repeatIntervalTimeUnit = TimeUnit.DAYS,
+                flexTimeInterval = 1,
+                flexTimeIntervalUnit = TimeUnit.DAYS,
+            ).setConstraints(constraints)
+                .build()
 
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             DrawingSyncWorker.WORK_NAME,
             ExistingPeriodicWorkPolicy.KEEP, // Don't restart if already scheduled
-            syncWorkRequest
+            syncWorkRequest,
         )
     }
 
@@ -75,7 +79,8 @@ object WorkManagerInitializer {
      * Useful for testing or if user disables background sync.
      */
     fun cancelSync(context: Context) {
-        WorkManager.getInstance(context)
+        WorkManager
+            .getInstance(context)
             .cancelUniqueWork(DrawingSyncWorker.WORK_NAME)
     }
 }

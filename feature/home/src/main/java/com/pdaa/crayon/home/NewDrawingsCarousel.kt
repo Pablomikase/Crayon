@@ -33,11 +33,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.pdaa.crayon.ui.common.R
 import com.pdaa.crayon.common.utils.AspectRatioConstants.PORTRAIT_4_5
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.DrawingUI
+import com.pdaa.crayon.ui.common.R
 
 /**
  * Carousel displaying new remote drawings with NEW badge and Material 3 Expressive animations.
@@ -48,14 +48,14 @@ fun NewDrawingsCarousel(
     drawings: List<DrawingUI>,
     allDrawings: List<DrawingUI>,
     onDrawingClick: (DrawingUI) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         // Section header
         Text(
             text = stringResource(R.string.carousel_header_new_drawings),
-            style = MaterialTheme.typography.headlineMedium,  // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp)
+            style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
+            modifier = Modifier.padding(horizontal = 16.dp),
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -69,13 +69,13 @@ fun NewDrawingsCarousel(
                 .padding(vertical = 4.dp),
             preferredItemWidth = adaptiveCarouselWidth(),
             itemSpacing = 12.dp,
-            contentPadding = PaddingValues(horizontal = 16.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp),
         ) { index ->
             DrawingCarouselCard(
                 drawing = drawings[index],
                 onClick = { onDrawingClick(drawings[index]) },
                 showBadge = true,
-                containerColor = MaterialTheme.colorScheme.secondaryContainer
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
             )
         }
     }
@@ -88,34 +88,34 @@ private fun CarouselItemScope.DrawingCarouselCard(
     drawing: DrawingUI,
     onClick: () -> Unit,
     showBadge: Boolean = false,
-    containerColor: Color
+    containerColor: Color,
 ) {
-
     Card(
         modifier = modifier
             .aspectRatio(PORTRAIT_4_5)
             .maskClip(MaterialTheme.shapes.extraLarge)
             .clickable(
-                enabled = true, onClick = onClick,
+                enabled = true,
+                onClick = onClick,
             ),
 
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor)
+        colors = CardDefaults.cardColors(containerColor = containerColor),
     ) {
         Box(
-            modifier = Modifier.fillMaxSize()
-        ){
+            modifier = Modifier.fillMaxSize(),
+        ) {
             // Drawing thumbnail as full background
 
             Box(
                 modifier = Modifier
                     .fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 DrawingThumbnail(
                     drawing = drawing,
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxSize(),
                 )
             }
 
@@ -124,7 +124,7 @@ private fun CarouselItemScope.DrawingCarouselCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .padding(12.dp)
+                    .padding(12.dp),
             ) {
                 // Drawing name with localized app translation
                 val context = LocalContext.current
@@ -139,13 +139,13 @@ private fun CarouselItemScope.DrawingCarouselCard(
                         shadow = Shadow(
                             color = Color.Black,
                             offset = Offset(0f, 0f),
-                            blurRadius = 8f
+                            blurRadius = 8f,
                         ),
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     ),
                     color = Color.White,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
 
@@ -157,15 +157,15 @@ private fun CarouselItemScope.DrawingCarouselCard(
                         .padding(16.dp)
                         .background(
                             color = MaterialTheme.colorScheme.primary,
-                            shape =MaterialTheme.shapes.extraLarge
+                            shape = MaterialTheme.shapes.extraLarge,
                         )
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
                         text = "NEW",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onPrimary,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
@@ -188,7 +188,7 @@ private fun NewDrawingsCarouselPreview() {
             svgUrl = null,
             thumbnailUrl = null,
             aspectRatio = "4:5",
-            syncStatus = SyncStatus.SYNCED
+            syncStatus = SyncStatus.SYNCED,
         ),
         DrawingUI(
             id = "2",
@@ -200,7 +200,7 @@ private fun NewDrawingsCarouselPreview() {
             svgUrl = null,
             thumbnailUrl = null,
             aspectRatio = "4:5",
-            syncStatus = SyncStatus.SYNCED
+            syncStatus = SyncStatus.SYNCED,
         ),
         DrawingUI(
             id = "3",
@@ -212,7 +212,7 @@ private fun NewDrawingsCarouselPreview() {
             svgUrl = null,
             thumbnailUrl = null,
             aspectRatio = "4:5",
-            syncStatus = SyncStatus.SYNCED
+            syncStatus = SyncStatus.SYNCED,
         ),
         DrawingUI(
             id = "4",
@@ -224,16 +224,15 @@ private fun NewDrawingsCarouselPreview() {
             svgUrl = null,
             thumbnailUrl = null,
             aspectRatio = "4:5",
-            syncStatus = SyncStatus.SYNCED
-        )
+            syncStatus = SyncStatus.SYNCED,
+        ),
     )
 
     MaterialTheme {
         NewDrawingsCarousel(
             drawings = sampleDrawings,
             allDrawings = sampleDrawings,
-            onDrawingClick = { /* Preview - no action */ }
+            onDrawingClick = { /* Preview - no action */ },
         )
     }
 }
-

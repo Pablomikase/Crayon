@@ -19,7 +19,6 @@ import android.content.Context
  * `feature/common`'s NavKey types — the app module owns that mapping.
  */
 object NotificationRouter {
-
     const val EXTRA_ROUTE = "crayon_route"
 
     fun parse(route: String?): ParsedRoute? {
@@ -45,18 +44,22 @@ object NotificationRouter {
      * id if no string resource is defined for it.
      */
     fun localizedCategoryName(context: Context, categoryId: String): String {
-        val resId = context.resources.getIdentifier(
-            "category_$categoryId",
-            "string",
-            context.packageName,
-        )
+        val resId =
+            context.resources.getIdentifier(
+                "category_$categoryId",
+                "string",
+                context.packageName,
+            )
         return if (resId != 0) context.getString(resId) else categoryId
     }
 }
 
 sealed interface ParsedRoute {
     data object Home : ParsedRoute
+
     data object PlayStore : ParsedRoute
+
     data class Drawing(val drawingId: String) : ParsedRoute
+
     data class Category(val categoryId: String) : ParsedRoute
 }

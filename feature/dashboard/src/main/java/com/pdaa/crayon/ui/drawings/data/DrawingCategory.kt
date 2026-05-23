@@ -17,5 +17,5 @@ data class DrawingCategory(
     val categoryName: String,
     val emoji: String,
     val drawings: List<DrawingUI>,
-    val isExpanded: Boolean = false
+    val isExpanded: Boolean = false,
 )

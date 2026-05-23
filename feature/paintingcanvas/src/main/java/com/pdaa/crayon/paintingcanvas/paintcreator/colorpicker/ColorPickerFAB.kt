@@ -12,27 +12,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
-
 @Composable
-fun ColorPickerFAB(
-    modifier: Modifier = Modifier,
-    currentColor: Color,
-    onClick: () -> Unit
-) {
+fun ColorPickerFAB(modifier: Modifier = Modifier, currentColor: Color, onClick: () -> Unit) {
     FloatingActionButton(
         onClick = onClick,
         modifier = modifier,
         containerColor = currentColor,
         elevation = FloatingActionButtonDefaults.elevation(
             defaultElevation = 6.dp,
-            pressedElevation = 12.dp
-        )
+            pressedElevation = 12.dp,
+        ),
     ) {
         Icon(
             imageVector = Icons.Default.Palette,
             contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.show_hide_color_palette),
             tint = if (isColorDark(currentColor)) Color.White else Color.Black,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp),
         )
     }
 }

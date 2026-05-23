@@ -33,12 +33,12 @@ import java.security.MessageDigest
  */
 class DrawingDownloadManagerImpl(
     private val remoteDrawingDataSource: RemoteDrawingDataSource,
-    private val drawingLocalDataSource: DrawingLocalDataSource
+    private val drawingLocalDataSource: DrawingLocalDataSource,
 ) : DrawingDownloadManager {
-
-    private val _downloadState = MutableStateFlow<DrawingDownloadState>(
-        DrawingDownloadState.Idle
-    )
+    private val _downloadState =
+        MutableStateFlow<DrawingDownloadState>(
+            DrawingDownloadState.Idle,
+        )
     override val downloadState: StateFlow<DrawingDownloadState> = _downloadState.asStateFlow()
 
     override suspend fun downloadDrawingSVG(drawing: Drawing): DrawingDownloadResult {
@@ -65,29 +65,31 @@ class DrawingDownloadManagerImpl(
             Timber.d("DrawingDownloadManager: Starting SVG download for ${drawing.id}")
 
             // Convert Drawing to RemoteDrawing for download API
-            val remoteDrawing = RemoteDrawing(
-                id = drawing.id,
-                name = drawing.name,
-                nameEn = drawing.nameEn,
-                category = drawing.category,
-                difficulty = drawing.difficulty,
-                tags = drawing.tags,
-                svgUrl = drawing.svgUrl!!,
-                thumbnailUrl = drawing.thumbnailUrl ?: "",
-                aspectRatio = drawing.aspectRatio,
-                dimensions = Dimensions(drawing.width, drawing.height),
-                fileSize = drawing.fileSize,
-                premium = drawing.premium,
-                addedDate = drawing.addedDate,
-                checksum = drawing.checksum ?: ""
-            )
+            val remoteDrawing =
+                RemoteDrawing(
+                    id = drawing.id,
+                    name = drawing.name,
+                    nameEn = drawing.nameEn,
+                    category = drawing.category,
+                    difficulty = drawing.difficulty,
+                    tags = drawing.tags,
+                    svgUrl = drawing.svgUrl!!,
+                    thumbnailUrl = drawing.thumbnailUrl ?: "",
+                    aspectRatio = drawing.aspectRatio,
+                    dimensions = Dimensions(drawing.width, drawing.height),
+                    fileSize = drawing.fileSize,
+                    premium = drawing.premium,
+                    addedDate = drawing.addedDate,
+                    checksum = drawing.checksum ?: "",
+                )
 
             // Download SVG file (blocking I/O operation)
             _downloadState.value = DrawingDownloadState.Downloading(progress = 50)
 
-            val svgPath = withContext(Dispatchers.IO) {
-                remoteDrawingDataSource.downloadDrawingSVG(remoteDrawing)
-            }
+            val svgPath =
+                withContext(Dispatchers.IO) {
+                    remoteDrawingDataSource.downloadDrawingSVG(remoteDrawing)
+                }
 
             Timber.d("DrawingDownloadManager: SVG downloaded to $svgPath")
 
@@ -107,22 +109,23 @@ class DrawingDownloadManagerImpl(
 
             _downloadState.value = DrawingDownloadState.Success(updatedDrawing)
             DrawingDownloadResult.Success(updatedDrawing)
-
         } catch (e: Exception) {
             Timber.e(e, "DrawingDownloadManager: Download failed for ${drawing.id}")
 
             // Determine emoji based on error type
-            val emoji = when {
-                e.message?.contains("network", ignoreCase = true) == true -> "📡"
-                e.message?.contains("checksum", ignoreCase = true) == true -> "⚠️"
-                else -> "😢"
-            }
+            val emoji =
+                when {
+                    e.message?.contains("network", ignoreCase = true) == true -> "📡"
+                    e.message?.contains("checksum", ignoreCase = true) == true -> "⚠️"
+                    else -> "😢"
+                }
 
             val message = e.localizedMessage ?: "Download failed"
-            _downloadState.value = DrawingDownloadState.Error(
-                message = message,
-                emoji = emoji
-            )
+            _downloadState.value =
+                DrawingDownloadState.Error(
+                    message = message,
+                    emoji = emoji,
+                )
             DrawingDownloadResult.Error(message = message, emoji = emoji)
         }
     }
@@ -144,7 +147,7 @@ class DrawingDownloadManagerImpl(
         val file = File(svgPath)
         if (!file.exists() || !file.isFile || file.length() == 0L) {
             Timber.d(
-                "DrawingDownloadManager: Drawing ${drawing.id} svgPath missing on disk (path=$svgPath)"
+                "DrawingDownloadManager: Drawing ${drawing.id} svgPath missing on disk (path=$svgPath)",
             )
             return false
         }
@@ -166,7 +169,7 @@ class DrawingDownloadManagerImpl(
                     "DrawingDownloadManager: Drawing %s stale cache (expected=%s actual=%s) — will re-download",
                     drawing.id,
                     expectedChecksum,
-                    actualChecksum
+                    actualChecksum,
                 )
                 return false
             }

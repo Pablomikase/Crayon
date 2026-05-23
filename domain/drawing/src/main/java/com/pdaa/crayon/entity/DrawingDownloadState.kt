@@ -20,18 +20,14 @@ sealed class DrawingDownloadState {
      *
      * @param progress Download progress percentage (0-100)
      */
-    data class Downloading(
-        val progress: Int = 0
-    ) : DrawingDownloadState()
+    data class Downloading(val progress: Int = 0) : DrawingDownloadState()
 
     /**
      * Download completed successfully.
      *
      * @param drawing Updated drawing with svgPath populated
      */
-    data class Success(
-        val drawing: Drawing
-    ) : DrawingDownloadState()
+    data class Success(val drawing: Drawing) : DrawingDownloadState()
 
     /**
      * Download failed with an error.
@@ -39,8 +35,5 @@ sealed class DrawingDownloadState {
      * @param message Error description (for logging/debugging)
      * @param emoji Kid-friendly emoji for error feedback (default: 😢)
      */
-    data class Error(
-        val message: String,
-        val emoji: String = "😢"
-    ) : DrawingDownloadState()
+    data class Error(val message: String, val emoji: String = "😢") : DrawingDownloadState()
 }

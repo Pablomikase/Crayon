@@ -17,7 +17,6 @@ import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import com.pdaa.crayon.paintingcanvas.data.EditorTool
 
-
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DrawingArea(
@@ -31,7 +30,7 @@ fun DrawingArea(
     handleEvent: (event: EditorEvent) -> Unit,
     onDrawingStart: (androidx.compose.ui.geometry.Offset) -> Unit = {},
     onDrawingMove: (androidx.compose.ui.geometry.Offset) -> Unit = {},
-    onDrawingEnd: () -> Unit = {}
+    onDrawingEnd: () -> Unit = {},
 ) {
     Canvas(
         modifier = modifier
@@ -52,11 +51,11 @@ fun DrawingArea(
                 // Send event to ViewModel (existing logic - unchanged)
                 handleEvent(
                     EditorEvent.BrushEvent(
-                        event
-                    )
+                        event,
+                    ),
                 )
                 true
-            }
+            },
     ) {
         // Force read of pathVersion to trigger recomposition
         @Suppress("UNUSED_EXPRESSION")
@@ -100,8 +99,8 @@ private fun DrawScope.drawBrushPath(path: Path, config: BrushConfiguration) {
         style = Stroke(
             width = config.thickness,
             cap = StrokeCap.Round,
-            join = StrokeJoin.Round
-        )
+            join = StrokeJoin.Round,
+        ),
     )
 }
 

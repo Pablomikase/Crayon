@@ -17,6 +17,7 @@ import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,7 +26,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.paintingdetail.PaintingDetailScreen
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
 
 /**
  * Adaptive list-detail host that pairs the paintings gallery with the detail view.
@@ -39,11 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun PaintingsListDetailScreen(
-    initialSelection: String?,
-    onNavigateBack: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun PaintingsListDetailScreen(initialSelection: String?, onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
     val scope = rememberCoroutineScope()
 
@@ -59,7 +55,7 @@ fun PaintingsListDetailScreen(
 
     val detailExpandedAlongList =
         navigator.scaffoldValue.primary == PaneAdaptedValue.Expanded &&
-                navigator.scaffoldValue.secondary == PaneAdaptedValue.Expanded
+            navigator.scaffoldValue.secondary == PaneAdaptedValue.Expanded
 
     ListDetailPaneScaffold(
         modifier = modifier.fillMaxSize(),
@@ -72,7 +68,7 @@ fun PaintingsListDetailScreen(
                         scope.launch {
                             navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, id)
                         }
-                    }
+                    },
                 )
             }
         },
@@ -91,14 +87,14 @@ fun PaintingsListDetailScreen(
                                     onNavigateBack()
                                 }
                             },
-                            showTopBar = !detailExpandedAlongList
+                            showTopBar = !detailExpandedAlongList,
                         )
                     }
                 } else {
                     PaintingDetailEmptyState()
                 }
             }
-        }
+        },
     )
 }
 
@@ -106,11 +102,11 @@ fun PaintingsListDetailScreen(
 private fun PaintingDetailEmptyState() {
     Box(
         modifier = Modifier.fillMaxSize().padding(32.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(text = "🎨", style = MaterialTheme.typography.displayLarge)
             Text(
@@ -118,7 +114,7 @@ private fun PaintingDetailEmptyState() {
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }

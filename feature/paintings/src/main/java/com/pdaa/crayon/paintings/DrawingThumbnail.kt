@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -29,7 +28,7 @@ import java.io.File
 enum class ThumbnailSize(val dp: Dp) {
     SMALL(32.dp),
     MEDIUM(48.dp),
-    LARGE(64.dp)
+    LARGE(64.dp),
 }
 
 /**
@@ -57,7 +56,7 @@ fun DrawingThumbnail(
     drawingThumbnailUrl: String? = null,
     drawingThumbnailPath: String? = null,
     isLocalDrawing: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val shape = if (circular) CircleShape else MaterialTheme.shapes.small
@@ -72,11 +71,13 @@ fun DrawingThumbnail(
                     Modifier.border(
                         width = 2.dp,
                         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                        shape = shape
+                        shape = shape,
                     )
-                } else Modifier
+                } else {
+                    Modifier
+                },
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         when {
             // Local drawing with drawable resource
@@ -85,7 +86,7 @@ fun DrawingThumbnail(
                     painter = painterResource(id = drawingSourceId),
                     contentDescription = null,
                     modifier = Modifier.size(size.dp * 0.9f),
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
 
@@ -101,7 +102,7 @@ fun DrawingThumbnail(
                     contentScale = ContentScale.Crop,
                     loading = {
                         CrayonLoadingIndicator(
-                            size = size.dp * 0.4f
+                            size = size.dp * 0.4f,
                         )
                     },
                     error = {
@@ -111,7 +112,7 @@ fun DrawingThumbnail(
                         } else {
                             FallbackIcon(drawingName, size)
                         }
-                    }
+                    },
                 )
             }
 
@@ -132,10 +133,7 @@ fun DrawingThumbnail(
  * Loads thumbnail from remote URL
  */
 @Composable
-private fun RemoteThumbnail(
-    url: String,
-    size: ThumbnailSize
-) {
+private fun RemoteThumbnail(url: String, size: ThumbnailSize) {
     val context = LocalContext.current
 
     SubcomposeAsyncImage(
@@ -148,7 +146,7 @@ private fun RemoteThumbnail(
         contentScale = ContentScale.Crop,
         loading = {
             CrayonLoadingIndicator(
-                size = size.dp * 0.4f
+                size = size.dp * 0.4f,
             )
         },
         error = {
@@ -157,9 +155,9 @@ private fun RemoteThumbnail(
                 painter = painterResource(id = android.R.drawable.ic_menu_gallery),
                 contentDescription = null,
                 modifier = Modifier.size(size.dp * 0.6f),
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
             )
-        }
+        },
     )
 }
 
@@ -167,16 +165,13 @@ private fun RemoteThumbnail(
  * Fallback icon using DrawingIconMapper
  */
 @Composable
-private fun FallbackIcon(
-    drawingName: String,
-    size: ThumbnailSize
-) {
+private fun FallbackIcon(drawingName: String, size: ThumbnailSize) {
     val context = LocalContext.current
     val iconName = DrawingIconMapper.getDrawingIconName(drawingName)
     val iconRes = context.resources.getIdentifier(
         iconName,
         "drawable",
-        context.packageName
+        context.packageName,
     )
 
     if (iconRes != 0) {
@@ -184,7 +179,7 @@ private fun FallbackIcon(
             painter = painterResource(id = iconRes),
             contentDescription = null,
             modifier = Modifier.size(size.dp * 0.7f),
-            tint = MaterialTheme.colorScheme.onSurface
+            tint = MaterialTheme.colorScheme.onSurface,
         )
     } else {
         // Ultimate fallback
@@ -192,7 +187,7 @@ private fun FallbackIcon(
             painter = painterResource(id = android.R.drawable.ic_menu_gallery),
             contentDescription = null,
             modifier = Modifier.size(size.dp * 0.6f),
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
         )
     }
 }

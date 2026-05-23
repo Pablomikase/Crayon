@@ -1,6 +1,5 @@
 plugins {
     id("pdaa.android.feature")
-
 }
 
 android {

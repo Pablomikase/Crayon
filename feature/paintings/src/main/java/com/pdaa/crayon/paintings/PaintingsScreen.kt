@@ -31,19 +31,19 @@ import org.koin.androidx.compose.koinViewModel
 fun PaintingsScreen(
     modifier: Modifier = Modifier,
     viewModel: PaintingsViewModel = koinViewModel(),
-    onPaintingClick: (String) -> Unit = {}
+    onPaintingClick: (String) -> Unit = {},
 ) {
     val state by viewModel.paintingList.collectAsState()
     val systemBarsPadding = WindowInsets.systemBars.asPaddingValues()
 
     Box(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize(),
     ) {
         when {
             state.isLoading -> {
                 CrayonLoadingIndicator(
                     modifier = Modifier.align(Alignment.Center),
-                    size = 64.dp
+                    size = 64.dp,
                 )
             }
 
@@ -51,7 +51,7 @@ fun PaintingsScreen(
                 PaintingsEmptyState(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(top = systemBarsPadding.calculateTopPadding() + 56.dp)
+                        .padding(top = systemBarsPadding.calculateTopPadding() + 56.dp),
                 )
             }
 
@@ -59,7 +59,7 @@ fun PaintingsScreen(
                 PaintingsEmptyState(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(top = systemBarsPadding.calculateTopPadding() + 56.dp)
+                        .padding(top = systemBarsPadding.calculateTopPadding() + 56.dp),
                 )
             }
 
@@ -71,10 +71,10 @@ fun PaintingsScreen(
                         start = 16.dp,
                         end = 16.dp,
                         top = systemBarsPadding.calculateTopPadding() + 56.dp,
-                        bottom = systemBarsPadding.calculateBottomPadding() + 80.dp
+                        bottom = systemBarsPadding.calculateBottomPadding() + 80.dp,
                     ),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalItemSpacing = 8.dp
+                    verticalItemSpacing = 8.dp,
                 ) {
                     // Iterate through categories
                     state.data.forEach { category ->
@@ -89,25 +89,25 @@ fun PaintingsScreen(
                                 drawingThumbnailUrl = category.drawingThumbnailUrl,
                                 drawingThumbnailPath = category.drawingThumbnailPath,
                                 isLocalDrawing = category.isLocalDrawing,
-                                isBlankCanvas = category.isBlankCanvas
+                                isBlankCanvas = category.isBlankCanvas,
                             )
                         }
 
                         // Paintings grid (staggered) - with animated visibility
                         items(
                             items = category.paintings,
-                            key = { it.id }
+                            key = { it.id },
                         ) { painting ->
                             val index = category.paintings.indexOf(painting)
 
                             AnimatedVisibility(
                                 visible = category.isExpanded,
                                 enter = CategoryAnimations.cardEnterTransition(index),
-                                exit = CategoryAnimations.cardExitTransition
+                                exit = CategoryAnimations.cardExitTransition,
                             ) {
                                 PaintingCard(
                                     painting = painting,
-                                    onClick = { onPaintingClick(painting.id) }
+                                    onClick = { onPaintingClick(painting.id) },
                                 )
                             }
                         }
@@ -126,8 +126,8 @@ fun PaintingsScreen(
                 .padding(
                     top = systemBarsPadding.calculateTopPadding() + 16.dp,
                     start = 16.dp,
-                    end = 16.dp
-                )
+                    end = 16.dp,
+                ),
         )
     }
 }

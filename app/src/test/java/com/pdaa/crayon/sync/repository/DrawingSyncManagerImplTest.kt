@@ -30,7 +30,6 @@ import org.junit.Test
  * around inside `syncDrawingsFromManifest` still get caught.
  */
 class DrawingSyncManagerImplTest {
-
     private lateinit var manifestDataSource: ManifestDataSource
     private lateinit var remoteDrawingDataSource: RemoteDrawingDataSource
     private lateinit var localDrawingDataSource: DrawingLocalDataSource
@@ -55,14 +54,15 @@ class DrawingSyncManagerImplTest {
         coEvery { thumbnailDownloader.downloadThumbnails(any()) } answers { firstArg() }
         every { migration.isPending() } returns false
 
-        manager = DrawingSyncManagerImpl(
-            manifestDataSource,
-            remoteDrawingDataSource,
-            localDrawingDataSource,
-            thumbnailDownloader,
-            fileStorage,
-            migration
-        )
+        manager =
+            DrawingSyncManagerImpl(
+                manifestDataSource,
+                remoteDrawingDataSource,
+                localDrawingDataSource,
+                thumbnailDownloader,
+                fileStorage,
+                migration,
+            )
     }
 
     @Test
@@ -71,19 +71,21 @@ class DrawingSyncManagerImplTest {
         val changed = remoteDrawing(id = "nature_sunflower", category = "nature", checksum = "NEW_CHECKSUM")
         val brandNew = remoteDrawing(id = "shapes_circle", category = "shapes", checksum = "ZZZZ")
 
-        coEvery { manifestDataSource.fetchRemoteManifest() } returns DrawingManifest(
-            version = 20,
-            lastUpdated = "now",
-            minAppVersion = "1.0.0",
-            categories = emptyList(),
-            drawings = listOf(unchanged, changed, brandNew)
-        )
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 20,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(unchanged, changed, brandNew),
+            )
         coEvery { manifestDataSource.getCurrentManifestVersion() } returns 19
-        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns mapOf(
-            "animals_horse" to RemoteDrawingChecksum(checksum = "AAAA", category = "animals"),
-            "nature_sunflower" to RemoteDrawingChecksum(checksum = "OLD_CHECKSUM", category = "nature")
-            // shapes_circle is missing — brand new, never had local files
-        )
+        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns
+            mapOf(
+                "animals_horse" to RemoteDrawingChecksum(checksum = "AAAA", category = "animals"),
+                "nature_sunflower" to RemoteDrawingChecksum(checksum = "OLD_CHECKSUM", category = "nature"),
+                // shapes_circle is missing — brand new, never had local files
+            )
 
         manager.syncDrawings(forceSync = false)
 
@@ -101,18 +103,20 @@ class DrawingSyncManagerImplTest {
         val survivor = remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA")
         // nature_retired is in DB but NOT in the new manifest — it must be evicted.
 
-        coEvery { manifestDataSource.fetchRemoteManifest() } returns DrawingManifest(
-            version = 21,
-            lastUpdated = "now",
-            minAppVersion = "1.0.0",
-            categories = emptyList(),
-            drawings = listOf(survivor)
-        )
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 21,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(survivor),
+            )
         coEvery { manifestDataSource.getCurrentManifestVersion() } returns 20
-        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns mapOf(
-            "animals_horse" to RemoteDrawingChecksum(checksum = "AAAA", category = "animals"),
-            "nature_retired" to RemoteDrawingChecksum(checksum = "RRRR", category = "nature")
-        )
+        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns
+            mapOf(
+                "animals_horse" to RemoteDrawingChecksum(checksum = "AAAA", category = "animals"),
+                "nature_retired" to RemoteDrawingChecksum(checksum = "RRRR", category = "nature"),
+            )
 
         manager.syncDrawings(forceSync = false)
 
@@ -132,13 +136,14 @@ class DrawingSyncManagerImplTest {
         // recover until the backend ships a new version.
         every { migration.isPending() } returns true
 
-        coEvery { manifestDataSource.fetchRemoteManifest() } returns DrawingManifest(
-            version = 19,
-            lastUpdated = "now",
-            minAppVersion = "1.0.0",
-            categories = emptyList(),
-            drawings = listOf(remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA"))
-        )
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 19,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA")),
+            )
         coEvery { manifestDataSource.getCurrentManifestVersion() } returns 19
         coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns emptyMap()
 
@@ -166,13 +171,14 @@ class DrawingSyncManagerImplTest {
         // every thumbnail on every app open.
         every { migration.isPending() } returns false
 
-        coEvery { manifestDataSource.fetchRemoteManifest() } returns DrawingManifest(
-            version = 19,
-            lastUpdated = "now",
-            minAppVersion = "1.0.0",
-            categories = emptyList(),
-            drawings = listOf(remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA"))
-        )
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 19,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA")),
+            )
         coEvery { manifestDataSource.getCurrentManifestVersion() } returns 19
 
         val result = manager.syncDrawings(forceSync = false)
@@ -193,28 +199,25 @@ class DrawingSyncManagerImplTest {
         // forever.
         every { migration.isPending() } returns true
 
-        coEvery { manifestDataSource.fetchRemoteManifest() } returns DrawingManifest(
-            version = 19,
-            lastUpdated = "now",
-            minAppVersion = "1.0.0",
-            categories = emptyList(),
-            drawings = listOf(remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA"))
-        )
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 19,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(remoteDrawing(id = "animals_horse", category = "animals", checksum = "AAAA")),
+            )
         coEvery { manifestDataSource.getCurrentManifestVersion() } returns 19
         coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns emptyMap()
         coEvery { thumbnailDownloader.downloadThumbnails(any()) } throws RuntimeException("boom")
 
         manager.syncDrawings(forceSync = false)
 
-        verify(exactly = 1) { migration.purge() }     // already attempted
+        verify(exactly = 1) { migration.purge() } // already attempted
         verify(exactly = 0) { migration.markComplete() } // but not committed — retry next launch
     }
 
-    private fun remoteDrawing(
-        id: String,
-        category: String,
-        checksum: String
-    ): RemoteDrawing = RemoteDrawing(
+    private fun remoteDrawing(id: String, category: String, checksum: String): RemoteDrawing = RemoteDrawing(
         id = id,
         name = id,
         nameEn = id,
@@ -228,6 +231,6 @@ class DrawingSyncManagerImplTest {
         fileSize = 1234,
         premium = false,
         addedDate = "2026-01-01",
-        checksum = checksum
+        checksum = checksum,
     )
 }

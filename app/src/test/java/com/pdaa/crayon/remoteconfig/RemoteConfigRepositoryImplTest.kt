@@ -9,7 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RemoteConfigRepositoryImplTest {
-
     private val dataSource: RemoteConfigDataSource = mockk()
     private val repository = RemoteConfigRepositoryImpl(dataSource)
 

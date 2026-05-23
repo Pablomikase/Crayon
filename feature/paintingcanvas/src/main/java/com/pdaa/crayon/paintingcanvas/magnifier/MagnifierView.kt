@@ -6,8 +6,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -17,8 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -39,18 +38,21 @@ private fun calculateContentScaleFit(
     containerWidth: Float,
     containerHeight: Float,
     contentWidth: Float,
-    contentHeight: Float
+    contentHeight: Float,
 ): Pair<Float, Offset> {
     // Safety check for invalid dimensions
-    if (contentWidth <= 0f || contentHeight <= 0f ||
-        containerWidth <= 0f || containerHeight <= 0f) {
+    if (contentWidth <= 0f ||
+        contentHeight <= 0f ||
+        containerWidth <= 0f ||
+        containerHeight <= 0f
+    ) {
         return Pair(1f, Offset.Zero)
     }
 
     // ContentScale.Fit scales uniformly to fit inside container
     val scale = minOf(
         containerWidth / contentWidth,
-        containerHeight / contentHeight
+        containerHeight / contentHeight,
     )
 
     // Calculate scaled dimensions
@@ -104,9 +106,8 @@ fun MagnifierView(
     drawingSourceId: Int? = null,
     drawingSvgPath: String? = null,
     drawingName: String,
-    isActivelyDrawing: Boolean = false
+    isActivelyDrawing: Boolean = false,
 ) {
-
     // Constants for magnifier appearance
     val zoomLevel = remember { 2f }
     val context = LocalContext.current
@@ -125,9 +126,9 @@ fun MagnifierView(
                     // CRITICAL: SVGs need explicit size for Coil to decode them
                     .size(
                         width = canvasBounds.width.toInt(),
-                        height = canvasBounds.height.toInt()
+                        height = canvasBounds.height.toInt(),
                     )
-                    .build()
+                    .build(),
             )
 
             // Trigger recomposition when painter finishes loading
@@ -145,7 +146,7 @@ fun MagnifierView(
     // Default to center of canvas when not touching
     val effectiveTouchPosition = touchPosition ?: Offset(
         canvasBounds.width / 2f,
-        canvasBounds.height / 2f
+        canvasBounds.height / 2f,
     )
 
     Box(
@@ -153,153 +154,154 @@ fun MagnifierView(
             .fillMaxWidth()
             .background(
                 color = CanvasConstants.CANVAS_BACKGROUND_COLOR,
-                shape = CrayonShapes.canvasContainer
+                shape = CrayonShapes.canvasContainer,
             )
             .clip(CrayonShapes.canvasContainer)
             .border(
                 width = 4.dp,
-                color = brushColor,  // Border with current brush color
-                shape = CrayonShapes.canvasContainer
-            )
+                color = brushColor, // Border with current brush color
+                shape = CrayonShapes.canvasContainer,
+            ),
     ) {
         // Force recomposition key when async image loads or paths change
         androidx.compose.runtime.key(invalidationTrigger.longValue, pathVersion) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-            // Get SVG intrinsic dimensions (if painter is available)
-            // Note: AsyncImagePainter may have unspecified size (0x0 or NaN) while loading
-            val svgIntrinsicSize = svgPainter?.intrinsicSize
-            val svgIntrinsicWidth = svgIntrinsicSize?.width?.takeIf { it.isFinite() && it > 0f } ?: 0f
-            val svgIntrinsicHeight = svgIntrinsicSize?.height?.takeIf { it.isFinite() && it > 0f } ?: 0f
+                // Get SVG intrinsic dimensions (if painter is available)
+                // Note: AsyncImagePainter may have unspecified size (0x0 or NaN) while loading
+                val svgIntrinsicSize = svgPainter?.intrinsicSize
+                val svgIntrinsicWidth = svgIntrinsicSize?.width?.takeIf { it.isFinite() && it > 0f } ?: 0f
+                val svgIntrinsicHeight = svgIntrinsicSize?.height?.takeIf { it.isFinite() && it > 0f } ?: 0f
 
-            // Calculate ContentScale.Fit transformation (same as main canvas)
-            // Only calculate if painter has valid dimensions (> 0)
-            val (svgScale, svgOffset) = if (svgPainter != null && svgIntrinsicWidth > 0f && svgIntrinsicHeight > 0f) {
-                calculateContentScaleFit(
-                    containerWidth = canvasBounds.width,
-                    containerHeight = canvasBounds.height,
-                    contentWidth = svgIntrinsicWidth,
-                    contentHeight = svgIntrinsicHeight
-                )
-            } else {
-                Pair(1f, Offset.Zero)
-            }
+                // Calculate ContentScale.Fit transformation (same as main canvas)
+                // Only calculate if painter has valid dimensions (> 0)
+                val (svgScale, svgOffset) =
+                    if (svgPainter != null && svgIntrinsicWidth > 0f && svgIntrinsicHeight > 0f) {
+                        calculateContentScaleFit(
+                            containerWidth = canvasBounds.width,
+                            containerHeight = canvasBounds.height,
+                            contentWidth = svgIntrinsicWidth,
+                            contentHeight = svgIntrinsicHeight,
+                        )
+                    } else {
+                        Pair(1f, Offset.Zero)
+                    }
 
-            // Calculate viewport dimensions (area of original canvas to show)
-            val viewportWidth = size.width / zoomLevel
-            val viewportHeight = size.height / zoomLevel
+                // Calculate viewport dimensions (area of original canvas to show)
+                val viewportWidth = size.width / zoomLevel
+                val viewportHeight = size.height / zoomLevel
 
-            // Center viewport on touch point, clamped to canvas bounds
-            val viewportLeft = (effectiveTouchPosition.x - viewportWidth / 2f)
-                .coerceIn(0f, canvasBounds.width - viewportWidth)
-            val viewportTop = (effectiveTouchPosition.y - viewportHeight / 2f)
-                .coerceIn(0f, canvasBounds.height - viewportHeight)
+                // Center viewport on touch point, clamped to canvas bounds
+                val viewportLeft = (effectiveTouchPosition.x - viewportWidth / 2f)
+                    .coerceIn(0f, canvasBounds.width - viewportWidth)
+                val viewportTop = (effectiveTouchPosition.y - viewportHeight / 2f)
+                    .coerceIn(0f, canvasBounds.height - viewportHeight)
 
-            // ========================================
-            // LAYER 1: User Strokes (bottom layer)
-            // ========================================
-            drawContext.canvas.save()
+                // ========================================
+                // LAYER 1: User Strokes (bottom layer)
+                // ========================================
+                drawContext.canvas.save()
 
-            // Apply viewport transformations
-            drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
-            drawContext.transform.translate(-viewportLeft, -viewportTop)
+                // Apply viewport transformations
+                drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
+                drawContext.transform.translate(-viewportLeft, -viewportTop)
 
-            // Render all BrushPath strokes
-            (drawingObjects + currentPath)
-                .filterIsInstance<EditorObject.BrushPath>()
-                .forEach { drawingObject ->
-                    drawPath(
-                        path = drawingObject.path,
-                        color = drawingObject.brushConfiguration.color,
-                        style = Stroke(
+                // Render all BrushPath strokes
+                (drawingObjects + currentPath)
+                    .filterIsInstance<EditorObject.BrushPath>()
+                    .forEach { drawingObject ->
+                        drawPath(
+                            path = drawingObject.path,
+                            color = drawingObject.brushConfiguration.color,
+                            style = Stroke(
+                                width = drawingObject.brushConfiguration.thickness,
+                                cap = StrokeCap.Round,
+                                join = StrokeJoin.Round,
+                            ),
+                        )
+                    }
+
+                // Render MirroredBrushPath strokes — original half then mirrored half.
+                // The mirror axis is the canvas-space centre, NOT the magnifier viewport.
+                drawingObjects
+                    .filterIsInstance<EditorObject.MirroredBrushPath>()
+                    .forEach { drawingObject ->
+                        val stroke = Stroke(
                             width = drawingObject.brushConfiguration.thickness,
                             cap = StrokeCap.Round,
-                            join = StrokeJoin.Round
+                            join = StrokeJoin.Round,
                         )
-                    )
-                }
 
-            // Render MirroredBrushPath strokes — original half then mirrored half.
-            // The mirror axis is the canvas-space centre, NOT the magnifier viewport.
-            drawingObjects
-                .filterIsInstance<EditorObject.MirroredBrushPath>()
-                .forEach { drawingObject ->
-                    val stroke = Stroke(
-                        width = drawingObject.brushConfiguration.thickness,
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round
-                    )
+                        // Original
+                        drawPath(
+                            path = drawingObject.path,
+                            color = drawingObject.brushConfiguration.color,
+                            style = stroke,
+                        )
 
-                    // Original
-                    drawPath(
-                        path = drawingObject.path,
-                        color = drawingObject.brushConfiguration.color,
-                        style = stroke
-                    )
+                        // Mirrored across canvas centre
+                        drawContext.canvas.save()
+                        drawContext.transform.scale(
+                            scaleX = -1f,
+                            scaleY = 1f,
+                            pivot = Offset(canvasBounds.width / 2f, 0f),
+                        )
+                        drawPath(
+                            path = drawingObject.path,
+                            color = drawingObject.brushConfiguration.color,
+                            style = stroke,
+                        )
+                        drawContext.canvas.restore()
+                    }
 
-                    // Mirrored across canvas centre
+                drawContext.canvas.restore()
+
+                // ========================================
+                // LAYER 2: SVG Template (middle layer)
+                // ========================================
+                if (svgPainter != null && svgIntrinsicWidth > 0f && svgIntrinsicHeight > 0f) {
                     drawContext.canvas.save()
-                    drawContext.transform.scale(
-                        scaleX = -1f,
-                        scaleY = 1f,
-                        pivot = Offset(canvasBounds.width / 2f, 0f)
-                    )
-                    drawPath(
-                        path = drawingObject.path,
-                        color = drawingObject.brushConfiguration.color,
-                        style = stroke
-                    )
+
+                    // Apply viewport transformations (identical to Layer 1)
+                    drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
+                    drawContext.transform.translate(-viewportLeft, -viewportTop)
+
+                    // Apply ContentScale.Fit transformation in canvas coordinate space
+                    drawContext.transform.translate(svgOffset.x, svgOffset.y)
+                    drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
+
+                    // Draw SVG at its intrinsic size
+                    with(svgPainter) {
+                        draw(
+                            size = androidx.compose.ui.geometry.Size(
+                                svgIntrinsicWidth,
+                                svgIntrinsicHeight,
+                            ),
+                        )
+                    }
+
                     drawContext.canvas.restore()
                 }
 
-            drawContext.canvas.restore()
+                // ========================================
+                // LAYER 3: Brush Indicator (top layer)
+                // ========================================
+                if (isActivelyDrawing) {
+                    drawContext.canvas.save()
 
-            // ========================================
-            // LAYER 2: SVG Template (middle layer)
-            // ========================================
-            if (svgPainter != null && svgIntrinsicWidth > 0f && svgIntrinsicHeight > 0f) {
-                drawContext.canvas.save()
+                    // Apply viewport transformations (identical to other layers)
+                    drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
+                    drawContext.transform.translate(-viewportLeft, -viewportTop)
 
-                // Apply viewport transformations (identical to Layer 1)
-                drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
-                drawContext.transform.translate(-viewportLeft, -viewportTop)
-
-                // Apply ContentScale.Fit transformation in canvas coordinate space
-                drawContext.transform.translate(svgOffset.x, svgOffset.y)
-                drawContext.transform.scale(svgScale, svgScale, pivot = Offset.Zero)
-
-                // Draw SVG at its intrinsic size
-                with(svgPainter) {
-                    draw(
-                        size = androidx.compose.ui.geometry.Size(
-                            svgIntrinsicWidth,
-                            svgIntrinsicHeight
-                        )
+                    // Draw brush indicator at touch position in canvas coordinate space
+                    drawCircle(
+                        color = brushColor.copy(alpha = 0.3f),
+                        radius = brushThickness / 2f,
+                        center = effectiveTouchPosition,
+                        style = Stroke(width = 2f),
                     )
+
+                    drawContext.canvas.restore()
                 }
-
-                drawContext.canvas.restore()
-            }
-
-            // ========================================
-            // LAYER 3: Brush Indicator (top layer)
-            // ========================================
-            if (isActivelyDrawing) {
-                drawContext.canvas.save()
-
-                // Apply viewport transformations (identical to other layers)
-                drawContext.transform.scale(zoomLevel, zoomLevel, pivot = Offset.Zero)
-                drawContext.transform.translate(-viewportLeft, -viewportTop)
-
-                // Draw brush indicator at touch position in canvas coordinate space
-                drawCircle(
-                    color = brushColor.copy(alpha = 0.3f),
-                    radius = brushThickness / 2f,
-                    center = effectiveTouchPosition,
-                    style = Stroke(width = 2f)
-                )
-
-                drawContext.canvas.restore()
-            }
             }
         }
     }

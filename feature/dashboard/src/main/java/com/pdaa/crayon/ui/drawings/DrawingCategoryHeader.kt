@@ -53,7 +53,7 @@ fun DrawingCategoryHeader(
     category: DrawingCategory,
     isExpanded: Boolean,
     onToggle: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var isPressed by remember { mutableStateOf(false) }
     val hapticFeedback = LocalHapticFeedback.current
@@ -61,7 +61,7 @@ fun DrawingCategoryHeader(
     val scale by animateFloatAsState(
         targetValue = if (isPressed) CrayonAnimations.PRESSED_SCALE else CrayonAnimations.DEFAULT_SCALE,
         animationSpec = CrayonAnimations.scaleSpring,
-        label = "header_scale"
+        label = "header_scale",
     )
 
     val rotation = CategoryAnimations.animateIconRotation(isExpanded)
@@ -78,41 +78,41 @@ fun DrawingCategoryHeader(
                         tryAwaitRelease()
                         isPressed = false
                     },
-                    onTap = { onToggle() }
+                    onTap = { onToggle() },
                 )
             }
             .semantics {
                 contentDescription = "${category.categoryName}, ${category.drawings.size} dibujos, " +
-                        if (isExpanded) "expandido" else "colapsado"
+                    if (isExpanded) "expandido" else "colapsado"
                 role = Role.Button
             },
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = CrayonShapes.categoryHeader,
-        tonalElevation = 2.dp
+        tonalElevation = 2.dp,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             // Left side: Emoji + Visual counter + Category name
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 // Large emoji for visual identification
                 Text(
                     text = category.emoji,
                     style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.padding(end = 4.dp)
+                    modifier = Modifier.padding(end = 4.dp),
                 )
 
                 // Visual counter with colored dots
                 VisualCounter(
                     count = category.drawings.size,
-                    animate = false
+                    animate = false,
                 )
 
                 // Category name
@@ -121,7 +121,7 @@ fun DrawingCategoryHeader(
                         text = category.categoryName,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }
@@ -137,7 +137,7 @@ fun DrawingCategoryHeader(
                 modifier = Modifier
                     .size(24.dp)
                     .rotate(rotation),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

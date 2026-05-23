@@ -46,25 +46,25 @@ fun ColorPicker(
     currentColor: Color,
     onColorSelected: (Color) -> Unit,
     onToggleCategory: (Int) -> Unit,
-    bottomSpacing: Int = 0
+    bottomSpacing: Int = 0,
 ) {
     LazyColumn(
         modifier = modifier
             .fillMaxWidth()
             .fillMaxHeight(0.6f),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)
+        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
     ) {
         items(
             items = colorPalettes,
-            key = { it.category }
+            key = { it.category },
         ) { palette ->
             ColorCategoryItem(
                 modifier = Modifier,
                 category = palette,
                 currentColor = currentColor,
                 onColorSelected = onColorSelected,
-                onToggleCategory = { onToggleCategory(colorPalettes.indexOf(palette)) }
+                onToggleCategory = { onToggleCategory(colorPalettes.indexOf(palette)) },
             )
         }
 
@@ -72,7 +72,7 @@ fun ColorPicker(
         if (bottomSpacing > 0) {
             item {
                 Spacer(
-                    modifier = Modifier.height(bottomSpacing.dp)
+                    modifier = Modifier.height(bottomSpacing.dp),
                 )
             }
         }
@@ -85,11 +85,11 @@ private fun ColorCategoryItem(
     category: ColorPaletteCategory,
     currentColor: Color,
     onColorSelected: (Color) -> Unit,
-    onToggleCategory: () -> Unit
+    onToggleCategory: () -> Unit,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Category header
         ColorCategoryHeader(
@@ -97,22 +97,22 @@ private fun ColorCategoryItem(
             category = category.category,
             colorCount = category.colors.size,
             isExpanded = category.isExpanded,
-            onToggle = onToggleCategory
+            onToggle = onToggleCategory,
         )
 
         // Color grid with enter/exit animations
         AnimatedVisibility(
             visible = category.isExpanded,
             enter = fadeIn(
-                animationSpec = tween(durationMillis = 300)
+                animationSpec = tween(durationMillis = 300),
             ) + expandVertically(
-                animationSpec = tween(durationMillis = 300)
+                animationSpec = tween(durationMillis = 300),
             ),
             exit = fadeOut(
-                animationSpec = tween(durationMillis = 200)
+                animationSpec = tween(durationMillis = 200),
             ) + shrinkVertically(
-                animationSpec = tween(durationMillis = 200)
-            )
+                animationSpec = tween(durationMillis = 200),
+            ),
         ) {
             LazyHorizontalStaggeredGrid(
                 rows = StaggeredGridCells.Fixed(4),
@@ -121,14 +121,14 @@ private fun ColorCategoryItem(
                     .height(340.dp),
                 horizontalItemSpacing = 6.dp,
                 verticalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(horizontal = 8.dp)
+                contentPadding = PaddingValues(horizontal = 8.dp),
             ) {
                 items(category.colors) { color ->
                     SingleColor(
                         modifier = Modifier,
                         color = color,
                         isSelected = color == currentColor,
-                        onColorSelected = onColorSelected
+                        onColorSelected = onColorSelected,
                     )
                 }
             }
@@ -142,17 +142,12 @@ private fun ColorCategoryItem(
  * - Selected: RoundedCornerShape (prominent state)
  */
 @Composable
-fun SingleColor(
-    modifier: Modifier,
-    color: Color,
-    isSelected: Boolean,
-    onColorSelected: (Color) -> Unit
-) {
+fun SingleColor(modifier: Modifier, color: Color, isSelected: Boolean, onColorSelected: (Color) -> Unit) {
     // Material Expressive: Dynamic shape based on selection state
     val colorShape = if (isSelected) {
-        RoundedCornerShape(12.dp)  // Selected: Rounded square - more prominent
+        RoundedCornerShape(12.dp) // Selected: Rounded square - more prominent
     } else {
-        CircleShape  // Not selected: Circle - neutral and clean
+        CircleShape // Not selected: Circle - neutral and clean
     }
 
     Box(
@@ -162,14 +157,15 @@ fun SingleColor(
             .background(color = color)
             .border(
                 width = if (isSelected) 3.dp else 1.dp,
-                color = if (isSelected)
+                color = if (isSelected) {
                     MaterialTheme.colorScheme.primary
-                else
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-                shape = colorShape
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+                },
+                shape = colorShape,
             )
             .clickable(onClick = { onColorSelected(color) }),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         // Show checkmark on selected color
         if (isSelected) {
@@ -177,7 +173,7 @@ fun SingleColor(
                 imageVector = Icons.Default.Check,
                 contentDescription = stringResource(com.pdaa.crayon.ui.common.R.string.color_selected),
                 tint = if (color.luminance() > 0.5f) Color.Black else Color.White,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(32.dp),
             )
         }
     }
@@ -187,6 +183,4 @@ fun SingleColor(
  * Extension function to calculate luminance for contrast
  * Returns value between 0 (black) and 1 (white)
  */
-private fun Color.luminance(): Float {
-    return (0.299f * red + 0.587f * green + 0.114f * blue)
-}
+private fun Color.luminance(): Float = (0.299f * red + 0.587f * green + 0.114f * blue)

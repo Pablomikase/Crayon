@@ -20,7 +20,6 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.pdaa.crayon.common.theme.CrayonShapes
 
 /**
  * Badge component that displays a sparkle emoji with pulsing animation
@@ -29,18 +28,16 @@ import com.pdaa.crayon.common.theme.CrayonShapes
  * @param modifier Optional modifier for positioning and additional styling
  */
 @Composable
-fun NewBadge(
-    modifier: Modifier = Modifier
-) {
+fun NewBadge(modifier: Modifier = Modifier) {
     val infiniteTransition = rememberInfiniteTransition(label = "new_badge_pulse")
     val scale by infiniteTransition.animateFloat(
         initialValue = 0.9f,
         targetValue = 1.1f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 1500),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "badge_scale"
+        label = "badge_scale",
     )
 
     Box(
@@ -52,9 +49,9 @@ fun NewBadge(
             .border(
                 width = 2.dp,
                 color = Color.White,
-                shape = MaterialTheme.shapes.small
+                shape = MaterialTheme.shapes.small,
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(text = "✨", fontSize = 20.sp)
     }

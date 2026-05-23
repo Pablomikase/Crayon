@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.data.DrawingDownloadManager
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.DrawingDownloadResult
@@ -54,7 +54,7 @@ fun DrawingLoadingScreen(
     downloadManager: DrawingDownloadManager,
     onDownloadSuccess: (Drawing) -> Unit,
     onDownloadError: () -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
 ) {
     var errorEmoji by remember(drawing.id) { mutableStateOf<String?>(null) }
 
@@ -78,13 +78,13 @@ fun DrawingLoadingScreen(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = MaterialTheme.colorScheme.background,
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(32.dp),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             val currentError = errorEmoji
             if (currentError != null) {
@@ -100,7 +100,7 @@ fun DrawingLoadingScreen(
 private fun LoadingContent() {
     Box(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         CrayonLoadingIndicator(size = 96.dp)
     }
@@ -110,11 +110,11 @@ private fun LoadingContent() {
 private fun ErrorContent(emoji: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = emoji,
-            style = MaterialTheme.typography.displayLarge
+            style = MaterialTheme.typography.displayLarge,
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -123,7 +123,7 @@ private fun ErrorContent(emoji: String) {
             text = "Oops!",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.error
+            color = MaterialTheme.colorScheme.error,
         )
     }
 }
