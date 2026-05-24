@@ -1,9 +1,7 @@
-🎨 ¡Novedades para ti y tu peque!
+🎨 Ahora la lupa muestra los colores limpios, sin sombras grises que distraigan
 
-✨ Las notificaciones llegan ahora en tu idioma y, al tocarlas, te abren directamente el dibujo o la categoría correspondientes.
+🛡️ Mejoramos la carga de dibujos para que siempre se vean correctamente
 
-🐛 Arreglamos un fallo que hacía que algunos dibujos no se actualizaran o no desaparecieran al retirarlos del catálogo.
+✨ Nueva función: la app te avisa si hay una actualización importante disponible
 
-🪄 La app entra más rápido y elegir dibujo se siente más fluido.
-
-¡Gracias por dibujar con Crayon! 🖍️
+🐛 Arreglamos un cierre inesperado al volver atrás en algunas pantallas

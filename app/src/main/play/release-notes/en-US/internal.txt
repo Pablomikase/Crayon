@@ -1,9 +1,7 @@
-🎨 What's new for you and your little artist
+🎨 The magnifier now shows clean colors without distracting gray shadows
 
-✨ Notifications now arrive in your language and tap-open the exact drawing or category — easier to discover what's new.
+🛡️ Improved drawing loading so templates always display correctly
 
-🐛 Fixed an issue where some drawings stayed visible after we retired or refreshed them; you'll always see the latest version now.
+✨ New: the app lets you know when an important update is available
 
-🪄 The app starts up faster and picking a drawing feels smoother.
-
-Thanks for drawing with Crayon! 🖍️
+🐛 Fixed an unexpected close when pressing back on certain screens
