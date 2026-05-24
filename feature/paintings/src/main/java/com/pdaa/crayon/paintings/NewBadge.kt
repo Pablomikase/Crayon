@@ -19,7 +19,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
 
 /**
  * Badge component that displays a sparkle emoji with pulsing animation
@@ -34,7 +35,7 @@ fun NewBadge(modifier: Modifier = Modifier) {
         initialValue = 0.9f,
         targetValue = 1.1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1500),
+            animation = tween(durationMillis = CrayonAnimations.TWEEN_BADGE_PULSE_MS),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "badge_scale",
@@ -53,7 +54,7 @@ fun NewBadge(modifier: Modifier = Modifier) {
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = "✨", fontSize = 20.sp)
+        Text(text = "✨", fontSize = CrayonIconSizes.chip)
     }
 }
 

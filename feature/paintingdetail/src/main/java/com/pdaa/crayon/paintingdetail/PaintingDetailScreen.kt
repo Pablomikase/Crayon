@@ -41,9 +41,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.common.utils.CanvasConstants
 import kotlinx.coroutines.delay
@@ -196,18 +197,18 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 8.dp,
             modifier = Modifier
-                .padding(32.dp)
+                .padding(CrayonSpacing.xl)
                 .clickable(enabled = false) { }, // Prevent clicks from propagating to background
         ) {
             Column(
-                modifier = Modifier.padding(32.dp),
+                modifier = Modifier.padding(CrayonSpacing.xl),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(24.dp),
+                verticalArrangement = Arrangement.spacedBy(CrayonSpacing.lg),
             ) {
                 // Trash can emoji/icon
                 Text(
                     text = "🗑️",
-                    fontSize = 80.sp,
+                    fontSize = CrayonIconSizes.heroEmoji,
                 )
 
                 // Optional minimal text
@@ -219,7 +220,7 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
 
                 // Action buttons
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     // Cancel button (✗)
@@ -235,7 +236,7 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                     ) {
                         Text(
                             text = "✗",
-                            fontSize = 32.sp,
+                            fontSize = CrayonIconSizes.action,
                             fontWeight = FontWeight.Bold,
                         )
                     }
@@ -253,7 +254,7 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                     ) {
                         Text(
                             text = "✓",
-                            fontSize = 32.sp,
+                            fontSize = CrayonIconSizes.action,
                             fontWeight = FontWeight.Bold,
                         )
                     }
@@ -283,7 +284,7 @@ private fun DeleteSuccessOverlay(onDismiss: () -> Unit) {
     ) {
         Text(
             text = "✓",
-            fontSize = 120.sp,
+            fontSize = CrayonIconSizes.hero,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -306,23 +307,23 @@ private fun DeleteErrorOverlay(message: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = 80.dp),
+            .padding(top = 80.dp), // structural: error overlay position
         contentAlignment = Alignment.TopCenter,
     ) {
         Surface(
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.errorContainer,
             tonalElevation = 4.dp,
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(CrayonSpacing.md),
         ) {
             Row(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(CrayonSpacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
             ) {
                 Text(
                     text = message,
-                    fontSize = 24.sp,
+                    fontSize = CrayonIconSizes.section,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                 )

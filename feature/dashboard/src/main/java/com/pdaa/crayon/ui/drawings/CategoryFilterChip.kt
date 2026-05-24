@@ -1,7 +1,6 @@
 package com.pdaa.crayon.ui.drawings
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -26,7 +25,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.bounceClickable
 import kotlinx.coroutines.delay
 
@@ -58,26 +59,20 @@ fun CategoryFilterChip(
     // Animated shape: pill (50dp) when unselected, rounded rectangle (12dp) when selected
     val borderRadius by animateDpAsState(
         targetValue = if (isSelected) 12.dp else 50.dp,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        animationSpec = spring(dampingRatio = 0.5f, stiffness = 180f),
         label = "chip_border_radius",
     )
 
-    // Animated color: transparent when unselected, primary when selected
     val backgroundColor by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy),
+        animationSpec = spring(dampingRatio = 0.4f, stiffness = 180f),
         label = "chip_background",
     )
 
-    // Selection scale animation: scale up briefly then back to 1.0
-    // Following M3 Button Groups pattern
     var targetScale by remember { mutableStateOf(1f) }
     val scale by animateFloatAsState(
         targetValue = targetScale,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.playfulSpring,
         label = "chip_selection_scale",
     )
 
@@ -109,15 +104,15 @@ fun CategoryFilterChip(
         },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = CrayonSpacing.md, vertical = CrayonSpacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Emoji icon
             Text(
                 text = emoji,
                 style = MaterialTheme.typography.titleMedium,
-                fontSize = 20.sp,
+                fontSize = CrayonIconSizes.chip,
             )
 
             // Category name

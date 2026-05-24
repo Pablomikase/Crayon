@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonColors
+import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.home.R as HomeR
 import com.pdaa.crayon.ui.common.R as CommonR
 
@@ -31,13 +32,7 @@ sealed class PlayMode(
         visual = PlayModeVisual.IconBadge(HomeR.drawable.ic_free_drawing),
         gradientStart = CrayonColors.PlayMode.blankCanvasGradientStart,
         gradientEnd = CrayonColors.PlayMode.blankCanvasGradientEnd,
-        containerShape =
-        RoundedCornerShape(
-            topStart = 40.dp,
-            topEnd = 16.dp,
-            bottomEnd = 40.dp,
-            bottomStart = 16.dp,
-        ),
+        containerShape = CrayonShapes.playModeBlankCanvas,
         borderColor = CrayonColors.PlayMode.blankCanvasBorder,
     )
 

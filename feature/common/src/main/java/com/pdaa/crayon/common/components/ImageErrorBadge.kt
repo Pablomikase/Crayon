@@ -18,7 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
 
 /**
  * Material 3 Expressive error badge for failed image loads.
@@ -35,7 +36,7 @@ fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️") {
         targetValue = 1.15f,
         animationSpec = infiniteRepeatable(
             animation = tween(
-                durationMillis = 600,
+                durationMillis = CrayonAnimations.TWEEN_SLOW_MS,
                 easing = androidx.compose.animation.core.FastOutSlowInEasing,
             ),
             repeatMode = RepeatMode.Reverse,
@@ -60,7 +61,7 @@ fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️") {
     ) {
         Text(
             text = emoji,
-            fontSize = 18.sp,
+            fontSize = CrayonIconSizes.badge,
         )
     }
 }

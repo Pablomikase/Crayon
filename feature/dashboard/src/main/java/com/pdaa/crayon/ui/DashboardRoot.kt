@@ -38,6 +38,7 @@ import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.common.forceupdate.ForceUpdateDialog
 import com.pdaa.crayon.common.forceupdate.ForceUpdateState
 import com.pdaa.crayon.common.forceupdate.ForceUpdateViewModel
+import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.common.utils.PlayStoreLauncher
 import com.pdaa.crayon.home.HomeScreen
@@ -101,12 +102,20 @@ fun DashboardRoot(
                     targetState = selectedScreenName,
                     transitionSpec = {
                         (
-                            fadeIn(animationSpec = tween(220, delayMillis = 90)) +
+                            fadeIn(
+                                animationSpec = tween(
+                                    CrayonAnimations.TAB_SWITCH_FADE_IN_MS,
+                                    delayMillis = CrayonAnimations.TAB_SWITCH_FADE_IN_DELAY_MS,
+                                ),
+                            ) +
                                 slideInVertically(
-                                    animationSpec = tween(220, delayMillis = 90),
+                                    animationSpec = tween(
+                                        CrayonAnimations.TAB_SWITCH_FADE_IN_MS,
+                                        delayMillis = CrayonAnimations.TAB_SWITCH_FADE_IN_DELAY_MS,
+                                    ),
                                     initialOffsetY = { it / 16 },
                                 )
-                            ).togetherWith(fadeOut(animationSpec = tween(90)))
+                            ).togetherWith(fadeOut(animationSpec = tween(CrayonAnimations.TAB_SWITCH_FADE_OUT_MS)))
                     },
                     label = "DashboardTabSwitch",
                 ) { tab ->

@@ -17,11 +17,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.components.ImageErrorBadge
 import com.pdaa.crayon.common.components.ImageLoadingIndicator
+import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
 import java.io.File
@@ -145,7 +145,7 @@ fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErro
                 // Tier 4: Emoji placeholder (no image available)
                 Text(
                     text = getCategoryEmoji(drawing.category),
-                    fontSize = 48.sp,
+                    fontSize = CrayonIconSizes.medium,
                     modifier = Modifier.align(Alignment.Center),
                 )
             }

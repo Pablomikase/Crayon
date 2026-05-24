@@ -1,6 +1,5 @@
 package com.pdaa.crayon.paintings
 
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -47,9 +46,7 @@ fun PaintingCard(painting: PaintingUI, onClick: () -> Unit, modifier: Modifier =
 
     val elevation by animateDpAsState(
         targetValue = if (isPressed) 8.dp else 2.dp,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-        ),
+        animationSpec = spring(dampingRatio = 0.5f, stiffness = 180f),
         label = "painting_card_elevation",
     )
 

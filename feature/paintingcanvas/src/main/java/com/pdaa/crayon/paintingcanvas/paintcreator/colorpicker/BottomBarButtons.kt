@@ -2,9 +2,7 @@ package com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -77,10 +75,7 @@ fun SavePaintButton(
 
     val scale by animateFloatAsState(
         targetValue = targetScale,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "save_button_scale",
     )
 
@@ -149,13 +144,13 @@ fun RedoButton(modifier: Modifier = Modifier, onClick: () -> Unit, enabled: Bool
 fun EraserButton(modifier: Modifier = Modifier, onClick: () -> Unit, isActive: Boolean = false) {
     val iconColor by animateColorAsState(
         targetValue = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "eraser_color",
     )
 
     val scale by animateFloatAsState(
         targetValue = if (isActive) 1.1f else 1.0f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "eraser_scale",
     )
 
@@ -191,10 +186,7 @@ fun TopBarSaveButton(
 
     val scale by animateFloatAsState(
         targetValue = targetScale,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "top_bar_save_scale",
     )
 

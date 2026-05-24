@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.common.theme.CategoryAnimations
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -68,13 +69,13 @@ fun PaintingsScreen(
                     columns = StaggeredGridCells.Adaptive(minSize = 180.dp),
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
+                        start = CrayonSpacing.md,
+                        end = CrayonSpacing.md,
                         top = systemBarsPadding.calculateTopPadding() + 56.dp,
                         bottom = systemBarsPadding.calculateBottomPadding() + 80.dp,
                     ),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalItemSpacing = 8.dp,
+                    horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
+                    verticalItemSpacing = CrayonSpacing.xs,
                 ) {
                     // Iterate through categories
                     state.data.forEach { category ->
@@ -124,9 +125,9 @@ fun PaintingsScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    top = systemBarsPadding.calculateTopPadding() + 16.dp,
-                    start = 16.dp,
-                    end = 16.dp,
+                    top = systemBarsPadding.calculateTopPadding() + CrayonSpacing.md,
+                    start = CrayonSpacing.md,
+                    end = CrayonSpacing.md,
                 ),
         )
     }

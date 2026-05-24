@@ -44,11 +44,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.bounceClickable
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.entity.Drawing
@@ -205,18 +206,18 @@ fun FilteredDrawingsCatalog(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    top = systemBarsPadding.calculateTopPadding() + 16.dp,
-                    start = 16.dp,
-                    end = 16.dp,
-                    bottom = 8.dp,
+                    top = systemBarsPadding.calculateTopPadding() + CrayonSpacing.md,
+                    start = CrayonSpacing.md,
+                    end = CrayonSpacing.md,
+                    bottom = CrayonSpacing.xs,
                 ),
         )
 
         // Filter chips row (horizontal scroll)
         androidx.compose.foundation.lazy.LazyRow(
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = CrayonSpacing.md, vertical = CrayonSpacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
         ) {
             items(
                 count = categories.size,
@@ -255,11 +256,11 @@ fun FilteredDrawingsCatalog(
                     modifier = Modifier
                         .padding(12.dp)
                         .animateItem(
-                            fadeInSpec = androidx.compose.animation.core.tween(300),
-                            fadeOutSpec = androidx.compose.animation.core.tween(300),
+                            fadeInSpec = androidx.compose.animation.core.tween(CrayonAnimations.TWEEN_STANDARD_MS),
+                            fadeOutSpec = androidx.compose.animation.core.tween(CrayonAnimations.TWEEN_STANDARD_MS),
                             placementSpec = androidx.compose.animation.core.spring(
-                                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
-                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
+                                dampingRatio = 0.5f,
+                                stiffness = 180f,
                             ),
                         ),
                     drawingUI = drawing,
@@ -381,14 +382,14 @@ private fun CategoryHeader(emoji: String, title: String, count: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 16.dp),
+            .padding(horizontal = CrayonSpacing.sm, vertical = CrayonSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = emoji,
             style = MaterialTheme.typography.headlineMedium,
         )
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(CrayonSpacing.sm))
         Column {
             Text(
                 text = title,
@@ -545,7 +546,7 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
             ) {
                 Text(
                     text = "⚠️",
-                    fontSize = 16.sp,
+                    fontSize = CrayonIconSizes.warning,
                 )
             }
         }
@@ -590,7 +591,7 @@ private fun DrawingCellPreviewSelected() {
 @Composable
 private fun LoadingState(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.fillMaxWidth().padding(32.dp),
+        modifier = modifier.fillMaxWidth().padding(CrayonSpacing.xl),
         contentAlignment = Alignment.Center,
     ) {
         CrayonLoadingIndicator(size = 64.dp)
@@ -600,12 +601,12 @@ private fun LoadingState(modifier: Modifier = Modifier) {
 @Composable
 private fun ErrorState(modifier: Modifier = Modifier, errorMessage: String) {
     Box(
-        modifier = modifier.fillMaxWidth().padding(32.dp),
+        modifier = modifier.fillMaxWidth().padding(CrayonSpacing.xl),
         contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
             Text(
                 text = "😕",
@@ -629,12 +630,12 @@ private fun ErrorState(modifier: Modifier = Modifier, errorMessage: String) {
 @Composable
 private fun EmptyState(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.fillMaxWidth().padding(32.dp),
+        modifier = modifier.fillMaxWidth().padding(CrayonSpacing.xl),
         contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
             Text(
                 text = "🎨",

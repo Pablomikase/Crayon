@@ -1,8 +1,6 @@
 package com.pdaa.crayon.home
 
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -38,10 +36,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.window.core.layout.WindowSizeClass
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.ui.common.R
@@ -61,10 +61,10 @@ fun CategoriesGrid(
         Text(
             text = stringResource(R.string.home_section_categories),
             style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(horizontal = CrayonSpacing.md),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
         // Adaptive column count: 2 in compact, 3 in medium, 4 in expanded.
         val widthClass = currentWindowAdaptiveInfo().windowSizeClass
@@ -75,13 +75,13 @@ fun CategoriesGrid(
         }
         val rows = (categories.size + columns - 1) / columns
         val cardHeight = 180.dp
-        val verticalSpacing = 16.dp
+        val verticalSpacing = CrayonSpacing.md
         val gridHeight = (cardHeight * rows) + (verticalSpacing * (rows - 1).coerceAtLeast(0))
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(horizontal = CrayonSpacing.md),
+            horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
             verticalArrangement = Arrangement.spacedBy(verticalSpacing),
             modifier = Modifier.height(gridHeight),
         ) {
@@ -106,19 +106,13 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
     // Material 3 Expressive spring animations: scale + rotation
     val scale by animateFloatAsState(
         targetValue = if (isPressed) 0.88f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow,
-        ),
+        animationSpec = CrayonAnimations.gentleSpring,
         label = "category_card_scale",
     )
 
     val rotation by animateFloatAsState(
         targetValue = if (isPressed) 2f else 0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow,
-        ),
+        animationSpec = CrayonAnimations.gentleSpring,
         label = "category_card_rotation",
     )
 
@@ -144,7 +138,7 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(CrayonSpacing.md),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -156,7 +150,7 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
                     // Emoji fallback while loading
                     Text(
                         text = getCategoryEmojiById(category.id),
-                        fontSize = 72.sp,
+                        fontSize = CrayonIconSizes.category,
                     )
 
                     // Remote icon overlay (if available)
@@ -173,7 +167,7 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
                 // Category name with localized app translation
                 val context = LocalContext.current

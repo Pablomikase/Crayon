@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.AspectRatioConstants.PORTRAIT_4_5
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
@@ -55,10 +56,10 @@ fun NewDrawingsCarousel(
         Text(
             text = stringResource(R.string.carousel_header_new_drawings),
             style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(horizontal = CrayonSpacing.md),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
         // Material 3 Multi-Browse Carousel
         HorizontalMultiBrowseCarousel(
@@ -66,10 +67,10 @@ fun NewDrawingsCarousel(
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
-                .padding(vertical = 4.dp),
+                .padding(vertical = CrayonSpacing.xxs),
             preferredItemWidth = adaptiveCarouselWidth(),
-            itemSpacing = 12.dp,
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            itemSpacing = CrayonSpacing.sm,
+            contentPadding = PaddingValues(horizontal = CrayonSpacing.md),
         ) { index ->
             DrawingCarouselCard(
                 drawing = drawings[index],
@@ -124,7 +125,7 @@ private fun CarouselItemScope.DrawingCarouselCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .padding(12.dp),
+                    .padding(CrayonSpacing.sm),
             ) {
                 // Drawing name with localized app translation
                 val context = LocalContext.current
@@ -154,12 +155,12 @@ private fun CarouselItemScope.DrawingCarouselCard(
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(16.dp)
+                        .padding(CrayonSpacing.md)
                         .background(
                             color = MaterialTheme.colorScheme.primary,
                             shape = MaterialTheme.shapes.extraLarge,
                         )
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .padding(horizontal = CrayonSpacing.xs, vertical = CrayonSpacing.xxs),
                 ) {
                     Text(
                         text = "NEW",

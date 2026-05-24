@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CrayonShapes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
@@ -54,10 +55,10 @@ fun SuggestedDrawingsCarousel(
         Text(
             text = stringResource(R.string.carousel_header_suggested_drawings),
             style = MaterialTheme.typography.headlineMedium, // Increased from titleLarge for more prominence
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(horizontal = CrayonSpacing.md),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
         // Material 3 Multi-Browse Carousel
         HorizontalMultiBrowseCarousel(
@@ -65,10 +66,10 @@ fun SuggestedDrawingsCarousel(
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
-                .padding(vertical = 4.dp),
+                .padding(vertical = CrayonSpacing.xxs),
             preferredItemWidth = adaptiveCarouselWidth(),
-            itemSpacing = 12.dp,
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            itemSpacing = CrayonSpacing.sm,
+            contentPadding = PaddingValues(horizontal = CrayonSpacing.md),
         ) { index ->
             DrawingCarouselCard(
                 drawing = drawings[index],
@@ -119,7 +120,7 @@ private fun CarouselItemScope.DrawingCarouselCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .padding(12.dp),
+                    .padding(CrayonSpacing.sm),
             ) {
                 // Drawing name with localized app translation
                 val context = LocalContext.current
@@ -149,12 +150,12 @@ private fun CarouselItemScope.DrawingCarouselCard(
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(8.dp)
+                        .padding(CrayonSpacing.xs)
                         .background(
                             color = MaterialTheme.colorScheme.primary,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = CrayonShapes.badge,
                         )
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .padding(horizontal = CrayonSpacing.xs, vertical = CrayonSpacing.xxs),
                 ) {
                     Text(
                         text = stringResource(R.string.badge_new),

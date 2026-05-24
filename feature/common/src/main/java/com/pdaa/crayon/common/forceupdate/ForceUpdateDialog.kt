@@ -2,9 +2,7 @@ package com.pdaa.crayon.common.forceupdate
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Column
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -31,9 +28,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonShapes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.CrayonTheme
 import com.pdaa.crayon.ui.common.R
 
@@ -48,7 +48,7 @@ fun ForceUpdateDialog(onUpdate: () -> Unit) {
         ),
     ) {
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = CrayonShapes.dialogCard,
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface,
             ),
@@ -56,17 +56,17 @@ fun ForceUpdateDialog(onUpdate: () -> Unit) {
         ) {
             Column(
                 modifier = Modifier
-                    .padding(24.dp)
+                    .padding(CrayonSpacing.lg)
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = "🚀✨",
-                    fontSize = 64.sp,
+                    fontSize = CrayonIconSizes.dialog,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
                 Text(
                     text = stringResource(R.string.force_update_title),
@@ -76,7 +76,7 @@ fun ForceUpdateDialog(onUpdate: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
                 Text(
                     text = stringResource(R.string.force_update_body),
@@ -85,7 +85,7 @@ fun ForceUpdateDialog(onUpdate: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(CrayonSpacing.lg))
 
                 ExpressiveUpdateButton(onClick = onUpdate)
             }
@@ -100,10 +100,7 @@ private fun ExpressiveUpdateButton(onClick: () -> Unit) {
 
     val pressedScale by animateFloatAsState(
         targetValue = if (isPressed) 0.94f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow,
-        ),
+        animationSpec = CrayonAnimations.playfulSpring,
         label = "force-update-button-scale",
     )
 
@@ -130,15 +127,15 @@ private fun ExpressiveUpdateButton(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .scale(pressedScale),
-        shape = RoundedCornerShape(20.dp),
+        shape = CrayonShapes.expressiveButton,
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             contentColor = contentColor,
         ),
         interactionSource = interactionSource,
         contentPadding = PaddingValues(
-            horizontal = 24.dp,
-            vertical = 16.dp,
+            horizontal = CrayonSpacing.lg,
+            vertical = CrayonSpacing.md,
         ),
     ) {
         Text(

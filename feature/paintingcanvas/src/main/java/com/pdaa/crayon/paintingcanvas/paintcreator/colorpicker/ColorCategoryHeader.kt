@@ -1,13 +1,11 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Icon
@@ -22,8 +20,10 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonShapes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.ColorCategory
 
 /**
@@ -42,7 +42,7 @@ fun ColorCategoryHeader(
     // Animate icon rotation smoothly
     val rotationAngle by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
-        animationSpec = tween(durationMillis = 300),
+        animationSpec = CrayonAnimations.springyBounce,
         label = "expand_icon_rotation",
     )
 
@@ -55,24 +55,24 @@ fun ColorCategoryHeader(
             .fillMaxWidth()
             .clickable(onClick = onToggle),
         color = MaterialTheme.colorScheme.surfaceVariant,
-        shape = RoundedCornerShape(8.dp),
+        shape = CrayonShapes.colorCategoryChip,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 12.dp), // Increased padding for easier touch
+                .padding(horizontal = CrayonSpacing.sm, vertical = CrayonSpacing.sm),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Left side: Emoji + Text with gradient + Color count
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Nature emoji for visual identification
                 Text(
                     text = category.iconEmoji,
-                    fontSize = 24.sp,
+                    fontSize = CrayonIconSizes.section,
                 )
 
                 // Category name with horizontal gradient

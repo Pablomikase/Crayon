@@ -53,4 +53,39 @@ object CrayonShapes {
     // Expressive Color Button shapes (morphing animation)
     val colorButtonRest = RoundedCornerShape(28.dp) // Pill shape at rest
     val colorButtonPressed = RoundedCornerShape(20.dp) // More circular when pressed
+
+    // Dialog cards (force update, notification rationale)
+    val dialogCard = RoundedCornerShape(28.dp)
+
+    // Expressive button (CTA in dialogs)
+    val expressiveButton = RoundedCornerShape(20.dp)
+
+    // Category pill (home categories grid)
+    val categoryPill = RoundedCornerShape(40.dp)
+
+    // Color category header chip
+    val colorCategoryChip = RoundedCornerShape(8.dp)
+
+    // Badge shape (NEW badge on carousel cards)
+    val badge = RoundedCornerShape(8.dp)
+
+    // Color swatch selected state
+    val colorSwatchSelected = RoundedCornerShape(12.dp)
+
+    // PlayMode blank canvas asymmetric shape
+    val playModeBlankCanvas = RoundedCornerShape(
+        topStart = 40.dp,
+        topEnd = 16.dp,
+        bottomEnd = 40.dp,
+        bottomStart = 16.dp,
+    )
+
+    // Split button segment dimensions (ToolGroupContainer morphing)
+    object SplitButton {
+        val outerRadius = 24.dp
+        val innerRadiusRest = 4.dp
+        val innerRadiusPressed = 16.dp
+        val segmentSize = 48.dp
+        val gap = 2.dp
+    }
 }

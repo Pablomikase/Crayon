@@ -1,10 +1,7 @@
 package com.pdaa.crayon.paintingcanvas
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -50,10 +47,7 @@ fun MirrorToggleButton(isActive: Boolean, onClick: () -> Unit, modifier: Modifie
             isActive -> CrayonAnimations.TOOLBAR_SELECTED_SCALE
             else -> CrayonAnimations.DEFAULT_SCALE
         },
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "mirror_scale",
     )
 
@@ -63,7 +57,7 @@ fun MirrorToggleButton(isActive: Boolean, onClick: () -> Unit, modifier: Modifie
         } else {
             MaterialTheme.colorScheme.onSurface
         },
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "mirror_icon_color",
     )
 
@@ -73,7 +67,7 @@ fun MirrorToggleButton(isActive: Boolean, onClick: () -> Unit, modifier: Modifie
         } else {
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
         },
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "mirror_container_color",
     )
 

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -32,9 +31,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonShapes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import timber.log.Timber
 
 private const val PREFS_NAME = "notification_prefs"
@@ -95,7 +96,7 @@ fun NotificationPermissionRequest() {
 private fun NotificationRationaleDialog(onAccept: () -> Unit, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = CrayonShapes.dialogCard,
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface,
             ),
@@ -103,25 +104,25 @@ private fun NotificationRationaleDialog(onAccept: () -> Unit, onDismiss: () -> U
         ) {
             Column(
                 modifier = Modifier
-                    .padding(24.dp)
+                    .padding(CrayonSpacing.lg)
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = "\uD83D\uDD14\u2728",
-                    fontSize = 48.sp,
+                    fontSize = CrayonIconSizes.medium,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(CrayonSpacing.md))
 
                 Text(
                     text = "\uD83C\uDFA8\uD83C\uDF1F\uD83D\uDD8D\uFE0F\uD83E\uDD81\uD83D\uDC31\uD83C\uDF08",
-                    fontSize = 28.sp,
+                    fontSize = CrayonIconSizes.headline,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(CrayonSpacing.lg))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -130,16 +131,16 @@ private fun NotificationRationaleDialog(onAccept: () -> Unit, onDismiss: () -> U
                     OutlinedButton(onClick = onDismiss) {
                         Text(
                             text = "\uD83D\uDE45",
-                            fontSize = 20.sp,
+                            fontSize = CrayonIconSizes.chip,
                         )
                     }
 
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(CrayonSpacing.md))
 
                     Button(onClick = onAccept) {
                         Text(
                             text = "\uD83D\uDE4B\u2728",
-                            fontSize = 20.sp,
+                            fontSize = CrayonIconSizes.chip,
                         )
                     }
                 }
