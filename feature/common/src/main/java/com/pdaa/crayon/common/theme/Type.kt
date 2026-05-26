@@ -17,7 +17,13 @@ val NunitoFontFamily =
         Font(R.font.nunito_extrabold, FontWeight.ExtraBold),
     )
 
-// Fredoka Font Family - Playful, expressive font for display text (headlines, titles)
+// Schoolbell Font Family - Handwritten, crayon-like font for display text (headlines, titles)
+val SchoolbellFontFamily =
+    FontFamily(
+        Font(R.font.schoolbell_regular, FontWeight.Normal),
+    )
+
+// Fredoka Font Family - Playful, expressive font (kept for potential fallback use)
 val FredokaFontFamily =
     FontFamily(
         Font(R.font.fredoka_medium, FontWeight.Medium),
@@ -29,52 +35,52 @@ val FredokaFontFamily =
 // Optimized for expressive, delightful experiences - perfect for kids
 val Typography =
     Typography(
-        // Display styles - Hero text with Fredoka for maximum expressiveness
+        // Display styles - Hero text with Schoolbell for handwritten crayon feel
         displayLarge =
         TextStyle(
-            fontFamily = FredokaFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontFamily = SchoolbellFontFamily,
+            fontWeight = FontWeight.Normal,
             fontSize = 72.sp,
             lineHeight = 80.sp,
             letterSpacing = (-0.5).sp,
         ),
         displayMedium =
         TextStyle(
-            fontFamily = FredokaFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontFamily = SchoolbellFontFamily,
+            fontWeight = FontWeight.Normal,
             fontSize = 56.sp,
             lineHeight = 64.sp,
             letterSpacing = (-0.25).sp,
         ),
         displaySmall =
         TextStyle(
-            fontFamily = FredokaFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontFamily = SchoolbellFontFamily,
+            fontWeight = FontWeight.Normal,
             fontSize = 44.sp,
             lineHeight = 52.sp,
             letterSpacing = 0.sp,
         ),
-        // Headline styles - Section headers with Fredoka for visual impact
+        // Headline styles - Section headers with Schoolbell for handwritten impact
         headlineLarge =
         TextStyle(
-            fontFamily = FredokaFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontFamily = SchoolbellFontFamily,
+            fontWeight = FontWeight.Normal,
             fontSize = 40.sp,
             lineHeight = 48.sp,
             letterSpacing = 0.sp,
         ),
         headlineMedium =
         TextStyle(
-            fontFamily = FredokaFontFamily,
-            fontWeight = FontWeight.SemiBold,
+            fontFamily = SchoolbellFontFamily,
+            fontWeight = FontWeight.Normal,
             fontSize = 32.sp,
             lineHeight = 40.sp,
             letterSpacing = 0.sp,
         ),
         headlineSmall =
         TextStyle(
-            fontFamily = FredokaFontFamily,
-            fontWeight = FontWeight.SemiBold,
+            fontFamily = SchoolbellFontFamily,
+            fontWeight = FontWeight.Normal,
             fontSize = 28.sp,
             lineHeight = 36.sp,
             letterSpacing = 0.sp,
