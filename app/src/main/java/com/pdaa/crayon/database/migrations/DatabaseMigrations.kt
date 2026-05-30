@@ -434,4 +434,49 @@ object DatabaseMigrations {
                 db.execSQL("INSERT INTO user_preferences (id) VALUES (1)")
             }
         }
+
+    /**
+     * Migration from version 10 to 11
+     * Removes the `syncInProgress` flag from manifest_metadata.
+     *
+     * CONTEXT: The DB-backed flag could get stuck at `true` if the process was
+     * killed mid-sync (OOM, force-stop, system kill), permanently aborting every
+     * future sync. In-process serialization is now handled by a Mutex in
+     * DrawingSyncManagerImpl, so the persisted flag is redundant and dangerous.
+     *
+     * SQLite has no portable DROP COLUMN, so we recreate the table without the
+     * column and copy the remaining data.
+     */
+    val MIGRATION_10_11 =
+        object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Step 1: Create new table without syncInProgress
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS manifest_metadata_new (
+                        id INTEGER PRIMARY KEY NOT NULL DEFAULT 1,
+                        currentVersion INTEGER NOT NULL DEFAULT 0,
+                        lastSyncTimestamp INTEGER NOT NULL DEFAULT 0,
+                        lastSuccessfulSyncTimestamp INTEGER,
+                        CHECK (id = 1)
+                    )
+                    """.trimIndent(),
+                )
+
+                // Step 2: Copy remaining columns
+                db.execSQL(
+                    """
+                    INSERT INTO manifest_metadata_new (
+                        id, currentVersion, lastSyncTimestamp, lastSuccessfulSyncTimestamp
+                    )
+                    SELECT id, currentVersion, lastSyncTimestamp, lastSuccessfulSyncTimestamp
+                    FROM manifest_metadata
+                    """.trimIndent(),
+                )
+
+                // Step 3: Drop old table and rename
+                db.execSQL("DROP TABLE manifest_metadata")
+                db.execSQL("ALTER TABLE manifest_metadata_new RENAME TO manifest_metadata")
+            }
+        }
 }

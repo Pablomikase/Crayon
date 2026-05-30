@@ -51,4 +51,24 @@ class RemoteConfigRepositoryImplTest {
 
         assertEquals(ForceUpdateConfig(minRequiredVersionCode = 0L), result)
     }
+
+    @Test
+    fun `loadMinManifestVersion returns the fetched value`() = runTest {
+        coEvery { dataSource.fetchAndActivate() } returns true
+        every { dataSource.getLong(RemoteConfigKeys.MIN_MANIFEST_VERSION) } returns 22L
+
+        val result = repository.loadMinManifestVersion()
+
+        assertEquals(22L, result)
+    }
+
+    @Test
+    fun `loadMinManifestVersion falls back to default zero when offline`() = runTest {
+        coEvery { dataSource.fetchAndActivate() } returns false
+        every { dataSource.getLong(RemoteConfigKeys.MIN_MANIFEST_VERSION) } returns 0L
+
+        val result = repository.loadMinManifestVersion()
+
+        assertEquals(0L, result)
+    }
 }

@@ -31,7 +31,6 @@ class ManifestRepositoryImpl(private val api: CrayonBackendApi, private val dao:
                 currentMetadata.copy(
                     currentVersion = version,
                     lastSuccessfulSyncTimestamp = timestamp,
-                    syncInProgress = false,
                 )
             } else {
                 ManifestMetadataDB(
@@ -39,7 +38,6 @@ class ManifestRepositoryImpl(private val api: CrayonBackendApi, private val dao:
                     currentVersion = version,
                     lastSyncTimestamp = timestamp,
                     lastSuccessfulSyncTimestamp = timestamp,
-                    syncInProgress = false,
                 )
             }
 
@@ -66,35 +64,6 @@ class ManifestRepositoryImpl(private val api: CrayonBackendApi, private val dao:
                     currentVersion = 0,
                     lastSyncTimestamp = timestamp,
                     lastSuccessfulSyncTimestamp = timestamp,
-                    syncInProgress = false,
-                )
-            }
-
-        dao.upsertManifestMetadata(updatedMetadata)
-    }
-
-    override suspend fun isSyncInProgress(): Boolean {
-        val metadata = dao.getManifestMetadata()
-        return metadata?.syncInProgress ?: false
-    }
-
-    override suspend fun setSyncInProgress(inProgress: Boolean) {
-        val currentMetadata = dao.getManifestMetadata()
-        val timestamp = System.currentTimeMillis()
-
-        val updatedMetadata =
-            if (currentMetadata != null) {
-                currentMetadata.copy(
-                    syncInProgress = inProgress,
-                    lastSyncTimestamp = if (inProgress) timestamp else currentMetadata.lastSyncTimestamp,
-                )
-            } else {
-                ManifestMetadataDB(
-                    id = 1,
-                    currentVersion = 0,
-                    lastSyncTimestamp = timestamp,
-                    lastSuccessfulSyncTimestamp = null,
-                    syncInProgress = inProgress,
                 )
             }
 

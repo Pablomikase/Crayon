@@ -1,5 +1,6 @@
 package com.pdaa.crayon.sync.repository
 
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.domain.sync.data.DrawingSyncManager
 import com.pdaa.crayon.domain.sync.data.ManifestDataSource
@@ -10,6 +11,7 @@ import com.pdaa.crayon.domain.sync.entity.SyncResult
 import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.domain.sync.entity.UpdateCheckResult
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.remoteconfig.RemoteConfigRepository
 import com.pdaa.crayon.sync.download.ThumbnailDownloader
 import com.pdaa.crayon.sync.storage.FileStorage
 import com.pdaa.crayon.sync.storage.ThumbnailCacheMigration
@@ -31,17 +33,19 @@ class DrawingSyncManagerImpl(
     private val thumbnailDownloader: ThumbnailDownloader,
     private val fileStorage: FileStorage,
     private val thumbnailCacheMigration: ThumbnailCacheMigration,
+    private val remoteConfigRepository: RemoteConfigRepository,
+    private val analytics: AnalyticsManager,
 ) : DrawingSyncManager {
 
     private val _syncStatus = MutableStateFlow<SyncStatus>(SyncStatus.NOT_SYNCED)
     override fun observeSyncStatus(): Flow<SyncStatus> = _syncStatus.asStateFlow()
 
     // In-process serialization for sync entries. DashboardViewModel and
-    // WorkManagerInitializer both trigger syncDrawings on app launch and used
-    // to race past the DB-backed isSyncInProgress flag because the read+set
-    // wasn't atomic — both runs saw `false` and both proceeded. Holding this
-    // mutex around the whole entry point makes concurrent callers queue up
-    // and observe `isSyncInProgress = true` from the in-flight one.
+    // WorkManagerInitializer both trigger syncDrawings on app launch and would
+    // otherwise race. Holding this mutex around the whole entry point makes
+    // concurrent callers queue up and run one at a time. This fully replaces the
+    // old DB-backed `syncInProgress` flag, which could get stuck at true after a
+    // mid-sync process death and permanently abort every future sync.
     private val syncMutex = Mutex()
 
     override suspend fun syncDrawings(forceSync: Boolean): SyncResult = syncMutex.withLock {
@@ -60,27 +64,13 @@ class DrawingSyncManagerImpl(
             }
             val effectiveForceSync = forceSync || migrationPending
 
-            // Step 1: Check if sync is already in progress
-            val syncInProgress = manifestDataSource.isSyncInProgress()
-            Timber.d("DrawingSyncManager: Checking if sync in progress: $syncInProgress")
-
-            if (syncInProgress) {
-                Timber.w("DrawingSyncManager: Sync already in progress, aborting")
-                return SyncResult(
-                    success = false,
-                    newDrawingsCount = 0,
-                    updatedDrawingsCount = 0,
-                    failedDrawingsCount = 0,
-                    error = "Sync already in progress",
-                )
-            }
-
-            // Mark sync as in progress
-            Timber.d("DrawingSyncManager: Marking sync as in progress")
-            manifestDataSource.setSyncInProgress(true)
+            // Concurrent callers are already serialized by [syncMutex] above, so
+            // there is no DB-backed "in progress" flag to check — that flag could
+            // get stuck at true if the process died mid-sync and permanently
+            // aborted every future sync (see MIGRATION_10_11).
             _syncStatus.value = SyncStatus.DOWNLOADING
 
-            // Step 2: Fetch manifest
+            // Step 1: Fetch manifest
             Timber.d("DrawingSyncManager: Fetching remote manifest...")
             val manifest = try {
                 val result = manifestDataSource.fetchRemoteManifest()
@@ -91,7 +81,6 @@ class DrawingSyncManagerImpl(
                 result
             } catch (e: Exception) {
                 Timber.e(e, "DrawingSyncManager: Failed to fetch manifest")
-                manifestDataSource.setSyncInProgress(false)
                 _syncStatus.value = SyncStatus.FAILED
                 return SyncResult(
                     success = false,
@@ -117,9 +106,22 @@ class DrawingSyncManagerImpl(
             Timber.d("DrawingSyncManager: Current local version = $currentVersion")
             Timber.d("DrawingSyncManager: Remote manifest version = ${manifest.version}")
 
-            if (!effectiveForceSync && manifest.version <= currentVersion) {
+            // Remote Config can mandate a minimum content version. When the local
+            // manifest is below it, force the sync through even if the remote
+            // number didn't advance — a server-side recovery lever for clients
+            // that got stuck or missed an update (independent of FCM).
+            val minManifestVersion = readMinManifestVersion()
+            val belowRemoteMinimum = currentVersion < minManifestVersion
+            if (belowRemoteMinimum) {
+                Timber.i(
+                    "DrawingSyncManager: Remote Config min_manifest_version=$minManifestVersion " +
+                        "> local $currentVersion, forcing sync",
+                )
+                analytics.logSyncTriggered(triggerType = "remote_config_min_manifest")
+            }
+
+            if (!effectiveForceSync && !belowRemoteMinimum && manifest.version <= currentVersion) {
                 Timber.i("DrawingSyncManager: No update needed (remote: ${manifest.version}, local: $currentVersion)")
-                manifestDataSource.setSyncInProgress(false)
                 _syncStatus.value = SyncStatus.SYNCED
                 return SyncResult(
                     success = true,
@@ -151,12 +153,10 @@ class DrawingSyncManagerImpl(
                 _syncStatus.value = SyncStatus.FAILED
             }
 
-            manifestDataSource.setSyncInProgress(false)
             Timber.d("DrawingSyncManager: ===== SYNC PROCESS COMPLETED =====")
             return result
         } catch (e: Exception) {
             Timber.e(e, "DrawingSyncManager: Exception during sync")
-            manifestDataSource.setSyncInProgress(false)
             _syncStatus.value = SyncStatus.FAILED
             return SyncResult(
                 success = false,
@@ -166,6 +166,17 @@ class DrawingSyncManagerImpl(
                 error = "Sync failed: ${e.message}",
             )
         }
+    }
+
+    /**
+     * Reads the Remote Config minimum manifest version. Never throws: any
+     * failure (offline, SDK error) falls back to 0 so sync proceeds normally.
+     */
+    private suspend fun readMinManifestVersion(): Long = try {
+        remoteConfigRepository.loadMinManifestVersion()
+    } catch (e: Exception) {
+        Timber.w(e, "DrawingSyncManager: Failed to read min_manifest_version, ignoring")
+        0L
     }
 
     private suspend fun syncDrawingsFromManifest(manifest: DrawingManifest): SyncResult {
