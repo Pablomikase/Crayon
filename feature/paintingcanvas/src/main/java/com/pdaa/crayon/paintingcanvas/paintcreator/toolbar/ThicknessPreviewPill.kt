@@ -115,7 +115,7 @@ fun ThicknessPreviewPill(
     val eraserLineColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
     val effectiveLineColor by animateColorAsState(
         targetValue = if (isEraserActive) eraserLineColor else brushColor,
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "line_color",
     )
     val activeBackgroundColor by animateColorAsState(
@@ -124,7 +124,7 @@ fun ThicknessPreviewPill(
         } else {
             brushColor.copy(alpha = 0.3f)
         },
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "active_bg_color",
     )
 

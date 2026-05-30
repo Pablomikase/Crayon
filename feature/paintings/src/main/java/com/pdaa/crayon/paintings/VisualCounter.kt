@@ -1,6 +1,7 @@
 package com.pdaa.crayon.paintings
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.background
@@ -64,10 +65,7 @@ fun VisualCounter(count: Int, animate: Boolean = false, modifier: Modifier = Mod
                     AnimatedVisibility(
                         visible = visible,
                         enter = fadeIn() + scaleIn(
-                            animationSpec = androidx.compose.animation.core.spring(
-                                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
-                                stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
-                            ),
+                            animationSpec = spring(dampingRatio = 0.5f, stiffness = 120f),
                         ),
                     ) {
                         Box(

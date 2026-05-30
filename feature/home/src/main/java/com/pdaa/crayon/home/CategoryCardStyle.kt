@@ -1,13 +1,12 @@
 package com.pdaa.crayon.home
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonColors
+import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.theme.light_CustomColor1
 import com.pdaa.crayon.common.theme.light_CustomColor2
 
@@ -43,7 +42,7 @@ object CategoryStyles {
     @Composable
     fun getCategoryStyle(categoryId: String): CategoryStyle {
         val colorScheme = MaterialTheme.colorScheme
-        val pillShape = RoundedCornerShape(40.dp) // Uniform pill shape for all
+        val pillShape = CrayonShapes.categoryPill
 
         return when (categoryId.lowercase()) {
             "animals" ->

@@ -1,11 +1,6 @@
 package com.pdaa.crayon.home
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.home.modes.PlayMode
 import com.pdaa.crayon.home.modes.PlayModeHero
 import com.pdaa.crayon.ui.common.R
@@ -125,23 +122,17 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
                         start = 0.dp,
-                        top = topInset + 16.dp,
+                        top = topInset + CrayonSpacing.md,
                         end = 0.dp,
-                        bottom = 16.dp,
+                        bottom = CrayonSpacing.md,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(32.dp), // Increased for more "air"
+                    verticalArrangement = Arrangement.spacedBy(CrayonSpacing.xl),
                 ) {
                     // Play Mode Hero — primary discovery surface for non-readers
                     item {
                         AnimatedVisibility(
                             visible = showHeader,
-                            enter = slideInVertically(
-                                initialOffsetY = { -it / 2 },
-                                animationSpec = spring(
-                                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                                    stiffness = Spring.StiffnessMediumLow,
-                                ),
-                            ) + fadeIn(animationSpec = tween(300)),
+                            enter = CrayonAnimations.sectionEnter(),
                         ) {
                             PlayModeHero(
                                 onSelectMode = { mode ->
@@ -156,7 +147,7 @@ fun HomeScreen(
                                         viewModel.onPlayModeUnavailableTapped(mode.id)
                                     }
                                 },
-                                modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
+                                modifier = Modifier.padding(top = CrayonSpacing.xs, bottom = CrayonSpacing.xs),
                             )
                         }
                     }
@@ -166,13 +157,7 @@ fun HomeScreen(
                         item {
                             AnimatedVisibility(
                                 visible = showRecentPaintings,
-                                enter = slideInVertically(
-                                    initialOffsetY = { -it / 2 },
-                                    animationSpec = spring(
-                                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow,
-                                    ),
-                                ) + fadeIn(animationSpec = tween(300)),
+                                enter = CrayonAnimations.sectionEnter(),
                             ) {
                                 RecentPaintingsCarousel(
                                     paintings = state.recentPaintings,
@@ -188,13 +173,7 @@ fun HomeScreen(
                         item {
                             AnimatedVisibility(
                                 visible = showNewDrawings,
-                                enter = slideInVertically(
-                                    initialOffsetY = { -it / 2 },
-                                    animationSpec = spring(
-                                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow,
-                                    ),
-                                ) + fadeIn(animationSpec = tween(300)),
+                                enter = CrayonAnimations.sectionEnter(),
                             ) {
                                 NewDrawingsCarousel(
                                     drawings = state.newDrawings,
@@ -213,13 +192,7 @@ fun HomeScreen(
                         item {
                             AnimatedVisibility(
                                 visible = showSuggestedDrawings,
-                                enter = slideInVertically(
-                                    initialOffsetY = { -it / 2 },
-                                    animationSpec = spring(
-                                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow,
-                                    ),
-                                ) + fadeIn(animationSpec = tween(300)),
+                                enter = CrayonAnimations.sectionEnter(),
                             ) {
                                 SuggestedDrawingsCarousel(
                                     drawings = state.suggestedDrawings,
@@ -238,13 +211,7 @@ fun HomeScreen(
                         item {
                             AnimatedVisibility(
                                 visible = showCategories,
-                                enter = slideInVertically(
-                                    initialOffsetY = { -it / 2 },
-                                    animationSpec = spring(
-                                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow,
-                                    ),
-                                ) + fadeIn(animationSpec = tween(300)),
+                                enter = CrayonAnimations.sectionEnter(),
                             ) {
                                 CategoriesGrid(
                                     categories = state.categories,
@@ -275,9 +242,9 @@ private fun HomeLoadingState(modifier: Modifier = Modifier) {
 @Composable
 private fun HomeErrorState(modifier: Modifier = Modifier, errorMessage: String) {
     Column(
-        modifier = modifier.padding(32.dp),
+        modifier = modifier.padding(CrayonSpacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
     ) {
         Text(
             text = "😕",

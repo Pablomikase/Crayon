@@ -1,11 +1,6 @@
 package com.pdaa.crayon.paintingcanvas.paintcreator.colorpicker
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -25,7 +20,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGri
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
@@ -37,6 +31,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonShapes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.ColorPaletteCategory
 
 @Composable
@@ -52,7 +49,7 @@ fun ColorPicker(
         modifier = modifier
             .fillMaxWidth()
             .fillMaxHeight(0.6f),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
         contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
     ) {
         items(
@@ -89,11 +86,11 @@ private fun ColorCategoryItem(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
     ) {
         // Category header
         ColorCategoryHeader(
-            modifier = Modifier.padding(horizontal = 8.dp),
+            modifier = Modifier.padding(horizontal = CrayonSpacing.xs),
             category = category.category,
             colorCount = category.colors.size,
             isExpanded = category.isExpanded,
@@ -103,16 +100,8 @@ private fun ColorCategoryItem(
         // Color grid with enter/exit animations
         AnimatedVisibility(
             visible = category.isExpanded,
-            enter = fadeIn(
-                animationSpec = tween(durationMillis = 300),
-            ) + expandVertically(
-                animationSpec = tween(durationMillis = 300),
-            ),
-            exit = fadeOut(
-                animationSpec = tween(durationMillis = 200),
-            ) + shrinkVertically(
-                animationSpec = tween(durationMillis = 200),
-            ),
+            enter = CrayonAnimations.categoryExpandEnter(),
+            exit = CrayonAnimations.categoryExpandExit(),
         ) {
             LazyHorizontalStaggeredGrid(
                 rows = StaggeredGridCells.Fixed(4),
@@ -121,7 +110,7 @@ private fun ColorCategoryItem(
                     .height(340.dp),
                 horizontalItemSpacing = 6.dp,
                 verticalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(horizontal = 8.dp),
+                contentPadding = PaddingValues(horizontal = CrayonSpacing.xs),
             ) {
                 items(category.colors) { color ->
                     SingleColor(
@@ -145,7 +134,7 @@ private fun ColorCategoryItem(
 fun SingleColor(modifier: Modifier, color: Color, isSelected: Boolean, onColorSelected: (Color) -> Unit) {
     // Material Expressive: Dynamic shape based on selection state
     val colorShape = if (isSelected) {
-        RoundedCornerShape(12.dp) // Selected: Rounded square - more prominent
+        CrayonShapes.colorSwatchSelected
     } else {
         CircleShape // Not selected: Circle - neutral and clean
     }

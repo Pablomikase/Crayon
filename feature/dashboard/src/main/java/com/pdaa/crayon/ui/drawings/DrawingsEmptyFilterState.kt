@@ -13,8 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.ui.dashboard.R
 
 /**
@@ -33,15 +33,15 @@ fun DrawingsEmptyFilterState(modifier: Modifier = Modifier) {
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(32.dp),
+            verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
+            modifier = Modifier.padding(CrayonSpacing.xl),
         ) {
             // Search emoji icon
             Text(
                 text = "🔍",
                 style = MaterialTheme.typography.displayLarge,
-                fontSize = 80.sp,
-                modifier = Modifier.padding(bottom = 8.dp),
+                fontSize = CrayonIconSizes.heroEmoji,
+                modifier = Modifier.padding(bottom = CrayonSpacing.xs),
             )
 
             Text(

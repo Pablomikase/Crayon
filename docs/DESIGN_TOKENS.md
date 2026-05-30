@@ -280,6 +280,23 @@ Todos los valores extraídos literal de `Type.kt`:
 | `CrayonShapes.toolGroupContainer` | `20.dp` | Container de herramientas agrupadas |
 | `CrayonShapes.colorButtonRest` | `28.dp` | Pill en reposo |
 | `CrayonShapes.colorButtonPressed` | `20.dp` | Más circular cuando pressed |
+| `CrayonShapes.dialogCard` | `28.dp` | Diálogos (force update, notification) |
+| `CrayonShapes.expressiveButton` | `20.dp` | CTA en diálogos |
+| `CrayonShapes.categoryPill` | `40.dp` | Pills de categoría en home |
+| `CrayonShapes.colorCategoryChip` | `8.dp` | Header de categoría de colores |
+| `CrayonShapes.badge` | `8.dp` | Badge NEW en carousels |
+| `CrayonShapes.colorSwatchSelected` | `12.dp` | Color swatch seleccionado |
+| `CrayonShapes.playModeBlankCanvas` | asimétrico `40/16/40/16` | Contenedor BlankCanvas |
+
+**SplitButton sub-tokens** (para `ToolGroupContainer` morphing):
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `CrayonShapes.SplitButton.outerRadius` | `24.dp` | Bordes exteriores del split button |
+| `CrayonShapes.SplitButton.innerRadiusRest` | `4.dp` | Unión entre segmentos en reposo |
+| `CrayonShapes.SplitButton.innerRadiusPressed` | `16.dp` | Unión morphed al presionar |
+| `CrayonShapes.SplitButton.segmentSize` | `48.dp` | Tamaño de cada segmento |
+| `CrayonShapes.SplitButton.gap` | `2.dp` | Separación entre segmentos |
 
 > Para círculo perfecto usar `androidx.compose.foundation.shape.CircleShape`
 > directamente — no hay token dedicado.
@@ -291,21 +308,39 @@ Todos los valores extraídos literal de `Type.kt`:
 **Fuente**: [Animations.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Animations.kt)
 · Helpers de transición: [CategoryAnimations.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CategoryAnimations.kt)
 
-### 5.1 Spring specs
+### 5.1 Spring vocabulary
 
-| Token | Spec | Uso |
-|-------|------|-----|
-| `CrayonAnimations.scaleSpring` | `MediumBouncy` + `StiffnessLow` | Press / scale en botones y cards |
-| `CrayonAnimations.rotationSpring` | `LowBouncy` + `StiffnessMedium` | Rotación de iconos (expand/collapse) |
-| `CrayonAnimations.colorButtonPressSpring` | `MediumBouncy` + `StiffnessMedium` | Morphing de botón de color |
-| `CrayonAnimations.toolbarPressSpring` | `dampingRatio = 0.5f`, `stiffness = 200f` | Press en toolbar |
-| `CrayonAnimations.toolbarSelectionSpring` | `dampingRatio = 0.5f`, `stiffness = 400f` | Selección en toolbar |
+Tuning moderado para niños (3-7 años): stiffness reducido 30-50% vs
+defaults M3. Los niños pueden seguir visualmente las transiciones sin
+que se sientan sluggish.
 
-### 5.2 Tween specs
+| Token | damping | stiffness | Uso |
+|-------|---------|-----------|-----|
+| `CrayonAnimations.gentleSpring` | `0.5` | `120` | Hero transitions, success overlays, card press en home |
+| `CrayonAnimations.playfulSpring` | `0.5` | `180` | Default: chips, color buttons, sección enter |
+| `CrayonAnimations.snappySpring` | `0.55` | `300` | Toolbar, magnifier — donde latencia importa |
+| `CrayonAnimations.springyBounce` | `0.4` | `120` | Rotación de iconos expand/collapse |
 
-| Token | Duración | Uso |
-|-------|----------|-----|
-| `CrayonAnimations.colorTween` | `300ms` | Transición de color (Color animation) |
+**Backward-compat aliases** (apuntan a los nuevos tokens):
+
+| Alias | Apunta a |
+|-------|----------|
+| `scaleSpring` | `playfulSpring` |
+| `rotationSpring` | `springyBounce` |
+| `toolbarPressSpring` | `snappySpring` |
+| `colorButtonPressSpring` | `playfulSpring` |
+
+### 5.2 Tween durations
+
+| Token | Valor | Reemplaza | Uso |
+|-------|-------|-----------|-----|
+| `TWEEN_QUICK_MS` | `200` | 150, 180, 200, 220 | Micro-interacciones, fade rápido |
+| `TWEEN_STANDARD_MS` | `350` | 300 | Transiciones normales, color change |
+| `TWEEN_SLOW_MS` | `600` | 600 | Pulso de error badge |
+| `TWEEN_DRAMATIC_MS` | `1000` | 900 | Hero moments |
+| `TWEEN_BREATHING_MS` | `2000` | 1600, 2400 | Animaciones ambientales infinitas |
+| `TWEEN_BADGE_PULSE_MS` | `1800` | 1500 | Pulso de badge "nuevo" |
+| `colorTween` | `350ms` | — | Typed `AnimationSpec<Color>` |
 
 ### 5.3 Scale constants
 
@@ -323,22 +358,28 @@ Todos los valores extraídos literal de `Type.kt`:
 
 | Token | Valor | Uso |
 |-------|-------|-----|
-| `CrayonAnimations.AUTO_DISMISS_SHORT_MS` | `1500L` | Auto-hide de magnifier y overlays cortos |
-| `CrayonAnimations.AUTO_DISMISS_LONG_MS` | `3000L` | Auto-dismiss de error overlays |
-| `CrayonAnimations.STAGGER_STEP_MS` | `50` | Delay por item en stagger de enter transitions |
-| `CrayonAnimations.WAVY_LINE_DURATION_MS` | `2000` | Animación de línea wavy |
-| `CrayonAnimations.COLOR_SPLASH_DURATION_MS` | `400` | Color splash effect |
+| `AUTO_DISMISS_SHORT_MS` | `1500L` | Auto-hide de magnifier y overlays cortos |
+| `AUTO_DISMISS_LONG_MS` | `3000L` | Auto-dismiss de error overlays |
+| `STAGGER_STEP_MS` | `65` | Delay por item en stagger de enter transitions |
+| `WAVY_LINE_DURATION_MS` | `2400` | Animación de línea wavy |
+| `COLOR_SPLASH_DURATION_MS` | `500` | Color splash effect |
+| `TAB_SWITCH_FADE_IN_MS` | `280` | Fade in de tab switch |
+| `TAB_SWITCH_FADE_IN_DELAY_MS` | `100` | Delay antes de fade in |
+| `TAB_SWITCH_FADE_OUT_MS` | `120` | Fade out de tab switch |
 
-### 5.5 Helpers de transición (CategoryAnimations)
-
-Para animaciones complejas que combinan varios specs, hay helpers
-agrupados en `CategoryAnimations`:
+### 5.5 Composed transitions
 
 | Helper | Devuelve | Uso |
 |--------|----------|-----|
-| `CategoryAnimations.animateIconRotation(isExpanded)` | `Float` | Rotación 0°↔180° con `LowBouncy` spring |
-| `CategoryAnimations.cardEnterTransition(index)` | `EnterTransition` | Fade+expand+scale staggered (200ms × index × `STAGGER_STEP_MS`) |
-| `CategoryAnimations.cardExitTransition` | `ExitTransition` | Fade+shrink rápido (150ms) |
+| `CrayonAnimations.sectionEnter()` | `EnterTransition` | slideIn + fadeIn para secciones de LazyColumn |
+| `CrayonAnimations.sectionExit()` | `ExitTransition` | fadeOut rápido |
+| `CrayonAnimations.toolGroupEnter()` | `EnterTransition` | expandHorizontally + fadeIn para toolbar |
+| `CrayonAnimations.toolGroupExit()` | `ExitTransition` | shrinkHorizontally + fadeOut |
+| `CrayonAnimations.categoryExpandEnter()` | `EnterTransition` | fadeIn + expandVertically para color picker |
+| `CrayonAnimations.categoryExpandExit()` | `ExitTransition` | fadeOut + shrinkVertically |
+| `CategoryAnimations.animateIconRotation(isExpanded)` | `Float` | Rotación 0°↔180° con `springyBounce` |
+| `CategoryAnimations.cardEnterTransition(index)` | `EnterTransition` | Fade+expand+scale staggered |
+| `CategoryAnimations.cardExitTransition` | `ExitTransition` | Fade+shrink rápido |
 
 ### 5.6 Modifier helper
 
@@ -356,33 +397,43 @@ Más contexto y ejemplos visuales en
 
 ## 6. Spacing tokens
 
-**No existen aún tokens de spacing centralizados.** Los `.dp` viven inline
-en cada Composable. Esta es una **brecha conocida**.
+**Fuente**: [CrayonSpacing.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonSpacing.kt)
 
-Convenciones observadas (no formalizadas):
+Escala basada en unidad de 4dp. Solo migrar valores que representen
+decisiones de diseño espacial (padding, arrangement, spacers). Dimensiones
+estructurales de componentes (touch target, WindowInsets) se mantienen inline.
 
-| Uso típico | Valor común |
-|------------|-------------|
-| Padding interno tight | `4.dp`, `8.dp` |
-| Padding interno standard | `12.dp`, `16.dp` |
-| Padding de pantalla | `16.dp`, `24.dp` |
-| Separación entre secciones | `24.dp`, `32.dp` |
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `CrayonSpacing.xxs` | `4.dp` | Gaps mínimos, separadores |
+| `CrayonSpacing.xs` | `8.dp` | Padding de items, spacing pequeño |
+| `CrayonSpacing.sm` | `12.dp` | Spacing de carousels, gaps entre secciones |
+| `CrayonSpacing.md` | `16.dp` | Padding de contenido principal |
+| `CrayonSpacing.lg` | `24.dp` | Padding de diálogos, gaps grandes |
+| `CrayonSpacing.xl` | `32.dp` | Padding de empty states, separación mayor |
 
-**Propuesta** (no implementada — solo recomendación):
+---
 
-```kotlin
-object CrayonSpacing {
-    val xxs = 2.dp
-    val xs = 4.dp
-    val sm = 8.dp
-    val md = 16.dp
-    val lg = 24.dp
-    val xl = 32.dp
-    val xxl = 48.dp
-}
-```
+## 6.5. Icon size tokens
 
-Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
+**Fuente**: [CrayonIconSizes.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonIconSizes.kt)
+
+Tamaños visuales para emoji e iconos de feedback no-verbal. **No son
+tipografía de texto** — están separados de `Type.kt` por SRP.
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `CrayonIconSizes.hero` | `120.sp` | Checkmark de éxito hero |
+| `CrayonIconSizes.heroEmoji` | `80.sp` | Emoji héroe en diálogos y empty states |
+| `CrayonIconSizes.category` | `72.sp` | Emoji de categoría en grid del home |
+| `CrayonIconSizes.dialog` | `64.sp` | Emoji de cabecera de diálogo |
+| `CrayonIconSizes.medium` | `48.sp` | Emoji en thumbnails y permisos |
+| `CrayonIconSizes.action` | `32.sp` | Emoji de acción (confirmar/cancelar) |
+| `CrayonIconSizes.headline` | `28.sp` | Emoji en fila de notificaciones |
+| `CrayonIconSizes.section` | `24.sp` | Emoji en headers de sección y errores |
+| `CrayonIconSizes.chip` | `20.sp` | Emoji en chips y botones |
+| `CrayonIconSizes.badge` | `18.sp` | Emoji en badges de error |
+| `CrayonIconSizes.warning` | `16.sp` | Emoji de advertencia pequeño |
 
 ---
 
@@ -398,7 +449,9 @@ Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
 | Typography | [Type.kt:28](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt) | `Typography` |
 | Font families | [Type.kt:12](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Type.kt) | `NunitoFontFamily`, `FredokaFontFamily` |
 | Shapes standard | [Shape.kt:10](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Shape.kt) | `Shapes` |
-| Shapes custom | [Shape.kt:28](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Shape.kt) | `CrayonShapes` |
+| Shapes custom | [Shape.kt:28](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Shape.kt) | `CrayonShapes`, `CrayonShapes.SplitButton` |
+| Spacing | [CrayonSpacing.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonSpacing.kt) | `CrayonSpacing` |
+| Icon sizes | [CrayonIconSizes.kt](../feature/common/src/main/java/com/pdaa/crayon/common/theme/CrayonIconSizes.kt) | `CrayonIconSizes` |
 | Theme provider | [Theme.kt:48](../feature/common/src/main/java/com/pdaa/crayon/common/theme/Theme.kt) | `CrayonTheme` |
 
 ---
@@ -431,7 +484,10 @@ Si se aborda, hacer en PR separado y revisar consumo en todo `feature/`.
 
 | Prioridad | Item |
 |-----------|------|
-| 🟡 Media | Definir `CrayonSpacing` con escala xxs–xxl |
+| ✅ Hecho | ~~Definir `CrayonSpacing` con escala xxs–xxl~~ |
+| ✅ Hecho | ~~Definir `CrayonIconSizes` para emoji/iconos~~ |
+| ✅ Hecho | ~~Centralizar shapes inline en `CrayonShapes`~~ |
+| ✅ Hecho | ~~Consolidar animaciones con vocabulario semántico + tuning kids~~ |
 | 🟡 Media | Renombrar `CustomColor1/2` a nombres semánticos de marca |
 | 🟢 Baja | Definir paleta dark theme (slots `md_theme_dark_*`) |
 | 🟢 Baja | Export a JSON / Style Dictionary para sincronizar Figma |

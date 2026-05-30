@@ -2,14 +2,7 @@ package com.pdaa.crayon.paintingcanvas.paintcreator.toolbar
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonShapes
 
 /**
  * Split-button style container for Undo, Redo, and Eraser tools.
@@ -57,36 +51,16 @@ fun ToolGroupContainer(
     onEraserClick: () -> Unit,
     isEraserActive: Boolean,
 ) {
-    val enterTransition = expandHorizontally(
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
-    ) + fadeIn(
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
-    )
+    val enterTransition = CrayonAnimations.toolGroupEnter()
 
-    val exitTransition = shrinkHorizontally(
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
-    ) + fadeOut(
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
-    )
+    val exitTransition = CrayonAnimations.toolGroupExit()
 
     val showUndo = undoEnabled
     val showRedo = redoEnabled
 
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(SplitButtonSpacing),
+        horizontalArrangement = Arrangement.spacedBy(CrayonShapes.SplitButton.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Undo segment (leading position)
@@ -98,10 +72,10 @@ fun ToolGroupContainer(
             SplitSegment(
                 onClick = onUndoClick,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                startRadiusRest = OuterRadius,
-                endRadiusRest = InnerRadius,
-                startRadiusPressed = OuterRadius,
-                endRadiusPressed = PressedInnerRadius,
+                startRadiusRest = CrayonShapes.SplitButton.outerRadius,
+                endRadiusRest = CrayonShapes.SplitButton.innerRadiusRest,
+                startRadiusPressed = CrayonShapes.SplitButton.outerRadius,
+                endRadiusPressed = CrayonShapes.SplitButton.innerRadiusPressed,
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Undo,
@@ -119,14 +93,22 @@ fun ToolGroupContainer(
             enter = enterTransition,
             exit = exitTransition,
         ) {
-            val startRadius = if (showUndo) InnerRadius else OuterRadius
+            val startRadius = if (showUndo) {
+                CrayonShapes.SplitButton.innerRadiusRest
+            } else {
+                CrayonShapes.SplitButton.outerRadius
+            }
             SplitSegment(
                 onClick = onRedoClick,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 startRadiusRest = startRadius,
-                endRadiusRest = InnerRadius,
-                startRadiusPressed = if (showUndo) PressedInnerRadius else OuterRadius,
-                endRadiusPressed = PressedInnerRadius,
+                endRadiusRest = CrayonShapes.SplitButton.innerRadiusRest,
+                startRadiusPressed = if (showUndo) {
+                    CrayonShapes.SplitButton.innerRadiusPressed
+                } else {
+                    CrayonShapes.SplitButton.outerRadius
+                },
+                endRadiusPressed = CrayonShapes.SplitButton.innerRadiusPressed,
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Redo,
@@ -166,19 +148,13 @@ private fun SplitSegment(
 
     val pressProgress by animateFloatAsState(
         targetValue = if (isPressed) 1f else 0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "segment_press",
     )
 
     val scale by animateFloatAsState(
         targetValue = if (isPressed) CrayonAnimations.TOOLBAR_PRESSED_SCALE else CrayonAnimations.DEFAULT_SCALE,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "segment_scale",
     )
 
@@ -199,7 +175,7 @@ private fun SplitSegment(
     ) {
         Box(
             modifier = Modifier
-                .size(SegmentSize)
+                .size(CrayonShapes.SplitButton.segmentSize)
                 .pointerInput(Unit) {
                     detectTapGestures(
                         onPress = {
@@ -224,10 +200,7 @@ private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment:
 
     val pressProgress by animateFloatAsState(
         targetValue = if (isPressed) 1f else 0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "eraser_press",
     )
 
@@ -237,10 +210,7 @@ private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment:
             isActive -> CrayonAnimations.TOOLBAR_SELECTED_SCALE
             else -> CrayonAnimations.DEFAULT_SCALE
         },
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
-        ),
+        animationSpec = CrayonAnimations.snappySpring,
         label = "eraser_scale",
     )
 
@@ -250,7 +220,7 @@ private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment:
         } else {
             MaterialTheme.colorScheme.onSurfaceVariant
         },
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "eraser_icon_color",
     )
 
@@ -260,17 +230,25 @@ private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment:
         } else {
             MaterialTheme.colorScheme.surfaceContainerHigh
         },
-        animationSpec = tween(300),
+        animationSpec = CrayonAnimations.colorTween,
         label = "eraser_container_color",
     )
 
     // Shape: when only segment → pill, when trailing → asymmetric
     // On press: inner corners morph more rounded
-    val startRadiusRest = if (isOnlySegment) OuterRadius else InnerRadius
-    val startRadiusPressed = if (isOnlySegment) OuterRadius else PressedInnerRadius
+    val startRadiusRest = if (isOnlySegment) {
+        CrayonShapes.SplitButton.outerRadius
+    } else {
+        CrayonShapes.SplitButton.innerRadiusRest
+    }
+    val startRadiusPressed = if (isOnlySegment) {
+        CrayonShapes.SplitButton.outerRadius
+    } else {
+        CrayonShapes.SplitButton.innerRadiusPressed
+    }
 
     val startRadius = lerp(startRadiusRest, startRadiusPressed, pressProgress)
-    val endRadius = OuterRadius // Trailing always has rounded end
+    val endRadius = CrayonShapes.SplitButton.outerRadius // Trailing always has rounded end
 
     val shape = RoundedCornerShape(
         topStart = startRadius,
@@ -287,7 +265,7 @@ private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment:
     ) {
         Box(
             modifier = Modifier
-                .size(SegmentSize)
+                .size(CrayonShapes.SplitButton.segmentSize)
                 .pointerInput(Unit) {
                     detectTapGestures(
                         onPress = {
@@ -310,10 +288,3 @@ private fun EraserSegment(onClick: () -> Unit, isActive: Boolean, isOnlySegment:
         }
     }
 }
-
-// Split button shape constants
-private val SegmentSize = 48.dp
-private val SplitButtonSpacing = 2.dp
-private val OuterRadius = 24.dp // Fully rounded (pill) for outer edges
-private val InnerRadius = 4.dp // Small radius where segments meet (rest)
-private val PressedInnerRadius = 16.dp // Morphed inner radius on press (more rounded)

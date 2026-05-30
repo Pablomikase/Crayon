@@ -71,7 +71,7 @@ fun PlayModeCard(mode: PlayMode, onClick: () -> Unit, modifier: Modifier = Modif
         initialValue = 1f,
         targetValue = if (mode.isAvailable) 1.02f else 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2400),
+            animation = tween(durationMillis = CrayonAnimations.TWEEN_BREATHING_MS),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "breath",
@@ -193,7 +193,7 @@ private fun IconBadgeContent(@DrawableRes iconRes: Int, isAvailable: Boolean) {
         initialValue = 1f,
         targetValue = if (isAvailable) 1.08f else 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1600),
+            animation = tween(durationMillis = CrayonAnimations.TWEEN_BREATHING_MS),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "icon_pulse",
@@ -202,7 +202,7 @@ private fun IconBadgeContent(@DrawableRes iconRes: Int, isAvailable: Boolean) {
         initialValue = 0.35f,
         targetValue = if (isAvailable) 0.05f else 0.2f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1600),
+            animation = tween(durationMillis = CrayonAnimations.TWEEN_BREATHING_MS),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "ring_alpha",

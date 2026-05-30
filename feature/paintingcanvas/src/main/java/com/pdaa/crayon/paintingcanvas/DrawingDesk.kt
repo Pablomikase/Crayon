@@ -1,9 +1,7 @@
 package com.pdaa.crayon.paintingcanvas
 
 import android.os.Build
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -50,12 +47,12 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.window.core.layout.WindowSizeClass
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.pdaa.crayon.common.theme.CrayonAnimations
+import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.AspectRatioConstants
 import com.pdaa.crayon.entity.BlankDrawing
@@ -91,18 +88,17 @@ fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsC
     // Magnifier animations
     val magnifierAlpha by animateFloatAsState(
         targetValue = if (showMagnifier) 1f else 0f,
-        animationSpec = tween(durationMillis = if (showMagnifier) 300 else 200),
+        animationSpec = tween(
+            durationMillis = if (showMagnifier) CrayonAnimations.TWEEN_STANDARD_MS else CrayonAnimations.TWEEN_QUICK_MS,
+        ),
         label = "magnifierAlpha",
     )
     val magnifierScale by animateFloatAsState(
         targetValue = if (showMagnifier) 1f else 0.8f,
         animationSpec = if (showMagnifier) {
-            spring(
-                dampingRatio = Spring.DampingRatioMediumBouncy,
-                stiffness = Spring.StiffnessMedium,
-            )
+            CrayonAnimations.snappySpring
         } else {
-            tween(durationMillis = 200)
+            tween(durationMillis = CrayonAnimations.TWEEN_QUICK_MS)
         },
         label = "magnifierScale",
     )
@@ -352,7 +348,7 @@ private fun ErrorOverlay(message: String) {
         contentAlignment = Alignment.TopCenter,
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = CrayonShapes.errorMessage,
             color = MaterialTheme.colorScheme.errorContainer,
             modifier = Modifier.padding(16.dp),
         ) {
@@ -363,7 +359,7 @@ private fun ErrorOverlay(message: String) {
             ) {
                 Text(
                     text = message,
-                    fontSize = 24.sp,
+                    fontSize = CrayonIconSizes.section,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                 )

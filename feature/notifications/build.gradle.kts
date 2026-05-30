@@ -7,6 +7,9 @@ android {
 }
 
 dependencies {
+    // Feature common (theme, design tokens)
+    implementation(project(":feature:common"))
+
     // Domain layer (for UserPreferencesDataSource)
     implementation(project(":domain:painting"))
 
