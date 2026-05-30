@@ -72,6 +72,12 @@ Se repiten aquí porque son **el filtro de marca**, no solo de producto.
   prisa". Es diferenciador.
 - **Sin culpa**: nunca "no te pierdas", "última oportunidad",
   "tu peque te necesita".
+- **Texto normal, no emoji**: las superficies dirigidas al padre (Parent
+  Zone, resumen de actividad, notificaciones, ajustes) son para adultos
+  lectores. Se prioriza texto legible; el emoji decorativo se evita o se
+  reduce a un icono funcional puntual. Nunca se sobrecarga de emoji ni se usa
+  emoji como señal principal. Precedentes: las notificaciones del teléfono y
+  la sección de padres tuvieron que corregirse hacia texto plano.
 
 ### Ejemplos canónicos
 
@@ -240,8 +246,10 @@ Lista deliberada para frenar tentaciones comerciales:
   puntual.
 - ❌ **Sin texto extenso en UI del niño**. Si necesita más de una palabra,
   no es para él.
-- ❌ **Sin emoji en captions de marketing**. El emoji vive en la UI del
-  niño, no en la voz hacia el padre.
+- ❌ **Sin emoji en captions de marketing ni en UI de padres**. El emoji
+  vive en la UI del niño, no en la voz hacia el padre. En Parent Zone,
+  resumen de actividad, notificaciones y ajustes se usa texto normal; el
+  emoji, si aparece, es como mucho un icono funcional puntual.
 
 Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
 
@@ -252,7 +260,8 @@ Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
 ### 7.1 Al escribir copy nuevo
 
 1. ¿Es para un niño no-lector? → emoji + animación, sin palabra.
-2. ¿Es para padre? → cálido, filosófico, sin culpa, sin emoji.
+2. ¿Es para padre? → cálido, filosófico, sin culpa. **Texto normal, sin
+   sobrecarga de emoji** (Parent Zone, notificaciones, ajustes).
 3. ¿Promete algo que la app no entrega? → reescribir.
 4. ¿Mide al niño contra alguien? → reescribir.
 

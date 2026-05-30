@@ -13,5 +13,5 @@
     <string name="parents_stat_active_since">Activo desde</string>
     <string name="parents_recent_paintings_header">Pinturas recientes</string>
     <string name="parents_category_breakdown_header">Por categoría</string>
-    <string name="parents_no_paintings_yet">Sin pinturas aún — ¡a crear!</string>
+    <string name="parents_no_paintings_yet">Aún no hay pinturas. Cuando tu peque empiece a crear, su recorrido aparecerá aquí.</string>
 </resources>

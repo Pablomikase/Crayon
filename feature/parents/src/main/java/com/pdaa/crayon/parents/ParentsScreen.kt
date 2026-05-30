@@ -6,11 +6,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -42,7 +44,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private const val HEADER_EMOJI_SIZE = 48
 private const val ERROR_EMOJI_SIZE = 64
 private const val LOADING_SIZE = 80
 private const val THUMBNAIL_SIZE = 100
@@ -102,10 +103,11 @@ fun ParentsScreen(
 @Composable
 private fun SummaryContent(summary: ActivitySummary, modifier: Modifier = Modifier) {
     val dateFormat = SimpleDateFormat("MMM yyyy", Locale.getDefault())
+    val topInset = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(start = 16.dp, top = topInset + 16.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item { SummaryHeader() }
@@ -131,19 +133,12 @@ private fun SummaryContent(summary: ActivitySummary, modifier: Modifier = Modifi
 
 @Composable
 private fun SummaryHeader() {
-    Column(
+    Text(
+        text = stringResource(R.string.parents_summary_title),
+        style = MaterialTheme.typography.headlineMedium,
+        color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(text = "👨‍👩‍👧‍👦 📊", fontSize = HEADER_EMOJI_SIZE.sp, textAlign = TextAlign.Center)
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.parents_summary_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-        )
-    }
+    )
 }
 
 @Composable
@@ -235,17 +230,11 @@ private fun CategoryRow(category: String, count: Int) {
 
 @Composable
 private fun EmptyState() {
-    Column(
+    Text(
+        text = stringResource(R.string.parents_no_paintings_yet),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(text = "🎨✨", fontSize = HEADER_EMOJI_SIZE.sp)
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.parents_no_paintings_yet),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-    }
+    )
 }
