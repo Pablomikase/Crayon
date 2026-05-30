@@ -219,8 +219,13 @@ private fun CrayonNavigationSuite(
                     NavigationBarItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) },
+                        icon = {
+                            Image(
+                                painterResource(item.iconId),
+                                contentDescription = stringResource(item.descriptionId),
+                                modifier = Modifier.size(28.dp),
+                            )
+                        },
                     )
                 }
             }
@@ -232,8 +237,13 @@ private fun CrayonNavigationSuite(
                     NavigationRailItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) },
+                        icon = {
+                            Image(
+                                painterResource(item.iconId),
+                                contentDescription = stringResource(item.descriptionId),
+                                modifier = Modifier.size(28.dp),
+                            )
+                        },
                     )
                 }
                 Spacer(Modifier.weight(1f))
