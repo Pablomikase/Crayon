@@ -74,6 +74,8 @@ val syncModule =
                 thumbnailDownloader = get(),
                 fileStorage = get(),
                 thumbnailCacheMigration = get(),
+                remoteConfigRepository = get(),
+                analytics = get(),
             )
         }
     }
