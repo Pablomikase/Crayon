@@ -43,6 +43,8 @@ import com.pdaa.crayon.common.utils.PlayStoreLauncher
 import com.pdaa.crayon.home.HomeScreen
 import com.pdaa.crayon.paintings.PaintingsScreen
 import com.pdaa.crayon.paintings.PaintingsViewModel
+import com.pdaa.crayon.parents.ParentsScreen
+import com.pdaa.crayon.parents.ParentsViewModel
 import com.pdaa.crayon.ui.drawings.DrawingsCatalog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -78,7 +80,7 @@ fun DashboardRoot(
             DestinationNames.HOME -> analyticsManager.logHomeScreenOpened()
             DestinationNames.DRAWINGS -> analyticsManager.logDrawingsCatalogOpened()
             DestinationNames.PAINTINGS -> Unit
-            DestinationNames.SETTINGS -> Unit
+            DestinationNames.PARENTS -> analyticsManager.logParentsTabSelected()
         }
     }
 
@@ -175,7 +177,17 @@ fun DashboardRoot(
                             )
                         }
 
-                        DestinationNames.SETTINGS -> Unit
+                        DestinationNames.PARENTS -> {
+                            val parentsViewModel: ParentsViewModel = koinViewModel()
+                            ParentsScreen(
+                                onGateShow = { analyticsManager.logParentGateShown() },
+                                onGateFail = { analyticsManager.logParentGateFailed() },
+                                onGatePassWithAttempts = { attempts ->
+                                    analyticsManager.logParentGatePassed(attempts)
+                                },
+                                viewModel = parentsViewModel,
+                            )
+                        }
                     }
                 }
             }

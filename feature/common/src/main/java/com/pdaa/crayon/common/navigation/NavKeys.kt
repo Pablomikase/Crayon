@@ -22,4 +22,4 @@ data object DrawingsKey : NavKey
 data object PaintingsKey : NavKey
 
 @Serializable
-data object SettingsKey : NavKey
+data object ParentsKey : NavKey

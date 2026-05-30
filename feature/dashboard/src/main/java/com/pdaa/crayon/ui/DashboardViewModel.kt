@@ -48,11 +48,11 @@ class DashboardViewModel(
                 descriptionId = R.string.bottom_navigation_gallery_description,
                 iconId = R.drawable.ic_paintings_painted,
             ),
-            /*BottomNavigationBarItem(
-                name = DestinationNames.SETTINGS,
-                descriptionId = R.string.bottom_navigation_options_description,
-                icon = Icons.Filled.Settings
-            )*/
+            BottomNavigationBarItem(
+                name = DestinationNames.PARENTS,
+                descriptionId = R.string.bottom_navigation_parents_description,
+                iconId = R.drawable.ic_parents,
+            ),
         )
     }
 
@@ -329,5 +329,5 @@ enum class DestinationNames {
     HOME,
     DRAWINGS,
     PAINTINGS,
-    SETTINGS,
+    PARENTS,
 }

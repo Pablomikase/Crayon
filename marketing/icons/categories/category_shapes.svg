@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Yellow rounded square (back) -->
+  <rect x="20" y="55" width="90" height="90" rx="16"
+        fill="#F4C842" stroke="#1A1A1A" stroke-width="8"
+        stroke-linejoin="round"
+        transform="rotate(-10 65 100)"/>
+
+  <!-- Blue circle (middle) -->
+  <circle cx="140" cy="78" r="42"
+          fill="#4F86D2" stroke="#1A1A1A" stroke-width="8"/>
+
+  <!-- Red triangle (front) -->
+  <path d="M105 92 L165 175 L45 175 Z"
+        fill="#F46570" stroke="#1A1A1A" stroke-width="8"
+        stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":domain:sync"))
     implementation(project(":feature:paintings"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:parents"))
 
     // Coil for loading remote images
     implementation(libs.coil.compose)

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Top-left toe -->
+  <ellipse cx="50" cy="78" rx="18" ry="24"
+           fill="#4F86D2" stroke="#1A1A1A" stroke-width="7"
+           transform="rotate(-20 50 78)"/>
+
+  <!-- Top-center-left toe -->
+  <ellipse cx="85" cy="48" rx="18" ry="24"
+           fill="#4F86D2" stroke="#1A1A1A" stroke-width="7"
+           transform="rotate(-8 85 48)"/>
+
+  <!-- Top-center-right toe -->
+  <ellipse cx="125" cy="48" rx="18" ry="24"
+           fill="#4F86D2" stroke="#1A1A1A" stroke-width="7"
+           transform="rotate(8 125 48)"/>
+
+  <!-- Top-right toe -->
+  <ellipse cx="160" cy="78" rx="18" ry="24"
+           fill="#4F86D2" stroke="#1A1A1A" stroke-width="7"
+           transform="rotate(20 160 78)"/>
+
+  <!-- Main heel pad -->
+  <path d="M100 100
+           C 58 100 45 145 75 172
+           C 102 190 128 188 142 168
+           C 168 142 145 100 100 100 Z"
+        fill="#4F86D2" stroke="#1A1A1A" stroke-width="7"
+        stroke-linejoin="round"/>
+</svg>

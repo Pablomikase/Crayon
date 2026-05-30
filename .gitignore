@@ -15,3 +15,6 @@
 local.properties
 build/
 .iml
+
+# Release build artifacts (AAB/APK) — not tracked in VCS
+/app/release/

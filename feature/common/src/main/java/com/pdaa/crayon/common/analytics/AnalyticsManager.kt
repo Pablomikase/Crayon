@@ -458,6 +458,43 @@ class AnalyticsManager(context: Context) {
     }
 
     // =========================================================================
+    // PARENTS MODE EVENTS
+    // =========================================================================
+
+    fun logParentsTabSelected() {
+        logEvent("parents_tab_selected") {
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logParentGateShown() {
+        logEvent("parent_gate_shown") {
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logParentGatePassed(attempts: Int) {
+        logEvent("parent_gate_passed") {
+            param("attempts", attempts)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logParentGateFailed() {
+        logEvent("parent_gate_failed") {
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    fun logParentsSummaryViewed(totalPaintings: Int, drawingsUsed: Int) {
+        logEvent("parents_summary_viewed") {
+            param(KEY_TOTAL_PAINTINGS, totalPaintings)
+            param("drawings_used", drawingsUsed)
+            param(KEY_TIMESTAMP, System.currentTimeMillis())
+        }
+    }
+
+    // =========================================================================
     // INTERNAL HELPER
     // =========================================================================
 

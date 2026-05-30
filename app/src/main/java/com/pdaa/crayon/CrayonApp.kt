@@ -23,6 +23,7 @@ import com.pdaa.crayon.paintingcanvas.EditorViewModel
 import com.pdaa.crayon.paintingcanvas.usecase.CalculateAspectRatioUseCase
 import com.pdaa.crayon.paintingdetail.PaintingDetailViewModel
 import com.pdaa.crayon.paintings.PaintingsViewModel
+import com.pdaa.crayon.parents.ParentsViewModel
 import com.pdaa.crayon.sync.worker.WorkManagerInitializer
 import com.pdaa.crayon.ui.DashboardViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +50,10 @@ class CrayonApp : Application() {
 
         // Subscribe device to FCM topic for new drawings push notifications
         NotificationHelper.subscribeToNewDrawingsTopic()
+
+        if (BuildConfig.DEBUG) {
+            NotificationHelper.logCurrentFcmToken()
+        }
 
         val appModule =
             module {
@@ -110,6 +115,14 @@ class CrayonApp : Application() {
                     PaintingDetailViewModel(
                         get() as PaintingDataSource,
                         params.get(),
+                        get(), // AnalyticsManager
+                    )
+                }
+
+                viewModel {
+                    ParentsViewModel(
+                        get() as PaintingDataSource,
+                        get() as DrawingLocalDataSource,
                         get(), // AnalyticsManager
                     )
                 }

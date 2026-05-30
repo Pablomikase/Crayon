@@ -5,6 +5,7 @@
     <string name="bottom_navigation_gallery_description">Gallery</string>
     <string name="bottom_navigation_create_new_description">Create new</string>
     <string name="bottom_navigation_options_description">Options</string>
+    <string name="bottom_navigation_parents_description">Parents</string>
     <string name="fab_button_description">Draw</string>
     <string name="empty_box_state">Empty</string>
     <string name="drawings_empty_filter_title">No drawings found</string>
