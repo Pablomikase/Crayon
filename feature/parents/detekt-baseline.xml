@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>FunctionNaming:ActivitySummaryCard.kt$@Composable fun ActivitySummaryCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:ParentGateOverlay.kt$@Composable fun ParentGateOverlay( onPass: () -&gt; Unit, onShow: () -&gt; Unit, onFail: () -&gt; Unit, onPassWithAttempts: (Int) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:ParentGateOverlay.kt$@Composable private fun GateCardContent( challenge: MathChallenge, userInput: String, onInputChange: (String) -&gt; Unit, onSubmit: () -&gt; Unit, shakeOffset: Float, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:ParentGateOverlay.kt$@Composable private fun GateForm( challenge: MathChallenge, userInput: String, onInputChange: (String) -&gt; Unit, onSubmit: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable fun ParentsScreen( onGateShow: () -&gt; Unit, onGateFail: () -&gt; Unit, onGatePassWithAttempts: (Int) -&gt; Unit, viewModel: ParentsViewModel, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun CategoryRow(category: String, count: Int)</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun EmptyState()</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun RecentPaintingsRow(paintings: List&lt;PaintingUI&gt;)</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun SectionTitle(text: String)</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun StatsGrid(summary: ActivitySummary, dateFormat: SimpleDateFormat)</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun SummaryContent(summary: ActivitySummary, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:ParentsScreen.kt$@Composable private fun SummaryHeader()</ID>
+    <ID>TopLevelPropertyNaming:ParentGateOverlay.kt$private const val MAX_INPUT_LENGTH = 4</ID>
+    <ID>TopLevelPropertyNaming:ParentGateOverlay.kt$private const val SHAKE_DURATION_MS = 50</ID>
+    <ID>TopLevelPropertyNaming:ParentGateOverlay.kt$private const val SHAKE_LARGE = 20f</ID>
+    <ID>TopLevelPropertyNaming:ParentGateOverlay.kt$private const val SHAKE_MEDIUM = 15f</ID>
+    <ID>TopLevelPropertyNaming:ParentsScreen.kt$private const val CATEGORY_EMOJI_SIZE = 24</ID>
+    <ID>TopLevelPropertyNaming:ParentsScreen.kt$private const val ERROR_EMOJI_SIZE = 64</ID>
+    <ID>TopLevelPropertyNaming:ParentsScreen.kt$private const val HEADER_EMOJI_SIZE = 48</ID>
+    <ID>TopLevelPropertyNaming:ParentsScreen.kt$private const val LOADING_SIZE = 80</ID>
+    <ID>TopLevelPropertyNaming:ParentsScreen.kt$private const val THUMBNAIL_CORNER = 12</ID>
+    <ID>TopLevelPropertyNaming:ParentsScreen.kt$private const val THUMBNAIL_SIZE = 100</ID>
+    <ID>TopLevelPropertyNaming:ParentsViewModel.kt$private const val RECENT_PAINTINGS_COUNT = 5</ID>
+  </CurrentIssues>
+</SmellBaseline>

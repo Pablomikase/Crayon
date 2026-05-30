@@ -12,8 +12,4 @@ interface ManifestDataSource {
     suspend fun getLastSyncTimestamp(): Long?
 
     suspend fun updateLastSyncTimestamp(timestamp: Long)
-
-    suspend fun isSyncInProgress(): Boolean
-
-    suspend fun setSyncInProgress(inProgress: Boolean)
 }

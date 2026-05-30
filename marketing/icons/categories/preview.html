@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Crayon — Category icons preview</title>
+<style>
+  :root {
+    --ink: #1A1A1A;
+    --bg: #FCFCFF;
+    --blue-c: #DCE9F8;
+    --yellow-c: #FFF4D1;
+    --red-c: #FFE3E6;
+    --green-c: #E2F2E5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p.lead { margin: 0 0 32px; opacity: .7; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; opacity: .55; margin: 32px 0 12px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px;
+  }
+  .card img { display: block; }
+  .label {
+    font-size: 13px; opacity: .65;
+  }
+
+  .chip {
+    width: 88px; height: 88px;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chip-shapes  { background: var(--yellow-c); }
+  .chip-animals { background: var(--blue-c); }
+  .chip-nature  { background: var(--green-c); }
+  .chip-food    { background: var(--red-c); }
+
+  .mini-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .mini-row img { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+  <h1>Crayon — Category icons</h1>
+  <p class="lead">shapes · animals · nature · food (SVG drafts)</p>
+
+  <h2>1 · Big preview (200×200)</h2>
+  <div class="row">
+    <div class="card"><img src="category_shapes.svg"  width="200" height="200" alt="shapes"><span class="label">shapes</span></div>
+    <div class="card"><img src="category_animals.svg" width="200" height="200" alt="animals"><span class="label">animals</span></div>
+    <div class="card"><img src="category_nature.svg"  width="200" height="200" alt="nature"><span class="label">nature</span></div>
+    <div class="card"><img src="category_food.svg"    width="200" height="200" alt="food"><span class="label">food</span></div>
+  </div>
+
+  <h2>2 · On brand container chips (~app card)</h2>
+  <div class="row">
+    <div class="card"><div class="chip chip-shapes"><img src="category_shapes.svg"  width="64" height="64"></div><span class="label">shapes</span></div>
+    <div class="card"><div class="chip chip-animals"><img src="category_animals.svg" width="64" height="64"></div><span class="label">animals</span></div>
+    <div class="card"><div class="chip chip-nature"><img src="category_nature.svg"  width="64" height="64"></div><span class="label">nature</span></div>
+    <div class="card"><div class="chip chip-food"><img src="category_food.svg"    width="64" height="64"></div><span class="label">food</span></div>
+  </div>
+
+  <h2>3 · Small / list-icon size (32px)</h2>
+  <div class="card" style="align-items: stretch;">
+    <div class="mini-row">
+      <img src="category_shapes.svg">  <span class="label">shapes</span>
+      <img src="category_animals.svg"> <span class="label">animals</span>
+      <img src="category_nature.svg">  <span class="label">nature</span>
+      <img src="category_food.svg">    <span class="label">food</span>
+    </div>
+  </div>
+</body>
+</html>

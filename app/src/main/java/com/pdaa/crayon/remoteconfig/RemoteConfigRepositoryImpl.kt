@@ -11,4 +11,11 @@ class RemoteConfigRepositoryImpl(private val dataSource: RemoteConfigDataSource)
             ForceUpdateConfig(minRequiredVersionCode = raw)
         }
     }
+
+    override suspend fun loadMinManifestVersion(): Long {
+        // fetchAndActivate already swallows offline errors; getLong falls back to
+        // the registered default (0), so this is always safe to read.
+        dataSource.fetchAndActivate()
+        return dataSource.getLong(RemoteConfigKeys.MIN_MANIFEST_VERSION)
+    }
 }

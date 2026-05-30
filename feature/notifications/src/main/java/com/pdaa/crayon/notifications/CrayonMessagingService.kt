@@ -5,16 +5,21 @@ import com.google.firebase.messaging.RemoteMessage
 import timber.log.Timber
 
 /**
- * Receives FCM messages. The backend always includes a `notification` block
- * with `title_loc_key`/`body_loc_key`, so FCM auto-displays the notification
- * when the app is in background or killed (Android resolves the loc keys
- * against the device's strings.xml in the current locale).
+ * Receives FCM messages and renders them locally.
  *
- * In foreground, this service intercepts the message and constructs the
- * notification manually via [NotificationHelper.showLocalizedNotification] so
- * that category names (passed by the server as a category id like "animals")
- * can be resolved to their localized display name (Animals / Animales / …) at
- * runtime — something FCM's auto-display cannot do.
+ * The backend sends data-only pushes (no `notification` block), so FCM never
+ * auto-displays — this service always runs in foreground, background, and
+ * killed states. That matters because:
+ *   - category ids ("food") must be resolved to the device-locale display
+ *     name ("Comida" / "Food"), which only the device can do.
+ *   - title/body placeholders are formatted from typed [bodyArgs]/[titleArgs]
+ *     here; relying on FCM's `title_loc_args`/`body_loc_args` had two ways to
+ *     fail silently (forgotten title args rendered `%1$s` literally; raw
+ *     category ids leaked English into a Spanish UI).
+ *
+ * The trade-off is that data-only pushes need `priority="high"` from the
+ * backend and may still be delayed by aggressive OEM battery savers; if the
+ * app is force-stopped, the message is dropped until the user reopens it.
  *
  * Data payload contract (set by scripts/notify_drawings_changes.py):
  *   - `type`: notification type id (see scripts/notification_catalog.py)
@@ -113,8 +118,8 @@ class CrayonMessagingService : FirebaseMessagingService() {
                     context = this,
                     channelId = NotificationHelper.CHANNEL_NEW_DRAWINGS,
                     titleResId = R.string.notif_new_category_title,
+                    titleArgs = listOf(localizedCategory),
                     bodyStringResId = R.string.notif_new_category_body,
-                    bodyArgs = listOf(localizedCategory),
                     deepLinkRoute = route,
                     notificationId = notificationIdFor(type, categoryId),
                 )

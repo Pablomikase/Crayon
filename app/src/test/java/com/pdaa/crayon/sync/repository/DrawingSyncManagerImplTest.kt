@@ -1,5 +1,6 @@
 package com.pdaa.crayon.sync.repository
 
+import com.pdaa.crayon.common.analytics.AnalyticsManager
 import com.pdaa.crayon.data.DrawingLocalDataSource
 import com.pdaa.crayon.data.RemoteDrawingChecksum
 import com.pdaa.crayon.domain.sync.data.ManifestDataSource
@@ -8,6 +9,7 @@ import com.pdaa.crayon.domain.sync.entity.Dimensions
 import com.pdaa.crayon.domain.sync.entity.DrawingManifest
 import com.pdaa.crayon.domain.sync.entity.RemoteDrawing
 import com.pdaa.crayon.entity.Drawing
+import com.pdaa.crayon.remoteconfig.RemoteConfigRepository
 import com.pdaa.crayon.sync.download.ThumbnailDownloader
 import com.pdaa.crayon.sync.storage.FileStorage
 import com.pdaa.crayon.sync.storage.ThumbnailCacheMigration
@@ -36,6 +38,8 @@ class DrawingSyncManagerImplTest {
     private lateinit var thumbnailDownloader: ThumbnailDownloader
     private lateinit var fileStorage: FileStorage
     private lateinit var migration: ThumbnailCacheMigration
+    private lateinit var remoteConfigRepository: RemoteConfigRepository
+    private lateinit var analytics: AnalyticsManager
 
     private lateinit var manager: DrawingSyncManagerImpl
 
@@ -47,11 +51,13 @@ class DrawingSyncManagerImplTest {
         thumbnailDownloader = mockk(relaxed = true)
         fileStorage = mockk(relaxed = true)
         migration = mockk(relaxed = true)
+        remoteConfigRepository = mockk(relaxed = true)
+        analytics = mockk(relaxed = true)
 
-        // Default happy-path stubs: no in-flight sync, thumbnail downloader
-        // passes drawings through untouched.
-        coEvery { manifestDataSource.isSyncInProgress() } returns false
+        // Default happy-path stubs: thumbnail downloader passes drawings
+        // through untouched, and Remote Config enforces no minimum.
         coEvery { thumbnailDownloader.downloadThumbnails(any()) } answers { firstArg() }
+        coEvery { remoteConfigRepository.loadMinManifestVersion() } returns 0L
         every { migration.isPending() } returns false
 
         manager =
@@ -62,6 +68,8 @@ class DrawingSyncManagerImplTest {
                 thumbnailDownloader,
                 fileStorage,
                 migration,
+                remoteConfigRepository,
+                analytics,
             )
     }
 
@@ -189,6 +197,88 @@ class DrawingSyncManagerImplTest {
         coVerify(exactly = 0) { fileStorage.deleteDrawing(any(), any()) }
         verify(exactly = 0) { migration.purge() }
         verify(exactly = 0) { migration.markComplete() }
+    }
+
+    @Test
+    fun `remote config min manifest version forces sync even when manifest version matches`() = runTest {
+        // Backend hasn't advanced the manifest number (remote 21 == local 21),
+        // so the normal short-circuit would skip work. Remote Config demands a
+        // higher minimum (22), which must force the sync through as a recovery
+        // lever — and emit the analytics event so we can see it firing.
+        coEvery { remoteConfigRepository.loadMinManifestVersion() } returns 22L
+
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 21,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(remoteDrawing(id = "food_apple", category = "food", checksum = "AAAA")),
+            )
+        coEvery { manifestDataSource.getCurrentManifestVersion() } returns 21
+        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns emptyMap()
+
+        val result = manager.syncDrawings(forceSync = false)
+
+        assertTrue("sync proceeds because of the Remote Config minimum", result.success)
+        coVerify(exactly = 1) { thumbnailDownloader.downloadThumbnails(any()) }
+        coVerify(exactly = 1) { localDrawingDataSource.saveDrawings(any()) }
+        verify(exactly = 1) { analytics.logSyncTriggered("remote_config_min_manifest") }
+    }
+
+    @Test
+    fun `remote config minimum already satisfied keeps sync cheap`() = runTest {
+        // Local is at or above the Remote Config minimum and the manifest number
+        // hasn't moved, so the gate must NOT force any work.
+        coEvery { remoteConfigRepository.loadMinManifestVersion() } returns 21L
+
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 21,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(remoteDrawing(id = "food_apple", category = "food", checksum = "AAAA")),
+            )
+        coEvery { manifestDataSource.getCurrentManifestVersion() } returns 21
+
+        val result = manager.syncDrawings(forceSync = false)
+
+        assertTrue("no-op sync still reports success", result.success)
+        coVerify(exactly = 0) { thumbnailDownloader.downloadThumbnails(any()) }
+        coVerify(exactly = 0) { localDrawingDataSource.saveDrawings(any()) }
+        verify(exactly = 0) { analytics.logSyncTriggered(any()) }
+    }
+
+    @Test
+    fun `a sync that died mid-flight does not block the next sync`() = runTest {
+        // Regression for the stuck-sync bug: a previous run was killed during
+        // thumbnail download (here: it throws). With the old DB-backed
+        // `syncInProgress` flag this left the flag stuck at true and every
+        // future sync aborted. Now there is no persisted gate, so the second
+        // call must run to completion and persist drawings.
+        coEvery { manifestDataSource.fetchRemoteManifest() } returns
+            DrawingManifest(
+                version = 22,
+                lastUpdated = "now",
+                minAppVersion = "1.0.0",
+                categories = emptyList(),
+                drawings = listOf(remoteDrawing(id = "food_apple", category = "food", checksum = "AAAA")),
+            )
+        coEvery { manifestDataSource.getCurrentManifestVersion() } returns 21
+        coEvery { localDrawingDataSource.getRemoteDrawingChecksums() } returns emptyMap()
+
+        // First sync blows up mid-download (simulates the process dying).
+        coEvery { thumbnailDownloader.downloadThumbnails(any()) } throws RuntimeException("killed")
+        val first = manager.syncDrawings(forceSync = false)
+        assertTrue("first sync reports failure", !first.success)
+
+        // Second sync: download now works. It must NOT be blocked by leftover state.
+        coEvery { thumbnailDownloader.downloadThumbnails(any()) } answers { firstArg() }
+        val second = manager.syncDrawings(forceSync = false)
+
+        assertTrue("second sync succeeds despite the earlier crash", second.success)
+        coVerify(exactly = 1) { localDrawingDataSource.saveDrawings(any()) }
     }
 
     @Test

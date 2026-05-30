@@ -74,6 +74,7 @@ dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:common"))
     implementation(project(":feature:notifications"))
+    implementation(project(":feature:parents"))
 
     // Domain modules
     implementation(project(":domain:painting"))

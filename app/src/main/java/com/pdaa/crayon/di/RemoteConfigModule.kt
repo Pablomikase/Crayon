@@ -36,6 +36,7 @@ val remoteConfigModule =
                 setDefaultsAsync(
                     mapOf(
                         RemoteConfigKeys.MIN_REQUIRED_VERSION_CODE to RemoteConfigKeys.DEFAULT_MIN_VERSION_CODE,
+                        RemoteConfigKeys.MIN_MANIFEST_VERSION to RemoteConfigKeys.DEFAULT_MIN_MANIFEST_VERSION,
                     ),
                 )
             }

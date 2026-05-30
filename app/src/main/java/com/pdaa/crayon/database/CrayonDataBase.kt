@@ -12,7 +12,7 @@ import com.pdaa.crayon.database.models.PaintingDB
 import com.pdaa.crayon.database.models.UserPreferencesDB
 
 @Database(
-    version = 10,
+    version = 11,
     entities = [
         PaintingDB::class,
         DrawingDB::class,
@@ -48,6 +48,7 @@ fun getDataBase(context: Context): CrayonDataBase {
                     DatabaseMigrations.MIGRATION_7_8,
                     DatabaseMigrations.MIGRATION_8_9,
                     DatabaseMigrations.MIGRATION_9_10,
+                    DatabaseMigrations.MIGRATION_10_11,
                 )
                 // ✅ REMOVED: .fallbackToDestructiveMigration(dropAllTables = true)
                 // User data is now preserved across updates!

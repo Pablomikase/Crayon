@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Parent Gate -->
+    <string name="parent_gate_instruction">Solve to enter:</string>
+    <string name="parent_gate_input_hint">Answer</string>
+    <string name="parent_gate_submit">Enter</string>
+
+    <!-- Activity Summary -->
+    <string name="parents_summary_title">Activity Summary</string>
+    <string name="parents_stat_total_paintings">Paintings created</string>
+    <string name="parents_stat_drawings_used">Drawings explored</string>
+    <string name="parents_stat_favorite_drawing">Favorite drawing</string>
+    <string name="parents_stat_active_since">Active since</string>
+    <string name="parents_recent_paintings_header">Recent paintings</string>
+    <string name="parents_category_breakdown_header">By category</string>
+    <string name="parents_no_paintings_yet">No paintings yet. Once your little one starts creating, their journey will appear here.</string>
+</resources>

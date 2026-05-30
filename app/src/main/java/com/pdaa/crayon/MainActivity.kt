@@ -115,6 +115,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            val safePopBack: () -> Unit = {
+                if (backStack.size > 1) backStack.removeLastOrNull()
+            }
+
             NavDisplay(
                 backStack = backStack,
                 onBack = { if (backStack.size > 1) backStack.removeLastOrNull() else finish() },
@@ -143,14 +147,14 @@ class MainActivity : ComponentActivity() {
                         CanvasEntry(
                             drawingId = key.drawingId,
                             dashboardViewModel = dashboardViewModel,
-                            onNavigateBack = { backStack.removeLastOrNull() },
+                            onNavigateBack = safePopBack,
                         )
                     }
 
                     entry<PaintingsListDetailKey> { key ->
                         PaintingsListDetailScreen(
                             initialSelection = key.initialPaintingId,
-                            onNavigateBack = { backStack.removeLastOrNull() },
+                            onNavigateBack = safePopBack,
                         )
                     }
                 },

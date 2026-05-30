@@ -10,7 +10,7 @@
 
 Toda decisión en este roadmap se valida contra estos principios. Si una feature no los cumple, no entra — sin importar su atractivo comercial.
 
-1. **Audiencia no-lectora** — la comunicación es visual, animada y sonora. El texto, cuando es inevitable, es para padres.
+1. **Audiencia no-lectora** — en la UI del niño la comunicación es visual, animada y sonora; el texto, cuando es inevitable, es para padres. Las superficies dirigidas a padres/adultos (Parent Zone, notificaciones, ajustes) son la excepción: usan **texto normal y legible**, sin sobrecarga de emoji.
 2. **Sin ranking ni comparación social** — ningún niño debe sentir que "va perdiendo".
 3. **Sin gamification tóxico** — nada de streaks que castigan al fallar, nada de FOMO, nada de notificaciones culpabilizadoras.
 4. **Process over result** — celebramos el cómo dibuja, no qué tan "bien" queda.

@@ -44,6 +44,8 @@ import com.pdaa.crayon.common.utils.PlayStoreLauncher
 import com.pdaa.crayon.home.HomeScreen
 import com.pdaa.crayon.paintings.PaintingsScreen
 import com.pdaa.crayon.paintings.PaintingsViewModel
+import com.pdaa.crayon.parents.ParentsScreen
+import com.pdaa.crayon.parents.ParentsViewModel
 import com.pdaa.crayon.ui.drawings.DrawingsCatalog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -79,7 +81,7 @@ fun DashboardRoot(
             DestinationNames.HOME -> analyticsManager.logHomeScreenOpened()
             DestinationNames.DRAWINGS -> analyticsManager.logDrawingsCatalogOpened()
             DestinationNames.PAINTINGS -> Unit
-            DestinationNames.SETTINGS -> Unit
+            DestinationNames.PARENTS -> analyticsManager.logParentsTabSelected()
         }
     }
 
@@ -184,7 +186,17 @@ fun DashboardRoot(
                             )
                         }
 
-                        DestinationNames.SETTINGS -> Unit
+                        DestinationNames.PARENTS -> {
+                            val parentsViewModel: ParentsViewModel = koinViewModel()
+                            ParentsScreen(
+                                onGateShow = { analyticsManager.logParentGateShown() },
+                                onGateFail = { analyticsManager.logParentGateFailed() },
+                                onGatePassWithAttempts = { attempts ->
+                                    analyticsManager.logParentGatePassed(attempts)
+                                },
+                                viewModel = parentsViewModel,
+                            )
+                        }
                     }
                 }
             }
@@ -216,8 +228,13 @@ private fun CrayonNavigationSuite(
                     NavigationBarItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) },
+                        icon = {
+                            Image(
+                                painterResource(item.iconId),
+                                contentDescription = stringResource(item.descriptionId),
+                                modifier = Modifier.size(28.dp),
+                            )
+                        },
                     )
                 }
             }
@@ -229,8 +246,13 @@ private fun CrayonNavigationSuite(
                     NavigationRailItem(
                         selected = selected == item.name,
                         onClick = { onSelect(item.name) },
-                        icon = { Image(painterResource(item.iconId), null, Modifier.size(28.dp)) },
-                        label = { Text(stringResource(item.descriptionId)) },
+                        icon = {
+                            Image(
+                                painterResource(item.iconId),
+                                contentDescription = stringResource(item.descriptionId),
+                                modifier = Modifier.size(28.dp),
+                            )
+                        },
                     )
                 }
                 Spacer(Modifier.weight(1f))
