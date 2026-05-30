@@ -47,6 +47,24 @@ object NotificationHelper {
             }
     }
 
+    /**
+     * Prints the current FCM registration token to Logcat. Intended only for
+     * debug builds — use it to target a single device with notify_test.py
+     * without spamming the production topic.
+     */
+    fun logCurrentFcmToken() {
+        FirebaseMessaging
+            .getInstance()
+            .token
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Timber.d("FCM token (current): ${task.result}")
+                } else {
+                    Timber.w(task.exception, "Failed to fetch current FCM token")
+                }
+            }
+    }
+
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel =
