@@ -1,7 +1,4 @@
-🎨 The magnifier now shows clean colors without distracting gray shadows
-
-🛡️ Improved drawing loading so templates always display correctly
-
-✨ New: the app lets you know when an important update is available
-
-🐛 Fixed an unexpected close when pressing back on certain screens
+📊 New Parents Zone! See a summary of what your little one has made: their paintings, favorite drawing and more. Protected by a quick challenge so only grown-ups get in.
+🔄 Fixed an issue that left syncing stuck, so drawings always stay up to date.
+🔔 Notifications now arrive in your language, without glitches.
+🐛 Fixed an unexpected crash when going back on some screens.

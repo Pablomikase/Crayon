@@ -1,7 +1,4 @@
-🎨 Ahora la lupa muestra los colores limpios, sin sombras grises que distraigan
-
-🛡️ Mejoramos la carga de dibujos para que siempre se vean correctamente
-
-✨ Nueva función: la app te avisa si hay una actualización importante disponible
-
-🐛 Arreglamos un cierre inesperado al volver atrás en algunas pantallas
+📊 ¡Nueva zona para papás y mamás! Mira un resumen de lo que ha creado tu peque: sus pinturas, su dibujo favorito y más. Protegida con un pequeño reto para que solo entren los adultos.
+🔄 Arreglamos un fallo que dejaba la sincronización atascada; ahora sus dibujos se mantienen siempre al día.
+🔔 Las notificaciones ahora llegan en tu idioma y sin errores.
+🐛 Corregimos un cierre inesperado al volver atrás en algunas pantallas.
