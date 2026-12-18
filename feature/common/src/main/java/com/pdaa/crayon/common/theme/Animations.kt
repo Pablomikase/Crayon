@@ -12,7 +12,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -96,14 +95,6 @@ object CrayonAnimations {
     const val TAB_SWITCH_FADE_OUT_MS = 120
 
     // ── Composed transitions ──
-
-    fun sectionEnter(): EnterTransition = slideInVertically(
-        initialOffsetY = { -it / 2 },
-        animationSpec = spring(
-            dampingRatio = 0.5f,
-            stiffness = 120f,
-        ),
-    ) + fadeIn(animationSpec = tween(TWEEN_STANDARD_MS))
 
     fun sectionExit(): ExitTransition = fadeOut(animationSpec = tween(TWEEN_QUICK_MS))
 

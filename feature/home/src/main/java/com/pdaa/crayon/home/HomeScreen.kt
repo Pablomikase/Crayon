@@ -1,6 +1,5 @@
 package com.pdaa.crayon.home
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,8 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
-import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonSpacing
+import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.home.modes.PlayMode
 import com.pdaa.crayon.home.modes.PlayModeHero
 import com.pdaa.crayon.ui.common.R
@@ -52,6 +51,47 @@ fun HomeScreen(
 ) {
     val state by viewModel.state.collectAsState()
 
+    HomeContent(
+        state = state,
+        onPlayModeSelect = { mode ->
+            if (mode.isAvailable) {
+                viewModel.onPlayModeSelected(mode.id)
+                when (mode) {
+                    PlayMode.BlankCanvas -> onNavigateToBlankCanvas()
+                    PlayMode.Templates -> onNavigateToDrawings()
+                    PlayMode.Adventure -> onNavigateToAdventure()
+                }
+            } else {
+                viewModel.onPlayModeUnavailableTapped(mode.id)
+            }
+        },
+        onPaintingClick = onNavigateToPaintingDetail,
+        onNewDrawingClick = { drawing ->
+            viewModel.onNewDrawingExplored(drawing)
+            onNavigateToCanvas(drawing.id)
+        },
+        onSuggestedDrawingClick = { drawing ->
+            viewModel.onSuggestedDrawingSelected(drawing)
+            onNavigateToCanvas(drawing.id)
+        },
+        // Categories lead to the drawings tab
+        onCategoryClick = { onNavigateToDrawings() },
+    )
+}
+
+/**
+ * Stateless Home layout, including the staggered entrance of its sections.
+ */
+@Composable
+internal fun HomeContent(
+    state: HomeState,
+    onPlayModeSelect: (PlayMode) -> Unit,
+    onPaintingClick: (String) -> Unit,
+    onNewDrawingClick: (DrawingUI) -> Unit,
+    onSuggestedDrawingClick: (DrawingUI) -> Unit,
+    onCategoryClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     // One-shot guard: the staggered entry animation runs once per Composable
     // session. rememberSaveable preserves the flag across configuration
     // changes so a rotation does not replay the animation.
@@ -90,7 +130,7 @@ fun HomeScreen(
     }
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
@@ -130,23 +170,9 @@ fun HomeScreen(
                 ) {
                     // Play Mode Hero — primary discovery surface for non-readers
                     item {
-                        AnimatedVisibility(
-                            visible = showHeader,
-                            enter = CrayonAnimations.sectionEnter(),
-                        ) {
+                        HomeSection(visible = showHeader, testTag = HomeTestTags.HERO) {
                             PlayModeHero(
-                                onSelectMode = { mode ->
-                                    if (mode.isAvailable) {
-                                        viewModel.onPlayModeSelected(mode.id)
-                                        when (mode) {
-                                            PlayMode.BlankCanvas -> onNavigateToBlankCanvas()
-                                            PlayMode.Templates -> onNavigateToDrawings()
-                                            PlayMode.Adventure -> onNavigateToAdventure()
-                                        }
-                                    } else {
-                                        viewModel.onPlayModeUnavailableTapped(mode.id)
-                                    }
-                                },
+                                onSelectMode = onPlayModeSelect,
                                 modifier = Modifier.padding(top = CrayonSpacing.xs, bottom = CrayonSpacing.xs),
                             )
                         }
@@ -155,14 +181,11 @@ fun HomeScreen(
                     // Recent Paintings Carousel
                     if (state.recentPaintings.isNotEmpty()) {
                         item {
-                            AnimatedVisibility(
-                                visible = showRecentPaintings,
-                                enter = CrayonAnimations.sectionEnter(),
-                            ) {
+                            HomeSection(visible = showRecentPaintings, testTag = HomeTestTags.RECENT) {
                                 RecentPaintingsCarousel(
                                     paintings = state.recentPaintings,
                                     allDrawings = state.allDrawings,
-                                    onPaintingClick = onNavigateToPaintingDetail,
+                                    onPaintingClick = onPaintingClick,
                                 )
                             }
                         }
@@ -171,17 +194,11 @@ fun HomeScreen(
                     // New Drawings Carousel
                     if (state.newDrawings.isNotEmpty()) {
                         item {
-                            AnimatedVisibility(
-                                visible = showNewDrawings,
-                                enter = CrayonAnimations.sectionEnter(),
-                            ) {
+                            HomeSection(visible = showNewDrawings, testTag = HomeTestTags.NEW) {
                                 NewDrawingsCarousel(
                                     drawings = state.newDrawings,
                                     allDrawings = state.allDrawings,
-                                    onDrawingClick = { drawing ->
-                                        viewModel.onNewDrawingExplored(drawing)
-                                        onNavigateToCanvas(drawing.id)
-                                    },
+                                    onDrawingClick = onNewDrawingClick,
                                 )
                             }
                         }
@@ -190,17 +207,11 @@ fun HomeScreen(
                     // Suggested Drawings Carousel
                     if (state.suggestedDrawings.isNotEmpty()) {
                         item {
-                            AnimatedVisibility(
-                                visible = showSuggestedDrawings,
-                                enter = CrayonAnimations.sectionEnter(),
-                            ) {
+                            HomeSection(visible = showSuggestedDrawings, testTag = HomeTestTags.SUGGESTED) {
                                 SuggestedDrawingsCarousel(
                                     drawings = state.suggestedDrawings,
                                     allDrawings = state.allDrawings,
-                                    onDrawingClick = { drawing ->
-                                        viewModel.onSuggestedDrawingSelected(drawing)
-                                        onNavigateToCanvas(drawing.id)
-                                    },
+                                    onDrawingClick = onSuggestedDrawingClick,
                                 )
                             }
                         }
@@ -209,16 +220,10 @@ fun HomeScreen(
                     // Categories Grid
                     if (state.categories.isNotEmpty()) {
                         item {
-                            AnimatedVisibility(
-                                visible = showCategories,
-                                enter = CrayonAnimations.sectionEnter(),
-                            ) {
+                            HomeSection(visible = showCategories, testTag = HomeTestTags.CATEGORIES) {
                                 CategoriesGrid(
                                     categories = state.categories,
-                                    onCategoryClick = { category ->
-                                        // Navigate to drawings tab
-                                        onNavigateToDrawings()
-                                    },
+                                    onCategoryClick = onCategoryClick,
                                 )
                             }
                         }

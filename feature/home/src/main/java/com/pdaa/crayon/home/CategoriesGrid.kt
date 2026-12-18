@@ -8,16 +8,13 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +29,10 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -40,11 +40,13 @@ import androidx.window.core.layout.WindowSizeClass
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.theme.CrayonAnimations
-import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.ui.common.R
+
+// An emoji glyph is wider than its font size, so this stays well below the 72dp icon box.
+private val CategoryEmojiSize = 56.dp
 
 /**
  * Grid displaying drawing categories with remote icons and Material 3 Expressive animations.
@@ -73,27 +75,37 @@ fun CategoriesGrid(
             widthClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) -> 3
             else -> 2
         }
-        val rows = (categories.size + columns - 1) / columns
-        val cardHeight = 180.dp
-        val verticalSpacing = CrayonSpacing.md
-        val gridHeight = (cardHeight * rows) + (verticalSpacing * (rows - 1).coerceAtLeast(0))
-
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(columns),
-            contentPadding = PaddingValues(horizontal = CrayonSpacing.md),
-            horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
-            verticalArrangement = Arrangement.spacedBy(verticalSpacing),
-            modifier = Modifier.height(gridHeight),
+        // Plain rows instead of a lazy grid: every card is visible at once, and a scroll
+        // container would clip the shadows of the last row.
+        Column(
+            modifier = Modifier.padding(horizontal = CrayonSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
-            items(categories) { category ->
-                CategoryCard(
-                    category = category,
-                    onClick = { onCategoryClick(category.id) },
-                )
+            categoryRows(categories, columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.md)) {
+                    row.forEach { category ->
+                        if (category == null) {
+                            Spacer(modifier = Modifier.weight(1f))
+                        } else {
+                            CategoryCard(
+                                category = category,
+                                onClick = { onCategoryClick(category.id) },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
+
+/**
+ * Splits [items] into rows of [columns], padding the last row with nulls so that
+ * every cell keeps the same width.
+ */
+internal fun <T> categoryRows(items: List<T>, columns: Int): List<List<T?>> =
+    items.chunked(columns).map { row -> row + List(columns - row.size) { null } }
 
 @Composable
 private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -118,6 +130,7 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
 
     Card(
         modifier = modifier
+            .testTag(HomeTestTags.CATEGORY_CARD)
             .fillMaxWidth()
             .height(180.dp)
             .scale(scale)
@@ -147,10 +160,13 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
                     modifier = Modifier.size(72.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    // Emoji fallback while loading
+                    // Emoji fallback while loading. Sized in dp so that the system font scale
+                    // cannot push it out of its box.
+                    val emojiSize = with(LocalDensity.current) { CategoryEmojiSize.toSp() }
                     Text(
                         text = getCategoryEmojiById(category.id),
-                        fontSize = CrayonIconSizes.category,
+                        style = TextStyle(fontSize = emojiSize),
+                        modifier = Modifier.testTag(HomeTestTags.CATEGORY_EMOJI),
                     )
 
                     // Remote icon overlay (if available)
