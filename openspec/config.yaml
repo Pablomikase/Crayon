@@ -1,0 +1,64 @@
+schema: spec-driven
+
+context: |
+  Crayon is a creative refuge for pre-reading children (ages 3-7): a drawing
+  and painting app on SVG templates or a blank canvas, with no ads, purchases,
+  streaks or social comparison. Brand promise: "A calm space where the child
+  creates at their own pace, with nobody watching them compete."
+  Canonical sources: docs/BRANDING.md (brand, voice, palette) and
+  docs/ROADMAP.md (philosophy, phases, success metrics).
+
+  Audiences
+  - Primary: pre-reading children. Child-facing UI must work without reading:
+    prefer visual feedback, emoji, animation and sound. If a word is
+    unavoidable, one big rounded word ("Yes!", "Oops").
+  - Secondary: parents. Parent-facing surfaces (Parent Zone, notifications,
+    settings, activity summaries) use normal readable text, warm and
+    non-guilt-inducing, with at most one functional icon and no emoji overload.
+
+  Product principles (every proposal, spec and design must respect them)
+  1. Non-reader audience: communication is visual, animated, audible.
+  2. No ranking or social comparison between children.
+  3. No toxic gamification: no punishing streaks, FOMO or guilt notifications.
+  4. Process over result: celebrate how the child draws, not how well.
+  5. Emergent positive reinforcement (e.g. a Lottie butterfly), never
+     accumulable or comparable trophies. Achievements stay on the device.
+  6. Mental health first: promote flow and calm, not anxiety.
+  7. Real parental control (time limits, child privacy), not theater.
+
+  Out of scope by design (reject or flag any change that introduces them):
+  paywalls, ads (including rewarded), in-app purchases, sign-in or accounts,
+  cloud sync, Play Games, child-facing social sharing, leaderboards,
+  streaks visible to the child, guilt-inducing notifications.
+  Child data is private and local; parents see only aggregated, respectful data.
+
+  Conventions
+  - Write OpenSpec artifacts in English. Never mix Spanish and English in
+    code or comments. Marketing and brand docs are es-419 and en-US.
+  - New user-facing features must define Firebase Analytics events
+    (snake_case, feature-prefixed, max 40 chars).
+  - Brand colors come from the canonical crayon palette (Color.kt); never
+    hardcode inline colors in UI. Motion uses springs, not tweens; positive
+    feedback overlays auto-dismiss with no manual close button.
+  - Module boundaries: domain stays pure Kotlin; feature never depends on
+    app or data.
+
+rules:
+  proposal:
+    - Include a "Philosophy check" section stating how the change respects the 7 principles and that it needs no reading from the child.
+    - State what is out of scope.
+  specs:
+    - Distinguish child-facing behavior (visual, no text) from parent-facing behavior (plain readable text).
+    - Never specify rankings, streaks, comparison, or guilt-based copy.
+  design:
+    - Note the Firebase Analytics events planned for the feature.
+    - Respect module dependency rules (domain pure Kotlin, no feature to app or data).
+  tasks:
+    - Follow TDD (tests before implementation, roughly 70% unit, 20% integration, 10% UI).
+    - Include a task for analytics events on user-facing features.
+
+operations:
+  apply:
+    guidance:
+      - Run ./gradlew spotlessApply and ./gradlew detekt before considering a task done.
+      - Branch from devel (feature/short-description); PRs target devel, never main.
