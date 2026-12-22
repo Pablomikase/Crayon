@@ -4,6 +4,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -19,8 +23,8 @@ private val DefaultCoverSize = 72.dp
 
 /**
  * Cover of a drawing category: the bundled catalog drawing when the category has one,
- * otherwise the remote icon from the manifest. When neither exists the box stays empty,
- * so the category name carries the identity.
+ * otherwise the remote icon from the manifest. When neither exists, or the remote icon
+ * fails to load, nothing is composed and the category name carries the identity.
  *
  * @param contentDescription Localized category name for assistive technologies, or null
  * when the name is already shown next to the cover.
@@ -34,15 +38,21 @@ fun CategoryCover(
     contentDescription: String? = null,
 ) {
     val bundledCover = CategoryCovers.bundledCoverFor(categoryId)
+    // A remote icon that fails to load (offline, missing file) must not leave an empty gap.
+    var remoteFailed by remember(iconUrl) { mutableStateOf(false) }
+    val hasCover = bundledCover != null || (iconUrl.isNotEmpty() && !remoteFailed)
+    if (!hasCover) return
+
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
-        when {
-            bundledCover != null -> Image(
+        if (bundledCover != null) {
+            Image(
                 painter = painterResource(bundledCover),
                 contentDescription = contentDescription,
                 modifier = Modifier.size(size),
                 contentScale = ContentScale.Fit,
             )
-            iconUrl.isNotEmpty() -> AsyncImage(
+        } else {
+            AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
                     .data(iconUrl)
                     .crossfade(true)
@@ -50,6 +60,7 @@ fun CategoryCover(
                 contentDescription = contentDescription,
                 modifier = Modifier.size(size),
                 contentScale = ContentScale.Fit,
+                onError = { remoteFailed = true },
             )
         }
     }

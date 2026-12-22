@@ -7,6 +7,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -106,7 +107,9 @@ fun CategoryFilterChip(
         },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = CrayonSpacing.md, vertical = CrayonSpacing.sm),
+            modifier = Modifier
+                .padding(horizontal = CrayonSpacing.md, vertical = CrayonSpacing.sm)
+                .heightIn(min = CategoryChipCoverSize),
             horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {

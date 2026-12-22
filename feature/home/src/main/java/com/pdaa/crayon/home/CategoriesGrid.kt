@@ -143,7 +143,7 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .padding(CrayonSpacing.md),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,

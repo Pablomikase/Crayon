@@ -13,7 +13,7 @@
 - [ ] 2.5 Set `CrayonTheme` default to `dynamicColor = false`. Verify with a unit or UI test that the color scheme equals the canonical palette on an API 31+ configuration, and check contrast on home, canvas and parents screens by running the app on a device.
 - [ ] 2.6 Confirm accessibility: every icon-only control still has its `*_description` string. Verify with a Compose UI test that reads content descriptions on the canvas toolbar and painting detail actions.
 - [x] 2.7 Update `docs/BRANDING.md` (voice section and anti-patterns) and `docs/UI_DESIGN_SYSTEM.md` to replace "emoji first" with the single-signal principle, and update the `context` of `openspec/config.yaml` the same way. Verify no remaining document says to prefer emoji for child-facing UI (`grep -in emoji`).
-- [ ] 2.8 Review each changed screen on a device after this phase and note anything that feels bare. Verify with screenshots of home, drawings, paintings, parents and force update.
+- [x] 2.8 Review each changed screen on a device after this phase and note anything that feels bare. Verify with screenshots of home, drawings, paintings, parents and force update.
 
 ## 3. Phase 2: category covers from catalog drawings
 

@@ -234,6 +234,7 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                             .height(64.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                         shape = MaterialTheme.shapes.large,
                     ) {
