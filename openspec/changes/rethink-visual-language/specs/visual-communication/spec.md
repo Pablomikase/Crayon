@@ -47,17 +47,17 @@ surfaces.
 - **THEN** it is conveyed with a graphic (drawing, illustration or icon) and not with an emoji glyph
 
 ### Requirement: Category identity from catalog drawings
-Each drawing category SHALL be represented by a cover taken from a drawing in the
-catalog. The same cover MUST be used for that category on every screen, and a fallback
-cover SHALL be used when a category has none.
+Each drawing category SHALL be represented by a cover taken from the catalog: a bundled
+drawing when the category has one, otherwise its manifest icon. The same cover MUST be used
+for that category on every screen. A category with no cover SHALL show its name alone.
 
 #### Scenario: Category on home and drawing picker
 - **WHEN** the same category appears on the home screen and in the drawing picker
 - **THEN** both show the same drawing cover for it
 
 #### Scenario: Category without a cover
-- **WHEN** a category has no designated cover drawing
-- **THEN** the fallback cover is shown and no emoji is rendered
+- **WHEN** a category has neither a bundled cover nor a manifest icon
+- **THEN** only its name is shown and no emoji is rendered
 
 #### Scenario: Cover is not read
 - **WHEN** a child who cannot read views the categories

@@ -22,7 +22,7 @@ import com.pdaa.crayon.ui.dashboard.R
 /**
  * Empty state composable shown when filter selections return no drawings.
  *
- * Displays a search emoji (🔍) and localized message encouraging the user
+ * Displays a search-off icon and localized message encouraging the user
  * to try different category selections.
  *
  * @param modifier Optional modifier for the container

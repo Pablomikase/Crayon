@@ -57,4 +57,8 @@
     <!-- announcement_thanks -->
     <string name="notif_announcement_thanks_title">Thank you</string>
     <string name="notif_announcement_thanks_body">Thanks for being part of Crayon.</string>
+    <string name="notif_rationale_title">Stay up to date</string>
+    <string name="notif_rationale_body">We will let you know when there are new drawings. You can change this any time in settings.</string>
+    <string name="notif_rationale_accept">Allow</string>
+    <string name="notif_rationale_dismiss">Not now</string>
 </resources>

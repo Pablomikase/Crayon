@@ -40,6 +40,14 @@ This is a **feature module** that all other features depend on:
 | File | Purpose |
 |------|---------|
 | `utils/AspectRatioConstants.kt` | Consistent aspect ratios for drawings/paintings |
+| `utils/CategoryCovers.kt` | Single source of truth for category identity: bundled cover per category (animals today), `null` for downloaded categories |
+
+### Components
+
+| File | Purpose |
+|------|---------|
+| `components/CategoryCover.kt` | Category cover: bundled catalog drawing, else the remote manifest icon, else empty (the name carries identity). Never an emoji |
+| `components/StateIcon.kt` | Large decorative icon for empty, error and placeholder states. Replaces emoji glyphs |
 
 ## Theme Implementation
 

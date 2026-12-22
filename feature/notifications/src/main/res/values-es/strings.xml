@@ -45,4 +45,8 @@
 
     <string name="notif_announcement_thanks_title">Gracias</string>
     <string name="notif_announcement_thanks_body">Gracias por ser parte de Crayon.</string>
+    <string name="notif_rationale_title">Entérate de las novedades</string>
+    <string name="notif_rationale_body">Te avisaremos cuando haya dibujos nuevos. Puedes cambiarlo cuando quieras en ajustes.</string>
+    <string name="notif_rationale_accept">Permitir</string>
+    <string name="notif_rationale_dismiss">Ahora no</string>
 </resources>

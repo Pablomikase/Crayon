@@ -27,7 +27,7 @@ import com.pdaa.crayon.common.utils.ColorCategory
 
 /**
  * Header for a color category with expand/collapse functionality
- * Kid-friendly design with emoji icons and gradient text
+ * Kid-friendly design with gradient text
  * Features smooth rotation animation for expand/collapse icon
  */
 @Composable

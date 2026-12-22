@@ -6,14 +6,12 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.toSize
 import com.pdaa.crayon.common.theme.CrayonTheme
@@ -22,7 +20,6 @@ import com.pdaa.crayon.domain.sync.entity.SyncStatus
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.entity.PaintingUI
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -163,25 +160,16 @@ class HomeContentTest {
     }
 
     @Test
-    fun categoryEmojisFitTheirBoxWithLargeSystemFonts() {
+    fun categoryCoversKeepTheirSizeWithLargeSystemFonts() {
         composeRule.setContent { TestHome(fontScale = 2f) }
         composeRule.waitForIdle()
 
-        val emojis = composeRule.onAllNodesWithTag(HomeTestTags.CATEGORY_EMOJI, useUnmergedTree = true)
+        val covers = composeRule.onAllNodesWithTag(HomeTestTags.CATEGORY_COVER, useUnmergedTree = true)
             .fetchSemanticsNodes()
-        assertEquals(CATEGORY_COUNT, emojis.size)
-        emojis.forEach { node ->
-            val layouts = mutableListOf<TextLayoutResult>()
-            composeRule.runOnUiThread {
-                node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
-            }
-            val layout = layouts.single()
-            val glyphWidth = layout.multiParagraph.intrinsics.maxIntrinsicWidth
-            assertTrue(
-                "Emoji is wider than its box: $glyphWidth",
-                glyphWidth <= layout.layoutInput.constraints.maxWidth,
-            )
-            assertFalse("Emoji is taller than its box", layout.didOverflowHeight)
+        assertEquals(CATEGORY_COUNT, covers.size)
+        covers.forEach { node ->
+            assertEquals("Cover width changed with font scale", covers.first().size.width, node.size.width)
+            assertEquals("Cover height changed with font scale", covers.first().size.height, node.size.height)
         }
     }
 

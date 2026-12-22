@@ -27,9 +27,13 @@ Icon-only controls keep their existing `*_description` strings as `contentDescri
 Removing visible emoji and phrases does not remove screen-reader labels.
 
 ### D2. Category identity comes from catalog drawings
-Category cover = a designated drawing per category, resolved in one place in
-`feature/common` (replacing the five emoji maps). The mapping is data, not UI code.
-Alternative: keep emoji in one shared map (rejected: still render-dependent and generic).
+Category cover is resolved in one place in `feature/common` (replacing the five emoji maps).
+Only animals has drawings bundled in the app, so it gets a bundled cover (the lion). Every
+other category already carries a remote `iconUrl` in the sync manifest, which is used as its
+cover; with neither, the category name alone identifies it. Category headers inside the
+drawing list show no cover because the drawings themselves are right below.
+Alternatives: keep emoji in one shared map (rejected: render-dependent and generic);
+author new vector covers for every category (rejected: new assets with style risk).
 
 ### D3. Dynamic color off
 `CrayonTheme` default becomes `dynamicColor = false`, so the canonical palette always applies.
@@ -44,8 +48,8 @@ no feature depends on `app` or `data`.
 
 ## Risks / Trade-offs
 
-- [Some drawings in the catalog make poor category covers] → Choose covers by hand per
-  category and allow a fallback cover.
+- [Downloaded categories have no cover while offline or before the manifest loads] → The
+  category name still identifies them; no emoji fallback.
 - [Disabling dynamic color changes appearance on Android 12+ devices] → Intended;
   verify contrast of the canonical palette on each screen.
 - [Shorter titles leave screens feeling bare] → Review each screen after phase 1 before
@@ -55,10 +59,6 @@ no feature depends on `app` or `data`.
 
 Phase by phase as in `proposal.md`. Each phase is shippable on its own.
 Rollback is reverting the phase commit.
-
-## Open Questions
-
-- Which drawing is the cover for each category (decided during phase 2).
 
 ## Parked: custom action icons
 

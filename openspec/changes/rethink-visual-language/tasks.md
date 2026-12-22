@@ -17,17 +17,17 @@
 
 ## 3. Phase 2: category covers from catalog drawings
 
-- [ ] 3.1 Agree with the owner which catalog drawing is the cover for each category (animals, shapes, nature, food, vehicles, characters, objects, my drawings) and the fallback cover. Verify the mapping is written in the task notes before implementing.
-- [ ] 3.2 Write failing unit tests for a single category cover resolver in `feature/common`: known category returns its cover, unknown category returns the fallback, same input gives the same output. Verify they fail first.
-- [ ] 3.3 Implement the resolver and delete the five emoji maps (`CategoriesGrid`, `DrawingThumbnail`, `CategoryUtils`, `ParentsScreen`, `DashboardViewModel`). Verify the unit tests pass and a grep finds no remaining category emoji map.
+- [x] 3.1 Agree with the owner which catalog drawing is the cover for each category and the fallback cover. Decided: only animals ships bundled drawings (lion), the other categories use the remote manifest icon, and with neither the category name alone is shown. Verify the decision is recorded in design.md.
+- [x] 3.2 Write failing unit tests for a single category cover resolver in `feature/common`: known category returns its cover, unknown category returns the fallback, same input gives the same output. Verify they fail first.
+- [x] 3.3 Implement the resolver and delete the five emoji maps (`CategoriesGrid`, `DrawingThumbnail`, `CategoryUtils`, `ParentsScreen`, `DashboardViewModel`). Verify the unit tests pass and a grep finds no remaining category emoji map.
 - [ ] 3.4 Use the covers in the home categories grid, drawing picker headers and paintings headers. Verify with a UI test that the same category shows the same cover on home and in the picker, and with screenshots on a device.
-- [ ] 3.5 Show category names as text in the parents summary instead of emoji. Verify with a unit test on the parents state and a screenshot of the summary.
-- [ ] 3.6 Update `feature/common/README.md` and `docs/UI_DESIGN_SYSTEM.md` with the cover resolver. Verify the documented usage matches the code.
+- [x] 3.5 Show category names as text in the parents summary instead of emoji. Verify with a unit test on the parents state and a screenshot of the summary.
+- [x] 3.6 Update `feature/common/README.md` and `docs/UI_DESIGN_SYSTEM.md` with the cover resolver. Verify the documented usage matches the code.
 
 ## 4. Analytics and final checks
 
-- [ ] 4.1 Confirm no new user-facing feature is added and no new analytics events are needed; existing events are unchanged. Verify by diffing analytics calls before and after (`grep logEvent`).
-- [ ] 4.2 Run `./gradlew spotlessApply`, `./gradlew detekt` and `./gradlew test`. Verify all three pass.
+- [x] 4.1 Confirm no new user-facing feature is added and no new analytics events are needed; existing events are unchanged. Verify by diffing analytics calls before and after (`grep logEvent`).
+- [x] 4.2 Run `./gradlew spotlessApply`, `./gradlew detekt` and `./gradlew test`. Verify all three pass.
 - [ ] 4.3 Run `./gradlew connectedAndroidTest` on a device and walk through home, drawings, canvas, painting detail, parents and the force update dialog. Verify all pass and that no screen shows an emoji.
 
 ## Workflow follow-up

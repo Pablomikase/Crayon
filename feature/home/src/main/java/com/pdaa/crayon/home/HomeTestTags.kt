@@ -7,5 +7,5 @@ internal object HomeTestTags {
     const val SUGGESTED = "home_section_suggested"
     const val CATEGORIES = "home_section_categories"
     const val CATEGORY_CARD = "home_category_card"
-    const val CATEGORY_EMOJI = "home_category_emoji"
+    const val CATEGORY_COVER = "home_category_cover"
 }

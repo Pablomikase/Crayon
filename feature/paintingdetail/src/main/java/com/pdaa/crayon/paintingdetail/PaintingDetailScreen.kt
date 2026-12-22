@@ -185,7 +185,7 @@ fun PaintingDetailScreen(
 }
 
 /**
- * Delete confirmation overlay with trash can emoji and two action buttons
+ * Delete confirmation overlay with trash can icon and two action buttons
  */
 @Composable
 private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Unit) {

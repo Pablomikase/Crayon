@@ -25,7 +25,7 @@ import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonIconSizes
 
 /**
- * Badge component that displays a sparkle emoji with pulsing animation
+ * Badge component that displays a star icon with pulsing animation
  * Used to indicate paintings created within the last 24 hours
  *
  * @param modifier Optional modifier for positioning and additional styling

@@ -230,7 +230,8 @@ fun FilteredDrawingsCatalog(
             ) { index ->
                 val category = categories[index]
                 CategoryFilterChip(
-                    emoji = com.pdaa.crayon.common.utils.CategoryUtils.getCategoryEmojiById(category.id),
+                    categoryId = category.id,
+                    iconUrl = category.iconUrl,
                     categoryName = com.pdaa.crayon.common.utils.LocalizationUtils.getLocalizedCategoryName(
                         context = context,
                         categoryId = category.id,
@@ -306,14 +307,14 @@ fun DrawingCells(
     // Group remote drawings by category
     val drawingsByCategory = remoteDrawings.groupBy { it.category }
 
-    // Category display names and emojis
+    // Category display names
     val categoryInfo = mapOf(
-        "animals" to ("Animales" to "\uD83D\uDC3E"),
-        "nature" to ("Naturaleza" to "\uD83C\uDF31"),
-        "food" to ("Comida" to "\uD83C\uDF4E"),
-        "vehicles" to ("Vehículos" to "\uD83D\uDE97"),
-        "characters" to ("Personajes" to "\uD83D\uDC64"),
-        "objects" to ("Objetos" to "\uD83C\uDFA8"),
+        "animals" to "Animales",
+        "nature" to "Naturaleza",
+        "food" to "Comida",
+        "vehicles" to "Vehículos",
+        "characters" to "Personajes",
+        "objects" to "Objetos",
     )
 
     LazyVerticalGrid(
@@ -329,7 +330,6 @@ fun DrawingCells(
         if (localDrawings.isNotEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 CategoryHeader(
-                    emoji = "\uD83D\uDCDD",
                     title = "Mis Dibujos Locales",
                     count = localDrawings.size,
                 )
@@ -351,14 +351,12 @@ fun DrawingCells(
         }
 
         // Show remote drawings grouped by category
-        categoryInfo.forEach { (categoryKey, categoryData) ->
-            val (categoryName, emoji) = categoryData
+        categoryInfo.forEach { (categoryKey, categoryName) ->
             val categoryDrawings = drawingsByCategory[categoryKey] ?: emptyList()
 
             if (categoryDrawings.isNotEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     CategoryHeader(
-                        emoji = emoji,
                         title = categoryName,
                         count = categoryDrawings.size,
                     )
@@ -383,18 +381,13 @@ fun DrawingCells(
 }
 
 @Composable
-private fun CategoryHeader(emoji: String, title: String, count: Int) {
+private fun CategoryHeader(title: String, count: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = CrayonSpacing.sm, vertical = CrayonSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = emoji,
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Spacer(modifier = Modifier.width(CrayonSpacing.sm))
         Column {
             Text(
                 text = title,

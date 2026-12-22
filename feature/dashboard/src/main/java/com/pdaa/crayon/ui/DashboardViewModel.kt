@@ -217,29 +217,20 @@ class DashboardViewModel(
                         context = applicationContext,
                         categoryId = "local",
                     ),
-                    emoji = "📝",
                     drawings = localDrawings,
                     isExpanded = true, // Local category expanded by default
                 ),
             )
         }
 
-        // Category emoji mapping (language-independent)
-        val categoryEmojiMap = mapOf(
-            "animals" to "🐾",
-            "shapes" to "🔷",
-            "nature" to "🌱",
-            "food" to "🍎",
-            "vehicles" to "🚗",
-            "characters" to "👤",
-            "objects" to "🎨",
-        )
+        // Known remote categories, in display order (language-independent)
+        val remoteCategoryIds = listOf("animals", "shapes", "nature", "food", "vehicles", "characters", "objects")
 
         // Group remote drawings by category
         val remoteByCategory = remoteDrawings.groupBy { it.category }
 
         // Add each remote category (only if it has drawings)
-        categoryEmojiMap.forEach { (categoryId, emoji) ->
+        remoteCategoryIds.forEach { categoryId ->
             val categoryDrawings = remoteByCategory[categoryId] ?: emptyList()
             if (categoryDrawings.isNotEmpty()) {
                 categories.add(
@@ -249,7 +240,6 @@ class DashboardViewModel(
                             context = applicationContext,
                             categoryId = categoryId,
                         ),
-                        emoji = emoji,
                         drawings = categoryDrawings,
                         isExpanded = false, // Remote categories collapsed by default
                     ),

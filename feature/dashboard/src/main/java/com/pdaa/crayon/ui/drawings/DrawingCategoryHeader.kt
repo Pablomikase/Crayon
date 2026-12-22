@@ -40,7 +40,7 @@ import com.pdaa.crayon.ui.drawings.data.DrawingCategory
 
 /**
  * Visual category header component for expandable drawings catalog
- * Kid-friendly design with emoji, visual counter, and animated expand/collapse icon
+ * Kid-friendly design with visual counter, and animated expand/collapse icon
  * Follows Material 3 Expressive design principles
  *
  * @param category The category data to display
@@ -97,18 +97,11 @@ fun DrawingCategoryHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            // Left side: Emoji + Visual counter + Category name
+            // Left side: Visual counter + Category name
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                // Large emoji for visual identification
-                Text(
-                    text = category.emoji,
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.padding(end = 4.dp),
-                )
-
                 // Visual counter with colored dots
                 VisualCounter(
                     count = category.drawings.size,

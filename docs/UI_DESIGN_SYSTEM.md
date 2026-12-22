@@ -347,7 +347,7 @@ dependencies {
 
 1. **Visual Hierarchy**: Use size and color to indicate importance
 2. **One signal per concept**: a drawing, a short name or an action icon, never stacked on each other
-3. **No emoji as interface**: use `StateIcon` for empty and error states
+3. **No emoji as interface**: use `StateIcon` for empty and error states; use `CategoryCover` for category identity
 4. **Color Coding**: Use consistent colors for similar actions
 5. **Animation Feedback**: Confirm actions with playful animations
 

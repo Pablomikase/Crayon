@@ -29,11 +29,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
-import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import timber.log.Timber
@@ -109,16 +109,17 @@ private fun NotificationRationaleDialog(onAccept: () -> Unit, onDismiss: () -> U
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "\uD83D\uDD14\u2728",
-                    fontSize = CrayonIconSizes.medium,
+                    text = stringResource(R.string.notif_rationale_title),
+                    style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(CrayonSpacing.md))
+                Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
                 Text(
-                    text = "\uD83C\uDFA8\uD83C\uDF1F\uD83D\uDD8D\uFE0F\uD83E\uDD81\uD83D\uDC31\uD83C\uDF08",
-                    fontSize = CrayonIconSizes.headline,
+                    text = stringResource(R.string.notif_rationale_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
 
@@ -129,19 +130,13 @@ private fun NotificationRationaleDialog(onAccept: () -> Unit, onDismiss: () -> U
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     OutlinedButton(onClick = onDismiss) {
-                        Text(
-                            text = "\uD83D\uDE45",
-                            fontSize = CrayonIconSizes.chip,
-                        )
+                        Text(text = stringResource(R.string.notif_rationale_dismiss))
                     }
 
                     Spacer(modifier = Modifier.width(CrayonSpacing.md))
 
                     Button(onClick = onAccept) {
-                        Text(
-                            text = "\uD83D\uDE4B\u2728",
-                            fontSize = CrayonIconSizes.chip,
-                        )
+                        Text(text = stringResource(R.string.notif_rationale_accept))
                     }
                 }
             }
