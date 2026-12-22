@@ -10,5 +10,5 @@
     <string name="empty_box_state">Vacío</string>
     <string name="drawings_empty_filter_title">No se encontraron dibujos</string>
     <string name="drawings_empty_filter_description">Intenta seleccionar otras categorías</string>
-    <string name="drawings_screen_title">Elige un Dibujo</string>
+    <string name="drawings_screen_title">Dibujos</string>
 </resources>

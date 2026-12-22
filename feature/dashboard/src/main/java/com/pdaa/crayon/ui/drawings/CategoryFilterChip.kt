@@ -7,6 +7,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -25,8 +26,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.components.CategoryCover
 import com.pdaa.crayon.common.theme.CrayonAnimations
-import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.bounceClickable
 import kotlinx.coroutines.delay
@@ -40,7 +41,8 @@ import kotlinx.coroutines.delay
  * - Scale animation on selection (1.0 -> 1.1 -> 1.0)
  * - Press feedback with bounceClickable
  *
- * @param emoji The emoji icon representing the category
+ * @param categoryId The category identifier, used to resolve its cover
+ * @param iconUrl The remote icon of the category from the manifest (may be empty)
  * @param categoryName The localized name of the category
  * @param isSelected Whether the chip is currently selected
  * @param onClick Callback invoked when the chip is clicked
@@ -50,7 +52,8 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun CategoryFilterChip(
-    emoji: String,
+    categoryId: String,
+    iconUrl: String,
     categoryName: String,
     isSelected: Boolean,
     onClick: () -> Unit,
@@ -104,15 +107,16 @@ fun CategoryFilterChip(
         },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = CrayonSpacing.md, vertical = CrayonSpacing.sm),
+            modifier = Modifier
+                .padding(horizontal = CrayonSpacing.md, vertical = CrayonSpacing.sm)
+                .heightIn(min = CategoryChipCoverSize),
             horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Emoji icon
-            Text(
-                text = emoji,
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = CrayonIconSizes.chip,
+            CategoryCover(
+                categoryId = categoryId,
+                iconUrl = iconUrl,
+                size = CategoryChipCoverSize,
             )
 
             // Category name
@@ -128,3 +132,5 @@ fun CategoryFilterChip(
         }
     }
 }
+
+private val CategoryChipCoverSize = 28.dp

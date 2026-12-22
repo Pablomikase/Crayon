@@ -112,21 +112,9 @@ class DrawingDownloadManagerImpl(
         } catch (e: Exception) {
             Timber.e(e, "DrawingDownloadManager: Download failed for ${drawing.id}")
 
-            // Determine emoji based on error type
-            val emoji =
-                when {
-                    e.message?.contains("network", ignoreCase = true) == true -> "📡"
-                    e.message?.contains("checksum", ignoreCase = true) == true -> "⚠️"
-                    else -> "😢"
-                }
-
             val message = e.localizedMessage ?: "Download failed"
-            _downloadState.value =
-                DrawingDownloadState.Error(
-                    message = message,
-                    emoji = emoji,
-                )
-            DrawingDownloadResult.Error(message = message, emoji = emoji)
+            _downloadState.value = DrawingDownloadState.Error(message = message)
+            DrawingDownloadResult.Error(message = message)
         }
     }
 

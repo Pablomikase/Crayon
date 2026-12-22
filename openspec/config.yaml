@@ -10,14 +10,15 @@ context: |
 
   Audiences
   - Primary: pre-reading children. Child-facing UI must work without reading:
-    prefer visual feedback, emoji, animation and sound. If a word is
-    unavoidable, one big rounded word ("Yes!", "Oops").
+    prefer visual feedback (drawings, icons) and calm animation, with one
+    signal per concept and no emoji as interface. If a word is unavoidable,
+    one short rounded word ("Oops").
   - Secondary: parents. Parent-facing surfaces (Parent Zone, notifications,
     settings, activity summaries) use normal readable text, warm and
     non-guilt-inducing, with at most one functional icon and no emoji overload.
 
   Product principles (every proposal, spec and design must respect them)
-  1. Non-reader audience: communication is visual, animated, audible.
+  1. Non-reader audience: communication is visual and calm, never emoji-driven.
   2. No ranking or social comparison between children.
   3. No toxic gamification: no punishing streaks, FOMO or guilt notifications.
   4. Process over result: celebrate how the child draws, not how well.

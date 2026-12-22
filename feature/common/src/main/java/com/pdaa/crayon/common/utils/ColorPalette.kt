@@ -6,33 +6,27 @@ import com.pdaa.crayon.ui.common.R
 /**
  * Enum defining available color palette categories with visual identifiers
  * @param displayNameResId String resource for category name
- * @param iconEmoji Emoji for visual identification (kid-friendly)
  * @param gradientColors Colors for text gradient effect (shows category colors)
  */
-enum class ColorCategory(val displayNameResId: Int, val iconEmoji: String, val gradientColors: List<Color>) {
+enum class ColorCategory(val displayNameResId: Int, val gradientColors: List<Color>) {
     BASIC(
         R.string.color_category_basic,
-        "🌈", // Rainbow - represents primary colors
         listOf(Color(0xFFFF0000), Color(0xFFFFFF00), Color(0xFF0000FF)), // Red, Yellow, Blue
     ),
     PASTELS(
         R.string.color_category_pastels,
-        "🌸", // Flower - represents soft, delicate colors
         listOf(Color(0xFFFFC0CB), Color(0xFFD8B2FF), Color(0xFFC8F0C8)), // Pink, Lavender, Mint
     ),
     EARTH_TONES(
         R.string.color_category_earth,
-        "🌱", // Sprout - represents nature, earth colors
         listOf(Color(0xFF966F56), Color(0xFFD2B48C), Color(0xFF87A922)), // Brown, Tan, Green
     ),
     BRIGHT(
         R.string.color_category_bright,
-        "🌺", // Hibiscus - represents vibrant, bold colors
         listOf(Color(0xFFFF00FF), Color(0xFFFFA500), Color(0xFFFFD700)), // Magenta, Orange, Gold
     ),
     GRAYSCALE(
         R.string.color_category_grayscale,
-        "⛅", // Cloudy - represents neutral shades
         listOf(Color(0xFF000000), Color(0xFF808080), Color(0xFFFFFFFF)), // Black, Gray, White
     ),
 }

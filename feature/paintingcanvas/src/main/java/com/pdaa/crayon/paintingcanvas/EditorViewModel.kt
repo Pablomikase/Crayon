@@ -69,7 +69,7 @@ class EditorViewModel(
 
     // Animation trigger states
     val showSuccessAnimation = MutableStateFlow(false)
-    val saveError = MutableStateFlow<String?>(null)
+    val showSaveError = MutableStateFlow(false)
 
     // Notification permission dialog trigger
     val showNotificationPermissionDialog = MutableStateFlow(false)
@@ -569,10 +569,10 @@ class EditorViewModel(
                             drawingName = drawing.name,
                         )
 
-                        saveError.value = "😢 Oops!"
+                        showSaveError.value = true
                         viewModelScope.launch {
                             delay(CrayonAnimations.AUTO_DISMISS_LONG_MS)
-                            saveError.value = null
+                            showSaveError.value = false
                         }
                     }
                 }
@@ -588,10 +588,10 @@ class EditorViewModel(
                     drawingName = drawing.name,
                 )
 
-                saveError.value = "😢 Oops!"
+                showSaveError.value = true
                 viewModelScope.launch {
                     delay(CrayonAnimations.AUTO_DISMISS_LONG_MS)
-                    saveError.value = null
+                    showSaveError.value = false
                 }
             } finally {
                 isSaving.value = false

@@ -206,7 +206,7 @@ object NotificationHelper {
             NotificationCompat
                 .Builder(context, CHANNEL_NEW_DRAWINGS)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(title ?: "🎨✨")
+                .setContentTitle(title ?: context.applicationInfo.loadLabel(context.packageManager))
                 .setContentText(body ?: "")
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent)

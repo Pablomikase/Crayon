@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.pdaa.crayon.common.theme.CrayonAnimations
-import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.CrayonTheme
@@ -60,14 +59,6 @@ fun ForceUpdateDialog(onUpdate: () -> Unit) {
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(
-                    text = "🚀✨",
-                    fontSize = CrayonIconSizes.dialog,
-                    textAlign = TextAlign.Center,
-                )
-
-                Spacer(modifier = Modifier.height(CrayonSpacing.sm))
-
                 Text(
                     text = stringResource(R.string.force_update_title),
                     style = MaterialTheme.typography.headlineSmall,

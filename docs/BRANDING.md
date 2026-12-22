@@ -59,10 +59,19 @@ Se repiten aquí porque son **el filtro de marca**, no solo de producto.
 
 ### Para el niño
 
-- **Visual primero**: emoji, icono, animación, sonido. El texto es el
-  último recurso.
+- **Visual primero**: dibujo, icono, animación. El texto es el último
+  recurso.
+- **Una sola señal por concepto**: cada cosa se comunica una vez, con la señal
+  más fuerte (un dibujo del catálogo, un nombre corto o un icono de acción).
+  Nunca se apila un emoji o adorno sobre una etiqueta que ya nombra el
+  concepto.
+- **Sin emoji como interfaz**: ni en títulos, botones, estados vacíos o de
+  error, ni en notificaciones. Se ven distinto según el fabricante y no son
+  nuestros.
+- **Nombres, no frases**: "Dibujos nuevos", no "✨ Sugeridos para ti". Se evitan
+  saludos y preguntas de relleno.
 - Cuando inevitable usar palabra: **una sola palabra, gigante, redondeada**
-  ("¡Sí!", "Oops", "Listo").
+  ("Oops", "Listo").
 
 ### Para el padre (copy de Play Store, onboarding, Parent Zone)
 
@@ -187,9 +196,11 @@ banners de descuento). Solo decoración estacional cálida.
 
 Fuentes canónicas:
 
-- **Fredoka** (SemiBold, Bold) — displays y headlines (44–72sp). Redondeada,
-  amigable, lectura fácil para padres.
-- **Nunito** (Regular, Medium, Bold) — body y labels (11–18sp).
+- **Fredoka** (Medium, SemiBold, Bold) — displays, headlines, títulos de
+  componente y labels (botones, chips). Redondeada y lúdica: es la voz del
+  niño.
+- **Nunito** (Regular, Medium, Bold, ExtraBold) — solo texto de lectura
+  (body, 12–18sp), p. ej. la zona de padres.
 
 Sistema completo y escala M3 Expressive en
 [docs/UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md#typography-system).
@@ -246,10 +257,10 @@ Lista deliberada para frenar tentaciones comerciales:
   puntual.
 - ❌ **Sin texto extenso en UI del niño**. Si necesita más de una palabra,
   no es para él.
-- ❌ **Sin emoji en captions de marketing ni en UI de padres**. El emoji
-  vive en la UI del niño, no en la voz hacia el padre. En Parent Zone,
-  resumen de actividad, notificaciones y ajustes se usa texto normal; el
-  emoji, si aparece, es como mucho un icono funcional puntual.
+- ❌ **Sin emoji como interfaz**, ni en la UI del niño ni en la del padre,
+  ni en captions de marketing. En Parent Zone, resumen de actividad,
+  notificaciones y ajustes se usa texto normal; como mucho, un icono
+  funcional puntual.
 
 Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
 
@@ -259,9 +270,10 @@ Origen: `docs/ROADMAP.md` § "Lo que explícitamente NO entra".
 
 ### 7.1 Al escribir copy nuevo
 
-1. ¿Es para un niño no-lector? → emoji + animación, sin palabra.
+1. ¿Es para un niño no-lector? → un dibujo o icono y animación, sin palabra
+   (o una sola palabra corta). Nunca emoji.
 2. ¿Es para padre? → cálido, filosófico, sin culpa. **Texto normal, sin
-   sobrecarga de emoji** (Parent Zone, notificaciones, ajustes).
+   emoji** (Parent Zone, notificaciones, ajustes).
 3. ¿Promete algo que la app no entrega? → reescribir.
 4. ¿Mide al niño contra alguien? → reescribir.
 

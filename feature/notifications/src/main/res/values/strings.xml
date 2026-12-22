@@ -6,55 +6,59 @@
     <string name="channel_announcements_description">Important notices and updates</string>
 
     <!-- new_drawing_single -->
-    <string name="notif_new_drawing_single_title">🌈 Something new for you</string>
+    <string name="notif_new_drawing_single_title">Something new for you</string>
     <string name="notif_new_drawing_single_body">Come and see the new drawing</string>
 
     <!-- new_drawings_multiple (plural by count) -->
-    <string name="notif_new_drawings_multiple_title">🌈 Something new is here</string>
+    <string name="notif_new_drawings_multiple_title">Something new is here</string>
     <plurals name="notif_new_drawings_multiple_body">
         <item quantity="one">Come and see 1 new drawing</item>
         <item quantity="other">Come and see %1$d new drawings</item>
     </plurals>
 
     <!-- new_drawings_in_category (plural by count, with category arg) -->
-    <string name="notif_new_drawings_in_category_title">🌈 What\'s new in %1$s</string>
+    <string name="notif_new_drawings_in_category_title">What\'s new in %1$s</string>
     <plurals name="notif_new_drawings_in_category_body">
         <item quantity="one">Come and see 1 new drawing in %2$s</item>
         <item quantity="other">Come and see %1$d new drawings in %2$s</item>
     </plurals>
 
     <!-- new_premium_drawing -->
-    <string name="notif_new_premium_drawing_title">✨ A special drawing</string>
+    <string name="notif_new_premium_drawing_title">A special drawing</string>
     <string name="notif_new_premium_drawing_body">Come and see the new premium drawing</string>
 
     <!-- new_category -->
-    <string name="notif_new_category_title">🌈 New category: %1$s</string>
+    <string name="notif_new_category_title">New category: %1$s</string>
     <string name="notif_new_category_body">Come and see all the drawings</string>
 
     <!-- drawing_updated -->
-    <string name="notif_drawing_updated_title">🖌️ Drawing refreshed</string>
+    <string name="notif_drawing_updated_title">Drawing refreshed</string>
     <string name="notif_drawing_updated_body">We\'ve improved one of the drawings, come and see it</string>
 
     <!-- featured_drawing -->
-    <string name="notif_featured_drawing_title">⭐ Drawing of the day</string>
+    <string name="notif_featured_drawing_title">Drawing of the day</string>
     <string name="notif_featured_drawing_body">Come and see our pick for today</string>
 
     <!-- maintenance_window (plural by hours) -->
-    <string name="notif_maintenance_title">🛠️ Maintenance scheduled</string>
+    <string name="notif_maintenance_title">Maintenance scheduled</string>
     <plurals name="notif_maintenance_body">
         <item quantity="one">Service may be interrupted for 1 hour</item>
         <item quantity="other">Service may be interrupted for %1$d hours</item>
     </plurals>
 
     <!-- app_update_available -->
-    <string name="notif_app_update_title">🚀 New version available</string>
+    <string name="notif_app_update_title">New version available</string>
     <string name="notif_app_update_body">Update Crayon to see what\'s new</string>
 
     <!-- announcement_welcome_back -->
-    <string name="notif_announcement_welcome_back_title">👋 Welcome back</string>
-    <string name="notif_announcement_welcome_back_body">We\'ve missed you — there\'s new content waiting.</string>
+    <string name="notif_announcement_welcome_back_title">Welcome back</string>
+    <string name="notif_announcement_welcome_back_body">There are new drawings to color.</string>
 
     <!-- announcement_thanks -->
-    <string name="notif_announcement_thanks_title">🙏 Thank you</string>
+    <string name="notif_announcement_thanks_title">Thank you</string>
     <string name="notif_announcement_thanks_body">Thanks for being part of Crayon.</string>
+    <string name="notif_rationale_title">Stay up to date</string>
+    <string name="notif_rationale_body">We will let you know when there are new drawings. You can change this any time in settings.</string>
+    <string name="notif_rationale_accept">Allow</string>
+    <string name="notif_rationale_dismiss">Not now</string>
 </resources>

@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
@@ -24,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.common.components.StateIcon
 import com.pdaa.crayon.paintingdetail.PaintingDetailScreen
 import kotlinx.coroutines.launch
 
@@ -108,7 +111,7 @@ private fun PaintingDetailEmptyState() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(text = "🎨", style = MaterialTheme.typography.displayLarge)
+            StateIcon(imageVector = Icons.Default.Brush)
             Text(
                 text = stringResource(R.string.painting_detail_empty_state_title),
                 style = MaterialTheme.typography.headlineSmall,

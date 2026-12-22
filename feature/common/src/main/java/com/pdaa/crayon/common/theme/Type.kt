@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.pdaa.crayon.ui.common.R
 
-// Nunito Font Family - Rounded, friendly font perfect for kids (used for body text)
+// Nunito Font Family - Rounded, readable font used for body text
 val NunitoFontFamily =
     FontFamily(
         Font(R.font.nunito_regular, FontWeight.Normal),
@@ -79,10 +79,10 @@ val Typography =
             lineHeight = 36.sp,
             letterSpacing = 0.sp,
         ),
-        // Title styles - Títulos de componentes
+        // Title styles - component titles, Fredoka to stay playful
         titleLarge =
         TextStyle(
-            fontFamily = NunitoFontFamily,
+            fontFamily = FredokaFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 22.sp,
             lineHeight = 28.sp,
@@ -90,7 +90,7 @@ val Typography =
         ),
         titleMedium =
         TextStyle(
-            fontFamily = NunitoFontFamily,
+            fontFamily = FredokaFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 16.sp,
             lineHeight = 24.sp,
@@ -98,7 +98,7 @@ val Typography =
         ),
         titleSmall =
         TextStyle(
-            fontFamily = NunitoFontFamily,
+            fontFamily = FredokaFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 14.sp,
             lineHeight = 20.sp,
@@ -129,10 +129,10 @@ val Typography =
             lineHeight = 16.sp,
             letterSpacing = 0.4.sp,
         ),
-        // Label styles - Etiquetas UI
+        // Label styles - buttons and chips, Fredoka so child-facing labels feel friendly
         labelLarge =
         TextStyle(
-            fontFamily = NunitoFontFamily,
+            fontFamily = FredokaFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 14.sp,
             lineHeight = 20.sp,
@@ -140,7 +140,7 @@ val Typography =
         ),
         labelMedium =
         TextStyle(
-            fontFamily = NunitoFontFamily,
+            fontFamily = FredokaFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp,
             lineHeight = 16.sp,
@@ -148,7 +148,7 @@ val Typography =
         ),
         labelSmall =
         TextStyle(
-            fontFamily = NunitoFontFamily,
+            fontFamily = FredokaFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 11.sp,
             lineHeight = 16.sp,

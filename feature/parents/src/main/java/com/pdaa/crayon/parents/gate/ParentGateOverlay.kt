@@ -38,7 +38,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.pdaa.crayon.parents.R
 import kotlin.math.roundToInt
 
@@ -142,7 +141,6 @@ private fun GateForm(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(text = "🔒 👨‍👩‍👧‍👦", fontSize = 48.sp, textAlign = TextAlign.Center)
         Text(
             text = stringResource(R.string.parent_gate_instruction),
             style = MaterialTheme.typography.titleMedium,
@@ -172,7 +170,7 @@ private fun GateForm(
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
         ) {
             Text(
-                text = "✅ ${stringResource(R.string.parent_gate_submit)}",
+                text = stringResource(R.string.parent_gate_submit),
                 style = MaterialTheme.typography.titleMedium,
             )
         }

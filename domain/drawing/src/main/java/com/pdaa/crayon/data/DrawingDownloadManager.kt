@@ -22,7 +22,7 @@ interface DrawingDownloadManager {
      * Observes the current download state.
      *
      * UI components (DrawingLoadingScreen) subscribe to this for real-time updates.
-     * States: Idle, Downloading(progress), Success(drawing), Error(message, emoji)
+     * States: Idle, Downloading(progress), Success(drawing), Error(message)
      */
     val downloadState: StateFlow<DrawingDownloadState>
 

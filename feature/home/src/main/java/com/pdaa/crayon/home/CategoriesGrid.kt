@@ -27,26 +27,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
+import com.pdaa.crayon.common.components.CategoryCover
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.domain.sync.entity.DrawingCategory
 import com.pdaa.crayon.ui.common.R
-
-// An emoji glyph is wider than its font size, so this stays well below the 72dp icon box.
-private val CategoryEmojiSize = 56.dp
 
 /**
  * Grid displaying drawing categories with remote icons and Material 3 Expressive animations.
@@ -150,38 +143,18 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .padding(CrayonSpacing.md),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                // Category icon (remote iconUrl with emoji fallback)
-                Box(
-                    modifier = Modifier.size(72.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    // Emoji fallback while loading. Sized in dp so that the system font scale
-                    // cannot push it out of its box.
-                    val emojiSize = with(LocalDensity.current) { CategoryEmojiSize.toSp() }
-                    Text(
-                        text = getCategoryEmojiById(category.id),
-                        style = TextStyle(fontSize = emojiSize),
-                        modifier = Modifier.testTag(HomeTestTags.CATEGORY_EMOJI),
-                    )
-
-                    // Remote icon overlay (if available)
-                    if (category.iconUrl.isNotEmpty()) {
-                        AsyncImage(
-                            model = ImageRequest.Builder(LocalContext.current)
-                                .data(category.iconUrl)
-                                .crossfade(true)
-                                .build(),
-                            contentDescription = category.name,
-                            modifier = Modifier.size(72.dp),
-                            contentScale = ContentScale.Fit,
-                        )
-                    }
-                }
+                // Category cover: bundled catalog drawing or remote icon. The name below
+                // carries the identity when neither is available.
+                CategoryCover(
+                    categoryId = category.id,
+                    iconUrl = category.iconUrl,
+                    modifier = Modifier.testTag(HomeTestTags.CATEGORY_COVER),
+                )
 
                 Spacer(modifier = Modifier.height(CrayonSpacing.sm))
 
@@ -206,19 +179,4 @@ private fun CategoryCard(category: DrawingCategory, onClick: () -> Unit, modifie
             }
         }
     }
-}
-
-/**
- * Returns emoji fallback for category by ID.
- * Used while remote iconUrl loads or if icon is unavailable.
- */
-private fun getCategoryEmojiById(id: String): String = when (id.lowercase()) {
-    "animals" -> "🐾"
-    "shapes" -> "🔷"
-    "nature" -> "🌱"
-    "food" -> "🍎"
-    "vehicles" -> "🚗"
-    "characters" -> "👤"
-    "objects" -> "🎨"
-    else -> "✏️"
 }

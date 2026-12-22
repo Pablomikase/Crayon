@@ -33,7 +33,6 @@ sealed class DrawingDownloadState {
      * Download failed with an error.
      *
      * @param message Error description (for logging/debugging)
-     * @param emoji Kid-friendly emoji for error feedback (default: 😢)
      */
-    data class Error(val message: String, val emoji: String = "😢") : DrawingDownloadState()
+    data class Error(val message: String) : DrawingDownloadState()
 }

@@ -4,7 +4,7 @@
   <CurrentIssues>
     <ID>ComposableParamOrder:DrawingCell.kt$DrawingsCatalog</ID>
     <ID>ComposableParamOrder:DrawingCell.kt$ErrorState</ID>
-    <ID>FunctionNaming:CategoryFilterChip.kt$@Composable fun CategoryFilterChip( emoji: String, categoryName: String, isSelected: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:CategoryFilterChip.kt$@Composable fun CategoryFilterChip( categoryId: String, iconUrl: String, categoryName: String, isSelected: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:DashboardRoot.kt$@OptIn(ExperimentalMaterial3AdaptiveApi::class) @Composable fun DashboardRoot( dashboardViewModel: DashboardViewModel, onNavigateToCanvas: (String) -&gt; Unit, onNavigateToBlankCanvas: () -&gt; Unit, onNavigateToPaintingDetail: (String) -&gt; Unit, onNavigateToAdventure: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:DashboardRoot.kt$@OptIn(ExperimentalMaterial3AdaptiveApi::class) @Composable private fun CrayonNavigationSuite( layoutType: NavigationSuiteType, selected: DestinationNames, onSelect: (DestinationNames) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DrawingCategoryHeader.kt$@Composable fun DrawingCategoryHeader( category: DrawingCategory, isExpanded: Boolean, onToggle: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
@@ -12,7 +12,7 @@
     <ID>FunctionNaming:DrawingCell.kt$@Composable fun DrawingCells( modifier: Modifier, drawingList: List&lt;DrawingUI&gt;, onDrawingClicked: (DrawingUI) -&gt; Unit, selectedDrawingIndex: Int, )</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Composable fun DrawingsCatalog( modifier: Modifier, onNavigateToDrawingDesk: () -&gt; Unit, drawingsList: DrawingListState, onDrawingClicked: (DrawingUI) -&gt; Unit, onCategoryToggle: (String) -&gt; Unit, onCategoryFilterToggle: ((String) -&gt; Unit)? = null, selectedDrawingId: String, onFabPressedWithoutSelection: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Composable fun FilteredDrawingsCatalog( drawings: List&lt;DrawingUI&gt;, categories: List&lt;com.pdaa.crayon.domain.sync.entity.DrawingCategory&gt;, selectedCategories: Set&lt;String&gt;, onDrawingClicked: (DrawingUI) -&gt; Unit, onCategoryFilterToggle: (String) -&gt; Unit, selectedDrawingId: String, modifier: Modifier = Modifier, )</ID>
-    <ID>FunctionNaming:DrawingCell.kt$@Composable private fun CategoryHeader(emoji: String, title: String, count: Int)</ID>
+    <ID>FunctionNaming:DrawingCell.kt$@Composable private fun CategoryHeader(title: String, count: Int)</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Composable private fun EmptyState(modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Composable private fun ErrorState(modifier: Modifier = Modifier, errorMessage: String)</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Composable private fun LoadingState(modifier: Modifier = Modifier)</ID>
@@ -21,7 +21,7 @@
     <ID>FunctionNaming:DrawingCell.kt$@Preview @Composable private fun DrawingCellsPreview()</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Preview @Composable private fun DrawingsCatalogPreview()</ID>
     <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable fun DrawingLoadingScreen( drawing: Drawing, downloadManager: DrawingDownloadManager, onDownloadSuccess: (Drawing) -&gt; Unit, onDownloadError: () -&gt; Unit, onNavigateBack: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable private fun ErrorContent(emoji: String)</ID>
+    <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable private fun ErrorContent()</ID>
     <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable private fun LoadingContent()</ID>
     <ID>FunctionNaming:DrawingsEmptyFilterState.kt$@Composable fun DrawingsEmptyFilterState(modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ExpandableDrawingsCatalog.kt$@Composable fun ExpandableDrawingsCatalog( categories: List&lt;DrawingCategory&gt;, onDrawingClicked: (DrawingUI) -&gt; Unit, onCategoryToggle: (String) -&gt; Unit, selectedDrawingId: String, modifier: Modifier = Modifier, )</ID>
@@ -36,7 +36,7 @@
     <ID>LambdaParameterEventTrailing:FloatingActionButton.kt$onClick</ID>
     <ID>LambdaParameterInRestartableEffect:DrawingLoadingScreen.kt$onDownloadError</ID>
     <ID>LambdaParameterInRestartableEffect:DrawingLoadingScreen.kt$onDownloadSuccess</ID>
-    <ID>LongMethod:CategoryFilterChip.kt$@Composable fun CategoryFilterChip( emoji: String, categoryName: String, isSelected: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:CategoryFilterChip.kt$@Composable fun CategoryFilterChip( categoryId: String, iconUrl: String, categoryName: String, isSelected: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:DashboardRoot.kt$@OptIn(ExperimentalMaterial3AdaptiveApi::class) @Composable fun DashboardRoot( dashboardViewModel: DashboardViewModel, onNavigateToCanvas: (String) -&gt; Unit, onNavigateToBlankCanvas: () -&gt; Unit, onNavigateToPaintingDetail: (String) -&gt; Unit, onNavigateToAdventure: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:DrawingCategoryHeader.kt$@Composable fun DrawingCategoryHeader( category: DrawingCategory, isExpanded: Boolean, onToggle: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:DrawingCell.kt$@Composable fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (DrawingUI) -&gt; Unit, isSelected: Boolean)</ID>

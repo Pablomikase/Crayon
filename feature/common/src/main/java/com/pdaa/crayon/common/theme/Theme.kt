@@ -45,8 +45,9 @@ private val LightColors = lightColorScheme(
 
 @Composable
 fun CrayonTheme(
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Off by default so the canonical crayon palette always applies. Wallpaper-based
+    // dynamic color (Android 12+) is opt-in.
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when {

@@ -110,7 +110,7 @@ class DrawingDownloadManagerImplTest {
 
         val mushroomResult = manager.downloadDrawingSVG(mushroom)
         assertTrue("mushroom should fail", mushroomResult is DrawingDownloadResult.Error)
-        assertEquals("📡", (mushroomResult as DrawingDownloadResult.Error).emoji)
+        assertEquals("network unreachable", (mushroomResult as DrawingDownloadResult.Error).message)
 
         val beeWithChecksum = bee.copy(checksum = md5(beeFile))
         val beeResult = manager.downloadDrawingSVG(beeWithChecksum) as DrawingDownloadResult.Success

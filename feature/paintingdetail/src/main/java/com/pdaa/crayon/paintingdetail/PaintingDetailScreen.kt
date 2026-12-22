@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -43,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.components.StateIcon
 import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.theme.CrayonTheme
@@ -51,6 +54,7 @@ import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import java.io.File
+import com.pdaa.crayon.ui.common.R as CommonR
 
 /**
  * Painting detail screen showing a single painting in full view.
@@ -173,15 +177,15 @@ fun PaintingDetailScreen(
             }
 
             // Error feedback overlay
-            viewModel.deleteError.collectAsState().value?.let { errorMessage ->
-                DeleteErrorOverlay(message = errorMessage)
+            if (viewModel.showDeleteError.collectAsState().value) {
+                DeleteErrorOverlay(message = stringResource(CommonR.string.error_oops))
             }
         }
     }
 }
 
 /**
- * Delete confirmation overlay with trash can emoji and two action buttons
+ * Delete confirmation overlay with trash can icon and two action buttons
  */
 @Composable
 private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Unit) {
@@ -205,10 +209,9 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(CrayonSpacing.lg),
             ) {
-                // Trash can emoji/icon
-                Text(
-                    text = "🗑️",
-                    fontSize = CrayonIconSizes.heroEmoji,
+                StateIcon(
+                    imageVector = Icons.Default.Delete,
+                    tint = MaterialTheme.colorScheme.error,
                 )
 
                 // Optional minimal text
@@ -223,7 +226,7 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                     horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    // Cancel button (✗)
+                    // Cancel button
                     Button(
                         onClick = onCancel,
                         modifier = Modifier
@@ -231,17 +234,18 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                             .height(64.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                         shape = MaterialTheme.shapes.large,
                     ) {
-                        Text(
-                            text = "✗",
-                            fontSize = CrayonIconSizes.action,
-                            fontWeight = FontWeight.Bold,
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.navigate_back_description),
+                            modifier = Modifier.size(CrayonIconSizes.actionIcon),
                         )
                     }
 
-                    // Confirm button (✓)
+                    // Confirm button
                     Button(
                         onClick = onConfirm,
                         modifier = Modifier
@@ -252,10 +256,10 @@ private fun DeleteConfirmationOverlay(onConfirm: () -> Unit, onCancel: () -> Uni
                         ),
                         shape = MaterialTheme.shapes.large,
                     ) {
-                        Text(
-                            text = "✓",
-                            fontSize = CrayonIconSizes.action,
-                            fontWeight = FontWeight.Bold,
+                        Icon(
+                            imageVector = Icons.Default.Check,
+                            contentDescription = stringResource(R.string.delete_painting_description),
+                            modifier = Modifier.size(CrayonIconSizes.actionIcon),
                         )
                     }
                 }
@@ -282,11 +286,10 @@ private fun DeleteSuccessOverlay(onDismiss: () -> Unit) {
             .clickable(enabled = false) { },
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = "✓",
-            fontSize = CrayonIconSizes.hero,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Bold,
+        Icon(
+            imageVector = Icons.Default.Check,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier
                 .size(200.dp)
                 .background(

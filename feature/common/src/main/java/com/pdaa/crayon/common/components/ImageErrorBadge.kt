@@ -10,8 +10,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -23,11 +25,11 @@ import com.pdaa.crayon.common.theme.CrayonIconSizes
 
 /**
  * Material 3 Expressive error badge for failed image loads.
- * Shows warning emoji with pulsing animation to draw attention.
+ * Shows a warning icon with pulsing animation to draw attention.
  * Designed for kid-friendly error communication.
  */
 @Composable
-fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️") {
+fun ImageErrorBadge(modifier: Modifier = Modifier) {
     // Gentle pulse animation to draw attention
     val infiniteTransition = rememberInfiniteTransition(label = "error_pulse")
 
@@ -59,9 +61,11 @@ fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️") {
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = emoji,
-            fontSize = CrayonIconSizes.badge,
+        Icon(
+            imageVector = Icons.Default.ErrorOutline,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.error,
+            modifier = Modifier.size(CrayonIconSizes.warningIcon),
         )
     }
 }

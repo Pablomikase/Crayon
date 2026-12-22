@@ -14,4 +14,5 @@
     <string name="parents_recent_paintings_header">Recent paintings</string>
     <string name="parents_category_breakdown_header">By category</string>
     <string name="parents_no_paintings_yet">No paintings yet. Once your little one starts creating, their journey will appear here.</string>
+    <string name="parents_load_failed">We couldn\'t load the summary</string>
 </resources>

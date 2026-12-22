@@ -83,7 +83,7 @@ Text(
 )
 ```
 
-**Nota:** Todas las tipografías usan `FontFamily.Default`. En el futuro se puede considerar una fuente rounded (ej: Nunito, Quicksand) más amigable para niños.
+**Nota:** La escala usa Fredoka (display, headline, title, label) y Nunito (body); ver `Type.kt`. Los archivos `.ttf` están protegidos por `FontFilesTest`.
 
 ---
 
@@ -288,8 +288,8 @@ When an action succeeds (e.g., saving a drawing), use:
 
 When an error occurs:
 
-#### Emoji-First Message
-- Large emoji (32sp or 24sp): 😢, 😕, or context-appropriate
+#### Icon-First Message
+- Large decorative icon via `StateIcon` (feature/common), never an emoji glyph
 - Minimal text: "Oops!" or similar single word
 - Bright error container color
 - Top-center position (doesn't cover action buttons)
@@ -346,8 +346,8 @@ dependencies {
 ### For Children Who Cannot Read
 
 1. **Visual Hierarchy**: Use size and color to indicate importance
-2. **Icon-First**: Always pair text with icons
-3. **Emoji Communication**: Use emojis for emotional feedback
+2. **One signal per concept**: a drawing, a short name or an action icon, never stacked on each other
+3. **No emoji as interface**: use `StateIcon` for empty and error states; use `CategoryCover` for category identity
 4. **Color Coding**: Use consistent colors for similar actions
 5. **Animation Feedback**: Confirm actions with playful animations
 

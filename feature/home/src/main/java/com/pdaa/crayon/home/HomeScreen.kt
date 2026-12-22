@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.components.StateIcon
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.entity.DrawingUI
 import com.pdaa.crayon.home.modes.PlayMode
@@ -251,10 +254,7 @@ private fun HomeErrorState(modifier: Modifier = Modifier, errorMessage: String) 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
     ) {
-        Text(
-            text = "😕",
-            style = MaterialTheme.typography.displayLarge,
-        )
+        StateIcon(imageVector = Icons.Default.ErrorOutline, tint = MaterialTheme.colorScheme.error)
         Text(
             text = stringResource(R.string.error_oops),
             style = MaterialTheme.typography.headlineMedium,

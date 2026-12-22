@@ -1,5 +1,6 @@
 package com.pdaa.crayon.common.theme
 
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 object CrayonIconSizes {
@@ -14,4 +15,9 @@ object CrayonIconSizes {
     val chip = 20.sp
     val badge = 18.sp
     val warning = 16.sp
+
+    // Vector icon sizes
+    val actionIcon = 32.dp
+    val chipIcon = 20.dp
+    val warningIcon = 16.dp
 }

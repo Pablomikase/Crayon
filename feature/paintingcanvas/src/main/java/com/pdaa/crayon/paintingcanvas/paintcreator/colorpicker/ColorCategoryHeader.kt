@@ -21,14 +21,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.pdaa.crayon.common.theme.CrayonAnimations
-import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.theme.CrayonSpacing
 import com.pdaa.crayon.common.utils.ColorCategory
 
 /**
  * Header for a color category with expand/collapse functionality
- * Kid-friendly design with emoji icons and gradient text
+ * Kid-friendly design with gradient text
  * Features smooth rotation animation for expand/collapse icon
  */
 @Composable
@@ -64,17 +63,11 @@ fun ColorCategoryHeader(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Left side: Emoji + Text with gradient + Color count
+            // Left side: Text with gradient + Color count
             Row(
                 horizontalArrangement = Arrangement.spacedBy(CrayonSpacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                // Nature emoji for visual identification
-                Text(
-                    text = category.iconEmoji,
-                    fontSize = CrayonIconSizes.section,
-                )
-
                 // Category name with horizontal gradient
                 Text(
                     text = stringResource(id = category.displayNameResId),

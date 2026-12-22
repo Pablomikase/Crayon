@@ -4,8 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Brush
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,7 +21,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.components.ImageErrorBadge
 import com.pdaa.crayon.common.components.ImageLoadingIndicator
-import com.pdaa.crayon.common.theme.CrayonIconSizes
+import com.pdaa.crayon.common.components.StateIcon
 import com.pdaa.crayon.common.utils.LocalizationUtils
 import com.pdaa.crayon.entity.DrawingUI
 import java.io.File
@@ -31,7 +31,7 @@ import java.io.File
  * 1. sourceId (local R.drawable)
  * 2. thumbnailUrl (remote URL, display immediately)
  * 3. thumbnailPath (downloaded file cache)
- * 4. emoji placeholder
+ * 4. placeholder icon
  *
  * Follows DrawingCell pattern with loading/error states.
  */
@@ -73,13 +73,6 @@ fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErro
                     ImageLoadingIndicator(
                         modifier = Modifier.fillMaxSize(),
                         isLoading = isLoading,
-                    )
-
-                    // Emoji placeholder while loading
-                    Text(
-                        text = getCategoryEmoji(drawing.category),
-                        style = MaterialTheme.typography.displayMedium,
-                        modifier = Modifier.align(Alignment.Center),
                     )
 
                     // AsyncImage overlays placeholder when loaded
@@ -142,10 +135,9 @@ fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErro
             }
 
             else -> {
-                // Tier 4: Emoji placeholder (no image available)
-                Text(
-                    text = getCategoryEmoji(drawing.category),
-                    fontSize = CrayonIconSizes.medium,
+                // Tier 4: Placeholder icon (no image available)
+                StateIcon(
+                    imageVector = Icons.Default.Brush,
                     modifier = Modifier.align(Alignment.Center),
                 )
             }
@@ -160,18 +152,4 @@ fun DrawingThumbnail(drawing: DrawingUI, modifier: Modifier = Modifier, showErro
             )
         }
     }
-}
-
-/**
- * Returns emoji for category (matches SuggestedDrawingsCarousel.kt)
- */
-private fun getCategoryEmoji(category: String): String = when (category.lowercase()) {
-    "animals" -> "🐾"
-    "shapes" -> "🔷"
-    "nature" -> "🌿"
-    "food" -> "🍎"
-    "vehicles" -> "🚗"
-    "characters" -> "👤"
-    "objects" -> "🎨"
-    else -> "✏️"
 }

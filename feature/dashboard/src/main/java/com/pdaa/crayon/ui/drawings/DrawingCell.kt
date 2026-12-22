@@ -25,6 +25,10 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Brush
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -47,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.components.StateIcon
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonSpacing
@@ -225,7 +230,8 @@ fun FilteredDrawingsCatalog(
             ) { index ->
                 val category = categories[index]
                 CategoryFilterChip(
-                    emoji = com.pdaa.crayon.common.utils.CategoryUtils.getCategoryEmojiById(category.id),
+                    categoryId = category.id,
+                    iconUrl = category.iconUrl,
                     categoryName = com.pdaa.crayon.common.utils.LocalizationUtils.getLocalizedCategoryName(
                         context = context,
                         categoryId = category.id,
@@ -301,14 +307,14 @@ fun DrawingCells(
     // Group remote drawings by category
     val drawingsByCategory = remoteDrawings.groupBy { it.category }
 
-    // Category display names and emojis
+    // Category display names
     val categoryInfo = mapOf(
-        "animals" to ("Animales" to "\uD83D\uDC3E"),
-        "nature" to ("Naturaleza" to "\uD83C\uDF31"),
-        "food" to ("Comida" to "\uD83C\uDF4E"),
-        "vehicles" to ("Vehículos" to "\uD83D\uDE97"),
-        "characters" to ("Personajes" to "\uD83D\uDC64"),
-        "objects" to ("Objetos" to "\uD83C\uDFA8"),
+        "animals" to "Animales",
+        "nature" to "Naturaleza",
+        "food" to "Comida",
+        "vehicles" to "Vehículos",
+        "characters" to "Personajes",
+        "objects" to "Objetos",
     )
 
     LazyVerticalGrid(
@@ -324,7 +330,6 @@ fun DrawingCells(
         if (localDrawings.isNotEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 CategoryHeader(
-                    emoji = "\uD83D\uDCDD",
                     title = "Mis Dibujos Locales",
                     count = localDrawings.size,
                 )
@@ -346,14 +351,12 @@ fun DrawingCells(
         }
 
         // Show remote drawings grouped by category
-        categoryInfo.forEach { (categoryKey, categoryData) ->
-            val (categoryName, emoji) = categoryData
+        categoryInfo.forEach { (categoryKey, categoryName) ->
             val categoryDrawings = drawingsByCategory[categoryKey] ?: emptyList()
 
             if (categoryDrawings.isNotEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     CategoryHeader(
-                        emoji = emoji,
                         title = categoryName,
                         count = categoryDrawings.size,
                     )
@@ -378,18 +381,13 @@ fun DrawingCells(
 }
 
 @Composable
-private fun CategoryHeader(emoji: String, title: String, count: Int) {
+private fun CategoryHeader(title: String, count: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = CrayonSpacing.sm, vertical = CrayonSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = emoji,
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Spacer(modifier = Modifier.width(CrayonSpacing.sm))
         Column {
             Text(
                 text = title,
@@ -488,15 +486,14 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
             }
             thumbnailUrl != null -> {
                 // Remote URL — first-launch path and fallback when the local
-                // file isn't ready yet. Emoji shows while Coil loads.
+                // file isn't ready yet. A placeholder icon shows while Coil loads.
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    // Placeholder emoji shown while image loads
-                    Text(
-                        text = "🎨",
-                        style = MaterialTheme.typography.displayLarge,
+                    // Placeholder icon shown while image loads
+                    StateIcon(
+                        imageVector = Icons.Default.Brush,
                         modifier = Modifier.align(Alignment.Center),
                     )
 
@@ -518,9 +515,8 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
             }
             else -> {
                 // Placeholder for drawings with no image available
-                Text(
-                    text = "\uD83C\uDFA8",
-                    style = MaterialTheme.typography.displayLarge,
+                StateIcon(
+                    imageVector = Icons.Default.Brush,
                     modifier = Modifier.align(Alignment.Center),
                 )
             }
@@ -544,9 +540,11 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "⚠️",
-                    fontSize = CrayonIconSizes.warning,
+                Icon(
+                    imageVector = Icons.Default.ErrorOutline,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(CrayonIconSizes.warningIcon),
                 )
             }
         }
@@ -608,10 +606,7 @@ private fun ErrorState(modifier: Modifier = Modifier, errorMessage: String) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
-            Text(
-                text = "😕",
-                style = MaterialTheme.typography.displayLarge,
-            )
+            StateIcon(imageVector = Icons.Default.ErrorOutline, tint = MaterialTheme.colorScheme.error)
             Text(
                 text = "Oops!",
                 style = MaterialTheme.typography.headlineMedium,
@@ -637,10 +632,7 @@ private fun EmptyState(modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
-            Text(
-                text = "🎨",
-                style = MaterialTheme.typography.displayLarge,
-            )
+            StateIcon(imageVector = Icons.Default.Brush)
             Text(
                 text = "No hay dibujos",
                 style = MaterialTheme.typography.headlineMedium,
