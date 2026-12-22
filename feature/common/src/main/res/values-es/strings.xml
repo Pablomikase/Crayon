@@ -34,7 +34,7 @@
 
     <!-- Feedback -->
     <string name="feedback_successful_saved_paint">Tu dibujo ha sido guardado :)</string>
-    <string name="feedback_error_generic">😢 ¡Ups!</string>
+    <string name="feedback_error_generic">¡Ups!</string>
 
     <!-- Drawing Categories -->
     <string name="category_animals">Animales</string>
@@ -125,9 +125,7 @@
     <string name="drawing_shapes_ovalo">Óvalo</string>
 
     <!-- Home Screen -->
-    <string name="home_welcome_title">¡Bienvenido!</string>
-    <string name="home_welcome_subtitle">¿Qué te gustaría crear hoy?</string>
-    <string name="home_section_categories">🌈 Categorías</string>
+    <string name="home_section_categories">Categorías</string>
 
     <!-- Blank Canvas (Free Drawing Mode) -->
     <string name="blank_canvas_label">Lienzo libre</string>
@@ -135,11 +133,10 @@
     <string name="category_blank">Mis creaciones</string>
 
     <!-- Play Mode Hero (Home discovery) -->
-    <string name="play_mode_hero_title">¿Cómo quieres jugar hoy?</string>
     <string name="play_mode_blank_label">Lienzo libre</string>
     <string name="play_mode_templates_label">Dibujos</string>
     <string name="play_mode_adventure_label">Aventura</string>
-    <string name="play_mode_coming_soon">✨ pronto</string>
+    <string name="play_mode_coming_soon">Pronto</string>
     <string name="play_mode_card_description">Abrir modo</string>
 
     <!-- Error States -->
@@ -147,15 +144,15 @@
     <string name="error_home_load_failed">No pudimos cargar la pantalla</string>
 
     <!-- Carousel Headers -->
-    <string name="carousel_header_new_drawings">🎨 Nuevos Dibujos</string>
-    <string name="carousel_header_recent_paintings">🖼️ Pinturas Recientes</string>
-    <string name="carousel_header_suggested_drawings">✨ Sugeridos para Ti</string>
+    <string name="carousel_header_new_drawings">Dibujos nuevos</string>
+    <string name="carousel_header_recent_paintings">Pinturas recientes</string>
+    <string name="carousel_header_suggested_drawings">Sugeridos</string>
 
     <!-- Badges -->
     <string name="badge_new">NUEVO</string>
 
     <!-- Force Update -->
-    <string name="force_update_title">¡Hay un Crayon nuevo! 🚀</string>
-    <string name="force_update_body">¡Añadimos más dibujos, colores y diversión! 🎨✨ Pide a una persona mayor que te ayude a actualizar Crayon para seguir pintando.</string>
-    <string name="force_update_cta">📲 Actualizar</string>
+    <string name="force_update_title">Hay un Crayon nuevo</string>
+    <string name="force_update_body">Añadimos más dibujos y colores. Pide a una persona mayor que te ayude a actualizar Crayon para seguir pintando.</string>
+    <string name="force_update_cta">Actualizar</string>
 </resources>

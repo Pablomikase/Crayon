@@ -21,7 +21,7 @@
     <ID>FunctionNaming:DrawingCell.kt$@Preview @Composable private fun DrawingCellsPreview()</ID>
     <ID>FunctionNaming:DrawingCell.kt$@Preview @Composable private fun DrawingsCatalogPreview()</ID>
     <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable fun DrawingLoadingScreen( drawing: Drawing, downloadManager: DrawingDownloadManager, onDownloadSuccess: (Drawing) -&gt; Unit, onDownloadError: () -&gt; Unit, onNavigateBack: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable private fun ErrorContent(emoji: String)</ID>
+    <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable private fun ErrorContent()</ID>
     <ID>FunctionNaming:DrawingLoadingScreen.kt$@Composable private fun LoadingContent()</ID>
     <ID>FunctionNaming:DrawingsEmptyFilterState.kt$@Composable fun DrawingsEmptyFilterState(modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ExpandableDrawingsCatalog.kt$@Composable fun ExpandableDrawingsCatalog( categories: List&lt;DrawingCategory&gt;, onDrawingClicked: (DrawingUI) -&gt; Unit, onCategoryToggle: (String) -&gt; Unit, selectedDrawingId: String, modifier: Modifier = Modifier, )</ID>

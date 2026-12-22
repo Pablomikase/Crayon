@@ -33,7 +33,7 @@
 
     <!-- Feedback -->
     <string name="feedback_successful_saved_paint">Your drawing has been saved :)</string>
-    <string name="feedback_error_generic">😢 Oops!</string>
+    <string name="feedback_error_generic">Oops!</string>
 
     <!-- Drawing Categories -->
     <string name="category_animals">Animals</string>
@@ -46,9 +46,9 @@
     <string name="category_local">My Drawings</string>
 
     <!-- Carousel Headers -->
-    <string name="carousel_header_new_drawings">🎨 New Drawings</string>
-    <string name="carousel_header_recent_paintings">🖼️ Recent Paintings</string>
-    <string name="carousel_header_suggested_drawings">✨ Suggested for You</string>
+    <string name="carousel_header_new_drawings">New drawings</string>
+    <string name="carousel_header_recent_paintings">Recent paintings</string>
+    <string name="carousel_header_suggested_drawings">Suggested</string>
 
     <!-- Badges -->
     <string name="badge_new">NEW</string>
@@ -132,9 +132,7 @@
     <string name="drawing_shapes_ovalo">Oval</string>
 
     <!-- Home Screen -->
-    <string name="home_welcome_title">Welcome!</string>
-    <string name="home_welcome_subtitle">What would you like to create today?</string>
-    <string name="home_section_categories">🌈 Categories</string>
+    <string name="home_section_categories">Categories</string>
 
     <!-- Blank Canvas (Free Drawing Mode) -->
     <string name="blank_canvas_label">Blank canvas</string>
@@ -142,11 +140,10 @@
     <string name="category_blank">My creations</string>
 
     <!-- Play Mode Hero (Home discovery) -->
-    <string name="play_mode_hero_title">How would you like to play today?</string>
     <string name="play_mode_blank_label">Blank canvas</string>
     <string name="play_mode_templates_label">Drawings</string>
     <string name="play_mode_adventure_label">Adventure</string>
-    <string name="play_mode_coming_soon">✨ soon</string>
+    <string name="play_mode_coming_soon">Soon</string>
     <string name="play_mode_card_description">Open mode</string>
 
     <!-- Error States -->
@@ -154,7 +151,7 @@
     <string name="error_home_load_failed">We couldn\'t load the screen</string>
 
     <!-- Force Update -->
-    <string name="force_update_title">Time for a new Crayon! 🚀</string>
-    <string name="force_update_body">We added more drawings, colors and fun! 🎨✨ Ask a grown-up to help you update Crayon so you can keep painting.</string>
-    <string name="force_update_cta">📲 Update now</string>
+    <string name="force_update_title">A new Crayon is here</string>
+    <string name="force_update_body">We added more drawings and colors. Ask a grown-up to help you update Crayon so you can keep painting.</string>
+    <string name="force_update_cta">Update now</string>
 </resources>

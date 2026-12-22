@@ -25,6 +25,10 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Brush
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -47,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
+import com.pdaa.crayon.common.components.StateIcon
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonIconSizes
 import com.pdaa.crayon.common.theme.CrayonSpacing
@@ -488,15 +493,14 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
             }
             thumbnailUrl != null -> {
                 // Remote URL — first-launch path and fallback when the local
-                // file isn't ready yet. Emoji shows while Coil loads.
+                // file isn't ready yet. A placeholder icon shows while Coil loads.
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    // Placeholder emoji shown while image loads
-                    Text(
-                        text = "🎨",
-                        style = MaterialTheme.typography.displayLarge,
+                    // Placeholder icon shown while image loads
+                    StateIcon(
+                        imageVector = Icons.Default.Brush,
                         modifier = Modifier.align(Alignment.Center),
                     )
 
@@ -518,9 +522,8 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
             }
             else -> {
                 // Placeholder for drawings with no image available
-                Text(
-                    text = "\uD83C\uDFA8",
-                    style = MaterialTheme.typography.displayLarge,
+                StateIcon(
+                    imageVector = Icons.Default.Brush,
                     modifier = Modifier.align(Alignment.Center),
                 )
             }
@@ -544,9 +547,11 @@ fun DrawingCell(modifier: Modifier, drawingUI: DrawingUI, onDrawingClicked: (Dra
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "⚠️",
-                    fontSize = CrayonIconSizes.warning,
+                Icon(
+                    imageVector = Icons.Default.ErrorOutline,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(CrayonIconSizes.warningIcon),
                 )
             }
         }
@@ -608,10 +613,7 @@ private fun ErrorState(modifier: Modifier = Modifier, errorMessage: String) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
-            Text(
-                text = "😕",
-                style = MaterialTheme.typography.displayLarge,
-            )
+            StateIcon(imageVector = Icons.Default.ErrorOutline, tint = MaterialTheme.colorScheme.error)
             Text(
                 text = "Oops!",
                 style = MaterialTheme.typography.headlineMedium,
@@ -637,10 +639,7 @@ private fun EmptyState(modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(CrayonSpacing.md),
         ) {
-            Text(
-                text = "🎨",
-                style = MaterialTheme.typography.displayLarge,
-            )
+            StateIcon(imageVector = Icons.Default.Brush)
             Text(
                 text = "No hay dibujos",
                 style = MaterialTheme.typography.headlineMedium,

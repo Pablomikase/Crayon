@@ -12,10 +12,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
-fun ActivitySummaryCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
+fun ActivitySummaryCard(value: String, label: String, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.large,
@@ -26,10 +25,6 @@ fun ActivitySummaryCard(emoji: String, value: String, label: String, modifier: M
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(
-                text = emoji,
-                fontSize = 32.sp,
-            )
             Text(
                 text = value,
                 style = MaterialTheme.typography.headlineSmall,

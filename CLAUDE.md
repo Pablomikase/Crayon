@@ -16,7 +16,8 @@ Gradle Kotlin DSL with convention plugins.
 ### Audience-driven UX
 
 Designed for **non-readers**. In the **child-facing** UI always prefer visual
-feedback, emoji, and playful animation over text — it must work without reading.
+feedback (drawings, icons) and calm animation over text, with one signal per
+concept and no emoji as interface — it must work without reading.
 
 **Exception — parent/adult surfaces** (Parent Zone, notifications, settings):
 these are read by adults, so use **normal, readable text** and keep emoji to a

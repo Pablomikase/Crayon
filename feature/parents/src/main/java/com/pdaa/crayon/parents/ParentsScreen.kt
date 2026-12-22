@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -34,7 +32,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.pdaa.crayon.common.components.CrayonLoadingIndicator
 import com.pdaa.crayon.entity.PaintingUI
@@ -44,23 +41,9 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private const val ERROR_EMOJI_SIZE = 64
 private const val LOADING_SIZE = 80
 private const val THUMBNAIL_SIZE = 100
 private const val THUMBNAIL_CORNER = 12
-private const val CATEGORY_EMOJI_SIZE = 24
-
-private val categoryEmojis = mapOf(
-    "animals" to "🐾",
-    "shapes" to "🔷",
-    "nature" to "🌱",
-    "food" to "🍎",
-    "vehicles" to "🚗",
-    "characters" to "👤",
-    "objects" to "🎨",
-    "local" to "📝",
-    "unknown" to "❓",
-)
 
 @Composable
 fun ParentsScreen(
@@ -90,7 +73,11 @@ fun ParentsScreen(
             }
             is ParentsState.Error -> {
                 Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = "😕", fontSize = ERROR_EMOJI_SIZE.sp)
+                    Text(
+                        text = stringResource(R.string.parents_load_failed),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
             is ParentsState.Success -> {
@@ -146,13 +133,11 @@ private fun StatsGrid(summary: ActivitySummary, dateFormat: SimpleDateFormat) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActivitySummaryCard(
-                emoji = "🎨",
                 value = summary.totalPaintings.toString(),
                 label = stringResource(R.string.parents_stat_total_paintings),
                 modifier = Modifier.weight(1f),
             )
             ActivitySummaryCard(
-                emoji = "🖍️",
                 value = "${summary.totalDrawingsUsed}/${summary.totalDrawingsAvailable}",
                 label = stringResource(R.string.parents_stat_drawings_used),
                 modifier = Modifier.weight(1f),
@@ -160,13 +145,11 @@ private fun StatsGrid(summary: ActivitySummary, dateFormat: SimpleDateFormat) {
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActivitySummaryCard(
-                emoji = "⭐",
                 value = summary.favoriteDrawing ?: "—",
                 label = stringResource(R.string.parents_stat_favorite_drawing),
                 modifier = Modifier.weight(1f),
             )
             ActivitySummaryCard(
-                emoji = "📅",
                 value = summary.firstPaintingDate?.let { dateFormat.format(Date(it)) } ?: "—",
                 label = stringResource(R.string.parents_stat_active_since),
                 modifier = Modifier.weight(1f),
@@ -212,8 +195,6 @@ private fun CategoryRow(category: String, count: Int) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = categoryEmojis[category] ?: "📂", fontSize = CATEGORY_EMOJI_SIZE.sp)
-                Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = category.replaceFirstChar { it.uppercase() },
                     style = MaterialTheme.typography.bodyLarge,

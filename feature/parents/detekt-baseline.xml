@@ -2,7 +2,7 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>FunctionNaming:ActivitySummaryCard.kt$@Composable fun ActivitySummaryCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:ActivitySummaryCard.kt$@Composable fun ActivitySummaryCard(value: String, label: String, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ParentGateOverlay.kt$@Composable fun ParentGateOverlay( onPass: () -&gt; Unit, onShow: () -&gt; Unit, onFail: () -&gt; Unit, onPassWithAttempts: (Int) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:ParentGateOverlay.kt$@Composable private fun GateCardContent( challenge: MathChallenge, userInput: String, onInputChange: (String) -&gt; Unit, onSubmit: () -&gt; Unit, shakeOffset: Float, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:ParentGateOverlay.kt$@Composable private fun GateForm( challenge: MathChallenge, userInput: String, onInputChange: (String) -&gt; Unit, onSubmit: () -&gt; Unit, )</ID>

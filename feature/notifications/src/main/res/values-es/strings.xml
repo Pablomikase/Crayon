@@ -4,45 +4,45 @@
     <string name="channel_announcements">Anuncios</string>
     <string name="channel_announcements_description">Avisos importantes y actualizaciones</string>
 
-    <string name="notif_new_drawing_single_title">🌈 Algo nuevo para ti</string>
+    <string name="notif_new_drawing_single_title">Algo nuevo para ti</string>
     <string name="notif_new_drawing_single_body">Ven y descubre el nuevo dibujo</string>
 
-    <string name="notif_new_drawings_multiple_title">🌈 Tenemos novedades</string>
+    <string name="notif_new_drawings_multiple_title">Tenemos novedades</string>
     <plurals name="notif_new_drawings_multiple_body">
         <item quantity="one">Ven y descubre 1 nuevo dibujo</item>
         <item quantity="other">Ven y descubre %1$d nuevos dibujos</item>
     </plurals>
 
-    <string name="notif_new_drawings_in_category_title">🌈 Novedades en %1$s</string>
+    <string name="notif_new_drawings_in_category_title">Novedades en %1$s</string>
     <plurals name="notif_new_drawings_in_category_body">
         <item quantity="one">Ven y descubre 1 nuevo dibujo de %2$s</item>
         <item quantity="other">Ven y descubre %1$d nuevos dibujos de %2$s</item>
     </plurals>
 
-    <string name="notif_new_premium_drawing_title">✨ Un dibujo especial</string>
+    <string name="notif_new_premium_drawing_title">Un dibujo especial</string>
     <string name="notif_new_premium_drawing_body">Ven y descubre el nuevo dibujo premium</string>
 
-    <string name="notif_new_category_title">🌈 Nueva categoría: %1$s</string>
+    <string name="notif_new_category_title">Nueva categoría: %1$s</string>
     <string name="notif_new_category_body">Ven y descubre todos los dibujos</string>
 
-    <string name="notif_drawing_updated_title">🖌️ Dibujo renovado</string>
+    <string name="notif_drawing_updated_title">Dibujo renovado</string>
     <string name="notif_drawing_updated_body">Hemos mejorado uno de los dibujos, ven a verlo</string>
 
-    <string name="notif_featured_drawing_title">⭐ Dibujo del día</string>
+    <string name="notif_featured_drawing_title">Dibujo del día</string>
     <string name="notif_featured_drawing_body">Ven y descubre nuestra elección de hoy</string>
 
-    <string name="notif_maintenance_title">🛠️ Mantenimiento programado</string>
+    <string name="notif_maintenance_title">Mantenimiento programado</string>
     <plurals name="notif_maintenance_body">
         <item quantity="one">Puede haber interrupciones durante 1 hora</item>
         <item quantity="other">Puede haber interrupciones durante %1$d horas</item>
     </plurals>
 
-    <string name="notif_app_update_title">🚀 Nueva versión disponible</string>
+    <string name="notif_app_update_title">Nueva versión disponible</string>
     <string name="notif_app_update_body">Actualiza Crayon para ver las novedades</string>
 
-    <string name="notif_announcement_welcome_back_title">👋 Te extrañamos</string>
-    <string name="notif_announcement_welcome_back_body">Hay contenido nuevo esperando tu visita.</string>
+    <string name="notif_announcement_welcome_back_title">Bienvenido de nuevo</string>
+    <string name="notif_announcement_welcome_back_body">Hay dibujos nuevos para colorear.</string>
 
-    <string name="notif_announcement_thanks_title">🙏 Gracias</string>
+    <string name="notif_announcement_thanks_title">Gracias</string>
     <string name="notif_announcement_thanks_body">Gracias por ser parte de Crayon.</string>
 </resources>

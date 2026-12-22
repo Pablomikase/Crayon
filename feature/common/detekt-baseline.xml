@@ -11,9 +11,10 @@
     <ID>FunctionNaming:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate Dark", uiMode = UI_MODE_NIGHT_YES, showBackground = true) @Composable private fun ForceUpdateDialogPreviewDark()</ID>
     <ID>FunctionNaming:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate EN", locale = "en", showBackground = true) @Composable private fun ForceUpdateDialogPreviewEn()</ID>
     <ID>FunctionNaming:ForceUpdateDialog.kt$@Preview(name = "ForceUpdate ES", locale = "es", showBackground = true) @Composable private fun ForceUpdateDialogPreviewEs()</ID>
-    <ID>FunctionNaming:ImageErrorBadge.kt$@Composable fun ImageErrorBadge(modifier: Modifier = Modifier, emoji: String = "⚠️")</ID>
+    <ID>FunctionNaming:StateIcon.kt$@Composable fun StateIcon( imageVector: ImageVector, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.onSurfaceVariant, size: Dp = DefaultStateIconSize, )</ID>
+    <ID>FunctionNaming:ImageErrorBadge.kt$@Composable fun ImageErrorBadge(modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ImageLoadingIndicator.kt$@Composable fun ImageLoadingIndicator(modifier: Modifier = Modifier, isLoading: Boolean = true)</ID>
-    <ID>FunctionNaming:Theme.kt$@Composable fun CrayonTheme( // Dynamic color is available on Android 12+ dynamicColor: Boolean = true, content: @Composable () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable fun CrayonTheme( // Off by default so the canonical crayon palette always applies. Wallpaper-based // dynamic color (Android 12+) is opt-in. dynamicColor: Boolean = false, content: @Composable () -&gt; Unit, )</ID>
     <ID>MagicNumber:CategoryAnimations.kt$CategoryAnimations$10</ID>
     <ID>MagicNumber:TextEffects.kt$TextEffects$4f</ID>
     <ID>MatchingDeclarationName:Animations.kt$CrayonAnimations</ID>

@@ -38,8 +38,8 @@ class PaintingDetailViewModel(
     private val _deleteSuccess = MutableStateFlow(false)
     val deleteSuccess: StateFlow<Boolean> = _deleteSuccess.asStateFlow()
 
-    private val _deleteError = MutableStateFlow<String?>(null)
-    val deleteError: StateFlow<String?> = _deleteError.asStateFlow()
+    private val _showDeleteError = MutableStateFlow(false)
+    val showDeleteError: StateFlow<Boolean> = _showDeleteError.asStateFlow()
 
     init {
         loadPainting()
@@ -120,11 +120,11 @@ class PaintingDetailViewModel(
                 )
 
                 // Show error feedback
-                _deleteError.value = "😢 Error al borrar"
+                _showDeleteError.value = true
 
                 // Auto-dismiss error after 3 seconds
                 delay(CrayonAnimations.AUTO_DISMISS_LONG_MS)
-                _deleteError.value = null
+                _showDeleteError.value = false
             }
         }
     }

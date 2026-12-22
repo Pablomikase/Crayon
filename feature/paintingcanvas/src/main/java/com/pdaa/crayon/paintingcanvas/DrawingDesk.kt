@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -66,6 +67,7 @@ import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveBottomToolb
 import com.pdaa.crayon.paintingcanvas.paintcreator.toolbar.ExpressiveSideToolbar
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
+import com.pdaa.crayon.ui.common.R as CommonR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,8 +164,8 @@ fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsC
         if (viewModel.showSuccessAnimation.collectAsState().value) {
             SuccessAnimationOverlay()
         }
-        viewModel.saveError.collectAsState().value?.let { errorMessage ->
-            ErrorOverlay(message = errorMessage)
+        if (viewModel.showSaveError.collectAsState().value) {
+            ErrorOverlay(message = stringResource(CommonR.string.error_oops))
         }
     }
 
