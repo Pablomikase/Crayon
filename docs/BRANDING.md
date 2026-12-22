@@ -196,9 +196,11 @@ banners de descuento). Solo decoración estacional cálida.
 
 Fuentes canónicas:
 
-- **Fredoka** (SemiBold, Bold) — displays y headlines (44–72sp). Redondeada,
-  amigable, lectura fácil para padres.
-- **Nunito** (Regular, Medium, Bold) — body y labels (11–18sp).
+- **Fredoka** (Medium, SemiBold, Bold) — displays, headlines, títulos de
+  componente y labels (botones, chips). Redondeada y lúdica: es la voz del
+  niño.
+- **Nunito** (Regular, Medium, Bold, ExtraBold) — solo texto de lectura
+  (body, 12–18sp), p. ej. la zona de padres.
 
 Sistema completo y escala M3 Expressive en
 [docs/UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md#typography-system).

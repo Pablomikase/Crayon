@@ -213,8 +213,8 @@ Material no dan contraste suficiente sobre estos fondos low-alpha.
 
 | Token | Recurso | Pesos disponibles | Uso |
 |-------|---------|-------------------|-----|
-| `FredokaFontFamily` | `R.font.fredoka_*` | Medium (500), SemiBold (600), Bold (700) | Display + Headline |
-| `NunitoFontFamily` | `R.font.nunito_*` | Normal (400), Medium (500), Bold (700), ExtraBold (800) | Title + Body + Label |
+| `FredokaFontFamily` | `R.font.fredoka_*` | Medium (500), SemiBold (600), Bold (700) | Display, Headline, Title, Label |
+| `NunitoFontFamily` | `R.font.nunito_*` | Normal (400), Medium (500), Bold (700), ExtraBold (800) | Body only (reading text) |
 
 ### 3.2 Escala tipográfica (semántica)
 
@@ -228,15 +228,15 @@ Todos los valores extraídos literal de `Type.kt`:
 | `headlineLarge` | Fredoka | Bold | 40sp | 48sp | 0sp |
 | `headlineMedium` | Fredoka | SemiBold | 32sp | 40sp | 0sp |
 | `headlineSmall` | Fredoka | SemiBold | 28sp | 36sp | 0sp |
-| `titleLarge` | Nunito | Medium | 22sp | 28sp | 0sp |
-| `titleMedium` | Nunito | Medium | 16sp | 24sp | 0.15sp |
-| `titleSmall` | Nunito | Medium | 14sp | 20sp | 0.1sp |
+| `titleLarge` | Fredoka | Medium | 22sp | 28sp | 0sp |
+| `titleMedium` | Fredoka | Medium | 16sp | 24sp | 0.15sp |
+| `titleSmall` | Fredoka | Medium | 14sp | 20sp | 0.1sp |
 | `bodyLarge` | Nunito | Normal | 18sp | 26sp | 0.5sp |
 | `bodyMedium` | Nunito | Normal | 14sp | 20sp | 0.25sp |
 | `bodySmall` | Nunito | Normal | 12sp | 16sp | 0.4sp |
-| `labelLarge` | Nunito | Medium | 14sp | 20sp | 0.1sp |
-| `labelMedium` | Nunito | Medium | 12sp | 16sp | 0.5sp |
-| `labelSmall` | Nunito | Medium | 11sp | 16sp | 0.5sp |
+| `labelLarge` | Fredoka | Medium | 14sp | 20sp | 0.1sp |
+| `labelMedium` | Fredoka | Medium | 12sp | 16sp | 0.5sp |
+| `labelSmall` | Fredoka | Medium | 11sp | 16sp | 0.5sp |
 
 **Notas**:
 - `bodyLarge` está deliberadamente en `18sp` (no `16sp` Material default)

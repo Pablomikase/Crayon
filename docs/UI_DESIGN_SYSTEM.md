@@ -83,7 +83,7 @@ Text(
 )
 ```
 
-**Nota:** Todas las tipografías usan `FontFamily.Default`. En el futuro se puede considerar una fuente rounded (ej: Nunito, Quicksand) más amigable para niños.
+**Nota:** La escala usa Fredoka (display, headline, title, label) y Nunito (body); ver `Type.kt`. Los archivos `.ttf` están protegidos por `FontFilesTest`.
 
 ---
 
