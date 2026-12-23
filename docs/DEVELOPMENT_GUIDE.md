@@ -180,7 +180,9 @@ analytics.logEvent("color_selected") {
 **Brush Thickness**:
 ```kotlin
 analytics.logEvent("brush_thickness_changed") {
-    param("thickness", 25.0)  // Range: 10.0 to 75.0
+    // Slider position: 0.0 (thinnest) to 1.0 (thickest). Replaces the former
+    // "thickness" pixel parameter (10.0 to 75.0), which depended on the device.
+    param("position", 0.5)
 }
 ```
 

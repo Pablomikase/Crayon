@@ -27,6 +27,7 @@ import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import com.pdaa.crayon.common.theme.CrayonShapes
 import com.pdaa.crayon.common.utils.CanvasConstants
+import com.pdaa.crayon.paintingcanvas.brush.BrushThickness
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
 import java.io.File
 
@@ -85,7 +86,7 @@ private fun calculateContentScaleFit(
  * @param canvasBounds Bounds of the main canvas for viewport clamping
  * @param drawingObjects List of all completed drawing paths
  * @param currentPath Currently active drawing path
- * @param brushThickness Current brush thickness for indicator circle
+ * @param brushThickness Current brush thickness as a fraction of the canvas width
  * @param brushColor Current brush color for indicator and inner border
  * @param pathVersion Version counter to trigger recomposition when paths change
  * @param drawingSourceId Resource ID of the drawing template SVG (for local drawings)
@@ -213,7 +214,10 @@ fun MagnifierView(
                             path = drawingObject.path,
                             color = drawingObject.brushConfiguration.color,
                             style = Stroke(
-                                width = drawingObject.brushConfiguration.thickness,
+                                width = BrushThickness.toPixels(
+                                    drawingObject.brushConfiguration.thickness,
+                                    canvasBounds.width,
+                                ),
                                 cap = StrokeCap.Round,
                                 join = StrokeJoin.Round,
                             ),
@@ -226,7 +230,10 @@ fun MagnifierView(
                     .filterIsInstance<EditorObject.MirroredBrushPath>()
                     .forEach { drawingObject ->
                         val stroke = Stroke(
-                            width = drawingObject.brushConfiguration.thickness,
+                            width = BrushThickness.toPixels(
+                                drawingObject.brushConfiguration.thickness,
+                                canvasBounds.width,
+                            ),
                             cap = StrokeCap.Round,
                             join = StrokeJoin.Round,
                         )
@@ -295,7 +302,7 @@ fun MagnifierView(
                     // Draw brush indicator at touch position in canvas coordinate space
                     drawCircle(
                         color = brushColor.copy(alpha = 0.3f),
-                        radius = brushThickness / 2f,
+                        radius = BrushThickness.toPixels(brushThickness, canvasBounds.width) / 2f,
                         center = effectiveTouchPosition,
                         style = Stroke(width = 2f),
                     )

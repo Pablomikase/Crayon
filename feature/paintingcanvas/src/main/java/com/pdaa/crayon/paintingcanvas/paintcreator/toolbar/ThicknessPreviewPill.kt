@@ -39,15 +39,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.pdaa.crayon.common.theme.CrayonAnimations
 import com.pdaa.crayon.common.theme.CrayonShapes
+import com.pdaa.crayon.paintingcanvas.brush.BrushThickness
 import kotlin.math.sin
 
-private const val MIN_THICKNESS = 10f
-private const val MAX_THICKNESS = 75f
 private const val THUMB_WIDTH_DP = 12f
 private const val HORIZONTAL_PADDING_DP = 16f
 
-// Visual thickness range for the wavy line preview (scaled to fit within track)
-private const val VISUAL_MIN_THICKNESS = 3f
+// Visual thickness range for the wavy line preview (scaled to fit within track).
+// The thin end is deliberately hairline so the child sees the finest brush at a glance.
+private const val VISUAL_MIN_THICKNESS = 1.5f
 private const val VISUAL_MAX_THICKNESS = 18f
 
 // Wave animation parameters
@@ -62,7 +62,11 @@ private const val PULSE_AMPLITUDE_MULTIPLIER = 1.8f
  * The active portion (left of thumb) shows an animated wavy line
  * that demonstrates the current brush thickness.
  *
- * @param thickness Current thickness value (10f..75f)
+ * The slider position (0..1) maps to thickness exponentially through
+ * [BrushThickness], so the thin end gets about half of the travel.
+ *
+ * @param thickness Current thickness as a fraction of the canvas width
+ *   ([BrushThickness.MIN]..[BrushThickness.MAX])
  * @param brushColor Color used for the wavy line preview
  * @param onThicknessChange Callback when thickness value changes (called during drag for UI updates)
  * @param onThicknessChangeEnd Callback when interaction ends with final value (for analytics)
@@ -128,8 +132,10 @@ fun ThicknessPreviewPill(
         label = "active_bg_color",
     )
 
-    // Track current drag position for smooth updates during drag
-    var currentThickness by remember(thickness) { mutableFloatStateOf(thickness) }
+    // Track current slider position (0..1) for smooth updates during drag
+    var currentPosition by remember(thickness) {
+        mutableFloatStateOf(BrushThickness.toSliderPosition(thickness))
+    }
 
     Surface(
         modifier = modifier
@@ -144,14 +150,8 @@ fun ThicknessPreviewPill(
                 .fillMaxSize()
                 .pointerInput(Unit) {
                     detectTapGestures { offset ->
-                        val paddingPx = HORIZONTAL_PADDING_DP * density
-                        val thumbWidthPx = THUMB_WIDTH_DP * density
-                        val trackWidth = size.width - (2 * paddingPx) - thumbWidthPx
-
-                        val normalizedX = ((offset.x - paddingPx - thumbWidthPx / 2) / trackWidth)
-                            .coerceIn(0f, 1f)
-                        val newThickness = MIN_THICKNESS + normalizedX * (MAX_THICKNESS - MIN_THICKNESS)
-                        currentThickness = newThickness
+                        currentPosition = sliderPositionAt(offset.x, size.width.toFloat(), density)
+                        val newThickness = BrushThickness.fromSliderPosition(currentPosition)
                         onThicknessChange(newThickness)
                         onThicknessChangeEnd(newThickness)
                         // Trigger post-interaction pulse animation
@@ -161,30 +161,16 @@ fun ThicknessPreviewPill(
                 .pointerInput(Unit) {
                     detectHorizontalDragGestures(
                         onDragStart = { offset ->
-                            val paddingPx = HORIZONTAL_PADDING_DP * density
-                            val thumbWidthPx = THUMB_WIDTH_DP * density
-                            val trackWidth = size.width - (2 * paddingPx) - thumbWidthPx
-
-                            val normalizedX = ((offset.x - paddingPx - thumbWidthPx / 2) / trackWidth)
-                                .coerceIn(0f, 1f)
-                            val newThickness = MIN_THICKNESS + normalizedX * (MAX_THICKNESS - MIN_THICKNESS)
-                            currentThickness = newThickness
-                            onThicknessChange(newThickness)
+                            currentPosition = sliderPositionAt(offset.x, size.width.toFloat(), density)
+                            onThicknessChange(BrushThickness.fromSliderPosition(currentPosition))
                         },
                         onHorizontalDrag = { change, _ ->
                             change.consume()
-                            val paddingPx = HORIZONTAL_PADDING_DP * density
-                            val thumbWidthPx = THUMB_WIDTH_DP * density
-                            val trackWidth = size.width - (2 * paddingPx) - thumbWidthPx
-
-                            val normalizedX = ((change.position.x - paddingPx - thumbWidthPx / 2) / trackWidth)
-                                .coerceIn(0f, 1f)
-                            val newThickness = MIN_THICKNESS + normalizedX * (MAX_THICKNESS - MIN_THICKNESS)
-                            currentThickness = newThickness
-                            onThicknessChange(newThickness)
+                            currentPosition = sliderPositionAt(change.position.x, size.width.toFloat(), density)
+                            onThicknessChange(BrushThickness.fromSliderPosition(currentPosition))
                         },
                         onDragEnd = {
-                            onThicknessChangeEnd(currentThickness)
+                            onThicknessChangeEnd(BrushThickness.fromSliderPosition(currentPosition))
                             // Trigger post-interaction pulse animation
                             shouldPulse = true
                         },
@@ -210,9 +196,8 @@ fun ThicknessPreviewPill(
             val trackTop = (height - trackHeight) / 2f
             val trackCornerRadius = CornerRadius(trackHeight / 2f)
 
-            // Calculate thumb position based on current thickness
-            val normalizedThickness = (currentThickness - MIN_THICKNESS) / (MAX_THICKNESS - MIN_THICKNESS)
-            val thumbX = trackLeft + (normalizedThickness * trackWidth)
+            // Calculate thumb position based on current slider position
+            val thumbX = trackLeft + (currentPosition * trackWidth)
 
             // 1. Draw inactive track (full length background)
             drawRoundRect(
@@ -264,10 +249,9 @@ fun ThicknessPreviewPill(
                     wavyPath.lineTo(x, y)
                 }
 
-                // Map actual thickness (10-75) to visual thickness (3-18)
-                val normalizedValue = (currentThickness - MIN_THICKNESS) / (MAX_THICKNESS - MIN_THICKNESS)
+                // Map slider position (0..1) to the visual preview thickness
                 val visualThickness =
-                    VISUAL_MIN_THICKNESS + normalizedValue * (VISUAL_MAX_THICKNESS - VISUAL_MIN_THICKNESS)
+                    VISUAL_MIN_THICKNESS + currentPosition * (VISUAL_MAX_THICKNESS - VISUAL_MIN_THICKNESS)
 
                 drawPath(
                     path = wavyPath,
@@ -281,4 +265,14 @@ fun ThicknessPreviewPill(
             }
         }
     }
+}
+
+/**
+ * Slider position (0..1) under a horizontal touch at [x] in a pill [width] pixels wide.
+ */
+internal fun sliderPositionAt(x: Float, width: Float, density: Float): Float {
+    val paddingPx = HORIZONTAL_PADDING_DP * density
+    val thumbWidthPx = THUMB_WIDTH_DP * density
+    val trackWidth = width - (2 * paddingPx) - thumbWidthPx
+    return ((x - paddingPx - thumbWidthPx / 2) / trackWidth).coerceIn(0f, 1f)
 }

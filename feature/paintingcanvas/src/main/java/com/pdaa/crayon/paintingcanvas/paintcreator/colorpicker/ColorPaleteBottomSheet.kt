@@ -29,7 +29,7 @@ fun ToolConfiguratorBottomSheet(
     onHideBottomSheet: () -> Unit,
     onColorSelected: (color: Color) -> Unit,
     onThicknessSelected: (thicknessSelected: Float) -> Unit,
-    thicknessSliderPosition: Float,
+    thickness: Float,
     // New parameters for color palette system
     colorPalettes: List<ColorPaletteCategory>,
     currentColor: Color,
@@ -67,7 +67,7 @@ fun ToolConfiguratorBottomSheet(
                 DrawingConfigurationOption.THICKNESS -> ColorThicknessSlider(
                     modifier = Modifier,
                     onThicknessSelected = { onThicknessSelected(it) },
-                    thicknessSliderPosition = thicknessSliderPosition,
+                    thickness = thickness,
                     bottomSpacing = navigationBarHeight,
                 )
             }

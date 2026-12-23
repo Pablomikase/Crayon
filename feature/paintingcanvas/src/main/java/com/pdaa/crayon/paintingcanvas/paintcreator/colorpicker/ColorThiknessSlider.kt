@@ -10,20 +10,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.pdaa.crayon.paintingcanvas.brush.BrushThickness
 
+/**
+ * Material slider for brush thickness. Works in slider position (0..1) and maps it
+ * to a canvas-width fraction through [BrushThickness].
+ *
+ * @param thickness Current thickness as a fraction of the canvas width
+ */
 @Composable
 fun ColorThicknessSlider(
     modifier: Modifier = Modifier,
-    onThicknessSelected: (selectedThikness: Float) -> Unit,
-    thicknessSliderPosition: Float,
+    onThicknessSelected: (selectedThickness: Float) -> Unit,
+    thickness: Float,
     bottomSpacing: Int = 0,
 ) {
     Column(modifier = modifier) {
         Slider(
             modifier = Modifier,
-            value = thicknessSliderPosition,
-            onValueChange = {
-                onThicknessSelected(it)
+            value = BrushThickness.toSliderPosition(thickness),
+            onValueChange = { position ->
+                onThicknessSelected(BrushThickness.fromSliderPosition(position))
             },
             colors = SliderDefaults.colors(
                 thumbColor = MaterialTheme.colorScheme.secondary,
@@ -31,7 +38,7 @@ fun ColorThicknessSlider(
                 inactiveTickColor = MaterialTheme.colorScheme.secondaryContainer,
             ),
             steps = 6,
-            valueRange = 10f..75f,
+            valueRange = 0f..1f,
         )
 
         if (bottomSpacing > 0) {
@@ -45,6 +52,6 @@ fun ColorThicknessSlider(
 fun ColorThicknessSliderPreview() {
     ColorThicknessSlider(
         onThicknessSelected = {},
-        thicknessSliderPosition = 10f,
+        thickness = BrushThickness.DEFAULT,
     )
 }

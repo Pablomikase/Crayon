@@ -35,12 +35,12 @@
     <ID>FunctionNaming:BottomBarButtons.kt$@Composable fun UndoButton(modifier: Modifier = Modifier, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:CanvasScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CanvasScreen( drawing: Drawing, onNavigateBack: () -&gt; Unit, editorViewModel: EditorViewModel = koinViewModel { parametersOf(drawing) }, )</ID>
     <ID>FunctionNaming:ColorCategoryHeader.kt$@Composable fun ColorCategoryHeader( category: ColorCategory, colorCount: Int, isExpanded: Boolean, onToggle: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
-    <ID>FunctionNaming:ColorPaleteBottomSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ToolConfiguratorBottomSheet( drawingConfigurationOption: DrawingConfigurationOption = DrawingConfigurationOption.COLOR, onDismissRequest: () -&gt; Unit, sheetState: SheetState, scope: CoroutineScope, onHideBottomSheet: () -&gt; Unit, onColorSelected: (color: Color) -&gt; Unit, onThicknessSelected: (thicknessSelected: Float) -&gt; Unit, thicknessSliderPosition: Float, // New parameters for color palette system colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onToggleColorCategory: (Int) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ColorPaleteBottomSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ToolConfiguratorBottomSheet( drawingConfigurationOption: DrawingConfigurationOption = DrawingConfigurationOption.COLOR, onDismissRequest: () -&gt; Unit, sheetState: SheetState, scope: CoroutineScope, onHideBottomSheet: () -&gt; Unit, onColorSelected: (color: Color) -&gt; Unit, onThicknessSelected: (thicknessSelected: Float) -&gt; Unit, thickness: Float, // New parameters for color palette system colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onToggleColorCategory: (Int) -&gt; Unit, )</ID>
     <ID>FunctionNaming:ColorPicker.kt$@Composable fun ColorPicker( modifier: Modifier = Modifier, colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onColorSelected: (Color) -&gt; Unit, onToggleCategory: (Int) -&gt; Unit, bottomSpacing: Int = 0, )</ID>
     <ID>FunctionNaming:ColorPicker.kt$@Composable fun SingleColor(modifier: Modifier, color: Color, isSelected: Boolean, onColorSelected: (Color) -&gt; Unit)</ID>
     <ID>FunctionNaming:ColorPicker.kt$@Composable private fun ColorCategoryItem( modifier: Modifier = Modifier, category: ColorPaletteCategory, currentColor: Color, onColorSelected: (Color) -&gt; Unit, onToggleCategory: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ColorPickerFAB.kt$@Composable fun ColorPickerFAB(modifier: Modifier = Modifier, currentColor: Color, onClick: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:ColorThiknessSlider.kt$@Composable fun ColorThicknessSlider( modifier: Modifier = Modifier, onThicknessSelected: (selectedThikness: Float) -&gt; Unit, thicknessSliderPosition: Float, bottomSpacing: Int = 0, )</ID>
+    <ID>FunctionNaming:ColorThiknessSlider.kt$@Composable fun ColorThicknessSlider( modifier: Modifier = Modifier, onThicknessSelected: (selectedThickness: Float) -&gt; Unit, thickness: Float, bottomSpacing: Int = 0, )</ID>
     <ID>FunctionNaming:ColorThiknessSlider.kt$@Preview @Composable fun ColorThicknessSliderPreview()</ID>
     <ID>FunctionNaming:DrawingArea.kt$@OptIn(ExperimentalComposeUiApi::class) @Composable fun DrawingArea( modifier: Modifier = Modifier, selectedTool: EditorTool?, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject?, pathVersion: Long, isMirrorMode: Boolean, isEraserMode: Boolean, handleEvent: (event: EditorEvent) -&gt; Unit, onDrawingStart: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingMove: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingEnd: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:DrawingDesk.kt$@Composable private fun ErrorOverlay(message: String)</ID>
@@ -85,14 +85,13 @@
     <ID>LongMethod:ThicknessPreviewPill.kt$@Composable fun ThicknessPreviewPill( modifier: Modifier = Modifier, thickness: Float, brushColor: Color, isEraserActive: Boolean = false, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ToolGroupContainer.kt$@Composable fun ToolGroupContainer( modifier: Modifier = Modifier, onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, )</ID>
     <ID>LongMethod:ToolGroupContainer.kt$@Composable private fun EraserSegment(onClick: () -&gt; Unit, isActive: Boolean, isOnlySegment: Boolean)</ID>
-    <ID>LongParameterList:ColorPaleteBottomSheet.kt$( drawingConfigurationOption: DrawingConfigurationOption = DrawingConfigurationOption.COLOR, onDismissRequest: () -&gt; Unit, sheetState: SheetState, scope: CoroutineScope, onHideBottomSheet: () -&gt; Unit, onColorSelected: (color: Color) -&gt; Unit, onThicknessSelected: (thicknessSelected: Float) -&gt; Unit, thicknessSliderPosition: Float, // New parameters for color palette system colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onToggleColorCategory: (Int) -&gt; Unit, )</ID>
+    <ID>LongParameterList:ColorPaleteBottomSheet.kt$( drawingConfigurationOption: DrawingConfigurationOption = DrawingConfigurationOption.COLOR, onDismissRequest: () -&gt; Unit, sheetState: SheetState, scope: CoroutineScope, onHideBottomSheet: () -&gt; Unit, onColorSelected: (color: Color) -&gt; Unit, onThicknessSelected: (thicknessSelected: Float) -&gt; Unit, thickness: Float, // New parameters for color palette system colorPalettes: List&lt;ColorPaletteCategory&gt;, currentColor: Color, onToggleColorCategory: (Int) -&gt; Unit, )</ID>
     <ID>LongParameterList:DrawingArea.kt$( modifier: Modifier = Modifier, selectedTool: EditorTool?, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject?, pathVersion: Long, isMirrorMode: Boolean, isEraserMode: Boolean, handleEvent: (event: EditorEvent) -&gt; Unit, onDrawingStart: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingMove: (androidx.compose.ui.geometry.Offset) -&gt; Unit = {}, onDrawingEnd: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:ExpressiveBottomToolbar.kt$( modifier: Modifier = Modifier, // Thickness thickness: Float, brushColor: Color, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, // Tools onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, // Color onColorClick: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ExpressiveSideToolbar.kt$( modifier: Modifier = Modifier, thickness: Float, brushColor: Color, onThicknessChange: (Float) -&gt; Unit, onThicknessChangeEnd: (Float) -&gt; Unit = {}, onUndoClick: () -&gt; Unit, onRedoClick: () -&gt; Unit, undoEnabled: Boolean, redoEnabled: Boolean, onEraserClick: () -&gt; Unit, isEraserActive: Boolean, onColorClick: () -&gt; Unit, )</ID>
     <ID>LongParameterList:MagnifierView.kt$( modifier: Modifier = Modifier, touchPosition: Offset?, canvasBounds: Rect, drawingObjects: List&lt;EditorObject&gt;, currentPath: EditorObject.BrushPath?, brushThickness: Float, brushColor: Color, pathVersion: Long, drawingSourceId: Int? = null, drawingSvgPath: String? = null, drawingName: String, isActivelyDrawing: Boolean = false, )</ID>
     <ID>MagicNumber:BottomBarButtons.kt$0.9f</ID>
     <ID>MagicNumber:BottomBarButtons.kt$1.3f</ID>
-    <ID>MagicNumber:BottomBarButtons.kt$300</ID>
     <ID>MagicNumber:ColorPicker.kt$0.114f</ID>
     <ID>MagicNumber:ColorPicker.kt$0.299f</ID>
     <ID>MagicNumber:ColorPicker.kt$0.587f</ID>
@@ -106,7 +105,6 @@
     <ID>MagicNumber:DrawingDesk.kt$0.6f</ID>
     <ID>MagicNumber:DrawingDesk.kt$0.85f</ID>
     <ID>MagicNumber:DrawingDesk.kt$0.9f</ID>
-    <ID>MagicNumber:DrawingDesk.kt$20f</ID>
     <ID>MagicNumber:EditorViewModel.kt$EditorViewModel$2500</ID>
     <ID>MagicNumber:EditorViewModel.kt$EditorViewModel$500</ID>
     <ID>MagicNumber:ExpressiveBottomToolbar.kt$0.5f</ID>
@@ -114,11 +112,8 @@
     <ID>MagicNumber:MirrorAxisIndicator.kt$12f</ID>
     <ID>MagicNumber:MirrorAxisIndicator.kt$180</ID>
     <ID>MagicNumber:MirrorAxisIndicator.kt$220</ID>
-    <ID>MagicNumber:MirrorToggleButton.kt$300</ID>
     <ID>MagicNumber:ThicknessPreviewPill.kt$0.2f</ID>
     <ID>MagicNumber:ThicknessPreviewPill.kt$100</ID>
-    <ID>MagicNumber:ThicknessPreviewPill.kt$300</ID>
-    <ID>MagicNumber:ToolGroupContainer.kt$300</ID>
     <ID>MatchingDeclarationName:ColorPaleteBottomSheet.kt$DrawingConfigurationOption</ID>
     <ID>ModifierMissing:CanvasScreen.kt$CanvasScreen</ID>
     <ID>ModifierNotUsedAtRoot:Tool.kt$modifier = modifier</ID>
@@ -140,12 +135,10 @@
     <ID>PreviewPublic:PaletteButton.kt$ColorPaletteFloatingActButPreview</ID>
     <ID>PreviewPublic:Tool.kt$ToolPreview</ID>
     <ID>TooGenericExceptionCaught:EditorViewModel.kt$EditorViewModel$e: Exception</ID>
-    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$// Visual thickness range for the wavy line preview (scaled to fit within track) private const val VISUAL_MIN_THICKNESS = 3f</ID>
+    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$// Visual thickness range for the wavy line preview (scaled to fit within track). // The thin end is deliberately hairline so the child sees the finest brush at a glance. private const val VISUAL_MIN_THICKNESS = 1.5f</ID>
     <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$// Wave animation parameters private const val WAVE_COUNT = 3f</ID>
     <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val BASE_AMPLITUDE_MULTIPLIER = 1.0f</ID>
     <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val HORIZONTAL_PADDING_DP = 16f</ID>
-    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val MAX_THICKNESS = 75f</ID>
-    <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val MIN_THICKNESS = 10f</ID>
     <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val PULSE_AMPLITUDE_MULTIPLIER = 1.8f</ID>
     <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val THUMB_WIDTH_DP = 12f</ID>
     <ID>TopLevelPropertyNaming:ThicknessPreviewPill.kt$private const val VISUAL_MAX_THICKNESS = 18f</ID>

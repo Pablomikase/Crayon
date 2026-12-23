@@ -48,7 +48,7 @@ class AnalyticsManager(context: Context) {
         private const val KEY_TOOL_NAME = "tool_name"
         private const val KEY_COLOR_VALUE = "color_value"
         private const val KEY_PALETTE_NAME = "palette_name"
-        private const val KEY_THICKNESS = "thickness"
+        private const val KEY_POSITION = "position"
         private const val KEY_IS_EXPANDED = "is_expanded"
 
         // Session parameters
@@ -248,9 +248,13 @@ class AnalyticsManager(context: Context) {
         }
     }
 
-    fun logBrushThicknessChanged(thickness: Float) {
+    /**
+     * @param sliderPosition Thickness slider position from 0 (thinnest) to 1 (thickest).
+     *   Device independent, unlike the previous `thickness` pixel parameter it replaces.
+     */
+    fun logBrushThicknessChanged(sliderPosition: Float) {
         logEvent("brush_thickness_changed") {
-            param(KEY_THICKNESS, thickness.toDouble())
+            param(KEY_POSITION, sliderPosition.toDouble())
             param(KEY_TIMESTAMP, System.currentTimeMillis())
         }
     }

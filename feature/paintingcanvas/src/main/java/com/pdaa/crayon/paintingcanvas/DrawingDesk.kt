@@ -30,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -77,7 +76,6 @@ fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsC
     val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }
     var toolConfigurationParameter by remember { mutableStateOf(DrawingConfigurationOption.COLOR) }
-    var sliderPosition by remember { mutableFloatStateOf(20f) }
 
     // Magnifier state
     var currentTouchPosition by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
@@ -309,9 +307,8 @@ fun DrawingDesk(modifier: Modifier = Modifier, drawing: Drawing, onCanvasBoundsC
                 viewModel.handleEvent(
                     EditorEvent.UpdateToolThickness(it),
                 )
-                sliderPosition = it
             },
-            thicknessSliderPosition = sliderPosition,
+            thickness = uiState.brushConfiguration.thickness,
             // New parameters for color palette system
             colorPalettes = uiState.colorPalettes,
             currentColor = uiState.brushConfiguration.color,
