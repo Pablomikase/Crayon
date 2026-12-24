@@ -39,6 +39,7 @@ Provides the core drawing experience:
 | `paintcreator/` | Drawing tool components (toolbar, save button) |
 | `colorPalete/` | Color palette selector |
 | `magnifier/` | 2x zoom view (MagnifierView.kt) |
+| `brush/` | Thickness curve (`BrushThickness`) and stroke smoothing (`StrokeSmoother`) |
 
 ## Architecture
 
@@ -101,6 +102,23 @@ viewModel.onEvent(EditorEvent.ColorSelected(Color.Red))
 - **EARTH_TONES** (18 colors): Browns and natural greens
 - **BRIGHT** (20 colors): Saturated vivid colors
 - **GRAYSCALE** (15 colors): Full gray spectrum
+
+### Brush Thickness and Strokes
+
+**Location**: `brush/BrushThickness.kt`, `brush/StrokeSmoother.kt`
+
+- **Unit**: thickness is a **fraction of the canvas width** (`BrushConfiguration.thickness`),
+  not pixels, so a stroke covers the same share of the drawing on every device.
+  Renderers convert with `BrushThickness.toPixels(thickness, canvasWidth)`: the canvas,
+  the magnifier (strokes and brush indicator) and the PNG export.
+- **Range**: `BrushThickness.MIN` (0.6%) to `BrushThickness.MAX` (8%), default
+  `BrushThickness.DEFAULT` (2.2%).
+- **Slider**: `ThicknessPreviewPill` works in slider position (0..1) and maps it
+  exponentially (`fromSliderPosition` / `toSliderPosition`), so the thin end gets about
+  half of the travel.
+- **Strokes**: every touch sample is used, including the ones the system batches between
+  frames (`MotionEvent` history), and joined with midpoint quadratic curves for smooth
+  thin lines. The path is invalidated once per event, not per sample.
 
 ## MagnifierView and SVG Handling
 
@@ -252,7 +270,7 @@ fun `when color selected, state updates with new color`() = runTest {
 
 Tracked events:
 - `color_selected` - When user selects a color
-- `brush_thickness_changed` - When user adjusts stroke width
+- `brush_thickness_changed` - When user releases the thickness slider (`position`: 0 thinnest .. 1 thickest)
 - `drawing_saved` - When user saves the drawing
 - `drawing_save_failed` - When save fails
 

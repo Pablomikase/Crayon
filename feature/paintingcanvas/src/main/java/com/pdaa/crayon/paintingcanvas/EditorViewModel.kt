@@ -28,6 +28,10 @@ import com.pdaa.crayon.entity.BlankDrawing
 import com.pdaa.crayon.entity.Drawing
 import com.pdaa.crayon.entity.PaintingUI
 import com.pdaa.crayon.notifications.NotificationPermissionManager
+import com.pdaa.crayon.paintingcanvas.brush.BrushThickness
+import com.pdaa.crayon.paintingcanvas.brush.StrokeSmoother
+import com.pdaa.crayon.paintingcanvas.brush.addTouchSamples
+import com.pdaa.crayon.paintingcanvas.brush.asPathSink
 import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
@@ -57,11 +61,14 @@ class EditorViewModel(
     // Track session duration for analytics
     private val sessionStartTime = System.currentTimeMillis()
 
+    // Smooths the stroke currently being drawn; null between strokes
+    private var strokeSmoother: StrokeSmoother? = null
+
     val uiState = MutableStateFlow(
         EditorState(
             brushConfiguration = BrushConfiguration(
                 color = getRandomBasicColor(),
-                thickness = 20f,
+                thickness = BrushThickness.DEFAULT,
             ),
         ),
     )
@@ -142,11 +149,9 @@ class EditorViewModel(
             is EditorEvent.BrushEvent -> {
                 when (contentEvent.event.action) {
                     MotionEvent.ACTION_DOWN -> {
-                        val path = Path().apply {
-                            moveTo(
-                                contentEvent.event.x,
-                                contentEvent.event.y,
-                            )
+                        val path = Path()
+                        strokeSmoother = StrokeSmoother(path.asPathSink()).apply {
+                            addPoint(contentEvent.event.x, contentEvent.event.y)
                         }
 
                         // Eraser = white color when in eraser mode
@@ -169,9 +174,10 @@ class EditorViewModel(
                     MotionEvent.ACTION_MOVE -> {
                         val brushPath = uiState.value.currentDrawingPath
                         brushPath?.let {
-                            // Mutate the path directly
-                            it.path.lineTo(contentEvent.event.x, contentEvent.event.y)
-                            // Force emission by incrementing pathVersion
+                            // Mutate the path directly with every sample, including the
+                            // ones the system batched since the previous frame
+                            strokeSmoother?.addTouchSamples(contentEvent.event)
+                            // Force emission once per event (not per sample)
                             uiState.update { currentState ->
                                 currentState.copy(
                                     currentDrawingPath = it,
@@ -182,6 +188,11 @@ class EditorViewModel(
                     }
 
                     MotionEvent.ACTION_UP -> {
+                        strokeSmoother?.let { smoother ->
+                            smoother.addTouchSamples(contentEvent.event)
+                            smoother.finish()
+                        }
+                        strokeSmoother = null
                         uiState.value.currentDrawingPath?.let { path ->
                             // Promote to MirroredBrushPath when mirror mode is active so that
                             // undo removes both halves as a single unit. Mirror does not
@@ -233,7 +244,9 @@ class EditorViewModel(
             }
 
             is EditorEvent.LogThicknessChange -> {
-                analyticsManager.logBrushThicknessChanged(contentEvent.thickness)
+                analyticsManager.logBrushThicknessChanged(
+                    BrushThickness.toSliderPosition(contentEvent.thickness),
+                )
             }
 
             is EditorEvent.ToggleColorCategory -> {
@@ -368,8 +381,8 @@ class EditorViewModel(
                 is EditorObject.BrushPath -> {
                     val paint = Paint().apply {
                         color = obj.brushConfiguration.color.toArgb()
-                        // Scale stroke width proportionally
-                        strokeWidth = obj.brushConfiguration.thickness * scaleX
+                        // Width in UI canvas space; canvas.scale below maps it to the bitmap
+                        strokeWidth = BrushThickness.toPixels(obj.brushConfiguration.thickness, uiCanvasWidth.toFloat())
                         style = Paint.Style.STROKE
                         strokeCap = Paint.Cap.ROUND
                         strokeJoin = Paint.Join.ROUND
@@ -387,7 +400,7 @@ class EditorViewModel(
                 is EditorObject.MirroredBrushPath -> {
                     val paint = Paint().apply {
                         color = obj.brushConfiguration.color.toArgb()
-                        strokeWidth = obj.brushConfiguration.thickness * scaleX
+                        strokeWidth = BrushThickness.toPixels(obj.brushConfiguration.thickness, uiCanvasWidth.toFloat())
                         style = Paint.Style.STROKE
                         strokeCap = Paint.Cap.ROUND
                         strokeJoin = Paint.Join.ROUND

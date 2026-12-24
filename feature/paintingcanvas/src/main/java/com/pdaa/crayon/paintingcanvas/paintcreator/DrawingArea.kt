@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.pointer.pointerInteropFilter
+import com.pdaa.crayon.paintingcanvas.brush.BrushThickness
 import com.pdaa.crayon.paintingcanvas.data.BrushConfiguration
 import com.pdaa.crayon.paintingcanvas.data.EditorEvent
 import com.pdaa.crayon.paintingcanvas.data.EditorObject
@@ -97,7 +98,7 @@ private fun DrawScope.drawBrushPath(path: Path, config: BrushConfiguration) {
         path = path,
         color = config.color,
         style = Stroke(
-            width = config.thickness,
+            width = BrushThickness.toPixels(config.thickness, size.width),
             cap = StrokeCap.Round,
             join = StrokeJoin.Round,
         ),
